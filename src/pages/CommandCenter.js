@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Row, Col, Card, Space, Button, Alert, Badge, message, Tabs } from 'antd';
 import SecurityCenter from '../components/security/SecurityCenter';
 import VoiceOversight from '../components/security/VoiceOversight';
+import CertificateSignatures from '../components/security/CertificateSignatures';
 import {
   ReloadOutlined, EyeOutlined, DashboardOutlined, ExportOutlined, SafetyOutlined, AudioOutlined
 } from '@ant-design/icons';
@@ -224,6 +225,7 @@ const CommandCenter = ({ embedded = false }) => {
           ) },
           { key: 'security', label: <span><SafetyOutlined /> Security & attacks</span>, children: <SecurityCenter /> },
           { key: 'voice', label: <span><AudioOutlined /> Workplace Voice reports</span>, children: <VoiceOversight /> },
+          { key: 'certificates', label: <span><SafetyOutlined /> Certificate signatures</span>, children: <CertificateSignatures /> },
         ]}
       />
 
