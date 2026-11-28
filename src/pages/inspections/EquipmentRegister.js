@@ -117,8 +117,8 @@ const ItemDrawer = ({ id, canManage, onClose, onChanged, onEdit, onOpenInspectio
       ]} />
       {e.notes && <Paragraph style={{ marginTop: 8, whiteSpace: 'pre-wrap' }}>{e.notes}</Paragraph>}
       <Card size="small" title="Inspections" style={{ marginTop: 12, borderRadius: 12 }}>
-        {e.inspections.length === 0 ? <Empty description="No inspections yet" /> : (
-          <Table rowKey="id" size="small" pagination={false} dataSource={e.inspections} scroll={{ x: 480 }} onRow={(r) => ({ onClick: () => onOpenInspection(r.id), style: { cursor: 'pointer' } })} columns={[
+        {!(e.inspections || []).length ? <Empty description="No inspections yet" /> : (
+          <Table rowKey="id" size="small" pagination={false} dataSource={e.inspections || []} scroll={{ x: 480 }} onRow={(r) => ({ onClick: () => onOpenInspection(r.id), style: { cursor: 'pointer' } })} columns={[
             { title: 'Date', render: (_, r) => d(r.completed_at || r.started_at) }, { title: 'By', dataIndex: 'inspector' },
             { title: 'Result', render: (_, r) => (r.status !== 'completed' ? <Tag>in progress</Tag> : r.critical_failed ? <Tag color="red">critical fail</Tag> : r.failed_count ? <Tag color="orange">{r.failed_count} failed</Tag> : <Tag color="green">pass</Tag>) },
             { title: 'Score', render: (_, r) => (r.max_score ? `${r.score}/${r.max_score}` : '-') },
@@ -126,7 +126,7 @@ const ItemDrawer = ({ id, canManage, onClose, onChanged, onEdit, onOpenInspectio
         )}
       </Card>
       <Card size="small" title="History" style={{ marginTop: 12, borderRadius: 12 }}>
-        <Timeline items={e.log.map((l) => ({ color: l.kind === 'status' ? 'red' : l.kind === 'inspection' ? 'blue' : 'gray',
+        <Timeline items={(e.log || []).map((l) => ({ color: l.kind === 'status' ? 'red' : l.kind === 'inspection' ? 'blue' : 'gray',
           children: <div><div>{l.text}</div><Text type="secondary" style={{ fontSize: 12 }}>{d(l.at)}{l.by ? ` · ${l.by}` : ''}</Text></div> }))} />
       </Card>
       <Modal open={!!stop} title={stop?.title} onCancel={() => setStop(null)} onOk={doStatus} okText="Save" okButtonProps={{ danger: stop?.status === 'out_of_service', disabled: reason.trim().length < 3 }}>

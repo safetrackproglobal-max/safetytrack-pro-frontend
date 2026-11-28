@@ -140,6 +140,7 @@ import DoctorDashboard from './DoctorDashboard';
 
 // ✅ Import the external AnalyticsDashboard component
 import AnalyticsDashboard from './AnalyticsDashboard';
+import LabSafety from './Industries/healthcare/LabSafety';
 
 import './HospitalManagement.css';
 import moment from 'moment';
@@ -2703,7 +2704,7 @@ function HospitalManagement() {
   const [loading, setLoading] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedHospital, setSelectedHospital] = useState(null);
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useState(() => { try { return new URLSearchParams(window.location.search).get('tab') || 'overview'; } catch (e) { return 'overview'; } });
   const [searchText, setSearchText] = useState('');
   const [analysisResult, setAnalysisResult] = useState(null);
   const [aiServices, setAiServices] = useState([]);
@@ -3402,6 +3403,10 @@ const hasHospital = () => {
 
           <TabPane tab={<span><WarningOutlined /> Adverse Events</span>} key="adverse-events">
             <AdverseEventDashboard />
+          </TabPane>
+
+          <TabPane tab={<span><ExperimentOutlined /> Lab Safety</span>} key="lab-safety">
+            <LabSafety />
           </TabPane>
 
           <TabPane tab={<span><AuditOutlined /> Risk Assessment</span>} key="risk-assessment">
