@@ -29,11 +29,12 @@ const once = (s, rx, to) => { if (!rx.test(s)) throw new Error(`prerender: patte
 
 let n = 0;
 const ROBOTS = /<meta name="robots" content="[^"]*"\s*\/?>/;
-const page = ({ url, title, description, body, crumbs, faqs, index = true }) => {
+const page = ({ url, title, description, body, crumbs, faqs, index = true, keywords }) => {
   let h = shell;
   if (!index) h = once(h, ROBOTS, '<meta name="robots" content="noindex, follow"/>');
   h = once(h, /<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
   h = once(h, /<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${esc(description)}"/>`);
+  if (keywords && keywords.length) h = h.replace(/<meta name="keywords" content="[^"]*"\s*\/?>/, `<meta name="keywords" content="${esc(keywords.join(', '))}"/>`);
   h = once(h, /<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${SITE_URL}${url}"/>`);
   h = once(h, /<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${esc(title)}"/>`);
   h = once(h, /<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${esc(description)}"/>`);
@@ -59,7 +60,7 @@ const list = (a) => (a && a.length ? `<ul>${a.map((x) => `<li>${x}</li>`).join('
 const faq = (f) => (f || []).map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join('');
 const L = '/free-safety-documents';
 
-const marketing = (p, prefix, group) => page({ faqs: p.faqs,
+const marketing = (p, prefix, group) => page({ faqs: p.faqs, keywords: p.keywords,
   url: `${prefix}${p.slug}`, title: p.title, description: p.description, crumbs: [['Home', '/'], [group, `${prefix}${p.slug}`]],
   body: `<h1>${esc(p.h1 || p.name)}</h1><p>${esc(p.lead || p.description)}</p>${list((p.benefits || []).map((b) => `<strong>${esc(b.title)}</strong> - ${esc(b.text)}`))}${list((p.capabilities || []).map(esc))}${p.note ? `<p>${esc(p.note)}</p>` : ''}${faq(p.faqs)}<p><a href="${L}">Free safety documents</a> <a href="/data-use">How we use your data</a> <a href="/ai-transparency">AI transparency</a> <a href="/">Home</a></p>`,
 });
@@ -123,7 +124,7 @@ const hf = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: H
 home = once(home, /<\/head>/, `<script type="application/ld+json">${JSON.stringify(hf).replace(/</g, '\\u003c')}</script></head>`);
 const hs = home.indexOf('<div class="seo-only">');
 const he = home.lastIndexOf('</body>');
-const homeBody = `<h1>${esc(H.HOME_H1)}</h1><p>${esc(H.HOME_LEAD)}</p>${links(H.DOORS.map((d) => [d.title, d.to]))}<h2>Know what happens to your data</h2><p>${esc(AI_WARNING)}</p>${list(H.TRUST_POINTS.map((t) => `<strong>${esc(t.title)}</strong> - ${esc(t.text)} <a href="${t.to}">${esc(t.cta)}</a>`))}<h2>Tools</h2>${list(H.SPOTLIGHTS.map((t) => `<a href="${t.to}">${esc(t.title)}</a> - ${esc(t.text)} <a href="${t.guide}">${esc(t.guideLabel)}</a>`))}${list(SOLUTIONS.map((p) => `<a href="/${p.slug}">${esc(p.name)}</a> - ${esc(p.summary)}`))}<h2>Industries</h2>${links(INDUSTRIES.map((i) => [i.name, `/industries/${i.slug}`]))}<h2>Standards</h2>${links(COMPLIANCE_PAGES.map((c) => [c.code, `/compliance/${c.slug}`]))}<h2>Questions</h2>${faq(H.HOME_FAQS)}<h2>All pages</h2>${links([...TRUST_PAGES.map((p) => [p.nav, p.path]), ['Trust centre', '/trust'], ...H.OTHER_PAGES.flatMap(([, l]) => l)])}<p>SafeTrack Pro Global is not related to SafeStart SafeTrack, MaxAccel SafeTrack or Brady SafeTrak.</p>`;
+const homeBody = `<h1>${esc(H.HOME_H1)}</h1><p>${esc(H.HOME_LEAD)}</p>${links(H.DOORS.map((d) => [d.title, d.to]))}<h2>Know what happens to your data</h2><p>${esc(AI_WARNING)}</p>${list(H.TRUST_POINTS.map((t) => `<strong>${esc(t.title)}</strong> - ${esc(t.text)} <a href="${t.to}">${esc(t.cta)}</a>`))}<h2>Tools</h2>${list(H.SPOTLIGHTS.map((t) => `<a href="${t.to}">${esc(t.title)}</a> - ${esc(t.text)} <a href="${t.guide}">${esc(t.guideLabel)}</a>`))}${list(SOLUTIONS.map((p) => `<a href="/${p.slug}">${esc(p.name)}</a> - ${esc(p.summary)}`))}<h2>Tools for high-risk work</h2>${list((H.INDUSTRY_TOOLS || []).map((t) => `<a href="/industries/${t.slug}">${esc(t.name)}</a> - ${esc(t.points.join('; '))}`))}<h2>Industries</h2>${links(INDUSTRIES.map((i) => [i.name, `/industries/${i.slug}`]))}<h2>Standards</h2>${links(COMPLIANCE_PAGES.map((c) => [c.code, `/compliance/${c.slug}`]))}<h2>Questions</h2>${faq(H.HOME_FAQS)}<h2>All pages</h2>${links([...TRUST_PAGES.map((p) => [p.nav, p.path]), ['Trust centre', '/trust'], ...H.OTHER_PAGES.flatMap(([, l]) => l)])}<p>SafeTrack Pro Global is not related to SafeStart SafeTrack, MaxAccel SafeTrack or Brady SafeTrak.</p>`;
 fs.writeFileSync(path.join(build, 'index.html'), `${home.slice(0, hs)}<div class="seo-only">${homeBody}</div></div>${home.slice(he)}`);
 console.log(`prerendered ${n} pages`);
 

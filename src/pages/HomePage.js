@@ -4,7 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import Seo from '../components/SEO';
 import { SITE_URL, SOLUTIONS, SOLUTIONS_BY_SLUG, INDUSTRIES, COMPLIANCE_PAGES } from '../data/marketingPages';
 import { TRUST_PAGES, AI_WARNING } from '../data/trustPages';
-import { HOME_TITLE, HOME_DESCRIPTION, HOME_H1, HOME_LEAD, DOORS, SPOTLIGHTS, MODULE_GROUPS, TRUST_POINTS, STEPS, HOME_FAQS, OTHER_PAGES } from '../data/homeContent';
+import { HOME_TITLE, HOME_DESCRIPTION, HOME_H1, HOME_LEAD, DOORS, SPOTLIGHTS, MODULE_GROUPS, TRUST_POINTS, STEPS, HOME_FAQS, OTHER_PAGES, INDUSTRY_TOOLS } from '../data/homeContent';
 import './HomePage.css'; // shared classes (.container, design tokens) used by the footer and other public pages
 import './home.css';
 
@@ -144,6 +144,22 @@ export default function HomePage() {
                     <li key={m.slug}><Link to={`/${m.slug}`}><strong>{m.name}</strong><span>{m.summary}</span></Link></li>
                   ))}
                 </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="hm-sec" id="industry-tools">
+        <div className="hm-wrap">
+          <h2 className="hm-h2">Tools for high-risk work</h2>
+          <p className="hm-intro">Each one stops an unsafe step, not just records it.</p>
+          <div className="hm-grid hm-3">
+            {INDUSTRY_TOOLS.map((t) => (
+              <div className="hm-card" key={t.slug}>
+                <h3>{t.name}</h3>
+                <ul className="hm-modules">{t.points.map((x) => <li key={x}>{x}</li>)}</ul>
+                <div className="hm-links"><Link to={`/industries/${t.slug}`}>{t.name} tools</Link></div>
               </div>
             ))}
           </div>

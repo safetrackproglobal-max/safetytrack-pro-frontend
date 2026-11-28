@@ -48,6 +48,7 @@
 .hm-modules strong { display: block; color: var(--blue); }
 .hm-modules span { display: block; font-size: 14px; color: var(--soft); line-height: 1.45; }
 .hm-modules a:hover strong { text-decoration: underline; }
+.hm-card .hm-modules li { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink); line-height: 1.45; }
 .hm-split { display: grid; gap: 36px; }
 .hm-chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .hm-chips a { border: 1px solid var(--line); border-radius: 8px; padding: 9px 15px; color: var(--navy); text-decoration: none; font-weight: 600; background: #fff; }

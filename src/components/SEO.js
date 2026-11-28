@@ -16,7 +16,7 @@ const upsert = (selector, tag, attrs) => {
   return el;
 };
 
-export default function Seo({ title, description, canonical, image, jsonLd }) {
+export default function Seo({ title, description, canonical, image, jsonLd, keywords }) {
   const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : '';
 
   useEffect(() => {
@@ -36,6 +36,10 @@ export default function Seo({ title, description, canonical, image, jsonLd }) {
         name: 'twitter:description',
         content: description
       });
+    }
+
+    if (keywords) {
+      upsert('meta[name="keywords"]', 'meta', { name: 'keywords', content: keywords });
     }
 
     if (canonical) {
@@ -61,7 +65,7 @@ export default function Seo({ title, description, canonical, image, jsonLd }) {
     return () => {
       if (script && script.parentNode) script.parentNode.removeChild(script);
     };
-  }, [title, description, canonical, image, jsonLdString]);
+  }, [title, description, canonical, image, jsonLdString, keywords]);
 
   return null;
 }

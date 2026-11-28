@@ -55,6 +55,7 @@ export default function IndustryPage({ slug }) {
       <Seo
         title={page.title}
         description={page.description}
+        keywords={(page.keywords || []).join(', ') || undefined}
         canonical={`${SITE_URL}${path}`}
         jsonLd={buildPageJsonLd({
           name: page.title,

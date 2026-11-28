@@ -1,10 +1,10 @@
 // Home page text. Pure JS: used by HomePage.js and scripts/prerender.mjs.
 export const HOME_TITLE = 'SafeTrack Pro Global | HSE & Safety Management Software';
 export const HOME_DESCRIPTION =
-  'HSE software for incidents, permits, toolbox talks, safety documents, AI cameras and anonymous worker reporting. Free plan, free documents, clear data and AI rules.';
+  'HSE software for incidents, permits, inspections, CAPA with a one-click audit pack, and tools for oil and gas, mining, chemical, construction, hospital labs and ships. Free plan.';
 export const HOME_H1 = 'Safety management your workers and managers can trust';
 export const HOME_LEAD =
-  'Report hazards, control permits, run toolbox talks, manage documents and follow every action to closure. One platform, with plain answers about your data and AI.';
+  'Report hazards, control permits and isolations, inspect from a phone, find root causes and prove every fix worked. When the auditor comes, download the audit pack in one click.';
 
 export const DOORS = [
   { title: 'I want to report a concern', text: 'Tell your company about a hazard by voice, photo or text. No account needed.', to: '/voice', cta: 'Report a concern' },
@@ -23,7 +23,18 @@ export const SPOTLIGHTS = [
 export const MODULE_GROUPS = [
   ['Act on risk', ['incident-reporting-software', 'ai-risk-assessment-software', 'permit-to-work-software', 'ai-camera-monitoring', 'environmental-monitoring-software']],
   ['Involve people', ['anonymous-safety-reporting', 'toolbox-talk-generator', 'workforce-management-software', 'csp-practice-exam']],
-  ['Control and prove', ['document-control-software', 'ai-hse-document-generator', 'compliance-management-software', 'hse-project-management-software', 'hse-dashboard-software', 'hse-analytics-software']]
+  ['Control and prove', ['capa-software', 'safety-inspection-software', 'document-control-software', 'ai-hse-document-generator', 'compliance-management-software', 'hse-dashboard-software', 'hse-analytics-software']],
+  ['High-risk work', ['lockout-tagout-software', 'chemical-safety-software', 'laboratory-safety-software', 'enclosed-space-entry-software', 'hse-project-management-software']]
+];
+
+// Tools built for each high-risk industry (home page section and prerendered text)
+export const INDUSTRY_TOOLS = [
+  { slug: 'oil-and-gas', name: 'Oil & Gas', points: ['Isolations verified by a second person', 'No gas test with a detector that missed its bump test', 'Shift handover and barrier health', 'SIMOPS, MOC and dropped objects'] },
+  { slug: 'mining', name: 'Mining', points: ['Critical control checks in the field', 'Underground tag board and emergency roll call', 'Dust and silica exposure', 'Slope and tailings monitoring'] },
+  { slug: 'chemical', name: 'Chemical', points: ['Register with storage compatibility', 'New-chemical approval before purchase', 'Exposure monitoring and mixtures', 'Seveso III and OSHA PSM thresholds'] },
+  { slug: 'construction', name: 'Construction', points: ['Scaffold tags checked before each shift', 'Excavations closed until safe to enter', 'Contractors and permits', 'AI camera PPE checks'] },
+  { slug: 'healthcare', name: 'Hospitals & labs', points: ['Sharps injury log with the PEP clock', 'Biological agents by risk group', 'Biosafety cabinet and eyewash checks', 'Lab readiness board'] },
+  { slug: 'maritime', name: 'Maritime', points: ['Enclosed space entry against your limits', 'Attendant and rescue checks', 'Entry and rescue drills per vessel', 'Stop-entry alert'] },
 ];
 
 export const TRUST_POINTS = [

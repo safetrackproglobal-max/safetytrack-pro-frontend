@@ -688,6 +688,393 @@ export const SOLUTIONS = [
       { q: 'Does it award CEUs or a certification?', a: 'No. It gives a certificate of completion for the practice exam only. It does not award CEUs, recertification points or any professional credential.' },
       { q: 'How long is the practice exam?', a: '100 scenario-based questions with a 4-hour time limit.' }
     ]
+  },
+  {
+    "slug": "capa-software",
+    "name": "CAPA & Audit Ready",
+    "summary": "Every open action in one tracker, 5-whys root cause, effectiveness checks and a one-click audit pack.",
+    "title": "CAPA Software with One-Click Audit Pack | SafeTrack Pro Global",
+    "description": "Corrective and preventive action (CAPA) software: one tracker for every action, 5-whys root cause, effectiveness checks by a second person, repeat-problem alerts and a one-click audit pack (PDF or CSV).",
+    "h1": "CAPA software that proves the fix worked",
+    "lead": "See every open action from incidents, inspections, worker reports and site checks in one list. Find the root cause, fix it, then prove it worked before you close it. When the auditor comes, pick the modules and download the pack.",
+    "benefits": [
+      {
+        "title": "One tracker for every action",
+        "text": "CAPAs, inspection actions, dropped-object findings, spills, overdue bypasses, failed critical controls and racking damage in one list, with owner workload."
+      },
+      {
+        "title": "Root cause before the fix",
+        "text": "High and critical CAPAs need at least three \"why\" steps, a root cause and a preventive action before they can be marked done."
+      },
+      {
+        "title": "Proof it worked",
+        "text": "Someone other than the person who did the work checks effectiveness after the agreed time. If it did not work, the CAPA reopens as a new cycle."
+      },
+      {
+        "title": "Audit ready in one click",
+        "text": "Choose the modules and the period: get one PDF audit pack with a readiness list, or a ZIP of CSV files. Every figure comes from your own records."
+      }
+    ],
+    "capabilities": [
+      "Action tracker across 7 sources with overdue, due this week and no-owner counts",
+      "CAPA cycle: problem, containment, 5 whys, root cause category, corrective and preventive action",
+      "Effectiveness check by a different person, not before the check date unless a reason is given",
+      "Repeat-problem finder: the same checklist item, incident type and place, spill area or failed control coming back",
+      "Flags problems that came back after a CAPA was closed as effective",
+      "Daily reminders for overdue CAPAs and due effectiveness checks",
+      "Audit pack PDF or ZIP from 40+ modules, with personal-data modules marked"
+    ],
+    "industries": [
+      "construction",
+      "oil-and-gas",
+      "manufacturing",
+      "mining",
+      "chemical",
+      "healthcare"
+    ],
+    "related": [
+      "incident-reporting-software",
+      "safety-inspection-software",
+      "compliance-management-software"
+    ],
+    "keywords": [
+      "CAPA software",
+      "corrective and preventive action software",
+      "corrective action tracking",
+      "action tracker",
+      "5 whys root cause analysis",
+      "effectiveness check",
+      "audit ready",
+      "audit pack",
+      "ISO 45001 corrective action",
+      "safety audit software",
+      "repeat incident analysis"
+    ],
+    "faqs": [
+      {
+        "q": "What does CAPA mean?",
+        "a": "Corrective and preventive action: fixing the cause of a problem that happened (corrective) or could happen (preventive), and checking that the fix worked."
+      },
+      {
+        "q": "How does the effectiveness check work?",
+        "a": "When the work is done, a check date is set (30 days by default). A supervisor who did not do the work records whether it worked. If not, the CAPA reopens and the root cause is looked at again."
+      },
+      {
+        "q": "What is in the audit pack?",
+        "a": "A cover, a list of open points an auditor will ask about (overdue actions, expired certificates, chemicals without a safety data sheet and more), then each module you chose. All figures are counted from your records."
+      }
+    ]
+  },
+  {
+    "slug": "safety-inspection-software",
+    "name": "Inspections & Equipment Tags",
+    "summary": "Phone checklists with photos, automatic actions for failed items, schedules and QR safety tags for equipment.",
+    "title": "Safety Inspection Software & QR Equipment Tags | SafeTrack Pro Global",
+    "description": "Safety inspection software: run checklists on a phone with photos and signature, turn failed items into actions, schedule inspections and tag equipment with QR codes that show if it is safe to use.",
+    "h1": "Inspections that turn findings into fixes",
+    "lead": "Use a ready checklist or build your own, inspect on a phone, photograph what is wrong and sign. Failed items become actions with an owner and a due date. Every ladder, harness, extinguisher, scaffold or gas detector gets a QR tag that tells people whether it is safe to use.",
+    "benefits": [
+      {
+        "title": "Checklists on a phone",
+        "text": "Answers are saved as you go; add photos per question, sign at the end and download the PDF report."
+      },
+      {
+        "title": "Failed items become actions",
+        "text": "Each failed item asks for an owner and a due date, then shows in the action tracker until it is fixed and verified."
+      },
+      {
+        "title": "QR tags that say \"do not use\"",
+        "text": "Equipment status comes from its inspections and certificates: overdue or failed items show DO NOT USE when scanned."
+      }
+    ],
+    "capabilities": [
+      "Library checklists: site walk, scaffold, ladder, harness, extinguisher, lifting gear, forklift, lab safety, eyewash, autoclave and more",
+      "Company checklists with critical items and number ranges",
+      "Schedules with reminders and overdue lists",
+      "Equipment register with certificates, inspection intervals and QR tags",
+      "Public tag scan only if your company switches it on",
+      "Insights: most failed items and sites"
+    ],
+    "industries": [
+      "construction",
+      "manufacturing",
+      "oil-and-gas",
+      "mining",
+      "healthcare"
+    ],
+    "related": [
+      "capa-software",
+      "permit-to-work-software",
+      "lockout-tagout-software"
+    ],
+    "keywords": [
+      "safety inspection software",
+      "inspection checklist app",
+      "equipment inspection software",
+      "QR code equipment tags",
+      "scaffold inspection app",
+      "harness inspection",
+      "fire extinguisher inspection",
+      "lifting equipment inspection",
+      "safety audit checklist",
+      "mobile inspection app"
+    ],
+    "faqs": [
+      {
+        "q": "Can workers inspect from a phone?",
+        "a": "Yes. Checklists run on a phone with photos per question and a signature at the end. Answers are saved as you go."
+      },
+      {
+        "q": "How does the QR tag know if equipment is safe?",
+        "a": "From the register: a failed inspection, an overdue inspection or an expired certificate changes the tag to DO NOT USE or INSPECT BEFORE USE."
+      }
+    ]
+  },
+  {
+    "slug": "chemical-safety-software",
+    "name": "Chemical Safety",
+    "summary": "Chemical register with SDS data, storage compatibility, new-chemical approval, exposure monitoring and major-hazard thresholds.",
+    "title": "Chemical Safety Management Software | SafeTrack Pro Global",
+    "description": "Chemical safety software: chemical register with PubChem and SDS data, storage compatibility checks, new-chemical approval, exposure monitoring (TWA, STEL, mixtures), Seveso III and OSHA PSM threshold screening and spill response.",
+    "h1": "Chemical safety that checks before it goes wrong",
+    "lead": "Keep every chemical, where it is stored and its safety data in one register. Before a new chemical is bought, the system checks what it will be stored next to, whether a safer alternative is needed and whether the site moves closer to a legal threshold.",
+    "benefits": [
+      {
+        "title": "Storage you can trust",
+        "text": "Compatibility checks between chemicals stored together, using the EPA chemical compatibility chart groups."
+      },
+      {
+        "title": "Approval before purchase",
+        "text": "Carcinogens, toxic substances, old safety data sheets and threshold quantities are flagged before a second person approves."
+      },
+      {
+        "title": "Know your exposure and thresholds",
+        "text": "Exposure results against your limits, a mixture index for several chemicals, and site totals against Seveso III and OSHA PSM thresholds."
+      }
+    ],
+    "capabilities": [
+      "Chemical register with PubChem lookup and SDS details",
+      "Compatibility checks by reactive group",
+      "New-chemical approval with automatic checks",
+      "Exposure monitoring: 8-hour TWA, STEL, action level, mixture index",
+      "Major-hazard screening against Seveso III Annex I and OSHA 1910.119 Appendix A",
+      "Spill response guide from hazards and SDS text, spill reports and close-out",
+      "Hazardous waste containers and collection records; lab calculators"
+    ],
+    "industries": [
+      "chemical",
+      "oil-and-gas",
+      "manufacturing",
+      "healthcare",
+      "mining"
+    ],
+    "related": [
+      "laboratory-safety-software",
+      "capa-software",
+      "safety-inspection-software"
+    ],
+    "keywords": [
+      "chemical safety software",
+      "chemical inventory software",
+      "SDS management",
+      "chemical compatibility chart",
+      "chemical storage compatibility",
+      "exposure monitoring software",
+      "TWA calculator",
+      "Seveso III threshold",
+      "OSHA PSM threshold quantity",
+      "chemical spill response",
+      "hazardous waste tracking"
+    ],
+    "faqs": [
+      {
+        "q": "Where do the threshold quantities come from?",
+        "a": "From the official texts: Seveso III Directive Annex I and OSHA 29 CFR 1910.119 Appendix A. You classify each chemical; the system adds up the site totals."
+      },
+      {
+        "q": "Does it set exposure limits for me?",
+        "a": "No. You enter the limit from the safety data sheet or your national list; the system calculates the average, the percentage of the limit and mixtures."
+      }
+    ]
+  },
+  {
+    "slug": "laboratory-safety-software",
+    "name": "Laboratory Safety",
+    "summary": "Sharps injury log with the post-exposure clock, biological agent register and lab equipment readiness.",
+    "title": "Laboratory & Hospital Lab Safety Software | SafeTrack Pro Global",
+    "description": "Lab safety software for hospitals and laboratories: sharps injury log with the OSHA fields, post-exposure (PEP) 72-hour clock and follow-ups, biological agent register by risk group, biosafety cabinet, fume hood, autoclave and eyewash checks.",
+    "h1": "Laboratory safety that never misses the PEP window",
+    "lead": "Record needlesticks and splashes in minutes, alert occupational health at once and track the post-exposure decision against the 72-hour window. Check that every lab has in-date biosafety cabinets, working eyewash stations and the right containment for its agents.",
+    "benefits": [
+      {
+        "title": "The exposure clock",
+        "text": "Supervisors are alerted immediately; the hours left to decide on post-exposure treatment are shown, with a reminder if no decision is recorded."
+      },
+      {
+        "title": "Sharps log done for you",
+        "text": "Device type and brand, department and how it happened, as the OSHA sharps injury log asks, exported without names."
+      },
+      {
+        "title": "Lab readiness at a glance",
+        "text": "Each lab turns red or amber when a biosafety cabinet is out of date, an eyewash missed its weekly test or an agent needs more containment."
+      }
+    ],
+    "capabilities": [
+      "Sharps and blood or body fluid exposure reports from a phone",
+      "PEP decision, source testing status, hepatitis B status and follow-up tests set by the clinician",
+      "Device analysis: which devices injure, with or without a safety feature",
+      "Biological agent register with WHO risk groups and lab biosafety level checks",
+      "Biosafety cabinet, fume hood, autoclave and eyewash equipment with QR tags and checklists",
+      "Biological spill guide; workers see only their own exposure records"
+    ],
+    "industries": [
+      "healthcare",
+      "chemical",
+      "education"
+    ],
+    "related": [
+      "chemical-safety-software",
+      "safety-inspection-software",
+      "capa-software"
+    ],
+    "keywords": [
+      "laboratory safety software",
+      "lab safety management",
+      "hospital lab safety",
+      "sharps injury log",
+      "needlestick injury reporting",
+      "post exposure prophylaxis tracking",
+      "bloodborne pathogens compliance",
+      "biosafety software",
+      "biological safety cabinet certification",
+      "eyewash station inspection",
+      "autoclave biological indicator log"
+    ],
+    "faqs": [
+      {
+        "q": "Are test results stored?",
+        "a": "No. Only the decision and the status of follow-up tests are recorded. Results stay in the medical record."
+      },
+      {
+        "q": "Which follow-up tests are scheduled?",
+        "a": "The clinician adds them with their dates from current guidance; the system reminds occupational health when one is overdue."
+      }
+    ]
+  },
+  {
+    "slug": "lockout-tagout-software",
+    "name": "Lockout / Tagout & Isolation",
+    "summary": "Machine lockout procedures, process isolations verified by a second person and release rules that follow OSHA 1910.147.",
+    "title": "Lockout Tagout (LOTO) & Isolation Software | SafeTrack Pro Global",
+    "description": "Lockout tagout and isolation software: approved machine-specific procedures, every energy point locked, zero energy verified by a second person, release only by the person who applied it or a supervisor, isolations linked to permits.",
+    "h1": "Lockout and isolation with no shortcuts",
+    "lead": "Write machine-specific lockout procedures, get them approved, then lock every energy point, prove zero energy and release safely. On process plants, isolations sit on the permit and must be verified by a different person.",
+    "benefits": [
+      {
+        "title": "No procedure, no lockout",
+        "text": "A machine without an approved procedure cannot be locked out in the system."
+      },
+      {
+        "title": "Two people, every time",
+        "text": "The person who isolates cannot verify their own isolation."
+      },
+      {
+        "title": "Safe release",
+        "text": "Only the person who applied the lock, or a supervisor, can release it (OSHA 1910.147(e)(3)), and only after people are clear."
+      }
+    ],
+    "capabilities": [
+      "Machine procedures with energy points, magnitudes and verification steps, printable placard",
+      "Lockouts: lock each point, verify zero energy, release with a note",
+      "Process isolations on permits: isolate, verify, remove or hand over",
+      "Permit closure blocked while isolations are still in place",
+      "Shift handover lists every open isolation"
+    ],
+    "industries": [
+      "manufacturing",
+      "oil-and-gas",
+      "mining",
+      "chemical"
+    ],
+    "related": [
+      "permit-to-work-software",
+      "safety-inspection-software",
+      "capa-software"
+    ],
+    "keywords": [
+      "lockout tagout software",
+      "LOTO software",
+      "energy isolation software",
+      "isolation management",
+      "OSHA 1910.147",
+      "machine specific lockout procedure",
+      "zero energy verification",
+      "permit isolation register"
+    ],
+    "faqs": [
+      {
+        "q": "Does it replace physical locks?",
+        "a": "No. It records and controls the steps around the physical locks and tags so nothing is skipped or forgotten."
+      }
+    ]
+  },
+  {
+    "slug": "enclosed-space-entry-software",
+    "name": "Enclosed & Confined Space Entry",
+    "summary": "Entry refused unless the atmosphere, attendant, rescue gear and ventilation are right; rescue drills tracked.",
+    "title": "Enclosed & Confined Space Entry Software | SafeTrack Pro Global",
+    "description": "Enclosed and confined space entry software: register of spaces, entry log that refuses entry unless the gas test meets your limits and an attendant, rescue equipment and ventilation are in place, people in and out, and rescue drill tracking.",
+    "h1": "Enclosed space entry that stops unsafe entries",
+    "lead": "Enclosed spaces kill rescuers as well as entrants. Log every entry against your own atmosphere limits, name the attendant, confirm rescue gear and ventilation, and see who is inside right now. Track entry and rescue drills for every vessel or site.",
+    "benefits": [
+      {
+        "title": "No test, no entry",
+        "text": "Every limit you set must be measured and met, or the entry is refused with the reasons."
+      },
+      {
+        "title": "Someone stays outside",
+        "text": "An attendant who is not one of the entrants must be named."
+      },
+      {
+        "title": "Drills that do not slip",
+        "text": "Each vessel shows its last drill and next due date; SOLAS III/19 asks for at least every two months."
+      }
+    ],
+    "capabilities": [
+      "Register of enclosed spaces per vessel or site with known hazards",
+      "Atmosphere limits from your own safety management system",
+      "Entry log: entrants, attendant, communications, readings, who authorised it",
+      "Stop-entry button that alerts supervisors at once",
+      "Entry and rescue drill log with overdue reminders",
+      "Gas tests on permits for confined spaces on process plants"
+    ],
+    "industries": [
+      "maritime",
+      "oil-and-gas",
+      "chemical",
+      "mining"
+    ],
+    "related": [
+      "permit-to-work-software",
+      "lockout-tagout-software",
+      "capa-software"
+    ],
+    "keywords": [
+      "enclosed space entry software",
+      "confined space entry software",
+      "enclosed space entry permit",
+      "confined space gas test",
+      "SOLAS enclosed space drill",
+      "ship safety software",
+      "maritime safety management",
+      "rescue drill tracking"
+    ],
+    "faqs": [
+      {
+        "q": "Which gas limits does it use?",
+        "a": "The ones you set from your safety management system. The IMO recommendations for entering enclosed spaces were revised in 2025 (MSC.581(110)); use your company procedure."
+      }
+    ]
   }
 ];
 
@@ -696,188 +1083,330 @@ export const SOLUTIONS = [
    ============================================================ */
 export const INDUSTRIES = [
   {
-    slug: 'healthcare',
-    name: 'Healthcare',
-    title: 'Healthcare HSE Software | SafeTrack Pro Global',
-    description:
-      'Healthcare HSE software for patient safety, infection control, device compliance, and staff safety. Templates covering HIPAA and Joint Commission topics.',
-    lead:
-      'Patient safety, infection control, medical equipment compliance, and healthcare workforce protection across hospitals, clinics, and care facilities.',
-    tags: ['Patient Safety', 'Infection Control', 'Device Compliance', 'Staff Safety'],
-    highlights: [
-      'Templates covering HIPAA and Joint Commission topics',
-      'Patient safety events and actions',
-      'Medication tracking',
-      'Clinical incident reporting'
+    "slug": "healthcare",
+    "name": "Healthcare",
+    "title": "Healthcare HSE Software | SafeTrack Pro Global",
+    "description": "Healthcare and hospital safety software: lab safety, sharps injury log with the PEP clock, biological agents, infection control, patient safety events and staff safety.",
+    "lead": "Staff and patient safety for hospitals, clinics and laboratories, with a lab safety module that tracks every exposure against the post-exposure window.",
+    "tags": [
+      "Lab Safety",
+      "Sharps Injuries",
+      "Infection Control",
+      "Patient Safety",
+      "Staff Safety"
     ],
-    modules: [
-      'incident-reporting-software',
-      'document-control-software',
-      'workforce-management-software',
-      'compliance-management-software'
+    "highlights": [
+      "Sharps injury log with the OSHA fields",
+      "Post-exposure decision tracked against the 72-hour window",
+      "Biological agent register by risk group",
+      "Biosafety cabinet, fume hood, autoclave and eyewash checks",
+      "Templates covering HIPAA and Joint Commission topics",
+      "Clinical incident reporting"
     ],
-    compliance: ['hipaa']
+    "modules": [
+      "laboratory-safety-software",
+      "incident-reporting-software",
+      "safety-inspection-software",
+      "capa-software",
+      "document-control-software"
+    ],
+    "compliance": [
+      "hipaa"
+    ],
+    "keywords": [
+      "healthcare safety software",
+      "hospital safety software",
+      "hospital lab safety",
+      "sharps injury log",
+      "needlestick reporting",
+      "bloodborne pathogens",
+      "biosafety",
+      "infection control software"
+    ]
   },
   {
-    slug: 'oil-and-gas',
-    name: 'Oil & Gas',
-    title: 'Oil & Gas HSE Software | SafeTrack Pro Global',
-    description:
-      'Oil & gas HSE software for process safety, HAZOP studies, permit to work, and emergency response. Aligned with OSHA 1910.119 PSM.',
-    lead:
-      'End-to-end process safety management for upstream, midstream, and downstream operations, from HAZOP studies to permit-to-work and emergency response.',
-    tags: ['Process Safety', 'HAZOP Studies', 'Permit-to-Work', 'Emergency Response'],
-    highlights: [
-      'Aligned with OSHA 1910.119 PSM',
-      'Gas test records on permits',
-      'Fire and gas risk registers',
-      'Offshore & onshore coverage'
+    "slug": "oil-and-gas",
+    "name": "Oil & Gas",
+    "title": "Oil & Gas HSE Software | SafeTrack Pro Global",
+    "description": "Oil and gas safety software: permits with isolations and gas tests, gas detector bump test gate, shift handover, barrier health, SIMOPS, MOC with PSSR, bypass register and dropped objects (DROPS).",
+    "lead": "Process safety tools that stop unsafe work: no gas test with an unchecked detector, no permit closure with isolations in place, no handover without acknowledgement, and a live picture of which barriers are degraded.",
+    "tags": [
+      "Process Safety",
+      "Permit to Work",
+      "Isolations",
+      "Gas Testing",
+      "DROPS"
     ],
-    modules: [
-      'permit-to-work-software',
-      'ai-risk-assessment-software',
-      'ai-camera-monitoring',
-      'environmental-monitoring-software'
+    "highlights": [
+      "Isolations verified by a second person and linked to permits",
+      "Gas tests blocked unless the detector passed a bump test in the last 24 hours",
+      "Shift handover built from what is open now",
+      "Barrier health board by area",
+      "SIMOPS, management of change with PSSR, bypassed devices",
+      "Dropped objects surveys with energy and DROPS consequence"
     ],
-    compliance: ['osha']
+    "modules": [
+      "permit-to-work-software",
+      "lockout-tagout-software",
+      "enclosed-space-entry-software",
+      "capa-software",
+      "safety-inspection-software",
+      "chemical-safety-software"
+    ],
+    "compliance": [
+      "osha"
+    ],
+    "keywords": [
+      "oil and gas safety software",
+      "process safety software",
+      "permit to work oil and gas",
+      "gas detector bump test log",
+      "shift handover software",
+      "barrier management",
+      "SIMOPS",
+      "management of change software",
+      "DROPS dropped objects",
+      "bypass register",
+      "OSHA PSM"
+    ]
   },
   {
-    slug: 'construction',
-    name: 'Construction',
-    title: 'Construction HSE Software | SafeTrack Pro Global',
-    description:
-      'Construction HSE software for site safety, fall protection, equipment inspections, and contractor management. Aligned with OSHA 1926.',
-    lead:
-      'Site safety management for high-rise, infrastructure, and civil projects with fall protection, equipment inspections, and contractor compliance tracking.',
-    tags: ['Site Safety', 'Fall Protection', 'Equipment Inspections', 'Contractor Management'],
-    highlights: [
-      'Aligned with OSHA 1926',
-      'Multi-site coordination',
-      'Permit-to-work systems',
-      'Daily safety audits',
-      'Toolbox talks'
+    "slug": "construction",
+    "name": "Construction",
+    "title": "Construction HSE Software | SafeTrack Pro Global",
+    "description": "Construction safety software: scaffold tags checked before each shift, excavation entry rules from OSHA Subpart P, permits, contractors, inspections, toolbox talks and AI cameras.",
+    "lead": "Site tools that decide who may go where: scaffolds tagged green, amber or red from their inspections, excavations closed to entry until protection, a way out and a daily competent-person check are in place.",
+    "tags": [
+      "Scaffolds",
+      "Excavations",
+      "Permits",
+      "Contractors",
+      "Inspections"
     ],
-    modules: [
-      'permit-to-work-software',
-      'ai-camera-monitoring',
-      'incident-reporting-software',
-      'workforce-management-software'
+    "highlights": [
+      "Scaffold tag board: inspected before each shift (OSHA 1926.451(f)(3)) or every 7 days",
+      "Excavations: protective system at 1.5 m (5 ft), engineer design over 6.1 m (20 ft)",
+      "Way out within 7.6 m (25 ft) and utilities located before entry",
+      "Daily competent-person check; rain or a crack stops entry",
+      "Contractor approval and gate check",
+      "Permits, toolbox talks and AI camera PPE checks"
     ],
-    compliance: ['osha']
+    "modules": [
+      "safety-inspection-software",
+      "permit-to-work-software",
+      "capa-software",
+      "ai-camera-monitoring",
+      "incident-reporting-software",
+      "toolbox-talk-generator"
+    ],
+    "compliance": [
+      "osha"
+    ],
+    "keywords": [
+      "construction safety software",
+      "scaffold tag system",
+      "scaffold inspection app",
+      "excavation safety",
+      "trench safety OSHA",
+      "competent person inspection",
+      "contractor safety management",
+      "OSHA 1926",
+      "site safety app"
+    ]
   },
   {
-    slug: 'manufacturing',
-    name: 'Manufacturing',
-    title: 'Manufacturing HSE Software | SafeTrack Pro Global',
-    description:
-      'Manufacturing HSE software for machine safety, ergonomics, chemical handling, and industrial hygiene. Aligned with ISO 45001.',
-    lead:
-      'Machine safety, ergonomic risk assessments, chemical handling procedures, and industrial hygiene monitoring for factories and production facilities.',
-    tags: ['Machine Safety', 'Ergonomics', 'Chemical Handling', 'Industrial Hygiene'],
-    highlights: [
-      'Aligned with ISO 45001',
-      'Lockout/tagout systems',
-      'Machine guarding',
-      'Noise & vibration monitoring'
+    "slug": "manufacturing",
+    "name": "Manufacturing",
+    "title": "Manufacturing HSE Software | SafeTrack Pro Global",
+    "description": "Manufacturing and warehouse safety software: machine lockout, guarding assessments, manual handling (NIOSH lifting equation), racking inspections and forklift traffic zones.",
+    "lead": "Machine and warehouse tools: lockout with approved procedures, guarding checks, lifting assessments, racking damage graded and followed to repair, and forklift zones.",
+    "tags": [
+      "Lockout / Tagout",
+      "Machine Guarding",
+      "Manual Handling",
+      "Racking",
+      "Forklifts"
     ],
-    modules: [
-      'ai-risk-assessment-software',
-      'ai-camera-monitoring',
-      'incident-reporting-software',
-      'document-control-software'
+    "highlights": [
+      "Machine-specific lockout procedures and lockouts",
+      "Machine guarding assessments",
+      "Manual handling with the NIOSH lifting equation",
+      "Racking damage graded with repair deadlines",
+      "Forklift traffic zones and controls",
+      "Inspections and equipment QR tags"
     ],
-    compliance: ['iso-45001']
+    "modules": [
+      "lockout-tagout-software",
+      "safety-inspection-software",
+      "capa-software",
+      "incident-reporting-software"
+    ],
+    "compliance": [
+      "iso-45001"
+    ],
+    "keywords": [
+      "manufacturing safety software",
+      "machine guarding assessment",
+      "lockout tagout",
+      "racking inspection software",
+      "forklift safety",
+      "NIOSH lifting equation",
+      "warehouse safety software"
+    ]
   },
   {
-    slug: 'maritime',
-    name: 'Maritime',
-    title: 'Maritime HSE Software | SafeTrack Pro Global',
-    description:
-      'Maritime HSE software for vessel safety, crew management, navigation safety, and ISM compliance. Aligned with MLC 2006.',
-    lead:
-      'Vessel safety, crew welfare management, ISM Code compliance, and navigation safety for shipping, ports, and offshore marine operations.',
-    tags: ['Vessel Safety', 'Crew Management', 'Navigation Safety', 'ISM Compliance'],
-    highlights: [
-      'Aligned with MLC 2006',
-      'STCW training records',
-      'Crew welfare tracking',
-      'Emergency drills'
+    "slug": "maritime",
+    "name": "Maritime",
+    "title": "Maritime HSE Software | SafeTrack Pro Global",
+    "description": "Maritime safety software: enclosed space entry log with your atmosphere limits, attendant and rescue checks, entry and rescue drill tracking per vessel (SOLAS III/19), inspections and CAPA.",
+    "lead": "Enclosed spaces remain one of the deadliest places on a ship. Log every entry against your own limits, see who is inside, and keep every vessel within its drill interval.",
+    "tags": [
+      "Enclosed Spaces",
+      "Rescue Drills",
+      "Inspections",
+      "CAPA"
     ],
-    modules: [
-      'workforce-management-software',
-      'compliance-management-software',
-      'incident-reporting-software',
-      'document-control-software'
+    "highlights": [
+      "Register of enclosed spaces per vessel",
+      "Entry refused unless the gas test meets your limits",
+      "Attendant, ventilation and rescue equipment required",
+      "Entry and rescue drills tracked per vessel",
+      "Stop-entry alert to officers"
     ],
-    compliance: []
+    "modules": [
+      "enclosed-space-entry-software",
+      "safety-inspection-software",
+      "capa-software",
+      "incident-reporting-software"
+    ],
+    "compliance": [],
+    "keywords": [
+      "maritime safety software",
+      "ship safety management software",
+      "enclosed space entry",
+      "SOLAS drill tracking",
+      "vessel safety app",
+      "ISM code safety"
+    ]
   },
   {
-    slug: 'aviation',
-    name: 'Aviation',
-    title: 'Aviation HSE & SMS Software | SafeTrack Pro Global',
-    description:
-      'Aviation HSE software for flight safety, ground operations, maintenance tracking, and regulatory compliance. Aligned with ICAO SMS.',
-    lead:
-      'Flight safety, ground operations, SMS compliance, and maintenance tracking for airlines, airports, and MRO facilities worldwide.',
-    tags: ['Flight Safety', 'Ground Operations', 'Maintenance Tracking', 'Regulatory Compliance'],
-    highlights: [
-      'Aligned with ICAO SMS, FAA & EASA requirements',
-      'Fatigue risk management',
-      'Bird strike tracking'
+    "slug": "aviation",
+    "name": "Aviation",
+    "title": "Aviation HSE & SMS Software | SafeTrack Pro Global",
+    "description": "Aviation ground safety software: airside FOD walk checklist, inspections, hazard reporting and CAPA with effectiveness checks for your safety management system.",
+    "lead": "Ground operations safety that feeds your SMS: FOD walks and inspections from a phone, hazards reported by anyone, and every action tracked until the fix is proven.",
+    "tags": [
+      "Ground Safety",
+      "FOD",
+      "Inspections",
+      "CAPA",
+      "SMS"
     ],
-    modules: [
-      'compliance-management-software',
-      'document-control-software',
-      'incident-reporting-software',
-      'hse-analytics-software'
+    "highlights": [
+      "Airside FOD walk checklist",
+      "Inspections with photos and automatic actions",
+      "Anonymous worker reporting",
+      "CAPA with effectiveness checks",
+      "Audit pack export"
     ],
-    compliance: []
+    "modules": [
+      "safety-inspection-software",
+      "capa-software",
+      "anonymous-safety-reporting",
+      "incident-reporting-software"
+    ],
+    "compliance": [],
+    "keywords": [
+      "aviation safety software",
+      "airside safety",
+      "FOD walk checklist",
+      "ground handling safety",
+      "aviation SMS software"
+    ]
   },
   {
-    slug: 'mining',
-    name: 'Mining',
-    title: 'Mining HSE Software | SafeTrack Pro Global',
-    description:
-      'Mining HSE software for geotechnical safety, ventilation, equipment tracking, and emergency response. Aligned with MSHA requirements.',
-    lead:
-      'Underground and surface mining safety including geotechnical monitoring, ventilation control, equipment tracking, and emergency response systems.',
-    tags: ['Geotechnical Safety', 'Ventilation', 'Equipment Tracking', 'Emergency Response'],
-    highlights: [
-      'Aligned with MSHA requirements',
-      'Gas test records',
-      'Ground control monitoring',
-      'Blast management'
+    "slug": "mining",
+    "name": "Mining",
+    "title": "Mining HSE Software | SafeTrack Pro Global",
+    "description": "Mining safety software: critical control verification, fit for shift, ground TARP, blast clearance, underground tag board and emergency roll call, dust and silica exposure, fleet pre-start and slope monitoring.",
+    "lead": "Tools for the fatal risks in mining: critical controls checked in the field, people tracked underground with their self-rescuers, blasts cleared before firing, dust exposure compared with the limits and slopes watched for acceleration.",
+    "tags": [
+      "Critical Controls",
+      "Underground",
+      "Blasting",
+      "Dust & Silica",
+      "Geotechnical"
     ],
-    modules: [
-      'ai-camera-monitoring',
-      'environmental-monitoring-software',
-      'permit-to-work-software',
-      'incident-reporting-software'
+    "highlights": [
+      "Critical control verifications with immediate action on failure",
+      "Underground tag board: no self-rescuer, no entry; refuge capacity check",
+      "Emergency roll call by area and refuge",
+      "Respirable dust and silica 8-hour averages with group statistics",
+      "Fleet pre-start through the equipment register",
+      "Slope and tailings readings with inverse-velocity failure estimate"
     ],
-    compliance: []
+    "modules": [
+      "capa-software",
+      "safety-inspection-software",
+      "lockout-tagout-software",
+      "incident-reporting-software"
+    ],
+    "compliance": [],
+    "keywords": [
+      "mining safety software",
+      "critical control management",
+      "underground tag board",
+      "mine emergency roll call",
+      "silica exposure monitoring",
+      "blast clearance",
+      "TARP ground control",
+      "slope monitoring",
+      "fit for shift fatigue",
+      "MSHA compliance"
+    ]
   },
   {
-    slug: 'chemical',
-    name: 'Chemical',
-    title: 'Chemical Industry HSE Software | SafeTrack Pro Global',
-    description:
-      'Chemical HSE software for HazMat management, spill prevention, process safety, and environmental compliance. Aligned with REACH and TSCA.',
-    lead:
-      'Hazardous material management, spill prevention, process safety, and environmental compliance for chemical plants, refineries, and pharmaceutical facilities.',
-    tags: ['HazMat Management', 'Spill Prevention', 'Process Safety', 'Environmental Compliance'],
-    highlights: [
-      'Aligned with REACH & TSCA',
-      'SDS management',
-      'Chemical inventory',
-      'Emergency response planning'
+    "slug": "chemical",
+    "name": "Chemical",
+    "title": "Chemical Industry HSE Software | SafeTrack Pro Global",
+    "description": "Chemical plant and laboratory safety software: chemical register, storage compatibility, new-chemical approval, exposure monitoring, Seveso III and OSHA PSM thresholds, spill response and hazardous waste.",
+    "lead": "From the store room to the reactor: know what you hold, where, next to what, how much people are exposed to, and how close the site is to a major-hazard threshold.",
+    "tags": [
+      "Chemical Register",
+      "Compatibility",
+      "Exposure",
+      "Major Hazards",
+      "Spills"
     ],
-    modules: [
-      'environmental-monitoring-software',
-      'ai-hse-document-generator',
-      'compliance-management-software',
-      'ai-risk-assessment-software'
+    "highlights": [
+      "Chemical register with SDS data and PubChem lookup",
+      "Storage compatibility checks",
+      "New-chemical approval before purchase",
+      "TWA, STEL and mixture exposure results",
+      "Seveso III and OSHA PSM threshold screening",
+      "Spill response guide and spill reports"
     ],
-    compliance: ['iso-14001']
+    "modules": [
+      "chemical-safety-software",
+      "laboratory-safety-software",
+      "lockout-tagout-software",
+      "capa-software",
+      "safety-inspection-software"
+    ],
+    "compliance": [
+      "iso-14001"
+    ],
+    "keywords": [
+      "chemical industry safety software",
+      "chemical plant safety",
+      "chemical inventory",
+      "SDS management",
+      "chemical compatibility",
+      "Seveso III",
+      "OSHA PSM",
+      "chemical exposure monitoring",
+      "spill response"
+    ]
   },
   {
     slug: 'education',
