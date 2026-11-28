@@ -20,6 +20,7 @@ import ChemicalFolders from './chemical/ChemicalFolders';
 import { useOilGasTabs } from './oilgas/OilGas';
 import { useMiningTabs } from './mining/Mining';
 import { useGeneralTabs } from './general/General';
+import { RiskCalc, NoiseCalc, GasCalc } from '../../../components/tools/Calculators';
 import { useConstructionTabs } from './construction/Construction';
 import { useHealthcareTabs } from './healthcare/LabSafety';
 import { useMaritimeTabs } from './maritime/Maritime';
@@ -76,86 +77,6 @@ const TASK_NAMES = {
 };
 
 // ------------------------------------------------------------------ calculators (formulas shown, inputs checked)
-const LEVEL = (s) => (s >= 15 ? ['Critical', 'red', 'Stop the work. Do not start until the risk is reduced.'] : s >= 10 ? ['High', 'volcano', 'Reduce the risk before work starts; senior approval needed.'] : s >= 5 ? ['Medium', 'gold', 'Reduce the risk as far as reasonably practicable.'] : ['Low', 'green', 'Keep existing controls in place.']);
-
-const RiskCalc = () => {
-  const [l, setL] = useState(3);
-  const [s, setS] = useState(3);
-  const score = l * s;
-  const [name, color, action] = LEVEL(score);
-  const opts = (labels) => labels.map((t, i) => ({ value: i + 1, label: `${i + 1} - ${t}` }));
-  return (
-    <div>
-      <Row gutter={12}>
-        <Col xs={24} sm={12}><Text>Likelihood</Text><Select style={{ width: '100%' }} value={l} onChange={setL} options={opts(['Rare', 'Unlikely', 'Possible', 'Likely', 'Almost certain'])} /></Col>
-        <Col xs={24} sm={12}><Text>Severity</Text><Select style={{ width: '100%' }} value={s} onChange={setS} options={opts(['Minor', 'First aid', 'Lost time', 'Major / permanent', 'Fatal'])} /></Col>
-      </Row>
-      <Alert style={{ marginTop: 12 }} type={score >= 10 ? 'error' : score >= 5 ? 'warning' : 'success'} showIcon
-        message={<span>Risk {score} of 25: <Tag color={color}>{name}</Tag></span>} description={action} />
-      <Paragraph type="secondary" style={{ marginTop: 8, marginBottom: 0 }}>5 x 5 matrix, risk = likelihood x severity. Use your company's own matrix if it differs.</Paragraph>
-    </div>
-  );
-};
-
-const NoiseCalc = () => {
-  const [rows, setRows] = useState([{ db: 92, h: 4 }, { db: 85, h: 4 }]);
-  const set = (i, k, v) => setRows((r) => r.map((x, j) => (j === i ? { ...x, [k]: v } : x)));
-  const valid = rows.filter((r) => Number.isFinite(r.db) && Number.isFinite(r.h) && r.h > 0 && r.db >= 40 && r.db <= 140);
-  const hours = valid.reduce((n, r) => n + r.h, 0);
-  const dose = (crit, ex) => valid.reduce((n, r) => n + r.h / (8 / 2 ** ((r.db - crit) / ex)), 0) * 100;
-  const osha = dose(90, 5);
-  const niosh = dose(85, 3);
-  const twa = osha > 0 ? 16.61 * Math.log10(osha / 100) + 90 : null;
-  return (
-    <div>
-      {rows.map((r, i) => (
-        <Space key={i} wrap style={{ marginBottom: 8 }}>
-          <InputNumber aria-label="Level dBA" min={40} max={140} value={r.db} onChange={(v) => set(i, 'db', v)} addonAfter="dBA" />
-          <InputNumber aria-label="Hours" min={0.1} max={24} step={0.5} value={r.h} onChange={(v) => set(i, 'h', v)} addonAfter="hours" />
-          {rows.length > 1 && <Button type="text" onClick={() => setRows((x) => x.filter((_, j) => j !== i))}>Remove</Button>}
-        </Space>
-      ))}
-      <div><Button size="small" icon={<PlusOutlined />} onClick={() => setRows((x) => [...x, { db: 85, h: 1 }])}>Add period</Button></div>
-      {hours > 24 && <Alert type="error" showIcon style={{ marginTop: 8 }} message="More than 24 hours entered." />}
-      {valid.length > 0 && hours <= 24 && (
-        <Row gutter={12} style={{ marginTop: 12 }}>
-          <Col xs={12}><Statistic title="OSHA dose (90 dBA, 5 dB)" value={Math.round(osha)} suffix="%" valueStyle={{ color: osha > 100 ? '#cf1322' : osha >= 50 ? '#d48806' : '#389e0d' }} /></Col>
-          <Col xs={12}><Statistic title="NIOSH dose (85 dBA, 3 dB)" value={Math.round(niosh)} suffix="%" valueStyle={{ color: niosh > 100 ? '#cf1322' : '#389e0d' }} /></Col>
-          <Col xs={24}><Paragraph style={{ marginTop: 8 }}>8-hour TWA (OSHA): <b>{twa === null ? '-' : twa.toFixed(1)} dBA</b>. {osha >= 50 ? 'At or above the OSHA action level (50%): hearing conservation programme needed.' : 'Below the OSHA action level.'} {niosh > 100 ? 'Above the NIOSH recommended limit: reduce exposure or use hearing protection.' : ''}</Paragraph></Col>
-        </Row>
-      )}
-      <Paragraph type="secondary" style={{ marginBottom: 0 }}>Dose = sum of hours / allowed hours, allowed hours = 8 / 2^((level - criterion) / exchange rate). Use measured levels.</Paragraph>
-    </div>
-  );
-};
-
-const GAS_DEFAULT = { o2min: 19.5, o2max: 23.5, lel: 10, h2s: 5, co: 25 };
-const GasCalc = () => {
-  const [v, setV] = useState({ o2: 20.9, lel: 0, h2s: 0, co: 0 });
-  const [lim, setLim] = useState(GAS_DEFAULT);
-  const bad = [];
-  if (!(v.o2 >= lim.o2min && v.o2 <= lim.o2max)) bad.push(`Oxygen ${v.o2}% is outside ${lim.o2min} - ${lim.o2max}%`);
-  if (v.lel >= lim.lel) bad.push(`Flammable gas ${v.lel}% LEL is at or above ${lim.lel}%`);
-  if (v.h2s >= lim.h2s) bad.push(`H2S ${v.h2s} ppm is at or above ${lim.h2s} ppm`);
-  if (v.co >= lim.co) bad.push(`CO ${v.co} ppm is at or above ${lim.co} ppm`);
-  const num = (k, label, unit, obj, setter) => (
-    <Col xs={12}><Text>{label}</Text><InputNumber style={{ width: '100%' }} min={0} max={k.startsWith('o2') ? 100 : 100000} step={0.1} value={obj[k]} onChange={(x) => setter((o) => ({ ...o, [k]: x ?? 0 }))} addonAfter={unit} /></Col>
-  );
-  return (
-    <div>
-      <Text strong>Readings</Text>
-      <Row gutter={[12, 8]}>{num('o2', 'Oxygen', '%', v, setV)}{num('lel', 'Flammable', '% LEL', v, setV)}{num('h2s', 'H2S', 'ppm', v, setV)}{num('co', 'CO', 'ppm', v, setV)}</Row>
-      <Alert style={{ marginTop: 12 }} type={bad.length ? 'error' : 'success'} showIcon message={bad.length ? 'Do not enter' : 'Readings are within the limits below'}
-        description={bad.length ? bad.map((b) => <div key={b}>{b}</div>) : 'Keep monitoring while people are inside. Re-test after any break.'} />
-      <details style={{ marginTop: 8 }}>
-        <summary>Limits used (change them to your permit's limits)</summary>
-        <Row gutter={[12, 8]} style={{ marginTop: 8 }}>{num('o2min', 'O2 min', '%', lim, setLim)}{num('o2max', 'O2 max', '%', lim, setLim)}{num('lel', 'LEL max', '%', lim, setLim)}{num('h2s', 'H2S max', 'ppm', lim, setLim)}{num('co', 'CO max', 'ppm', lim, setLim)}</Row>
-      </details>
-      <Paragraph type="secondary" style={{ marginTop: 8, marginBottom: 0 }}>Defaults: oxygen 19.5 - 23.5% and flammable gas below 10% LEL (OSHA 1910.146); H2S 5 ppm and CO 25 ppm (ACGIH short-term and 8-hour values). Your permit and local law decide.</Paragraph>
-    </div>
-  );
-};
-
 // ------------------------------------------------------------------ page
 const IndustryWorkspace = ({ industryId }) => {
   const history = useHistory();

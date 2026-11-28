@@ -55,6 +55,7 @@ function PublicHeader() {
     ] },
     { key: 'free', label: tr('freeTools', 'Free tools'), items: [
       page('Free safety documents', '/free-safety-documents', '164 templates to edit and download'),
+      page('Free safety calculators', '/free-safety-tools', 'Risk, noise, gas test, lifting, TRIR, chemical compatibility'),
       page('Free CSP practice test', '/csp-practice-exam/free-test', '10 questions with explanations'),
       page('Exam and certificate guide', '/csp-practice-exam/exam-guide', guide('/csp-practice-exam/exam-guide') && 'Rules, scoring and limits'),
     ] },

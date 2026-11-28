@@ -6,41 +6,13 @@ import { Alert, Button, Card, Col, DatePicker, Empty, Form, Input, InputNumber, 
 import dayjs from 'dayjs';
 import { BuildOutlined, CarOutlined, DeleteOutlined, InboxOutlined, LockOutlined, PlusOutlined, ToolOutlined } from '@ant-design/icons';
 import api, { apiGet, apiPost, apiPut } from '../../../../services/api';
+import { niosh, NIOSH_FIX as FIX } from '../../../../tools/safetyCalcs';
 
 const { Text, Paragraph } = Typography;
 const err = (e) => e?.response?.data?.error || e?.data?.error || e?.message || 'Something went wrong';
 const dt = (x) => (x ? dayjs(x).format('D MMM YYYY HH:mm') : '-');
 
 // ------------------------------------------------------------------ NIOSH revised lifting equation (metric)
-// Waters TR et al. (1994) Applications Manual for the Revised NIOSH Lifting Equation. FM: Table 5, CM: Table 7.
-const FM_TABLE = [   // [lifts/min, <=1h V<75, V>=75, <=2h V<75, V>=75, <=8h V<75, V>=75]
-  [0.2, 1.00, 1.00, 0.95, 0.95, 0.85, 0.85], [0.5, 0.97, 0.97, 0.92, 0.92, 0.81, 0.81], [1, 0.94, 0.94, 0.88, 0.88, 0.75, 0.75],
-  [2, 0.91, 0.91, 0.84, 0.84, 0.65, 0.65], [3, 0.88, 0.88, 0.79, 0.79, 0.55, 0.55], [4, 0.84, 0.84, 0.72, 0.72, 0.45, 0.45],
-  [5, 0.80, 0.80, 0.60, 0.60, 0.35, 0.35], [6, 0.75, 0.75, 0.50, 0.50, 0.27, 0.27], [7, 0.70, 0.70, 0.42, 0.42, 0.22, 0.22],
-  [8, 0.60, 0.60, 0.35, 0.35, 0.18, 0.18], [9, 0.52, 0.52, 0.30, 0.30, 0.00, 0.15], [10, 0.45, 0.45, 0.26, 0.26, 0.00, 0.13],
-  [11, 0.41, 0.41, 0.00, 0.23, 0.00, 0.00], [12, 0.37, 0.37, 0.00, 0.21, 0.00, 0.00], [13, 0.00, 0.34, 0.00, 0.00, 0.00, 0.00],
-  [14, 0.00, 0.31, 0.00, 0.00, 0.00, 0.00], [15, 0.00, 0.28, 0.00, 0.00, 0.00, 0.00]];
-export const niosh = ({ load, H, V, D, A, F, dur, coupling }) => {
-  const HM = H <= 25 ? 1 : H > 63 ? 0 : 25 / H;
-  const VM = V > 175 ? 0 : 1 - 0.003 * Math.abs(V - 75);
-  const DM = D <= 25 ? 1 : D > 175 ? 0 : 0.82 + 4.5 / D;
-  const AM = A > 135 ? 0 : 1 - 0.0032 * A;
-  const row = F > 15 ? null : FM_TABLE.find((r) => F <= r[0]) || null;
-  const col = { 1: 1, 2: 3, 8: 5 }[dur] + (V >= 75 ? 1 : 0);
-  const FM = row ? row[col] : 0;
-  const CM = coupling === 'good' ? 1 : coupling === 'fair' ? (V < 75 ? 0.95 : 1) : 0.9;
-  const RWL = 23 * HM * VM * DM * AM * FM * CM;
-  const LI = RWL > 0 ? load / RWL : Infinity;
-  return { HM, VM, DM, AM, FM, CM, RWL, LI };
-};
-const FIX = {
-  HM: 'Bring the load closer to the body (reduce H): remove obstacles, use a turntable or smaller containers.',
-  VM: 'Lift from about knuckle height (75 cm): raise low loads on a pallet stand or lift table, lower high shelves.',
-  DM: 'Reduce how far the load travels up or down: store it at the height where it is used.',
-  AM: 'Stop the twisting: rearrange the layout so the person turns their feet, not the back.',
-  FM: 'Lift less often or for shorter periods: job rotation, breaks, or mechanical handling.',
-  CM: 'Give the load good handles or hand-hold cut-outs.',
-};
 const Lifting = () => {
   const [v, setV] = useState({ load: 18, H: 40, V: 30, D: 80, A: 45, F: 2, dur: 8, coupling: 'fair' });
   const r = useMemo(() => niosh(v), [v]);

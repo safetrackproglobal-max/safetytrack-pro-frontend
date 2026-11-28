@@ -19,10 +19,14 @@ const { TRUST_PAGES, STATUS_ROWS, AI_WARNING, TRUST_META } = await import(pathTo
 fs.unlinkSync(trustTmp);
 const { SITE_URL, ALL_MARKETING_PATHS, SOLUTIONS, INDUSTRIES, COMPLIANCE_PAGES } = await import(pathToFileURL(tmpFile).href);
 fs.unlinkSync(tmpFile);
+const toolsTmp = path.join(os.tmpdir(), `freeTools-${Date.now()}.mjs`);
+fs.writeFileSync(toolsTmp, fs.readFileSync(path.join(here, '../src/data/freeTools.js'), 'utf8'));
+const { TOOLS_PATH, FREE_TOOLS } = await import(pathToFileURL(toolsTmp).href);
+fs.unlinkSync(toolsTmp);
 
 // Existing app pages that should be indexed. Edit as needed.
 const LIBRARY = JSON.parse(fs.readFileSync(path.join(here, '../src/data/docLibraryIndex.json'), 'utf8'));
-const EXISTING = ['/', '/pricing', '/features', '/contact', '/voice', '/about', '/terms', ...TRUST_PAGES.map((p) => p.path), '/csp-practice-exam/free-test', '/free-safety-documents', ...LIBRARY.map((d) => `/free-safety-documents/${d.slug}`)];
+const EXISTING = ['/', '/pricing', '/features', '/contact', '/voice', '/about', '/terms', ...TRUST_PAGES.map((p) => p.path), '/csp-practice-exam/free-test', '/free-safety-documents', ...LIBRARY.map((d) => `/free-safety-documents/${d.slug}`), TOOLS_PATH, ...FREE_TOOLS.map((t) => `${TOOLS_PATH}/${t.slug}`)];
 const today = new Date().toISOString().slice(0, 10);
 
 const priority = (p) => {

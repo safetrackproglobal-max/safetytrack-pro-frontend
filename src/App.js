@@ -168,6 +168,7 @@ import WorkplaceVoicePage from './pages/WorkplaceVoicePage';
 import { VoiceHome, VoiceReport, VoiceTrack, VoiceRewards } from './pages/voice/VoicePortal';
 import EquipmentTagPage from './pages/EquipmentTagPage';
 import VerifyCertificatePage from './pages/VerifyCertificatePage';
+import FreeToolsPage from './pages/tools/FreeToolsPage';
 import NotificationsPage from './pages/NotificationsPage';
 import AnalyticsPage from './pages/AnalyticsPage';
 import TeamManagementPage from './pages/TeamManagementPage';
@@ -620,6 +621,7 @@ const AppContent = () => {
             </Route>
           ))}
           <Route exact path="/free-safety-documents"><MainLayoutWrapper><LibraryPage /></MainLayoutWrapper></Route>
+          <Route exact path="/free-safety-tools/:slug?"><MainLayoutWrapper><FreeToolsPage /></MainLayoutWrapper></Route>
           <Route exact path="/free-safety-documents/:slug"><MainLayoutWrapper><LibraryDocPage /></MainLayoutWrapper></Route>
           <Route exact path="/csp-practice-exam/free-test"><MainLayoutWrapper><PracticeTestPage /></MainLayoutWrapper></Route>
           {/* Practice exam lives in AI Documents -> "Exams & Verification" (login required) */}
