@@ -163,6 +163,7 @@ import RollCallPage from './pages/RollCallPage';
 import QrOpenPage from './pages/QrOpenPage';
 import ContractorsPage from './pages/ContractorsPage';
 import InspectionsPage from './pages/InspectionsPage';
+import CapaPage from './pages/CapaPage';
 import WorkplaceVoicePage from './pages/WorkplaceVoicePage';
 import { VoiceHome, VoiceReport, VoiceTrack, VoiceRewards } from './pages/voice/VoicePortal';
 import EquipmentTagPage from './pages/EquipmentTagPage';
@@ -180,7 +181,6 @@ import ProjectUploadPage from './pages/ProjectUploadPage';
 import ComplianceCenterPage from './pages/ComplianceCenterPage';
 import SupplyChainPage from './pages/SupplyChainPage';
 import TemplateMarketplacePage from './pages/TemplateMarketplacePage';
-import CameraMonitoringPage from './pages/CameraMonitoringPage';
 
 // ============================================================
 // DOCUMENT MANAGEMENT IMPORTS
@@ -877,12 +877,6 @@ const AppContent = () => {
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 
-          <ProtectedRoute path="/camera-monitoring">
-            <DashboardLayoutWrapper>
-              <CameraMonitoringPage />
-            </DashboardLayoutWrapper>
-          </ProtectedRoute>
-
           {/* ============================================================ */}
           {/* DOCUMENT MANAGEMENT ROUTES */}
           {/* ============================================================ */}
@@ -1370,6 +1364,12 @@ const AppContent = () => {
           <ProtectedRoute path="/inspections">
             <DashboardLayoutWrapper>
               <InspectionsPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/capa">
+            <DashboardLayoutWrapper>
+              <CapaPage />
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 
