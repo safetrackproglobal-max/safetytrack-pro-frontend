@@ -22,6 +22,7 @@ import { useMiningTabs } from './mining/Mining';
 import { useGeneralTabs } from './general/General';
 import { useConstructionTabs } from './construction/Construction';
 import { useHealthcareTabs } from './healthcare/LabSafety';
+import { useMaritimeTabs } from './maritime/Maritime';
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -167,6 +168,7 @@ const IndustryWorkspace = ({ industryId }) => {
   const gnTabs = useGeneralTabs(key === 'general');
   const cnTabs = useConstructionTabs(key === 'construction');
   const hcTabs = useHealthcareTabs(key === 'healthcare');
+  const mrTabs = useMaritimeTabs(key === 'maritime');
   const tabParam = new URLSearchParams(location.search).get('tab') || 'overview';
   const setTab = (k) => history.replace({ pathname: location.pathname, search: k === 'overview' ? '' : `?tab=${k}` });
   const [d, setD] = useState(null);
@@ -285,7 +287,7 @@ const IndustryWorkspace = ({ industryId }) => {
           { key: 'spill', label: <span><ThunderboltOutlined /> Spill response</span>, children: <Spill register={chem.ctx?.data?.items} /> },
           docs, T.hazards, T.tools,
           { key: 'rules', label: <span><BookOutlined /> Rules by country</span>, children: chem.rules },
-        ] : cfg.og ? [T.overview, ...ogTabs, T.hazards, T.tools, T.documents] : key === 'mining' ? [T.overview, ...mnTabs, T.hazards, T.tools, T.documents] : key === 'general' ? [T.overview, ...gnTabs, T.hazards, T.tools, T.documents] : key === 'construction' ? [T.overview, ...cnTabs, T.hazards, T.tools, T.documents] : key === 'healthcare' ? [T.overview, ...hcTabs, T.hazards, T.tools, T.documents] : [T.overview, T.hazards, T.tools, T.documents];
+        ] : cfg.og ? [T.overview, ...ogTabs, T.hazards, T.tools, T.documents] : key === 'mining' ? [T.overview, ...mnTabs, T.hazards, T.tools, T.documents] : key === 'general' ? [T.overview, ...gnTabs, T.hazards, T.tools, T.documents] : key === 'construction' ? [T.overview, ...cnTabs, T.hazards, T.tools, T.documents] : key === 'healthcare' ? [T.overview, ...hcTabs, T.hazards, T.tools, T.documents] : key === 'maritime' ? [T.overview, ...mrTabs, T.hazards, T.tools, T.documents] : [T.overview, T.hazards, T.tools, T.documents];
         const active = items.some((t) => t.key === tabParam) ? tabParam : 'overview';
         return <Tabs activeKey={active} onChange={setTab} items={items} />;
       })()}
