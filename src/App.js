@@ -169,6 +169,7 @@ import { VoiceHome, VoiceReport, VoiceTrack, VoiceRewards } from './pages/voice/
 import EquipmentTagPage from './pages/EquipmentTagPage';
 import VerifyCertificatePage from './pages/VerifyCertificatePage';
 import FreeToolsPage from './pages/tools/FreeToolsPage';
+import SharedRecordPage from './pages/SharedRecordPage';
 import NotificationsPage from './pages/NotificationsPage';
 import AnalyticsPage from './pages/AnalyticsPage';
 import TeamManagementPage from './pages/TeamManagementPage';
@@ -508,6 +509,7 @@ const AppContent = () => {
           {/* Equipment QR safety tag (status for the company, or public when the company allows it) */}
           <Route path="/tag/:token"><EquipmentTagPage /></Route>
           <Route path="/verify/:id"><VerifyCertificatePage /></Route>
+          <Route path="/shared/:token"><SharedRecordPage /></Route>
 
           <Route exact path={['/payment-callback', '/payment/callback', '/payment-success', '/payment-failed', '/payment-cancel']}>
             <MainLayoutWrapper>

@@ -7,10 +7,11 @@ import {
   Alert, Button, Card, Col, DatePicker, Descriptions, Drawer, Empty, Form, Input, InputNumber, Modal, Radio, Row, Select, Skeleton, Space,
   Statistic, Steps, Switch, Table, Tabs, Tag, Timeline, Typography, message,
 } from 'antd';
-import { AimOutlined, CheckCircleOutlined, PlusOutlined, ReloadOutlined, RetweetOutlined, ToolOutlined } from '@ant-design/icons';
+import { AimOutlined, CheckCircleOutlined, PlusOutlined, ReloadOutlined, RetweetOutlined, ShareAltOutlined, ToolOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import capaService, { capaErr } from '../services/capaService';
 import AuditReadyButton from '../components/audit/AuditReadyModal';
+import ShareRecord from '../components/audit/ShareRecord';
 
 const { Title, Text, Paragraph } = Typography;
 const PRIO = { critical: 'red', high: 'orange', medium: 'gold', low: 'default' };
@@ -342,6 +343,7 @@ const CapaPage = () => {
     { key: 'tracker', label: <span><ToolOutlined /> All actions</span>, children: <Tracker refreshKey={refreshKey} onOpen={onOpen} onRaise={setRaise} canManage={canManage} /> },
     { key: 'capa', label: <span><AimOutlined /> CAPA</span>, children: <CapaList refreshKey={refreshKey} onOpen={onOpen} /> },
     { key: 'repeats', label: <span><RetweetOutlined /> Repeat problems</span>, children: <Repeats refreshKey={refreshKey} onOpen={onOpen} onRaise={setRaise} canManage={canManage} /> },
+    ...(canManage ? [{ key: 'share', label: <span><ShareAltOutlined /> Share with clients</span>, children: <ShareRecord /> }] : []),
   ];
   return (
     <div style={{ padding: 16, maxWidth: 1400, margin: '0 auto' }}>

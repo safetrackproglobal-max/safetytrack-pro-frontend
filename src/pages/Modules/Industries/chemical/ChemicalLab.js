@@ -127,7 +127,7 @@ const SolutionPrep = ({ mw, setMw }) => {
 };
 
 // ------------------------------------------------------------------ 3. dilution
-const Dilution = () => {
+export const Dilution = () => {
   const [c1, setC1] = useState(12.1);
   const [v1, setV1] = useState(null);
   const [c2, setC2] = useState(1);

@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, Button, Card, Col, Input, InputNumber, List, Row, Select, Space, Spin, Statistic, Tag, Typography, message } from 'antd';
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import { apiGet, apiPost } from '../../services/api';
+import { Dilution } from '../../pages/Modules/Industries/chemical/ChemicalLab';
 import { riskLevel, noiseDose, oshaTwa, GAS_DEFAULT, gasProblems, niosh, NIOSH_FIX, injuryRates } from '../../tools/safetyCalcs';
 
 const { Text, Paragraph } = Typography;
@@ -267,4 +268,5 @@ export const ThresholdTool = () => {
 export const TOOL_COMPONENTS = {
   'risk-matrix': RiskCalc, 'noise-dose-calculator': NoiseCalc, 'confined-space-gas-test': GasCalc, 'niosh-lifting-calculator': LiftingCalc,
   'incident-rate-calculator': RatesCalc, 'chemical-compatibility-checker': CompatibilityTool, 'seveso-psm-threshold-checker': ThresholdTool,
+  'chemical-dilution-calculator': Dilution,
 };

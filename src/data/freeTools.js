@@ -8,7 +8,7 @@ export const TOOLS_HUB = {
   h1: 'Free safety tools',
   lead: 'Calculators safety professionals use every week. Free, no account, nothing you type is kept. Each one shows the formula and the source so you can check it.',
   keywords: ['free safety calculators', 'HSE tools', 'safety calculator online', 'risk matrix calculator', 'noise dose calculator', 'TRIR calculator', 'LTIFR calculator',
-    'NIOSH lifting equation calculator', 'chemical compatibility checker', 'confined space gas test', 'Seveso threshold calculator', 'OSHA PSM threshold'],
+    'NIOSH lifting equation calculator', 'chemical compatibility checker', 'confined space gas test', 'Seveso threshold calculator', 'OSHA PSM threshold', 'dilution calculator C1V1'],
 };
 
 export const FREE_TOOLS = [
@@ -118,6 +118,35 @@ export const FREE_TOOLS = [
       { q: 'What is the Seveso aggregation rule?', a: 'Note 4 of Annex I: add, for each hazard group, quantity present / threshold for every substance. If the total reaches 1, the site is in that tier even if no single substance does.' },
       { q: 'Is this a legal determination?', a: 'No. It is a screening tool. Your competent authority decides, and both rules have details (exemptions, generated substances) to check.' },
     ],
+  },
+  {
+    "slug": "chemical-dilution-calculator",
+    "name": "Chemical dilution calculator (C1V1 = C2V2)",
+    "short": "How much stock do you need? Leave one value empty and it is worked out, with the safe way to mix.",
+    "title": "Free Chemical Dilution Calculator (C1V1 = C2V2) | SafeTrack Pro",
+    "description": "Free chemical dilution calculator: enter three of stock concentration, stock volume, final concentration and final volume to get the fourth (C1V1 = C2V2), with the mixing steps and the acid-to-water rule.",
+    "h1": "Chemical dilution calculator (C1V1 = C2V2)",
+    "keywords": [
+      "dilution calculator",
+      "C1V1 C2V2 calculator",
+      "chemical dilution calculator",
+      "how to dilute acid",
+      "stock solution dilution",
+      "lab dilution calculator",
+      "make up a solution"
+    ],
+    "how": "C1 x V1 = C2 x V2: the amount of chemical stays the same, only the volume changes. Leave exactly one box empty. Use the same concentration unit for C1 and C2 (for example mol/L or %).",
+    "sources": [],
+    "faqs": [
+      {
+        "q": "Do I add acid to water or water to acid?",
+        "a": "Always add acid to water, slowly, while stirring, and cool if needed. Adding water to concentrated acid can boil and spatter."
+      },
+      {
+        "q": "Can I use percentages?",
+        "a": "Yes, if C1 and C2 use the same unit. For % w/w with very different densities, the result is approximate."
+      }
+    ]
   },
 ];
 

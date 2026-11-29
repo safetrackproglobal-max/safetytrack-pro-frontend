@@ -625,9 +625,9 @@ export const SOLUTIONS = [
   },
   {
     slug: 'anonymous-safety-reporting',
-    name: 'Workplace Voice - Anonymous Reporting',
+    name: "Workplace Voice™",
     summary: 'Workers report hazards by QR code or web, anonymously, by voice, photo or text, in their own language.',
-    title: 'Anonymous Safety Reporting App with QR Codes | SafeTrack Pro',
+    title: "Workplace Voice™ Anonymous Safety Reporting by QR Code and Voice | SafeTrack Pro",
     description:
       'Let every worker report hazards, near misses and concerns anonymously by QR code or website, with voice, photo or video in 11 languages. Smart routing, tracking codes and Safety Impact rewards.',
     h1: 'Anonymous Safety Reporting for Every Worker',
@@ -653,7 +653,8 @@ export const SOLUTIONS = [
     faqs: [
       { q: 'Can the company see who reported?', a: 'Not for anonymous reports - no identity is collected. With protected identity, only SafeTrack holds the name and the company sees the report without it.' },
       { q: 'Do workers need an account?', a: 'No. Workers scan the QR code or open the company page and report straight away.' }
-    ]
+    ],
+    keywords: ["Workplace Voice", "anonymous safety reporting", "anonymous hazard reporting app", "QR code hazard reporting", "speak up app", "whistleblowing safety", "near miss reporting app", "worker voice", "report in your language", "anonymous incident reporting"]
   },
   {
     slug: 'csp-practice-exam',
@@ -687,7 +688,8 @@ export const SOLUTIONS = [
       { q: 'Is this the official CSP exam?', a: 'No. It is an independent practice exam. To earn the CSP credential you must meet BCSP’s requirements and pass the official exam through BCSP.' },
       { q: 'Does it award CEUs or a certification?', a: 'No. It gives a certificate of completion for the practice exam only. It does not award CEUs, recertification points or any professional credential.' },
       { q: 'How long is the practice exam?', a: '100 scenario-based questions with a 4-hour time limit.' }
-    ]
+    ],
+    keywords: ["CSP practice exam", "CSP practice test", "Certified Safety Professional practice questions", "CSP exam questions", "safety professional exam prep", "free CSP questions", "CSP exam preparation"]
   },
   {
     "slug": "capa-software",
@@ -1075,6 +1077,448 @@ export const SOLUTIONS = [
         "a": "The ones you set from your safety management system. The IMO recommendations for entering enclosed spaces were revised in 2025 (MSC.581(110)); use your company procedure."
       }
     ]
+  },
+  {
+    "slug": "ready-check-software",
+    "name": "Ready Check™",
+    "summary": "A 60-second pre-task check of the life-saving controls, with a fixed GO / STOP rule, stop-work authority and a lone-worker timer.",
+    "title": "Ready Check™ Pre-Task Safety Check & Stop Work App | SafeTrack Pro",
+    "description": "Ready Check™: workers confirm the life-saving controls for their task on a phone before starting. Any missing control means STOP, by a fixed rule, not AI. Stop-work authority, lone-worker timer and lessons from past incidents.",
+    "h1": "Ready Check™: are the controls in place before work starts?",
+    "lead": "Most serious injuries happen when a known control was missing on the day. Ready Check asks the worker, in under a minute, whether each life-saving control for the task is really in place. One \"no\" means STOP until it is fixed, and the supervisor sees it straight away.",
+    "benefits": [
+      {
+        "title": "A fixed GO / STOP rule",
+        "text": "The decision is a rule, never AI: if a critical control is missing, the answer is STOP."
+      },
+      {
+        "title": "Stop-work that sticks",
+        "text": "A worker who stops a job is recorded and backed up; their own stop needs a different supervisor to release it."
+      },
+      {
+        "title": "Nobody works alone unseen",
+        "text": "Lone workers set a finish time; if they do not check in, supervisors are alerted in the app and by e-mail."
+      },
+      {
+        "title": "Learn before you start",
+        "text": "Lessons published from past incidents on the same task appear at the start of the check."
+      }
+    ],
+    "capabilities": [
+      "Task-based checks of life-saving controls (work at height, energy isolation, confined space, lifting and more)",
+      "GO / STOP decided by a fixed rule; STOP alerts supervisors at once",
+      "Stop-work records and release by a different supervisor",
+      "Lone-worker timer with escalating alerts (not an emergency service)",
+      "Board of today's checks, stops and controls-in-place score",
+      "Ready Check questions available in English, French, Spanish, Portuguese and Swahili"
+    ],
+    "industries": [
+      "construction",
+      "oil-and-gas",
+      "mining",
+      "manufacturing",
+      "chemical"
+    ],
+    "related": [
+      "capa-software",
+      "permit-to-work-software",
+      "mining-critical-controls"
+    ],
+    "keywords": [
+      "Ready Check",
+      "pre-task safety check app",
+      "take 5 app",
+      "last minute risk assessment app",
+      "stop work authority app",
+      "life saving rules check",
+      "pre start safety check",
+      "lone worker app",
+      "lone worker check in",
+      "critical control check",
+      "safety check before work"
+    ],
+    "faqs": [
+      {
+        "q": "How is Ready Check different from a JSA?",
+        "a": "A JSA plans the work. Ready Check confirms, on the day and at the work front, that the controls the plan relies on are actually in place."
+      },
+      {
+        "q": "Does it decide with AI?",
+        "a": "No. GO or STOP is a fixed rule: any critical control answered \"no\" means STOP."
+      },
+      {
+        "q": "Is the lone-worker timer an emergency service?",
+        "a": "No. It alerts your own supervisors when a check-in is missed. Keep your emergency arrangements in place."
+      }
+    ]
+  },
+  {
+    "slug": "scan-before-use-equipment-verification",
+    "name": "Scan Before Use™",
+    "summary": "Scan the QR tag on a ladder, harness, extinguisher or lifting gear and see at once whether it is safe to use.",
+    "title": "Scan Before Use™ QR Equipment Verification | SafeTrack Pro",
+    "description": "Scan Before Use™: every item of equipment gets a QR tag. Scanning it shows SAFE TO USE, INSPECT BEFORE USE or DO NOT USE, worked out from its inspections and certificates. Failed critical items are taken out of service automatically.",
+    "h1": "Scan Before Use™: know if equipment is safe before you touch it",
+    "lead": "A paper tag cannot tell you that a harness failed yesterday or that a crane certificate expired last week. Scan Before Use can: the tag on each item reads its live status from the register.",
+    "benefits": [
+      {
+        "title": "The status is always current",
+        "text": "Worked out from the last inspection, the inspection interval and the certificate date, every time someone scans."
+      },
+      {
+        "title": "Failures take it out of service",
+        "text": "A critical failure in an inspection marks the item DO NOT USE and alerts supervisors at once."
+      },
+      {
+        "title": "Your choice who can scan",
+        "text": "By default only signed-in staff see the status; switch on a public view (status only, no names or location) if you want."
+      }
+    ],
+    "capabilities": [
+      "QR tags for ladders, harnesses, scaffolds, extinguishers, lifting gear, forklifts, gas detectors, lab equipment and more",
+      "Status order: retired, do not use, certificate expired, inspection overdue, not inspected, safe to use",
+      "Inspect straight from the scan with the right checklist",
+      "Certificates and inspection intervals per equipment type",
+      "Printable tag labels and a full history per item"
+    ],
+    "industries": [
+      "construction",
+      "manufacturing",
+      "oil-and-gas",
+      "mining",
+      "healthcare"
+    ],
+    "related": [
+      "safety-inspection-software",
+      "capa-software",
+      "lockout-tagout-software"
+    ],
+    "keywords": [
+      "Scan Before Use",
+      "QR code equipment inspection",
+      "equipment safety tag",
+      "QR safety tag",
+      "pre use equipment check",
+      "scaffold tag QR",
+      "harness inspection QR",
+      "lifting equipment register",
+      "equipment register software",
+      "do not use tag"
+    ],
+    "faqs": [
+      {
+        "q": "What happens when an inspection fails?",
+        "a": "If a critical item fails, the equipment is marked DO NOT USE automatically and supervisors are alerted. Only a passing inspection by a supervisor brings it back."
+      },
+      {
+        "q": "Can anyone scan the tag?",
+        "a": "Only if your company switches on the public view, which shows the status alone. Otherwise people must sign in."
+      }
+    ]
+  },
+  {
+    "slug": "simops-management-software",
+    "name": "SIMOPS Management",
+    "summary": "See which permits overlap in time and place, and which combinations must not run together.",
+    "title": "SIMOPS Management Software (Simultaneous Operations) | SafeTrack Pro",
+    "description": "SIMOPS software: finds permits that overlap in time at the same location and checks each pair against simultaneous-operations rules (for example hot work with line breaking, or radiography). A STOP combination blocks the permit from starting.",
+    "h1": "SIMOPS management that stops clashing work",
+    "lead": "Hot work next to line breaking, radiography beside other crews, lifts over live plant: the danger is often the combination, not the single job. SIMOPS checks every live or approved permit against the others at the same place and time.",
+    "benefits": [
+      {
+        "title": "Clashes found automatically",
+        "text": "Permits overlapping in time at the same location are listed with the rule for their two work types."
+      },
+      {
+        "title": "STOP means it cannot start",
+        "text": "A permit cannot be activated while a STOP combination is live at the same location."
+      },
+      {
+        "title": "Review where it is a judgement",
+        "text": "REVIEW combinations explain what to agree: controls, gas monitoring or exclusion zones."
+      }
+    ],
+    "capabilities": [
+      "Overlap search across live, approved and suspended permits for the next hours or days",
+      "Rules by work type pair (STOP or REVIEW) with the reason shown",
+      "Permit start gate: blocked by a STOP clash, unverified isolations or an out-of-date gas test",
+      "Overrides only by supervisors, with a reason, logged and e-mailed",
+      "Zones and bypassed devices shown with the permits in the area"
+    ],
+    "industries": [
+      "oil-and-gas",
+      "chemical",
+      "construction",
+      "mining"
+    ],
+    "related": [
+      "permit-to-work-software",
+      "management-of-change-software",
+      "lockout-tagout-software"
+    ],
+    "keywords": [
+      "SIMOPS",
+      "simultaneous operations management",
+      "SIMOPS matrix",
+      "permit clash detection",
+      "permit to work conflict",
+      "hot work and line breaking",
+      "radiography exclusion zone",
+      "oil and gas permit software",
+      "SIMOPS software"
+    ],
+    "faqs": [
+      {
+        "q": "Where do the SIMOPS rules come from?",
+        "a": "A built-in set of common combinations (for example hot work with line breaking is STOP). Your own site rules and permit coordinator still decide."
+      },
+      {
+        "q": "Can a STOP be overridden?",
+        "a": "Only by a supervisor with a written reason, which is logged on the permit and e-mailed to other supervisors."
+      }
+    ]
+  },
+  {
+    "slug": "management-of-change-software",
+    "name": "Management of Change (MOC)",
+    "summary": "Changes reviewed, approved and closed with a pre-start safety review, and temporary changes that cannot be forgotten.",
+    "title": "Management of Change (MOC) Software with PSSR | SafeTrack Pro",
+    "description": "Management of change software: describe the change and its technical basis, assess the safety impact, approve it, update procedures and training, run the pre-start safety review (PSSR) and close it. Temporary changes carry an end date and reminders. Built around OSHA 1910.119(l).",
+    "h1": "Management of change that closes properly",
+    "lead": "Many process incidents start with a change nobody fully reviewed, or a \"temporary\" change still in place years later. MOC keeps every change on a path: review, approval, updated procedures and training, pre-start safety review, then close.",
+    "benefits": [
+      {
+        "title": "Nothing starts half-reviewed",
+        "text": "A change needing a pre-start safety review cannot be closed until the PSSR inspection is done."
+      },
+      {
+        "title": "Temporary means temporary",
+        "text": "Temporary changes have an end date, and owners and supervisors are reminded before and after it."
+      },
+      {
+        "title": "Everything the standard asks",
+        "text": "Technical basis, safety impact, procedures, training and process safety information updated: recorded on the change."
+      }
+    ],
+    "capabilities": [
+      "Change types, risk level, owner and approval",
+      "Checklist of procedures, training and process safety information updates",
+      "Pre-start safety review (OSHA 1910.119(i)) started from the change",
+      "Temporary change expiry with reminders",
+      "Open temporary changes shown in shift handover",
+      "Included in the audit pack"
+    ],
+    "industries": [
+      "oil-and-gas",
+      "chemical",
+      "manufacturing",
+      "mining"
+    ],
+    "related": [
+      "simops-management-software",
+      "permit-to-work-software",
+      "capa-software"
+    ],
+    "keywords": [
+      "management of change software",
+      "MOC software",
+      "MOC process",
+      "OSHA 1910.119 management of change",
+      "PSSR",
+      "pre-start safety review",
+      "temporary change management",
+      "process safety management software",
+      "change control safety"
+    ],
+    "faqs": [
+      {
+        "q": "Does it cover OSHA PSM?",
+        "a": "It follows the elements of OSHA 1910.119(l) and the pre-start safety review in 1910.119(i). Your own PSM programme decides which changes need it."
+      },
+      {
+        "q": "What about temporary changes?",
+        "a": "They have an end date. The system reminds the owner and supervisors, and shows them in every shift handover until removed."
+      }
+    ]
+  },
+  {
+    "slug": "mining-critical-controls",
+    "name": "Mining Critical Controls",
+    "summary": "Field verification of the controls that prevent fatalities, with immediate action when one fails.",
+    "title": "Mining Critical Control Management Software | SafeTrack Pro",
+    "description": "Critical control management for mines: the fatal risks and their critical controls, verified in the field by supervisors. A failed control needs an immediate action and stays open until closed. Repeat failures and blind spots are flagged.",
+    "h1": "Critical controls verified where the work happens",
+    "lead": "Most mines know their fatal risks and the controls that prevent them. The gap is checking, in the field, that each control is actually working today. Critical control verification makes that check quick and makes every failure visible.",
+    "benefits": [
+      {
+        "title": "Fatal risks set up for you",
+        "text": "A starting library of fatal risks and critical controls is loaded; adapt it to your mine."
+      },
+      {
+        "title": "A failure is acted on now",
+        "text": "Any failed control needs the immediate action recorded (for example work stopped, area barricaded) before the check is saved."
+      },
+      {
+        "title": "See what is not being checked",
+        "text": "Areas and risks without recent verifications, and controls that keep failing, are flagged."
+      }
+    ],
+    "capabilities": [
+      "Fatal risk and critical control library, editable per company",
+      "Field verification on a phone, area by area",
+      "Failed checks become open actions; repeat failures flagged in CAPA",
+      "Links to fit for shift, ground TARP, blasting and the underground tag board",
+      "Included in the audit pack"
+    ],
+    "industries": [
+      "mining"
+    ],
+    "related": [
+      "fit-for-shift-assessment",
+      "ground-tarp-software",
+      "capa-software"
+    ],
+    "keywords": [
+      "critical control management",
+      "critical control verification",
+      "mining critical controls",
+      "ICMM critical control management",
+      "fatal risk management mining",
+      "CCM software",
+      "mining safety software",
+      "field control verification"
+    ],
+    "faqs": [
+      {
+        "q": "What is critical control management?",
+        "a": "Identifying the controls that prevent a fatal event and regularly checking, in the field, that each one is in place and working."
+      },
+      {
+        "q": "What happens when a control fails?",
+        "a": "The supervisor records the immediate action, the check stays open until it is closed, and repeat failures are flagged for root-cause analysis."
+      }
+    ]
+  },
+  {
+    "slug": "ground-tarp-software",
+    "name": "Ground TARP",
+    "summary": "Trigger action response plans for ground and slope hazards: readings move the level to amber or red and tell people what to do.",
+    "title": "Ground TARP Software (Trigger Action Response Plans) | SafeTrack Pro",
+    "description": "Ground TARP software for mines: set green, amber and red triggers and the actions for each level; every reading updates the level, and a move to amber or red alerts the right people with the actions to take. Slope and tailings monitoring with failure-time estimates.",
+    "h1": "Ground TARP: from a reading to the right action",
+    "lead": "A TARP only works if people know, the moment a reading changes, which level they are in and what to do. Ground TARP turns each reading into a level and puts the actions in front of the people who must act.",
+    "benefits": [
+      {
+        "title": "Your triggers, your actions",
+        "text": "Set the amber and red trigger values and the actions for each level for every monitored point."
+      },
+      {
+        "title": "Instant escalation",
+        "text": "A move to amber or red alerts supervisors at once; red also sends e-mail."
+      },
+      {
+        "title": "See it coming",
+        "text": "Slope and tailings readings show the trend and an inverse-velocity estimate of failure time."
+      }
+    ],
+    "capabilities": [
+      "TARPs per location and parameter (movement, water, crack width, pressure)",
+      "Green, amber and red actions shown with each reading",
+      "Readings history with who recorded them",
+      "Slope and tailings monitoring points with your own trigger rates",
+      "Inverse-velocity (Fukuzono) trend estimate"
+    ],
+    "industries": [
+      "mining",
+      "construction"
+    ],
+    "related": [
+      "mining-critical-controls",
+      "fit-for-shift-assessment",
+      "capa-software"
+    ],
+    "keywords": [
+      "TARP",
+      "trigger action response plan",
+      "ground control TARP",
+      "mining TARP software",
+      "slope monitoring software",
+      "tailings dam monitoring",
+      "inverse velocity method",
+      "geotechnical monitoring",
+      "ground control management plan"
+    ],
+    "faqs": [
+      {
+        "q": "Who sets the trigger values?",
+        "a": "Your geotechnical engineer. The system applies them; it does not invent thresholds."
+      },
+      {
+        "q": "Is the failure-time estimate a prediction?",
+        "a": "It is the standard inverse-velocity trend method, a guide for your engineer, not a guarantee."
+      }
+    ]
+  },
+  {
+    "slug": "fit-for-shift-assessment",
+    "name": "Fit for Shift Assessment",
+    "summary": "A quick fatigue check before safety-critical work, based on recent sleep and hours awake, with the controls to apply.",
+    "title": "Fit for Shift Fatigue Assessment App | SafeTrack Pro",
+    "description": "Fit for shift assessment: before a shift, workers enter sleep in the last 24 and 48 hours and the shift times. The fatigue rule shows fit, at risk or not fit for safety-critical work, with the controls to apply. Roster checks for long shifts and short rest.",
+    "h1": "Fit for shift: fatigue checked before it causes an incident",
+    "lead": "Fatigue from long rosters and short sleep is a common cause of incidents with mobile plant and isolation work. Fit for Shift is a one-minute check with a clear rule and clear controls, not a judgement call made at 5 a.m.",
+    "benefits": [
+      {
+        "title": "A clear sleep rule",
+        "text": "At least 5 hours of sleep in the last 24 hours and 12 in the last 48, and not awake longer than the sleep allows by the end of the shift."
+      },
+      {
+        "title": "Safety-critical work protected",
+        "text": "Someone who fails the rule is \"not fit\" for safety-critical work such as driving, operating plant or isolation, and \"at risk\" otherwise."
+      },
+      {
+        "title": "Controls, not blame",
+        "text": "Each result lists what to do: reassign the task, extra breaks, a buddy, no driving home."
+      }
+    ],
+    "capabilities": [
+      "Sleep in the last 24 and 48 hours, wake time and shift times",
+      "Fit / at risk / not fit with the reasons",
+      "Roster checks: shifts over 12 hours, rest under 10 hours, night work",
+      "Supervisors see results; personal data kept out of shared reports",
+      "Part of the mining workspace, usable on any site"
+    ],
+    "industries": [
+      "mining",
+      "oil-and-gas",
+      "construction",
+      "manufacturing"
+    ],
+    "related": [
+      "mining-critical-controls",
+      "ready-check-software",
+      "ground-tarp-software"
+    ],
+    "keywords": [
+      "fit for shift",
+      "fitness for duty app",
+      "fatigue risk management",
+      "fatigue assessment tool",
+      "prior sleep wake model",
+      "shift worker fatigue",
+      "fatigue management mining",
+      "fit for work check"
+    ],
+    "faqs": [
+      {
+        "q": "Where does the sleep rule come from?",
+        "a": "It follows the widely used prior sleep and wake model (5 hours in 24, 12 in 48, wake time not longer than sleep in 48 hours). Your fatigue management plan can be stricter."
+      },
+      {
+        "q": "Who sees a worker's result?",
+        "a": "The worker and supervisors. Fit for shift records are personal data and cannot be included in records shared with clients."
+      }
+    ]
   }
 ];
 
@@ -1145,14 +1589,7 @@ export const INDUSTRIES = [
       "SIMOPS, management of change with PSSR, bypassed devices",
       "Dropped objects surveys with energy and DROPS consequence"
     ],
-    "modules": [
-      "permit-to-work-software",
-      "lockout-tagout-software",
-      "enclosed-space-entry-software",
-      "capa-software",
-      "safety-inspection-software",
-      "chemical-safety-software"
-    ],
+    "modules": ["permit-to-work-software", "lockout-tagout-software", "enclosed-space-entry-software", "capa-software", "safety-inspection-software", "chemical-safety-software", "simops-management-software", "management-of-change-software"],
     "compliance": [
       "osha"
     ],
@@ -1191,14 +1628,7 @@ export const INDUSTRIES = [
       "Contractor approval and gate check",
       "Permits, toolbox talks and AI camera PPE checks"
     ],
-    "modules": [
-      "safety-inspection-software",
-      "permit-to-work-software",
-      "capa-software",
-      "ai-camera-monitoring",
-      "incident-reporting-software",
-      "toolbox-talk-generator"
-    ],
+    "modules": ["safety-inspection-software", "permit-to-work-software", "capa-software", "ai-camera-monitoring", "incident-reporting-software", "toolbox-talk-generator", "ready-check-software", "scan-before-use-equipment-verification"],
     "compliance": [
       "osha"
     ],
@@ -1235,12 +1665,7 @@ export const INDUSTRIES = [
       "Forklift traffic zones and controls",
       "Inspections and equipment QR tags"
     ],
-    "modules": [
-      "lockout-tagout-software",
-      "safety-inspection-software",
-      "capa-software",
-      "incident-reporting-software"
-    ],
+    "modules": ["lockout-tagout-software", "safety-inspection-software", "capa-software", "incident-reporting-software", "scan-before-use-equipment-verification"],
     "compliance": [
       "iso-45001"
     ],
@@ -1345,12 +1770,7 @@ export const INDUSTRIES = [
       "Fleet pre-start through the equipment register",
       "Slope and tailings readings with inverse-velocity failure estimate"
     ],
-    "modules": [
-      "capa-software",
-      "safety-inspection-software",
-      "lockout-tagout-software",
-      "incident-reporting-software"
-    ],
+    "modules": ["capa-software", "safety-inspection-software", "lockout-tagout-software", "incident-reporting-software", "mining-critical-controls", "ground-tarp-software", "fit-for-shift-assessment"],
     "compliance": [],
     "keywords": [
       "mining safety software",
