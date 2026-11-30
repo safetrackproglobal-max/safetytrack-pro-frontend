@@ -180,7 +180,7 @@ export const formatPrice = (amount, currency = 'USD') => {
 };
 
 // ================= LEGAL ENTITY & PAYMENT ACCOUNTS =================
-// SafetyTrack Pro is operated by this registered company. If you register a new
+// SafeTrack Pro is operated by this registered company. If you register a new
 // company later, change it here AND set COMPANY_LEGAL_NAME on the backend (Railway env).
 export const LEGAL_ENTITY_NAME = 'AfdalTech Solutions';
 
@@ -223,7 +223,7 @@ export const USER_JOURNEY = [
   'Create your account',
   'Verify your email with the 6-digit code',
   'Activate your plan (Free starts instantly; paid plans after payment)',
-  'Sign in and start using SafetyTrack Pro',
+  'Sign in and start using SafeTrack Pro',
 ];
 
 export const ADMIN_JOURNEY = [
@@ -238,11 +238,11 @@ export const ADMIN_JOURNEY = [
 export const LOGIN_NOTICES = {
   needs_approval: {
     title: 'Waiting for approval',
-    text: 'Your administrator account is verified and is being reviewed by the SafetyTrack Pro team. We will email you as soon as it is approved (usually within 24 hours).',
+    text: 'Your administrator account is verified and is being reviewed by the SafeTrack Pro team. We will email you as soon as it is approved (usually within 24 hours).',
   },
   company_inactive: {
     title: 'Company subscription inactive',
-    text: "Your company's SafetyTrack Pro subscription is not active. Please ask your company administrator to renew it, then sign in again.",
+    text: "Your company's SafeTrack Pro subscription is not active. Please ask your company administrator to renew it, then sign in again.",
   },
   guardian: {
     title: 'Waiting for parent / guardian consent',

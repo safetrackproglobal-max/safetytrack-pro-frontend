@@ -210,6 +210,8 @@ const FishboneDiagram = ({
   const [aiExpandingCat, setAiExpandingCat] = useState(null);
 
   const [versions, setVersions] = useState([]);
+  const [viewing, setViewing] = useState(null);
+  const [tab, setTab] = useState('diagram');   // an older saved version shown in the diagram (not yet restored)
   const [aiHistory, setAiHistory] = useState([]);
   const [aiStatus, setAiStatus] = useState({ available: false, totalKeys: 0, availableKeys: 0 });
 
@@ -250,6 +252,17 @@ const FishboneDiagram = ({
     setSummary(null);
     setAiMeta(null);
   }, [incident]);
+
+  const showAnalysis = (analysis) => {
+    const cats = typeof analysis.categories === 'string' ? JSON.parse(analysis.categories) : (analysis.categories || []);
+    setCategories(cats.map(c => ({
+      ...c,
+      causes: (c.causes || []).map(x => ({ ...x, likelihood: x.likelihood || 'medium', isRootCause: !!x.isRootCause }))
+    })));
+    setProblemStatement(analysis.problem_statement || incident?.title || '');
+    setSummary(analysis.summary || null);
+    setAiMeta(analysis.ai_metadata || null);
+  };
 
   const loadFishboneAnalysis = useCallback(async () => {
     if (!incident || !visible) return;
@@ -403,10 +416,25 @@ const FishboneDiagram = ({
       });
 
       setAiModalVisible(false);
-      message.success(
-        `AI generated ${result.categories.length} categories, ` +
-        `${result.categories.reduce((s, c) => s + (c.causes?.length || 0), 0)} causes`
-      );
+      setViewing(null);
+      const nCauses = result.categories.reduce((s, c) => s + (c.causes?.length || 0), 0);
+      const meta = {
+        generatedAt: response.generated_at || new Date().toISOString(), depth: aiOptions.depth, industry: aiOptions.industry,
+        language: aiOptions.language, methodology: result.methodology || null, modelInfo: response.model_info || null, usage: response.usage || null
+      };
+      // Keep every AI result: it is saved as a new version so it can be reopened from History.
+      try {
+        const saved = await notificationService.saveAIFishboneAnalysis(incident.id, {
+          problem_statement: result.problemStatement || result.problem_statement || incident.title || 'Problem',
+          categories: result.categories,
+          summary: result.summary || null
+        }, meta);
+        const v = saved?.analysis?.version;
+        message.success(`AI generated ${result.categories.length} categories, ${nCauses} causes. Saved${v ? ` as version ${v}` : ''}.`);
+        loadVersions();
+      } catch (saveErr) {
+        message.warning(`AI generated ${nCauses} causes, but saving failed: ${saveErr.message}. Click Save to keep it.`);
+      }
 
       loadAIHistory();
     } catch (error) {
@@ -616,6 +644,7 @@ const FishboneDiagram = ({
       const response = await notificationService.saveFishboneAnalysis(incident.id, fishboneData);
       if (response?.success || response?.analysis || response?.data) {
         message.success('Fishbone saved');
+        setViewing(null);
         loadVersions();
         if (onSave) onSave(response?.analysis || response?.data || response);
       } else {
@@ -1113,8 +1142,22 @@ const FishboneDiagram = ({
             </Col>
           </Row>
 
-          <Tabs defaultActiveKey="diagram">
+          <Tabs activeKey={tab} onChange={setTab}>
             <TabPane tab="📊 Diagram" key="diagram">
+              {viewing && (
+                <Alert type="info" showIcon style={{ marginBottom: 12 }}
+                  message={`You are looking at version ${viewing.version} (saved ${new Date(viewing.created_at).toLocaleString()}). It is not the current version.`}
+                  action={<Space>
+                    {!readOnly && <Button size="small" type="primary" onClick={async () => {
+                      try {
+                        await notificationService.restoreFishboneVersion(incident.id, viewing.id);
+                        message.success(`Version ${viewing.version} is now the current version`);
+                        setViewing(null); loadFishboneAnalysis(); loadVersions();
+                      } catch (err) { message.error(err.message); }
+                    }}>Make this current</Button>}
+                    <Button size="small" onClick={() => { setViewing(null); loadFishboneAnalysis(); }}>Back to current</Button>
+                  </Space>} />
+              )}
               {/* ── Zoom + view controls ── */}
               <Space style={{ marginBottom: 8 }} wrap>
                 <Tooltip title="Zoom out">
@@ -1459,74 +1502,66 @@ const FishboneDiagram = ({
             </TabPane>
 
             <TabPane tab={<span><HistoryOutlined /> History</span>} key="history">
+              <Divider orientation="left">📜 Saved versions ({versions.length})</Divider>
+              {versions.length === 0 ? (
+                <Empty description="Nothing saved yet. Click Save, or use AI Generate (AI results are saved automatically)." />
+              ) : (
+                <List
+                  dataSource={versions}
+                  renderItem={(v) => {
+                    const isViewing = viewing && viewing.id === v.id;
+                    return (
+                      <List.Item
+                        style={{ cursor: 'pointer', background: isViewing ? '#e6f4ff' : undefined, borderRadius: 8, padding: '10px 12px' }}
+                        onClick={() => {
+                          if (v.is_current) { setViewing(null); loadFishboneAnalysis(); setTab('diagram'); return; }
+                          setViewing(v); showAnalysis(v); setTab('diagram');
+                        }}
+                        actions={[
+                          <Button key="view" size="small" type="link">{v.is_current ? 'Open' : 'View'}</Button>,
+                          ...(!readOnly && !v.is_current ? [
+                            <Button key="restore" size="small" type="link" onClick={async (e) => {
+                              e.stopPropagation();
+                              try {
+                                await notificationService.restoreFishboneVersion(incident.id, v.id);
+                                message.success(`Version ${v.version} is now the current version`);
+                                setViewing(null); loadFishboneAnalysis(); loadVersions();
+                              } catch (err) { message.error(err.message); }
+                            }}>Restore</Button>
+                          ] : [])
+                        ]}
+                      >
+                        <List.Item.Meta
+                          title={<span>Version {v.version} {v.is_current && <Tag color="green">Current</Tag>}
+                            {v.ai_model && <Tag color="purple">AI · {v.ai_model}</Tag>}{isViewing && <Tag color="blue">Viewing</Tag>}</span>}
+                          description={<span>{v.total_causes || 0} causes · {v.root_causes_count || 0} root causes · {v.created_by_name || 'Unknown'} · {new Date(v.created_at).toLocaleString()}</span>}
+                        />
+                      </List.Item>
+                    );
+                  }}
+                />
+              )}
+
               {aiHistory.length > 0 && (
                 <>
-                  <Divider orientation="left">🤖 AI Generations</Divider>
+                  <Divider orientation="left">🤖 AI usage log</Divider>
+                  <Text type="secondary" style={{ display: 'block', marginBottom: 12, fontSize: 12 }}>
+                    A record of each AI run (model, time, tokens). The diagrams themselves are in Saved versions above.
+                    Runs from before 30 Nov 2026 were not saved automatically, so only the ones someone saved can be opened.
+                  </Text>
                   <Timeline>
                     {aiHistory.map(h => (
                       <Timeline.Item key={h.id} color="purple">
-                        <Space direction="vertical" size={0}>
-                          <Text strong>
-                            {h.type || 'AI analysis'}
-                            {h.model_info?.name && (
-                              <Tag color="purple" style={{ marginLeft: 8 }}>
-                                {h.model_info.name}
-                              </Tag>
-                            )}
-                          </Text>
-                          <Text type="secondary" style={{ fontSize: 12 }}>
-                            {new Date(h.created_at || h.generated_at).toLocaleString()}
-                            {h.user_name ? ` • by ${h.user_name}` : ''}
-                          </Text>
-                          {h.usage && (
-                            <Text type="secondary" style={{ fontSize: 12 }}>
-                              {h.usage.total_tokens || 0} tokens
-                            </Text>
-                          )}
-                        </Space>
+                        <Text>{h.type || h.feature || 'AI analysis'}</Text>
+                        {h.model_info?.name && <Tag color="purple" style={{ marginLeft: 8 }}>{h.model_info.name}</Tag>}
+                        <Text type="secondary" style={{ fontSize: 12, marginLeft: 8 }}>
+                          {new Date(h.created_at || h.generated_at).toLocaleString()}{h.user_name ? ` • ${h.user_name}` : ''}
+                          {h.usage ? ` • ${h.usage.total_tokens || 0} tokens` : ''}
+                        </Text>
                       </Timeline.Item>
                     ))}
                   </Timeline>
                 </>
-              )}
-
-              <Divider orientation="left">📜 Saved Versions ({versions.length})</Divider>
-              {versions.length === 0 ? (
-                <Empty description="No versions" />
-              ) : (
-                <Timeline>
-                  {versions.map(v => (
-                    <Timeline.Item key={v.id} color={v.is_current ? 'green' : 'gray'}>
-                      <Space direction="vertical" size={0}>
-                        <Text strong>
-                          Version {v.version} {v.is_current && <Tag color="green">Current</Tag>}
-                        </Text>
-                        <Text type="secondary" style={{ fontSize: 12 }}>
-                          {v.created_by_name || 'Unknown'} • {new Date(v.created_at).toLocaleString()}
-                        </Text>
-                        {v.ai_model && <Tag color="purple">{v.ai_model}</Tag>}
-                        {!readOnly && !v.is_current && (
-                          <Button
-                            size="small"
-                            type="link"
-                            onClick={async () => {
-                              try {
-                                await notificationService.restoreFishboneVersion(incident.id, v.id);
-                                message.success('Restored');
-                                loadFishboneAnalysis();
-                                loadVersions();
-                              } catch (e) {
-                                message.error(e.message);
-                              }
-                            }}
-                          >
-                            Restore
-                          </Button>
-                        )}
-                      </Space>
-                    </Timeline.Item>
-                  ))}
-                </Timeline>
               )}
             </TabPane>
 

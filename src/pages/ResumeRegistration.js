@@ -87,7 +87,7 @@ function ResumeRegistration() {
             title: 'Complete Company Setup',
             icon: <BankOutlined style={{ color: '#1890ff', fontSize: 48 }} />,
             message: 'Set up your company profile.',
-            description: 'Complete your company details to get the most out of SafetyTrack Pro.',
+            description: 'Complete your company details to get the most out of SafeTrack Pro.',
             buttonText: 'Setup Company',
             buttonAction: () => history.push('/company-setup')
           };

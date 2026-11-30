@@ -21,7 +21,7 @@ function MainLayout({ children }) {
   if (loading) {
     return (
       <div className="main-layout-loading">
-        <Spin size="large" tip="Loading SafetyTrack Pro..." />
+        <Spin size="large" tip="Loading SafeTrack Pro..." />
       </div>
     );
   }

@@ -164,6 +164,17 @@ import QrOpenPage from './pages/QrOpenPage';
 import ContractorsPage from './pages/ContractorsPage';
 import InspectionsPage from './pages/InspectionsPage';
 import CapaPage from './pages/CapaPage';
+import InjuryCasesPage from './pages/InjuryCasesPage';
+import EmissionsPage from './pages/ehs/EmissionsPage';
+import LegalRegisterPage from './pages/ehs/LegalRegisterPage';
+import CultureSurveysPage from './pages/ehs/CultureSurveysPage';
+import SupplierEvalPage from './pages/ehs/SupplierEvalPage';
+import EmergencyPlansPage from './pages/ehs/EmergencyPlansPage';
+import FormsPage from './pages/ehs/FormsPage';
+import ErgonomicsPage from './pages/ehs/ErgonomicsPage';
+import ImportPage from './pages/ehs/ImportPage';
+import SurveyPublicPage from './pages/ehs/SurveyPublicPage';
+import EmergencyCardPage from './pages/ehs/EmergencyCardPage';
 import WorkplaceVoicePage from './pages/WorkplaceVoicePage';
 import { VoiceHome, VoiceReport, VoiceTrack, VoiceRewards } from './pages/voice/VoicePortal';
 import EquipmentTagPage from './pages/EquipmentTagPage';
@@ -510,6 +521,8 @@ const AppContent = () => {
           <Route path="/tag/:token"><EquipmentTagPage /></Route>
           <Route path="/verify/:id"><VerifyCertificatePage /></Route>
           <Route path="/shared/:token"><SharedRecordPage /></Route>
+          <Route path="/survey/:token"><SurveyPublicPage /></Route>
+          <Route path="/emergency/:token"><EmergencyCardPage /></Route>
 
           <Route exact path={['/payment-callback', '/payment/callback', '/payment-success', '/payment-failed', '/payment-cancel']}>
             <MainLayoutWrapper>
@@ -1376,6 +1389,60 @@ const AppContent = () => {
           <ProtectedRoute path="/capa">
             <DashboardLayoutWrapper>
               <CapaPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/injury-cases">
+            <DashboardLayoutWrapper>
+              <InjuryCasesPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/emissions">
+            <DashboardLayoutWrapper>
+              <EmissionsPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/legal-register">
+            <DashboardLayoutWrapper>
+              <LegalRegisterPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/culture-surveys">
+            <DashboardLayoutWrapper>
+              <CultureSurveysPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/supplier-evaluation">
+            <DashboardLayoutWrapper>
+              <SupplierEvalPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/emergency-plans">
+            <DashboardLayoutWrapper>
+              <EmergencyPlansPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/forms">
+            <DashboardLayoutWrapper>
+              <FormsPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/ergonomics">
+            <DashboardLayoutWrapper>
+              <ErgonomicsPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/import">
+            <DashboardLayoutWrapper>
+              <ImportPage />
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 

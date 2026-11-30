@@ -1,0 +1,50 @@
+/* One-page signup. All classes start with su- and use the home page colours. */
+.su { --navy: #0f2f4f; --blue: #1d4ed8; --ink: #1e293b; --soft: #526277; --line: #dbe3ec; --tint: #f3f7fb;
+  background: var(--tint); color: var(--ink); color-scheme: light; padding: 32px 16px 48px; min-height: calc(100vh - 72px); }
+.su-wrap { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+@media (min-width: 880px) { .su-wrap { grid-template-columns: 380px 1fr; gap: 32px; } }
+
+.su-side { background: linear-gradient(160deg, #0f2f4f 0%, #14507a 100%); color: #d5e3f0; border-radius: 16px; padding: 28px; }
+.su-side h1 { color: #fff; font-size: clamp(24px, 3vw, 30px); font-weight: 800; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+.su-sub { margin: 0 0 22px; font-size: 15px; }
+.su-side h2 { color: #fff; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; margin: 20px 0 10px; font-weight: 700; }
+.su-gets, .su-next { margin: 0; padding: 0; font-size: 15px; line-height: 1.5; }
+.su-gets { list-style: none; }
+.su-gets li { display: flex; gap: 10px; align-items: baseline; margin-bottom: 8px; }
+.su-gets .anticon { color: #f59e0b; flex: none; }
+.su-next { padding-left: 22px; }
+.su-next li { margin-bottom: 8px; padding-left: 4px; }
+.su-next li::marker { color: #f59e0b; font-weight: 700; }
+.su-note { font-size: 13px; color: #b7cadc; margin: 18px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 14px; }
+@media (max-width: 879px) { .su-side { order: 2; } .su-card { order: 1; } .su-side h1 { display: none; } }
+
+.su-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(15, 47, 79, 0.08); min-width: 0; }
+@media (min-width: 600px) { .su-card { padding: 32px; } }
+
+.su-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--tint); border-radius: 12px; padding: 6px; margin-bottom: 22px; }
+.su-switch button { border: 0; background: transparent; border-radius: 9px; padding: 11px 8px; font: inherit; font-weight: 700; color: var(--soft); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.su-switch button small { font-weight: 600; font-size: 12px; color: var(--soft); background: #e6edf5; border-radius: 99px; padding: 1px 8px; }
+.su-switch button.on { background: #fff; color: var(--navy); box-shadow: 0 2px 8px rgba(15, 47, 79, 0.12); }
+.su-switch button.on small { background: #fef3c7; color: #8a5a00; }
+.su-switch button:focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+
+.su-form .ant-form-item { margin-bottom: 16px; }
+.su-form .ant-form-item-label > label { font-weight: 600; color: var(--ink); }
+.su-row { display: grid; grid-template-columns: 1fr; gap: 0 16px; }
+@media (min-width: 600px) { .su-row { grid-template-columns: 1fr 1fr; } }
+
+.su-pw { list-style: none; margin: -8px 0 16px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 13px; color: var(--soft); }
+.su-pw li { display: flex; align-items: center; gap: 6px; }
+.su-pw li.ok { color: #15803d; }
+.su-pw .dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #9aa9ba; display: inline-block; margin: 0 3px; }
+
+.su-check { margin-bottom: 8px !important; }
+.su-check .ant-checkbox-wrapper { font-size: 14px; line-height: 1.5; color: var(--ink); }
+.su-alert { margin-bottom: 16px; }
+.su-submit { height: 50px !important; font-weight: 700 !important; font-size: 16px !important; margin-top: 8px; background: #f59e0b !important; border-color: #f59e0b !important; color: #1b1300 !important; }
+.su-submit:hover { background: #fbbf24 !important; border-color: #fbbf24 !important; }
+.su-fine { font-size: 12px; color: var(--soft); margin: 10px 0 0; text-align: center; }
+.su-login { text-align: center; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); }
+.su a { color: var(--blue); }
+.su-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

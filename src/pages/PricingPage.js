@@ -490,7 +490,7 @@ function PricingPage(props) {
           key: response.key_id,
           amount: response.amount,
           currency: response.currency,
-          name: 'SafetyTrack Pro',
+          name: 'SafeTrack Pro',
           description: `${selectedPlan.toUpperCase()} Plan Subscription`,
           order_id: response.order_id,
           handler: function(response) {
