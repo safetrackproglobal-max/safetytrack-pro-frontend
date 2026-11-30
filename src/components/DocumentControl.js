@@ -78,6 +78,7 @@ import {
   StarOutlined
 } from '@ant-design/icons';
 import documentServiceAPI from '../services/documentService';
+import { apiGet } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import {
   isSuperAdmin,
@@ -777,6 +778,14 @@ const DocumentControl = ({
   useEffect(() => {
     checkPermissions();
   }, [checkPermissions]);
+
+  // The badge shows the company's real plan (server-side billing status), not the user record's plan field.
+  useEffect(() => {
+    if (propUserPlan) return undefined;
+    let live = true;
+    apiGet('/billing/status').then((r) => { if (live && r?.plan) setUserPlan(r.plan); }).catch(() => {});
+    return () => { live = false; };
+  }, [propUserPlan]);
 
   useEffect(() => {
     loadDocuments();

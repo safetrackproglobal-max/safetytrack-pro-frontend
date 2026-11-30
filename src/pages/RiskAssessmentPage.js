@@ -770,8 +770,10 @@ function RiskAssessmentPage() {
     setLoading(true);
     try {
       const response = await RiskAssessmentService.getAllAssessments();
-      setAssessments(response.data || []);
-      setFilteredAssessments(response.data || []);
+      // The service already unwraps the reply body, so this is usually the list itself.
+      const list = Array.isArray(response) ? response : (response?.data || response?.assessments || []);
+      setAssessments(list);
+      setFilteredAssessments(list);
     } catch (error) {
       console.error('Error fetching assessments:', error);
       message.error('Failed to load assessments');
@@ -868,7 +870,7 @@ function RiskAssessmentPage() {
       const response = await RiskAssessmentService.createAssessment(data);
       message.success('Assessment created successfully');
       await fetchAssessments();
-      return response.data;
+      return response?.data ?? response;
     } catch (error) {
       console.error('Error creating assessment:', error);
       message.error(error.response?.data?.error || 'Failed to create assessment');
@@ -881,7 +883,7 @@ function RiskAssessmentPage() {
       const response = await RiskAssessmentService.updateAssessment(id, data);
       message.success('Assessment updated successfully');
       await fetchAssessments();
-      return response.data;
+      return response?.data ?? response;
     } catch (error) {
       console.error('Error updating assessment:', error);
       message.error(error.response?.data?.error || 'Failed to update assessment');
@@ -1155,7 +1157,7 @@ function RiskAssessmentPage() {
   const downloadAssessmentJSON = async (id) => {
     try {
       const response = await RiskAssessmentService.getAssessmentById(id);
-      const data = response.data;
+      const data = response?.data ?? response;
       const jsonString = JSON.stringify(data, null, 2);
       const blob = new Blob([jsonString], { type: 'application/json' });
       const url = window.URL.createObjectURL(blob);

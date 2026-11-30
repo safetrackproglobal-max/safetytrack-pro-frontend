@@ -1,6 +1,8 @@
 // src/pages/IncidentPage.js
-import React, { useEffect, useState } from "react";
-import { Card, Button, List, Modal, Typography, Tag, Spin, Tabs, message, Space, Statistic, Row, Col, Badge } from "antd";
+import React, { useEffect, useState, startTransition } from "react";
+import { Card, Button, List, Modal, Typography, Tag, Spin, Tabs, message, Space, Statistic, Row, Col, Badge, Form, Input, Select, DatePicker } from "antd";
+import { useHistory } from "react-router-dom";
+import { apiGet, apiPost, apiPut } from "../services/api";
 import { PlusOutlined, WarningOutlined, CheckCircleOutlined, ClockCircleOutlined, FireOutlined, EyeOutlined } from '@ant-design/icons';
 import { hospitalService } from "../services/hospitalService";
 import BiohazardIncidentForm from "../components/hospital/BiohazardIncidentForm";
@@ -9,6 +11,49 @@ import IncidentAnalytics from "../components/incident/IncidentAnalytics";
 
 const { TabPane } = Tabs;
 const { Title, Text } = Typography;
+
+const cap = (s) => (s ? String(s).charAt(0).toUpperCase() + String(s).slice(1).replace(/_/g, ' ') : s);
+const STATUS = { reported: 'Reported', open: 'Open', investigating: 'Under Investigation', under_investigation: 'Under Investigation', resolved: 'Resolved', closed: 'Closed' };
+// Company incident rows use lower-case fields; map them to the shape this page renders.
+const companyRow = (i) => ({
+  ...i,
+  type: i.title || cap(i.incident_type),
+  category: cap(i.incident_type),
+  severity: cap(i.severity),
+  status: STATUS[(i.status || '').toLowerCase()] || cap(i.status),
+  department: i.project_name || i.department || i.location,
+  reported_by: i.reporter_name || i.reported_by,
+  rootCause: i.root_cause,
+});
+
+function CompanyIncidentForm({ onDone }) {
+  const [form] = Form.useForm();
+  const [saving, setSaving] = useState(false);
+  const submit = async (v) => {
+    setSaving(true);
+    try {
+      await apiPost('/incidents', { ...v, date_occurred: v.date_occurred ? v.date_occurred.toISOString() : undefined });
+      message.success('Incident reported');
+      onDone();
+    } catch (e) {
+      message.error(e?.response?.data?.error || 'Could not report the incident');
+    }
+    setSaving(false);
+  };
+  return (
+    <Form form={form} layout="vertical" onFinish={submit} initialValues={{ type: 'safety', severity: 'Medium' }}>
+      <Form.Item name="title" label="What happened (short title)" rules={[{ required: true, max: 200 }]}><Input /></Form.Item>
+      <Row gutter={12}>
+        <Col span={8}><Form.Item name="type" label="Type"><Select options={['safety', 'environmental', 'health', 'equipment', 'fire', 'electrical', 'chemical', 'security', 'other'].map((t) => ({ value: t, label: cap(t) }))} /></Form.Item></Col>
+        <Col span={8}><Form.Item name="severity" label="Severity"><Select options={['Low', 'Medium', 'High', 'Critical'].map((t) => ({ value: t, label: t }))} /></Form.Item></Col>
+        <Col span={8}><Form.Item name="date_occurred" label="When"><DatePicker showTime style={{ width: '100%' }} disabledDate={(d) => d && d.toDate() > new Date()} /></Form.Item></Col>
+      </Row>
+      <Form.Item name="location" label="Where"><Input /></Form.Item>
+      <Form.Item name="description" label="Description" rules={[{ required: true, min: 10, max: 5000 }]}><Input.TextArea rows={4} /></Form.Item>
+      <Button type="primary" htmlType="submit" loading={saving} block>Report incident</Button>
+    </Form>
+  );
+}
 
 export default function IncidentPage({ hospitalId }) {
   const [incidents, setIncidents] = useState([]);
@@ -23,13 +68,22 @@ export default function IncidentPage({ hospitalId }) {
     critical: 0
   });
 
-  // Fetch incidents using getAdverseEvents from hospitalService
+  const history = useHistory();
+  // Hospitals use adverse events; every other company uses its own incident register.
+  const hid = hospitalId || (() => { try { return JSON.parse(localStorage.getItem('user') || '{}').hospital_id || null; } catch (e) { return null; } })();
+  const companyMode = !hid;
+
   const fetchIncidents = async () => {
     setLoading(true);
     try {
-      // Use getAdverseEvents from hospitalService
-      const data = await hospitalService.getAdverseEvents(hospitalId);
-      const incidentData = Array.isArray(data) ? data : [];
+      let incidentData;
+      if (companyMode) {
+        const r = await apiGet('/incidents', { params: { limit: 500 } });
+        incidentData = (r?.incidents || r?.data || []).map(companyRow);
+      } else {
+        const data = await hospitalService.getAdverseEvents(hid);
+        incidentData = Array.isArray(data) ? data : [];
+      }
       setIncidents(incidentData);
       
       // Update stats
@@ -54,7 +108,8 @@ export default function IncidentPage({ hospitalId }) {
 
   const handleResolveIncident = async (incidentId) => {
     try {
-      await hospitalService.resolveAdverseEvent(incidentId);
+      if (companyMode) await apiPut(`/incidents/${incidentId}`, { status: 'resolved' });
+      else await hospitalService.resolveAdverseEvent(incidentId);
       message.success('Incident resolved successfully');
       fetchIncidents();
     } catch (error) {
@@ -110,8 +165,8 @@ export default function IncidentPage({ hospitalId }) {
             renderItem={incident => (
               <List.Item
                 actions={[
-                  <Button type="link" icon={<EyeOutlined />} onClick={() => setSelected(incident)}>
-                    View
+                  <Button type="link" icon={<EyeOutlined />} onClick={() => (companyMode ? startTransition(() => history.push(`/investigation-workspace/${incident.id}`)) : setSelected(incident))}>
+                    {companyMode ? 'Investigate' : 'View'}
                   </Button>,
                   incident.status !== 'Resolved' && incident.status !== 'Closed' && (
                     <Button type="link" onClick={() => handleResolveIncident(incident.id)}>
@@ -141,7 +196,7 @@ export default function IncidentPage({ hospitalId }) {
                   }
                   description={
                     <Space direction="vertical" size="small">
-                      <span><b>Type:</b> {incident.type || 'N/A'} | <b>Department:</b> {incident.department || 'N/A'}</span>
+                      <span><b>Type:</b> {incident.category || incident.type || 'N/A'} | <b>{companyMode ? 'Where' : 'Department'}:</b> {incident.department || 'N/A'}{incident.incident_number ? ` | ${incident.incident_number}` : ''}</span>
                       <span><b>Date:</b> {incident.date && new Date(incident.date).toLocaleDateString() || incident.date_occurred && new Date(incident.date_occurred).toLocaleDateString() || 'N/A'}</span>
                       {incident.description && <Text type="secondary" ellipsis>{incident.description}</Text>}
                     </Space>
@@ -152,22 +207,22 @@ export default function IncidentPage({ hospitalId }) {
           />
         </TabPane>
 
-        {/* Advanced list view */}
-        <TabPane tab="Advanced List" key="advanced-list">
-          <IncidentList 
-            hospitalId={hospitalId} 
+        {/* Advanced list view (hospital adverse events only) */}
+        {!companyMode && <TabPane tab="Advanced List" key="advanced-list">
+          <IncidentList
+            hospitalId={hid}
             onViewIncident={(id) => {
               const incident = incidents.find(inc => inc.id === id);
               setSelected(incident);
             }}
             onResolveIncident={handleResolveIncident}
           />
-        </TabPane>
+        </TabPane>}
 
         {/* Analytics tab */}
-        <TabPane tab="Analytics" key="analytics">
-          <IncidentAnalytics hospitalId={hospitalId} />
-        </TabPane>
+        {!companyMode && <TabPane tab="Analytics" key="analytics">
+          <IncidentAnalytics hospitalId={hid} />
+        </TabPane>}
       </Tabs>
 
       {/* Report Incident Modal */}
@@ -179,14 +234,18 @@ export default function IncidentPage({ hospitalId }) {
         destroyOnClose
         width={700}
       >
-        <BiohazardIncidentForm
-          departmentId={null}
-          onIncidentReported={() => {
-            setModalOpen(false);
-            fetchIncidents();
-          }}
-          onClose={() => setModalOpen(false)}
-        />
+        {companyMode ? (
+          <CompanyIncidentForm onDone={() => { setModalOpen(false); fetchIncidents(); }} />
+        ) : (
+          <BiohazardIncidentForm
+            departmentId={null}
+            onIncidentReported={() => {
+              setModalOpen(false);
+              fetchIncidents();
+            }}
+            onClose={() => setModalOpen(false)}
+          />
+        )}
       </Modal>
       
       {/* View Incident Modal */}
