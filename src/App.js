@@ -165,14 +165,7 @@ import ContractorsPage from './pages/ContractorsPage';
 import InspectionsPage from './pages/InspectionsPage';
 import CapaPage from './pages/CapaPage';
 import InjuryCasesPage from './pages/InjuryCasesPage';
-import EmissionsPage from './pages/ehs/EmissionsPage';
-import LegalRegisterPage from './pages/ehs/LegalRegisterPage';
-import CultureSurveysPage from './pages/ehs/CultureSurveysPage';
-import SupplierEvalPage from './pages/ehs/SupplierEvalPage';
-import EmergencyPlansPage from './pages/ehs/EmergencyPlansPage';
-import FormsPage from './pages/ehs/FormsPage';
-import ErgonomicsPage from './pages/ehs/ErgonomicsPage';
-import ImportPage from './pages/ehs/ImportPage';
+import EhsToolsPage from './pages/ehs/EhsToolsPage';
 import SurveyPublicPage from './pages/ehs/SurveyPublicPage';
 import EmergencyCardPage from './pages/ehs/EmergencyCardPage';
 import WorkplaceVoicePage from './pages/WorkplaceVoicePage';
@@ -1398,53 +1391,21 @@ const AppContent = () => {
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 
-          <ProtectedRoute path="/emissions">
+          <ProtectedRoute path="/ehs-tools">
             <DashboardLayoutWrapper>
-              <EmissionsPage />
+              <EhsToolsPage />
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 
-          <ProtectedRoute path="/legal-register">
-            <DashboardLayoutWrapper>
-              <LegalRegisterPage />
-            </DashboardLayoutWrapper>
-          </ProtectedRoute>
-
-          <ProtectedRoute path="/culture-surveys">
-            <DashboardLayoutWrapper>
-              <CultureSurveysPage />
-            </DashboardLayoutWrapper>
-          </ProtectedRoute>
-
-          <ProtectedRoute path="/supplier-evaluation">
-            <DashboardLayoutWrapper>
-              <SupplierEvalPage />
-            </DashboardLayoutWrapper>
-          </ProtectedRoute>
-
-          <ProtectedRoute path="/emergency-plans">
-            <DashboardLayoutWrapper>
-              <EmergencyPlansPage />
-            </DashboardLayoutWrapper>
-          </ProtectedRoute>
-
-          <ProtectedRoute path="/forms">
-            <DashboardLayoutWrapper>
-              <FormsPage />
-            </DashboardLayoutWrapper>
-          </ProtectedRoute>
-
-          <ProtectedRoute path="/ergonomics">
-            <DashboardLayoutWrapper>
-              <ErgonomicsPage />
-            </DashboardLayoutWrapper>
-          </ProtectedRoute>
-
-          <ProtectedRoute path="/import">
-            <DashboardLayoutWrapper>
-              <ImportPage />
-            </DashboardLayoutWrapper>
-          </ProtectedRoute>
+          {/* EHS tools moved into one hub page (GHG emissions into Environmental); old links keep working */}
+          <Route path="/emissions" exact><Redirect to="/environmental-management?tab=ghg" /></Route>
+          <Route path="/legal-register" exact><Redirect to="/ehs-tools?tab=legal-register" /></Route>
+          <Route path="/culture-surveys" exact><Redirect to="/ehs-tools?tab=culture-surveys" /></Route>
+          <Route path="/supplier-evaluation" exact><Redirect to="/ehs-tools?tab=supplier-evaluation" /></Route>
+          <Route path="/emergency-plans" exact><Redirect to="/ehs-tools?tab=emergency-plans" /></Route>
+          <Route path="/forms" exact><Redirect to="/ehs-tools?tab=forms" /></Route>
+          <Route path="/ergonomics" exact><Redirect to="/ehs-tools?tab=ergonomics" /></Route>
+          <Route path="/import" exact><Redirect to="/ehs-tools?tab=import" /></Route>
 
           <ProtectedRoute path="/contractors">
             <DashboardLayoutWrapper>

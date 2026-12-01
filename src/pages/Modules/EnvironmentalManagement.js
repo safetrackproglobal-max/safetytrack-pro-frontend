@@ -19,6 +19,8 @@ import AdvancedEnvironmentalDashboard from '../../components/environmental/Advan
 import EnvironmentalOverview from '../../components/environmental/EnvironmentalOverview';
 import HoverNav, { NavList } from '../../components/nav/HoverNav';
 import './environmentalShell.css';
+import EmissionsPage from '../ehs/EmissionsPage';
+import '../ehs/ehsTools.css';
 import EnvironmentalDocumentGenerator from '../../components/environmental/EnvironmentalDocumentGenerator';
 
 // Import the enhanced components
@@ -85,6 +87,7 @@ const ENV_GROUPS = [
   {
     key: 'e-perform', label: 'Performance', icon: <RiseOutlined />, items: [
       { key: 'goals', label: 'Sustainability goals', hint: 'Targets and progress', icon: <TrophyOutlined /> },
+      { key: 'ghg', label: 'GHG emissions', hint: 'Scope 1, 2 and 3 carbon from your activity data', icon: <CloudOutlined /> },
       { key: 'impact', label: 'Impact scorecard', hint: 'Scores by category', icon: <LineChartOutlined /> },
       { key: 'compliance', label: 'Compliance', hint: 'Deadlines and obligations', icon: <SafetyCertificateOutlined /> }
     ]
@@ -447,7 +450,8 @@ function EnvironmentalManagement() {
       {REPORT_KIND[activeTab] && (
         <div className="ev-section"><EnvironmentalDocumentGenerator key={activeTab} kinds={[REPORT_KIND[activeTab]]} onGenerated={() => refetch()} /></div>
       )}
-      {!['overview', 'ai-services'].includes(activeTab) && !REPORT_KIND[activeTab] && (
+      {activeTab === 'ghg' && <div className="ev-section et-page"><EmissionsPage /></div>}
+      {!['overview', 'ai-services', 'ghg'].includes(activeTab) && !REPORT_KIND[activeTab] && (
         <div className="ev-section"><AdvancedEnvironmentalDashboard key={dataVersion} section={activeTab} /></div>
       )}
 

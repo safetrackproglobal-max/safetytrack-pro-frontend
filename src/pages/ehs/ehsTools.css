@@ -1,0 +1,13 @@
+/* EHS tools hub. Shell classes (ev-) come from environmentalShell.css; these are the overview cards. */
+.et-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.et-card { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 16px 18px; text-align: start; background: #fff; border: 1px solid #e3eaf2; border-radius: 14px; font: inherit; color: #17324d; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.et-card:hover { border-color: #1561c9; box-shadow: 0 6px 18px rgba(21, 97, 201, .10); }
+.et-card:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+.et-ico { flex: 0 0 auto; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #eaf2fd; color: #1561c9; font-size: 19px; }
+.et-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.et-txt b { font-size: 15px; color: #10263d; }
+.et-txt span { font-size: 13px; color: #55697f; }
+.et-txt em { font-style: normal; font-size: 12px; color: #1561c9; font-weight: 600; }
+.et-go { flex: 0 0 auto; color: #9fb0c3; }
+.et-page { min-width: 0; }
+.et-page > div { padding-left: 0 !important; padding-right: 0 !important; }
