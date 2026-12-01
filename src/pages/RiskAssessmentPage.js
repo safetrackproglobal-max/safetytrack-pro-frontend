@@ -771,7 +771,23 @@ function RiskAssessmentPage() {
     try {
       const response = await RiskAssessmentService.getAllAssessments();
       // The service already unwraps the reply body, so this is usually the list itself.
-      const list = Array.isArray(response) ? response : (response?.data || response?.assessments || []);
+      const raw = Array.isArray(response) ? response : (response?.data || response?.assessments || []);
+      // Server rows carry overall_risk_level and per-hazard likelihood/severity; the table reads
+      // risk_level / probability / impact / risk_score. Score = the worst hazard (likelihood x severity).
+      const list = raw.map((a) => {
+        if (a.risk_score && a.risk_level) return a;
+        const worst = (a.items || []).reduce((best, it) => {
+          const p = Number(it.likelihood) || 0; const s = Number(it.severity) || 0;
+          return p * s > best.p * best.s ? { p, s } : best;
+        }, { p: 0, s: 0 });
+        return {
+          ...a,
+          risk_level: (a.risk_level || a.overall_risk_level || '').toLowerCase() || undefined,
+          probability: a.probability || worst.p || undefined,
+          impact: a.impact || worst.s || undefined,
+          risk_score: a.risk_score || (worst.p * worst.s) || undefined,
+        };
+      });
       setAssessments(list);
       setFilteredAssessments(list);
     } catch (error) {
