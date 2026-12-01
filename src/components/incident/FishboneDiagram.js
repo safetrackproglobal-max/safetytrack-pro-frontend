@@ -257,11 +257,11 @@ const FishboneDiagram = ({
     const cats = typeof analysis.categories === 'string' ? JSON.parse(analysis.categories) : (analysis.categories || []);
     setCategories(cats.map(c => ({
       ...c,
-      causes: (c.causes || []).map(x => ({ ...x, likelihood: x.likelihood || 'medium', isRootCause: !!x.isRootCause }))
+      causes: (c.causes || []).map(x => ({ ...x, description: x.description || x.text || '', likelihood: x.likelihood || 'medium', isRootCause: !!x.isRootCause }))
     })));
     setProblemStatement(analysis.problem_statement || incident?.title || '');
     setSummary(analysis.summary || null);
-    setAiMeta(analysis.ai_metadata || null);
+    setAiMeta(analysis.ai_metadata && Object.keys(analysis.ai_metadata).length ? analysis.ai_metadata : null);
   };
 
   const loadFishboneAnalysis = useCallback(async () => {
@@ -279,13 +279,14 @@ const FishboneDiagram = ({
           ...c,
           causes: (c.causes || []).map(x => ({
             ...x,
+            description: x.description || x.text || '',
             likelihood: x.likelihood || 'medium',
             isRootCause: !!x.isRootCause
           }))
         })));
         setProblemStatement(analysis.problem_statement || incident.title || '');
         setSummary(analysis.summary || null);
-        setAiMeta(analysis.ai_metadata || null);
+        setAiMeta(analysis.ai_metadata && Object.keys(analysis.ai_metadata).length ? analysis.ai_metadata : null);
       } else {
         initializeDefaultCategories();
       }
@@ -1073,7 +1074,7 @@ const FishboneDiagram = ({
               description={
                 <Space size="small" wrap>
                   <Text type="secondary" style={{ fontSize: 12 }}>
-                    {new Date(aiMeta.generatedAt).toLocaleString()}
+                    {aiMeta.generatedAt ? new Date(aiMeta.generatedAt).toLocaleString() : ''}
                   </Text>
                   {aiMeta.usage && (aiMeta.usage.prompt_tokens || aiMeta.usage.completion_tokens) && (
                     <Text type="secondary" style={{ fontSize: 12 }}>
