@@ -194,10 +194,21 @@ function SignupPage() {
 
           <Form form={form} layout="vertical" requiredMark={false} onFinish={handleSubmit}
             onFinishFailed={() => setError('')} scrollToFirstError size="large" className="su-form">
-            {/* Honeypot: bots fill it, people never see it */}
-            <div className="su-hp" aria-hidden="true">
-              <label htmlFor="hp_company_url">Website</label>
-              <input id="hp_company_url" name="company_url" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+            {/* Honeypot: bots fill it, people never see it.
+                NOTE: do not name/id this like a real field (e.g. "company_url", "website", "url") and
+                do not rely on autoComplete="off" alone — Chrome/Edge/password managers ignore both and
+                will silently autofill a visually-hidden-but-present field, which blocks real signups.
+                display:none in CSS + a nonsense autoComplete value is what actually keeps it empty. */}
+            <div className="su-hp" aria-hidden="true" style={{ display: 'none' }}>
+              <label htmlFor="hp_signup_extra_field_x7">Leave this field empty</label>
+              <input
+                id="hp_signup_extra_field_x7"
+                name="signup_extra_field_x7"
+                tabIndex={-1}
+                autoComplete="nope"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
             </div>
 
             {isAdmin && (
