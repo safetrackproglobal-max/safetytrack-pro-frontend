@@ -11,9 +11,9 @@ import {
   InfoCircleFilled, PlusOutlined
 } from '@ant-design/icons';
 import api from '../../services/api';
-import LiftDrawing from './LiftDrawing';
+import LiftWorkspace from './LiftWorkspace';
 import { WeightParts, normalizeMeta } from './LiftTools';
-import { RiggingDiagram, LoadMeters, OverloadPanel, LoadChartEditor, HazardsEditor, PermitsPanel, DocumentsPanel, AIReviewPanel, LiftWeatherPanel } from './LiftEngineering';
+import { LoadMeters, OverloadPanel, LoadChartEditor, HazardsEditor, PermitsPanel, DocumentsPanel, AIReviewPanel, LiftWeatherPanel } from './LiftEngineering';
 import './lifting.css';
 
 export const STATUS = {
@@ -325,6 +325,33 @@ export default function LiftPlanPage() {
                     options={[{ value: 'full', label: 'Fully extended' }, { value: 'partial', label: 'Part extended' }, { value: 'on_tyres', label: 'On tyres' }, { value: 'tracks', label: 'Tracks' }]} />}
                   <label className="lp-f lp-check"><Checkbox checked={!!d.crane?.rcl_tested} disabled={dis} onChange={(e) => set('crane.rcl_tested', e.target.checked)}>Rated capacity limiter set for this duty</Checkbox></label>
                 </div>
+                {form.equipment_type === 'pick_and_carry_crane' && (
+                  <div className="lp-row lp-sub">
+                    <Num label="Side slope" unit="deg" path="crane.side_slope_deg" data={d} set={set} disabled={dis} step={0.5} max={15} />
+                    <Num label="Fore-aft slope" unit="deg" path="crane.fore_aft_slope_deg" data={d} set={set} disabled={dis} step={0.5} max={15} />
+                    <Num label="Articulation angle" unit="deg" path="crane.articulation_deg" data={d} set={set} disabled={dis} step={1} max={45} />
+                    <label className="lp-f lp-check"><Checkbox checked={!!d.crane?.derate_chart} disabled={dis} onChange={(e) => set('crane.derate_chart', e.target.checked)}>Capacity derated with the maker's slope and articulation charts</Checkbox></label>
+                    <label className="lp-f lp-check"><Checkbox checked={!!d.crane?.travel_with_load} disabled={dis} onChange={(e) => set('crane.travel_with_load', e.target.checked)}>Crane travels with the load</Checkbox></label>
+                  </div>
+                )}
+                {fam === 'tower' && (
+                  <div className="lp-row lp-sub">
+                    {form.equipment_type === 'luffing_tower_crane' && <Num label="Out-of-service jib radius (maker)" unit="m" path="crane.oos_radius_m" data={d} set={set} disabled={dis} step={0.5}
+                      hint="Where the jib is parked when the crane is left" />}
+                    <label className="lp-f lp-check"><Checkbox checked={!!d.crane?.anti_collision} disabled={dis} onChange={(e) => set('crane.anti_collision', e.target.checked)}>Zoning / anti-collision system set for this lift</Checkbox></label>
+                  </div>
+                )}
+                {form.equipment_type === 'floating_crane' && (
+                  <div className="lp-row lp-sub">
+                    <Num label="Allowed list / trim (maker)" unit="deg" path="crane.list_limit_deg" data={d} set={set} disabled={dis} step={0.5} />
+                    <Txt label="Sea state limit" path="crane.sea_state" data={d} set={set} disabled={dis} placeholder="e.g. Hs 1.0 m" />
+                  </div>
+                )}
+                {form.equipment_type === 'spider_crane' && (
+                  <div className="lp-row lp-sub">
+                    <label className="lp-f lp-check"><Checkbox checked={!!d.site?.suspended_floor} disabled={dis} onChange={(e) => set('site.suspended_floor', e.target.checked)}>Set up on a suspended floor, slab or ramp</Checkbox></label>
+                  </div>
+                )}
                 {form.lift_method === 'tandem' && (
                   <div className="lp-row lp-sub">
                     <Num label="Crane 2 rated capacity" unit="t" path="crane.chart_capacity2_t" data={d} set={set} disabled={dis} step={0.1} />
@@ -414,8 +441,8 @@ export default function LiftPlanPage() {
               </Section>
 
             </>) },
-            { key: 'rigging', label: 'Rigging and capacity', children: (<>
-              <Section id="lp-diagram" title="Rigging diagram (side view)" note="Drawn to scale from this plan: machine, boom, hook, slings and angles, load, exclusion zone and power line. Fill in what you know; anything missing is drawn with an assumption and listed under the drawing.">
+            { key: 'rigging', label: 'Drawings, 3D and capacity', children: (<>
+              <Section id="lp-diagram" title="Engineering drawings" note="Side view, 3D model and plan view, all drawn to scale from this plan: machine, boom or jib, hook, slings and angles, load, exclusion zone and power line. Anything not entered yet is drawn with an assumption and listed under the drawing. Use full screen for the CAD tools and the what-if panel.">
                 <div className="lp-row">
                   <Num label="Lift height (load bottom)" unit="m" path="crane.lift_height_m" data={d} set={set} disabled={dis} step={0.5} />
                   <Num label="Pick radius" unit="m" path="crane.pick_radius_m" data={d} set={set} disabled={dis} step={0.5} />
@@ -423,11 +450,13 @@ export default function LiftPlanPage() {
                   <Num label="Set-down height" unit="m" path="crane.setdown_height_m" data={d} set={set} disabled={dis} step={0.5} />
                   {fam === 'boom' && <Num label="Outrigger spread" unit="m" path="crane.outrigger_spread_m" data={d} set={set} disabled={dis} step={0.5} />}
                   {fam === 'tower' && <Num label="Height under hook (tower)" unit="m" path="crane.tower_height_m" data={d} set={set} disabled={dis} step={0.5} />}
+                  {form.equipment_type === 'self_erecting_tower_crane' && <Num label="Outrigger spread" unit="m" path="crane.outrigger_spread_m" data={d} set={set} disabled={dis} step={0.5} />}
+                  {form.equipment_type === 'derrick_crane' && <Num label="Mast height" unit="m" path="crane.mast_m" data={d} set={set} disabled={dis} step={0.5} />}
                   {fam === 'overhead' && <Num label="Runway height" unit="m" path="crane.runway_height_m" data={d} set={set} disabled={dis} step={0.5} />}
                   {fam === 'overhead' && <Num label="Bridge span" unit="m" path="crane.span_m" data={d} set={set} disabled={dis} step={0.5} />}
                   {fam === 'hoist' && <Num label="Beam height" unit="m" path="crane.beam_height_m" data={d} set={set} disabled={dis} step={0.5} />}
                 </div>
-                <RiggingDiagram geo={res.diagram} title={`${plan.ref} ${form.title || ''}`} util={res.utilization_pct} capacity={res.capacity_t} />
+                <LiftWorkspace plan={plan} form={form} res={res} set={set} update={update} disabled={dis} />
               </Section>
               <Section id="lp-capacity" title="Load against capacity" note="Every item that carries the load, checked against its own rating.">
                 <LoadMeters meters={res.meters} />
@@ -436,13 +465,6 @@ export default function LiftPlanPage() {
               <Section id="lp-chart" title="Load chart">
                 <LoadChartEditor chart={d.crane?.chart} onChange={(c) => set('crane.chart', c)} disabled={dis} steps={res.steps} />
               </Section>
-            </>) },
-            { key: 'drawing', label: 'Plan view', children: (<>
-              <Section id="lp-drawing" title="Drawing" note="Draw the plan view in metres. The radius to the pick and set-down points and the distance to power lines are checked against the plan.">
-                <LiftDrawing value={form.drawing} readOnly={dis} files={plan.files || []} planRadius={d.crane?.radius_m}
-                  onChange={(dr) => update({ drawing: dr })} />
-              </Section>
-
             </>) },
             { key: 'hazards', label: `Hazards and risk${(d.hazards || []).length ? ` (${d.hazards.length})` : ''}`, children: (
               <Section id="lp-hazards" title="Hazards and risk assessment"><HazardsEditor planId={plan.id} hazards={d.hazards} onChange={(h) => set('hazards', h)} disabled={dis} /></Section>
@@ -544,6 +566,13 @@ export default function LiftPlanPage() {
             )}
             {res.can_approve && <Alert type="success" showIcon message="Ready to send for approval" />}
           </div>
+          {(res.standards || []).length > 0 && (
+            <div className="lp-card">
+              <h2>Standards that apply</h2>
+              <div className="lp-stds">{res.standards.map((x) => <Tag key={x}>{x}</Tag>)}</div>
+              <p className="lp-muted">Typical references for this machine. Your country's law and the maker's manual come first.</p>
+            </div>
+          )}
           <p className="lp-disclaimer">These checks use the numbers you enter. They do not replace the crane maker's load chart or a competent person's judgement.</p>
         </aside>
       </div>

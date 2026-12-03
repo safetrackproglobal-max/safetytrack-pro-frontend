@@ -61,7 +61,7 @@ function PermitRegister() {
   );
 }
 
-const FAMILY_LABEL = { boom: 'Mobile, crawler, loader, offshore and port cranes', tower: 'Tower cranes', overhead: 'Overhead and gantry cranes',
+const FAMILY_LABEL = { boom: 'Mobile, crawler, loader, pick-and-carry, spider, derrick, floating, offshore and port cranes', tower: 'Tower cranes (hammerhead, flat-top, luffing, self-erecting)', overhead: 'Overhead and gantry cranes',
   telehandler: 'Telehandlers', forklift: 'Forklifts', hoist: 'Hoists, chain blocks and vacuum lifters', jacking: 'Jacking and skidding' };
 
 function SafetyInstructions({ meta }) {
@@ -78,6 +78,21 @@ function SafetyInstructions({ meta }) {
             <div key={k}><h3>{FAMILY_LABEL[k] || k}</h3><ul>{list.map((x) => <li key={x}>{x}</li>)}</ul></div>
           ))}
         </div>
+      </div>
+      <div className="lt-card">
+        <h2>Machines covered and the standards for each</h2>
+        <p className="lp-muted">Every machine below has its own drawing, 3D model, checks and pre-lift checklist in a lift plan. Your country's law and the maker's manual come first.</p>
+        <div className="si-machines">
+          {(meta.equipment_types || []).map((t) => (
+            <div key={t.key} className="si-machine">
+              <h3>{t.label}</h3>
+              <small className="lp-muted">{t.group}{t.ground ? ' · sits on outriggers, tracks or pads' : ''}{t.rcl ? ' · rated capacity limiter' : ''}</small>
+              {(meta.type_instructions || {})[t.key] && <ul>{meta.type_instructions[t.key].map((x) => <li key={x}>{x}</li>)}</ul>}
+              <div className="lp-stds">{((meta.standards || {})[t.key] || []).map((x) => <Tag key={x}>{x}</Tag>)}</div>
+            </div>
+          ))}
+        </div>
+        {(meta.common_standards || []).length > 0 && <p className="lp-muted">For every lift: {meta.common_standards.join(' · ')}.</p>}
       </div>
       <div className="lt-card">
         <h2>Crane hand signals</h2>

@@ -3,12 +3,13 @@
 // the load path, notes and measurements, optionally on top of an uploaded site drawing (image or PDF page).
 // The server measures radius and power-line clearance from these shapes, so the drawing is part of the checks.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Button, Input, InputNumber, Select, Slider, Tooltip } from 'antd';
+import { Button, Dropdown, Input, InputNumber, Select, Slider, Tooltip } from 'antd';
 import {
   DragOutlined, AimOutlined, BorderOutlined, ThunderboltOutlined, NodeIndexOutlined, FontSizeOutlined, ColumnWidthOutlined,
-  DeleteOutlined, ZoomInOutlined, ZoomOutOutlined, ExpandOutlined, StopOutlined, EnvironmentOutlined, FlagOutlined, PictureOutlined
+  DeleteOutlined, ZoomInOutlined, ZoomOutOutlined, ExpandOutlined, StopOutlined, EnvironmentOutlined, FlagOutlined, PictureOutlined, DownloadOutlined
 } from '@ant-design/icons';
 import api from '../../services/api';
+import { exportSvg, exportPng, printSvg } from './svgExport';
 
 const TOOLS = [
   { key: 'select', label: 'Select / move', icon: <DragOutlined /> },
@@ -42,7 +43,7 @@ function bounds(shapes, planRadius, bg, bgAspect) {
   return { minx: Math.min(...xs), maxx: Math.max(...xs), miny: Math.min(...ys), maxy: Math.max(...ys) };
 }
 
-export default function LiftDrawing({ value, onChange, readOnly = false, files = [], planRadius = null, height = 520 }) {
+export default function LiftDrawing({ value, onChange, readOnly = false, files = [], planRadius = null, height = 520, title = 'Lift' }) {
   const shapes = useMemo(() => (value && Array.isArray(value.shapes) ? value.shapes : []), [value]);
   const bg = value && value.background ? value.background : null;
   const wrapRef = useRef(null);
@@ -290,6 +291,15 @@ export default function LiftDrawing({ value, onChange, readOnly = false, files =
           <Tooltip title="Zoom in"><Button size="small" icon={<ZoomInOutlined />} aria-label="Zoom in" onClick={() => zoom(1.4)} /></Tooltip>
           <Tooltip title="Zoom out"><Button size="small" icon={<ZoomOutOutlined />} aria-label="Zoom out" onClick={() => zoom(1 / 1.4)} /></Tooltip>
           <Tooltip title="Fit drawing"><Button size="small" icon={<ExpandOutlined />} aria-label="Fit drawing" onClick={fit} /></Tooltip>
+          <Dropdown trigger={['click']} menu={{
+            items: [{ key: 'svg', label: 'Download SVG (vector)' }, { key: 'png', label: 'Download PNG (image)' }, { key: 'print', label: 'Print this view' }],
+            onClick: ({ key }) => {
+              if (!svgRef.current) return;
+              if (key === 'svg') exportSvg(svgRef.current, `${title} plan view`, ['.ld-']);
+              else if (key === 'png') exportPng(svgRef.current, `${title} plan view`, ['.ld-']);
+              else printSvg(svgRef.current, `${title} - lift drawing (plan view)`, ['.ld-'], 'Plan view in metres. North and grid as drawn.');
+            },
+          }}><Button size="small" icon={<DownloadOutlined />}>Export</Button></Dropdown>
         </div>
       )}
       {readOnly && (
@@ -298,6 +308,15 @@ export default function LiftDrawing({ value, onChange, readOnly = false, files =
           <Button size="small" icon={<ZoomInOutlined />} aria-label="Zoom in" onClick={() => zoom(1.4)} />
           <Button size="small" icon={<ZoomOutOutlined />} aria-label="Zoom out" onClick={() => zoom(1 / 1.4)} />
           <Button size="small" icon={<ExpandOutlined />} aria-label="Fit drawing" onClick={fit} />
+          <Dropdown trigger={['click']} menu={{
+            items: [{ key: 'svg', label: 'Download SVG (vector)' }, { key: 'png', label: 'Download PNG (image)' }, { key: 'print', label: 'Print this view' }],
+            onClick: ({ key }) => {
+              if (!svgRef.current) return;
+              if (key === 'svg') exportSvg(svgRef.current, `${title} plan view`, ['.ld-']);
+              else if (key === 'png') exportPng(svgRef.current, `${title} plan view`, ['.ld-']);
+              else printSvg(svgRef.current, `${title} - lift drawing (plan view)`, ['.ld-'], 'Plan view in metres. North and grid as drawn.');
+            },
+          }}><Button size="small" icon={<DownloadOutlined />}>Export</Button></Dropdown>
         </div>
       )}
       <div ref={wrapRef} className="ld-canvas" style={{ height }}>

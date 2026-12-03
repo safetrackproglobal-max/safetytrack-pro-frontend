@@ -185,3 +185,61 @@
 .si-grid ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
 .si-table td { vertical-align: top; }
 @media (max-width: 640px) { .hz-main { grid-template-columns: 1fr; } .hz-main .ant-select { grid-column: auto; } }
+
+/* ── engineering workspace (side view / 3D / plan view, full screen, inspector) ── */
+.ws { position: relative; background: #fff; }
+.ws-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.ws-title { font-size: 15px; color: #0f172a; margin-left: 6px; }
+.ws-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.ws-body.ws-with-insp { grid-template-columns: minmax(0, 1fr) 320px; }
+.ws-view { min-width: 0; }
+.ws-loading { display: flex; align-items: center; justify-content: center; background: #0b1626; border-radius: 10px; }
+.ws-full { position: fixed; inset: 0; z-index: 1200; padding: 12px 14px; overflow: auto; background: #f1f5f9; }
+.ws-full:fullscreen { padding: 12px 14px; background: #f1f5f9; }
+body.ws-noscroll { overflow: hidden; }
+.ws-insp { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; overflow: auto; max-height: calc(100vh - 110px); }
+.ws-insp h3 { font-size: 13px; margin: 14px 0 4px; color: #0f172a; }
+.ws-util { display: grid; gap: 2px; border-left: 4px solid; padding: 4px 0 6px 10px; }
+.ws-util span { font-size: 12px; color: #475569; }
+.ws-util b { font-size: 30px; line-height: 1.1; }
+.ws-util small { color: #475569; }
+.ws-util .ant-tag { justify-self: start; margin-top: 4px; }
+.ws-vals { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; margin: 10px 0 0; font-size: 13px; }
+.ws-vals dt { color: #64748b; } .ws-vals dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ws-stops { margin: 10px 0 0; padding: 8px 8px 8px 24px; background: #fef2f2; border-radius: 8px; color: #991b1b; font-size: 12.5px; }
+.ws-whatif { display: grid; gap: 6px; }
+.ws-whatif label { display: grid; grid-template-columns: 1fr 130px; align-items: center; gap: 8px; font-size: 12.5px; color: #334155; }
+
+/* rigging diagram CAD tools */
+.rd-sep { width: 1px; height: 20px; background: #cbd5e1; margin: 0 2px; }
+.rd-layer { display: inline-flex; align-items: center; gap: 8px; }
+.rd-canvas { position: relative; outline: none; }
+.rd-canvas:focus-visible { box-shadow: 0 0 0 3px rgba(34, 211, 238, .5); }
+.rd-canvas.rd-t-measure, .rd-canvas.rd-t-note { cursor: crosshair; }
+.rd-canvas.rd-t-measure:active, .rd-canvas.rd-t-note:active { cursor: crosshair; }
+.rd-note-in { position: absolute; width: 240px; z-index: 3; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); border-radius: 6px; }
+.rd-status { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 5px 10px; margin-top: 4px; border-radius: 8px; background: #0f1c2e; color: #cbd5e1;
+  font: 12px Consolas, 'Courier New', monospace; }
+.rd-status span:empty { display: none; }
+
+/* 3D view */
+.l3d-canvas { width: 100%; border-radius: 10px; overflow: hidden; border: 1px solid #1e293b; background: #0b1626; touch-action: none; outline: none; }
+.l3d-canvas:focus-visible { box-shadow: 0 0 0 3px rgba(34, 211, 238, .5); }
+.l3d-canvas canvas { display: block; }
+.l3d-slew { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: #334155; min-width: 200px; }
+.l3d-slew .ant-slider { flex: 1; min-width: 130px; margin: 0 6px; }
+.l3d-orbit { display: inline-flex; gap: 2px; }
+.l3d-help { margin-top: 6px; }
+
+/* standards and machine guide */
+.lp-stds { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.si-machines { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
+.si-machine { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; }
+.si-machine h3 { font-size: 14px; margin: 0 0 2px; }
+.si-machine ul { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; }
+
+@media (max-width: 900px) {
+  .ws-body.ws-with-insp { grid-template-columns: minmax(0, 1fr); }
+  .ws-insp { max-height: none; }
+  .ws-full { padding: 8px; }
+}

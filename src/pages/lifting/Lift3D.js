@@ -1,0 +1,491 @@
+// 3D model of the lift, built from the same geometry as the 2D rigging diagram (diagram.scene from lift_engineering.py).
+// Orbit / zoom / pan with the mouse or touch, view presets, slew the crane to see the swept area, layers and a PNG snapshot.
+// Loaded on demand (React.lazy) so three.js is only downloaded when someone opens the 3D view.
+import React, { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { Button, Segmented, Slider, Switch, Tooltip } from 'antd';
+import {
+  CameraOutlined, ReloadOutlined, ArrowLeftOutlined, ArrowRightOutlined, ArrowUpOutlined, ArrowDownOutlined, SyncOutlined,
+} from '@ant-design/icons';
+
+const COL = {
+  body: 0xfacc15, cab: 0x38bdf8, dark: 0x1f2937, steel: 0x94a3b8, cwt: 0x64748b, boom: 0xf59e0b, rope: 0xe5e7eb, sling: 0xc084fc,
+  block: 0xfb923c, load: 0x60a5fa, zone: 0xef4444, radius: 0x22d3ee, power: 0xef4444, mat: 0xa16207, concrete: 0x9ca3af, water: 0x0e7490,
+};
+
+function mat(color, opts = {}) { return new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0.15, ...opts }); }
+
+function box(w, h, d, color, x, y, z, opts) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color, opts));
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+
+// A member between two points (beam, chord, leg).
+function member(a, b, size, color, round = false) {
+  const va = new THREE.Vector3(...a); const vb = new THREE.Vector3(...b);
+  const len = va.distanceTo(vb);
+  if (len < 1e-4) return new THREE.Group();
+  const g = round ? new THREE.CylinderGeometry(size / 2, size / 2, len, 8) : new THREE.BoxGeometry(size, len, size);
+  const m = new THREE.Mesh(g, mat(color));
+  m.position.copy(va.clone().add(vb).multiplyScalar(0.5));
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), vb.clone().sub(va).normalize());
+  m.castShadow = true;
+  return m;
+}
+
+function line(points, color, dashed = false) {
+  const g = new THREE.BufferGeometry().setFromPoints(points.map((p) => new THREE.Vector3(...p)));
+  const m = dashed ? new THREE.LineDashedMaterial({ color, dashSize: 0.6, gapSize: 0.4 }) : new THREE.LineBasicMaterial({ color });
+  const l = new THREE.Line(g, m);
+  if (dashed) l.computeLineDistances();
+  return l;
+}
+
+// Lattice section between two points (boom, jib, mast): four chords plus zig-zag lacing.
+function lattice(a, b, width, color, bays = 10) {
+  const grp = new THREE.Group();
+  const va = new THREE.Vector3(...a); const vb = new THREE.Vector3(...b);
+  const dir = vb.clone().sub(va).normalize();
+  const up = Math.abs(dir.y) > 0.95 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
+  const s1 = new THREE.Vector3().crossVectors(dir, up).normalize().multiplyScalar(width / 2);
+  const s2 = new THREE.Vector3().crossVectors(dir, s1).normalize().multiplyScalar(width / 2);
+  const corners = [s1.clone().add(s2), s1.clone().sub(s2), s1.clone().negate().sub(s2), s1.clone().negate().add(s2)];
+  const chord = Math.max(0.08, width * 0.12);
+  corners.forEach((c) => grp.add(member(va.clone().add(c).toArray(), vb.clone().add(c).toArray(), chord, color)));
+  for (let i = 0; i < bays; i += 1) {
+    const p1 = va.clone().lerp(vb, i / bays); const p2 = va.clone().lerp(vb, (i + 1) / bays);
+    for (let k = 0; k < 4; k += 1) {
+      const c1 = corners[k]; const c2 = corners[(k + 1) % 4];
+      grp.add(member(p1.clone().add(i % 2 ? c1 : c2).toArray(), p2.clone().add(i % 2 ? c2 : c1).toArray(), chord * 0.55, color));
+    }
+  }
+  return grp;
+}
+
+function label(text, color = '#ffffff', bg = 'rgba(11,22,38,.82)', scale = 1) {
+  const c = document.createElement('canvas');
+  const ctx = c.getContext('2d');
+  const fs = 44;
+  ctx.font = `600 ${fs}px Segoe UI, Arial, sans-serif`;
+  const w = Math.ceil(ctx.measureText(text).width) + 36;
+  c.width = w; c.height = fs + 26;
+  ctx.font = `600 ${fs}px Segoe UI, Arial, sans-serif`;
+  ctx.fillStyle = bg; ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(0, 0, c.width, c.height, 14); else ctx.rect(0, 0, c.width, c.height);
+  ctx.fill();
+  ctx.fillStyle = color; ctx.textBaseline = 'middle'; ctx.fillText(text, 18, c.height / 2 + 2);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
+  const h = 0.9 * scale;
+  sp.scale.set(h * (c.width / c.height), h, 1);
+  sp.renderOrder = 10;
+  return sp;
+}
+
+function ring(r, color, y = 0.03, dashed = false) {
+  const pts = [];
+  for (let i = 0; i <= 96; i += 1) { const a = (i / 96) * Math.PI * 2; pts.push([Math.cos(a) * r, y, Math.sin(a) * r]); }
+  return line(pts, color, dashed);
+}
+
+// ───────────────────────────────────────────────────────────── machine builders
+function buildBase(sc, grp) {
+  const t = sc.type;
+  const v = sc.values || {};
+  if (t === 'floating_crane') {
+    const deck = v.deck_height_m ?? 2.9;
+    grp.add(box(21, deck + 1.2, 12, COL.steel, 0, (deck - 1.2) / 2, 0));
+  } else if (t === 'derrick_crane') {
+    grp.add(box(3, 0.6, 3, COL.concrete, 0, -0.3, 0));
+    grp.add(box(1.6, 1.3, 1.6, COL.body, -1.4, 0.65, 0));
+  } else if (t === 'spider_crane') {
+    const sp = (sc.outrigger_spread_m || 4.5) / 2;
+    grp.add(box(2.6, 0.5, 1.2, COL.dark, 0, 0.25, 0));
+    grp.add(box(2, 0.8, 1.1, COL.body, 0, 0.9, 0));
+    [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([a, b]) => {
+      grp.add(member([a * 0.4, 0.9, b * 0.3], [a * sp * 0.8, 1.5, b * sp * 0.8], 0.14, COL.body));
+      grp.add(member([a * sp * 0.8, 1.5, b * sp * 0.8], [a * sp, 0.12, b * sp], 0.14, COL.body));
+      grp.add(box(0.6, 0.12, 0.6, COL.mat, a * sp, 0.06, b * sp));
+    });
+  } else if (t === 'pick_and_carry_crane') {
+    grp.add(box(4.6, 1.3, 2.5, COL.body, -2.7, 1.55, 0));
+    grp.add(box(3.6, 1.0, 2.3, COL.body, 2.0, 1.4, 0));
+    grp.add(box(1.4, 1.5, 1.2, COL.cab, -1.2, 2.95, 0.4, { transparent: true, opacity: 0.85 }));
+    [-3.9, -2.4, 2.0].forEach((x) => [1.15, -1.15].forEach((z) => {
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.5, 20), mat(COL.dark));
+      w.rotation.x = Math.PI / 2; w.position.set(x, 0.6, z); grp.add(w);
+    }));
+  } else if (t === 'crawler_crane' || t === 'excavator') {
+    [1.6, -1.6].forEach((z) => grp.add(box(7.2, 1.2, 1.0, COL.dark, 0, 0.6, z)));
+    grp.add(box(4.6, 0.4, 2.2, COL.steel, 0, 1.2, 0));
+  } else if (sc.family === 'boom' && !['offshore_crane', 'port_crane'].includes(t)) {
+    // mobile / loader: carrier, wheels, outriggers and mats
+    grp.add(box(10.4, 1.2, 2.6, COL.body, -0.6, 1.5, 0));
+    grp.add(box(1.6, 1.4, 2.4, COL.cab, 3.8, 2.8, 0, { transparent: true, opacity: 0.85 }));
+    [-4.6, -3.2, 0.8, 2.3].forEach((x) => [1.2, -1.2].forEach((z) => {
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.45, 20), mat(COL.dark));
+      w.rotation.x = Math.PI / 2; w.position.set(x, 0.55, z); grp.add(w);
+    }));
+    const sp = (sc.outrigger_spread_m || 7) / 2;
+    [[-3.6, 1], [-3.6, -1], [2.6, 1], [2.6, -1]].forEach(([x, s]) => {
+      grp.add(member([x, 1.4, s * 1.2], [x, 1.4, s * sp], 0.25, COL.steel));
+      grp.add(member([x, 1.4, s * sp], [x, 0.18, s * sp], 0.25, COL.steel));
+      grp.add(box(1.2, 0.18, 1.2, COL.mat, x, 0.09, s * sp));
+    });
+  } else if (t === 'offshore_crane') {
+    grp.add(box(24, 0.5, 14, COL.steel, 4, -0.25, 0));
+    grp.add(new THREE.Mesh(new THREE.CylinderGeometry(1, 1.2, 6.2, 20), mat(COL.steel)).translateY(3.1));
+  } else if (t === 'port_crane') {
+    [[-3, 1.5], [-3, -1.5], [2.5, 1.5], [2.5, -1.5]].forEach(([x, z]) => grp.add(box(0.8, 8, 0.8, COL.steel, x, 4, z)));
+  }
+}
+
+function buildUpper(sc, grp) {
+  // everything that slews: superstructure, boom/jib, rope, hook, rigging, load
+  const fam = sc.family; const t = sc.type; const v = sc.values || {};
+  const tip = sc.tip; const base = sc.boom_base;
+  if (fam === 'boom') {
+    const py = base ? base[1] : 2.8;
+    if (!['offshore_crane', 'port_crane', 'derrick_crane', 'floating_crane', 'spider_crane', 'pick_and_carry_crane'].includes(t)) {
+      grp.add(box(4.2, 1.3, 2.4, COL.body, -1.5, py - 0.05, 0));
+      grp.add(box(1.1, 1.5, 1.0, COL.cab, 1.2, py, 1.0, { transparent: true, opacity: 0.85 }));
+    }
+    if (t === 'offshore_crane' || t === 'port_crane' || t === 'floating_crane') grp.add(box(4.5, 2.0, 3.2, COL.body, -0.5, py - 0.2, 0));
+    if (t === 'derrick_crane') {
+      const M = v.mast_m || 8;
+      grp.add(lattice([0, 0, 0], [0, M, 0], 0.6, COL.boom, Math.max(4, Math.round(M / 2))));
+      if (tip) grp.add(line([[0, M, 0], [tip[0], tip[1], 0]], COL.rope));
+    }
+    if (sc.tail_m && !['offshore_crane', 'port_crane', 'derrick_crane'].includes(t)) grp.add(box(1.6, 1.5, 2.4, COL.cwt, -sc.tail_m + 0.8, py, 0));
+    if (base && tip) grp.add(lattice([base[0], base[1], 0], [tip[0], tip[1], 0], Math.max(0.6, Math.min(1.4, (v.boom_m || 20) / 25)), COL.boom, 12));
+  } else if (fam === 'tower') {
+    const H = v.tower_height_m || 20; const J = v.jib_m || 30;
+    if (t === 'self_erecting_tower_crane') {
+      grp.add(lattice([0, 1.1, 0], [0, H, 0], 1.2, COL.boom, Math.max(5, Math.round(H / 2))));
+      grp.add(lattice([0, H + 0.45, 0], [J, H + 0.45, 0], 0.9, COL.boom, Math.max(6, Math.round(J / 2.5))));
+      grp.add(line([[0, H + 3.5, 0], [0.55 * J, H + 0.9, 0]], COL.rope));
+      grp.add(member([0, H, 0], [0, H + 3.5, 0], 0.15, COL.boom));
+    } else {
+      grp.add(lattice([0, 0, 0], [0, H, 0], 2.0, COL.boom, Math.max(6, Math.round(H / 2.5))));
+      if (t === 'luffing_tower_crane') grp.add(box(4, 1.5, 4, COL.body, 0, H + 0.75, 0));
+      grp.add(box(1.6, 1.8, 1.6, COL.cab, 2.0, H + (t === 'luffing_tower_crane' ? 1.1 : 2.1), 1.6, { transparent: true, opacity: 0.85 }));
+      if (t === 'luffing_tower_crane') {
+        grp.add(box(5.5, 1, 2, COL.boom, -4.75, H + 0.5, 0));
+        grp.add(box(2.6, 1.8, 2.2, COL.cwt, -6.2, H - 0.9, 0));
+        grp.add(member([-1, H + 1.5, 0], [0, H + 7.5, 0], 0.25, COL.boom)); grp.add(member([1, H + 1.5, 0], [0, H + 7.5, 0], 0.25, COL.boom));
+        if (base && tip) {
+          grp.add(lattice([base[0], base[1], 0], [tip[0], tip[1], 0], 1.1, COL.boom, 14));
+          grp.add(line([[0, H + 7.5, 0], [tip[0], tip[1], 0]], COL.rope));
+        }
+      } else {
+        grp.add(lattice([0, H + 0.6, 0], [J, H + 0.6, 0], 1.2, COL.boom, Math.max(8, Math.round(J / 2.5))));
+        grp.add(lattice([0, H + 0.6, 0], [-0.3 * J, H + 0.6, 0], 1.2, COL.boom, 4));
+        grp.add(box(3, 2, 2, COL.cwt, -0.3 * J + 1.5, H - 1, 0));
+        grp.add(member([0, H + 1.2, 0], [0, H + 7, 0], 0.3, COL.boom));
+        grp.add(line([[0, H + 7, 0], [0.6 * J, H + 1.2, 0]], COL.rope)); grp.add(line([[0, H + 7, 0], [-0.3 * J, H + 1.2, 0]], COL.rope));
+      }
+    }
+    if (tip && t !== 'luffing_tower_crane') grp.add(box(1.2, 0.5, 1.4, COL.steel, tip[0], tip[1] + 0.25, 0));   // trolley
+  } else if (fam === 'telehandler' && tip) {
+    grp.add(member([-2.6, 2.4, 0], [tip[0], tip[1], 0], 0.5, COL.boom));
+  }
+}
+
+function buildRig(sc, grp) {
+  const L = sc.load || {};
+  const x = sc.radius_m ?? L.x ?? 0;
+  const lx = L.x ?? x;
+  const top = (L.bottom || 0) + (L.h || 1);
+  if (sc.tip && sc.hook_y != null) grp.add(line([[x, sc.tip[1], 0], [x, sc.hook_y + (sc.block_h || 0), 0]], COL.rope));
+  if (sc.hook_y != null) {
+    grp.add(box(0.7, sc.block_h || 0.9, 0.5, COL.block, x, sc.hook_y + (sc.block_h || 0.9) / 2, 0));
+    const s = sc.slings || {};
+    const a = (s.spread || 0) / 2;
+    const zs = s.legs >= 4 ? [-(L.w || 1) * 0.4, (L.w || 1) * 0.4] : [0];
+    const pts = s.legs <= 1 || a <= 0 ? [[0, 0]] : [[-a, 0], [a, 0]];
+    if (s.spreader && a > 0) {
+      const sy = top + 1.2;
+      grp.add(box(a * 2 + 0.4, 0.35, 0.35, COL.steel, x, sy + 0.17, 0));
+      pts.forEach(([dx]) => {
+        grp.add(line([[x, sc.hook_y, 0], [x + dx, sy + 0.35, 0]], COL.sling));
+        zs.forEach((z) => grp.add(line([[x + dx, sy, 0], [x + dx, top, z]], COL.sling)));
+      });
+    } else {
+      pts.forEach(([dx]) => zs.forEach((z) => grp.add(line([[x, sc.hook_y, 0], [x + dx, top, z]], COL.sling))));
+    }
+  }
+  const ld = box(L.l || 2, L.h || 1, L.w || 1.5, COL.load, lx, (L.bottom || 0) + (L.h || 1) / 2, 0, { transparent: true, opacity: 0.88 });
+  grp.add(ld);
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(ld.geometry), new THREE.LineBasicMaterial({ color: 0x1e3a8a }));
+  edges.position.copy(ld.position); grp.add(edges);
+}
+
+function buildOverhead(sc, grp) {
+  const v = sc.values || {};
+  const span = v.span_m || 16; const Hr = v.runway_height_m || 8; const len = Math.max(20, span);
+  const gantry = sc.type === 'gantry_crane';
+  [0, span].forEach((x) => {
+    if (gantry) {
+      [-2.5, 2.5].forEach((z) => grp.add(box(0.8, Hr, 0.8, COL.boom, x, Hr / 2, z)));
+      grp.add(box(1.8, 0.6, 6, COL.dark, x, 0.3, 0));
+    } else {
+      [-len / 2, 0, len / 2].forEach((z) => grp.add(box(0.6, Hr, 0.6, COL.steel, x, Hr / 2, z)));
+      grp.add(box(0.5, 0.6, len, COL.steel, x, Hr + 0.3, 0));
+    }
+  });
+  grp.add(box(span + 0.8, 0.9, 1.6, COL.boom, span / 2, Hr + 0.45, 0));
+  if (sc.tip) grp.add(box(1.6, 0.7, 1.6, COL.steel, sc.tip[0], sc.tip[1] + 0.35, 0));
+}
+
+function buildSimple(sc, grp) {
+  if (sc.family === 'forklift') {
+    grp.add(box(2.8, 1.4, 1.4, COL.body, -1.6, 1.1, 0)); grp.add(box(0.3, 3.2, 1.0, COL.steel, -0.05, 1.6, 0));
+  } else if (sc.family === 'telehandler') {
+    grp.add(box(5, 1.3, 2.2, COL.body, -0.7, 1.25, 0)); grp.add(box(1.3, 1.6, 1.0, COL.cab, -0.55, 2.7, 0.5, { transparent: true, opacity: 0.85 }));
+  } else if (sc.family === 'hoist' && sc.tip) {
+    const H = sc.tip[1] + 0.9;
+    [-4, 4].forEach((x) => grp.add(member([x, 0, 0], [x * 0.6, H, 0], 0.25, COL.steel)));
+    grp.add(box(9, 0.5, 0.5, COL.boom, 0, H + 0.25, 0));
+    grp.add(box(0.7, 0.9, 0.7, COL.steel, 0, H - 0.45, 0));
+  }
+}
+
+function buildScene(sc, opts) {
+  const root = new THREE.Group();
+  const fixed = new THREE.Group(); const upper = new THREE.Group(); const zones = new THREE.Group(); const labels = new THREE.Group();
+  root.add(fixed, upper, zones, labels);
+  const water = sc.type === 'floating_crane' || sc.type === 'offshore_crane';
+  const reach = Math.max(sc.radius_m || 10, (sc.values || {}).jib_m || 0, (sc.values || {}).span_m || 0);
+  const size = Math.max(60, Math.ceil(reach * 3 / 10) * 10);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(size, size),
+    mat(water ? COL.water : (opts.dark ? 0x1b2a3f : 0xe7ebf0), water ? { transparent: true, opacity: 0.75, side: THREE.DoubleSide }
+      : { side: THREE.DoubleSide, transparent: true, opacity: 0.92 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; ground.userData.opacity = ground.material.opacity;
+  if (sc.type === 'offshore_crane') ground.position.y = -6;
+  fixed.add(ground);
+  const grid = new THREE.GridHelper(size, size / 1, opts.dark ? 0x243650 : 0xcbd5e1, opts.dark ? 0x1d2d44 : 0xdbe2ea);
+  grid.position.y = (sc.type === 'offshore_crane' ? -6 : 0) + 0.01; fixed.add(grid);
+  if (sc.family === 'tower' && sc.type !== 'self_erecting_tower_crane') fixed.add(box(6, 1.5, 6, COL.concrete, 0, -0.74, 0));
+
+  buildBase(sc, fixed);
+  if (sc.family === 'overhead') buildOverhead(sc, fixed);
+  else if (['forklift', 'telehandler', 'hoist', 'jacking'].includes(sc.family)) buildSimple(sc, upper);
+  buildUpper(sc, upper);
+  buildRig(sc, upper);
+
+  // zones: slew/exclusion circle, tail swing and radius circle
+  const L = sc.load || {};
+  const slewing = ['boom', 'tower'].includes(sc.family) && sc.type !== 'pick_and_carry_crane';
+  const zy = sc.type === 'offshore_crane' ? -5.95 : 0.04;
+  if (slewing) {
+    const rz = (sc.radius_m || 0) + (L.l || 2) / 2 + (sc.exclusion_m ?? 3);
+    const disc = new THREE.Mesh(new THREE.RingGeometry(Math.max(0.5, (sc.tail_m || 2) + 1), rz, 96),
+      new THREE.MeshBasicMaterial({ color: COL.zone, transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false }));
+    disc.rotation.x = -Math.PI / 2; disc.position.y = zy; zones.add(disc);
+    const edge = ring(rz, COL.zone, zy + 0.02); edge.position.y = 0; zones.add(edge);
+    if (sc.tail_m) zones.add(ring(sc.tail_m + 1, 0xf97316, zy + 0.02, true));
+    zones.add(ring(sc.radius_m || 1, COL.radius, zy + 0.03, true));
+    const zl = label(`Exclusion zone ${rz.toFixed(1)} m radius`, '#fecaca', 'rgba(127,29,29,.85)');
+    zl.position.set(rz * 0.7, zy + 0.8, rz * 0.7); labels.add(zl);
+  } else {
+    const m = sc.exclusion_m ?? 3;
+    const w = (L.l || 2) + 2 * m; const d = (L.w || 1.5) + 2 * m;
+    const pad = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ color: COL.zone, transparent: true, opacity: 0.15, depthWrite: false }));
+    pad.rotation.x = -Math.PI / 2; pad.position.set(L.x ?? sc.radius_m ?? 0, zy, 0); zones.add(pad);
+  }
+  // drop zone under the load
+  if ((L.bottom || 0) > 0.05) {
+    const dz = new THREE.Mesh(new THREE.BoxGeometry(L.l || 2, L.bottom, L.w || 1.5),
+      new THREE.MeshBasicMaterial({ color: COL.zone, transparent: true, opacity: 0.12, depthWrite: false }));
+    dz.position.set(L.x ?? sc.radius_m ?? 0, L.bottom / 2, 0); upper.add(dz);
+  }
+  // power line along Z with its minimum approach distance
+  if (sc.power && sc.power.x != null && sc.power.h != null) {
+    const { x, h, mad } = sc.power;
+    const half = size / 2 - 2;
+    [-half * 0.6, half * 0.6].forEach((z) => fixed.add(member([x, 0, z], [x, h, z], 0.3, 0x6b7280, true)));
+    fixed.add(line([[x, h, -half], [x, h, half]], COL.power));
+    if (mad) {
+      const cyl = new THREE.Mesh(new THREE.CylinderGeometry(mad, mad, half * 2, 32, 1, true),
+        new THREE.MeshBasicMaterial({ color: COL.power, transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false }));
+      cyl.rotation.x = Math.PI / 2; cyl.position.set(x, h, 0); zones.add(cyl);
+    }
+    const pl = label(`Power line ${h} m${mad ? ` · keep ${mad} m away` : ''}`, '#fecaca', 'rgba(127,29,29,.85)', 0.9);
+    pl.position.set(x, h + (mad || 1) + 1, 0); labels.add(pl);
+  }
+  // labels
+  const util = sc.util_pct != null ? Math.round(sc.util_pct * 10) / 10 : null;
+  if (L.t != null) {
+    const ll = label(`${L.t} t`, '#0b1626', 'rgba(219,234,254,.95)', 1.1);
+    ll.position.set(L.x ?? sc.radius_m ?? 0, (L.bottom || 0) + (L.h || 1) + 0.9, (L.w || 1.5) / 2 + 0.3); upper.add(ll);
+  }
+  if (sc.capacity_t) {
+    const cl = label(`Capacity ${sc.capacity_t} t at ${sc.radius_m} m${util != null ? ` · ${util}% used` : ''}`, util > 100 ? '#fecaca' : '#bbf7d0',
+      util > 100 ? 'rgba(127,29,29,.9)' : 'rgba(20,83,45,.88)', 1.05);
+    const ty = sc.tip ? sc.tip[1] + 2.2 : (L.bottom || 0) + (L.h || 1) + 4;
+    cl.position.set(sc.tip ? sc.tip[0] : (sc.radius_m || 0), ty, 0); upper.add(cl);
+  }
+  if (sc.radius_m && slewing) {
+    const rl = label(`Radius ${sc.radius_m} m`, '#cffafe', 'rgba(8,51,68,.85)', 0.8);
+    rl.position.set(sc.radius_m / 2, zy + 0.7, 0); upper.add(rl);
+  }
+  return { root, upper, zones, labels, size, slewing, ground, grid };
+}
+
+// camera direction from the target for each preset (x = boom direction, y = up, z = side)
+const VIEWS = {
+  iso: [1, 0.75, 1], side: [0, 0.2, 1], back: [0, 0.2, -1], front: [1, 0.25, 0], rear: [-1, 0.25, 0],
+  top: [0.001, 1, 0.001], under: [0.001, -1, 0.001],
+};
+
+export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true, title = 'Lift' }) {
+  const host = useRef(null);
+  const st = useRef({});
+  const [view, setView] = useState('iso');
+  const [slew, setSlew] = useState(0);
+  const [showZones, setShowZones] = useState(true);
+  const [showLabels, setShowLabels] = useState(true);
+  const [dark, setDark] = useState(darkProp);
+  const [spin, setSpin] = useState(false);
+
+  // renderer, camera, controls (once)
+  useEffect(() => {
+    const el = host.current; if (!el) return undefined;
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    el.appendChild(renderer.domElement);
+    renderer.domElement.setAttribute('aria-label', `${title}: 3D model of the lift`);
+    renderer.domElement.setAttribute('role', 'img');
+    const scene3 = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 2000);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    // full freedom: 360° around and any height, from straight above to underneath
+    controls.enableDamping = true; controls.minPolarAngle = 0; controls.maxPolarAngle = Math.PI; controls.screenSpacePanning = true;
+    controls.minDistance = 2; controls.maxDistance = 1500; controls.autoRotateSpeed = 1.2;
+    scene3.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.1));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+    sun.position.set(40, 80, 30); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, far: 300 });
+    scene3.add(sun);
+    let raf = 0;
+    const loop = () => {
+      raf = requestAnimationFrame(loop); controls.update();
+      // looking from underneath: make the ground see-through so the machine and load stay visible
+      const m = st.current.model;
+      if (m && m.ground) {
+        const below = camera.position.y < (m.ground.position.y || 0);
+        m.ground.material.opacity = below ? 0.18 : (m.ground.userData.opacity || 0.92);
+        m.grid.visible = true;
+      }
+      renderer.render(scene3, camera);
+    };
+    loop();
+    const ro = new ResizeObserver(() => {
+      const w = el.clientWidth || 600; const h = el.clientHeight || 400;
+      renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+    });
+    ro.observe(el);
+    st.current = { renderer, scene3, camera, controls };
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect(); controls.dispose();
+      scene3.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (o.material.map && o.material.map.dispose()); o.material.dispose(); } });
+      renderer.dispose(); if (renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
+    };
+  }, [title]);
+
+  // model (rebuild when the plan changes)
+  useEffect(() => {
+    const s = st.current; if (!s.scene3 || !sc) return;
+    if (s.model) {
+      s.scene3.remove(s.model.root);
+      s.model.root.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (o.material.map && o.material.map.dispose()); o.material.dispose(); } });
+    }
+    s.scene3.background = new THREE.Color(dark ? 0x0b1626 : 0xf8fafc);
+    s.model = buildScene(sc, { dark });
+    s.scene3.add(s.model.root);
+    const first = !s.framed; s.framed = true;
+    if (first) frame('iso');
+  }, [sc, dark]);
+
+  useEffect(() => { const m = st.current.model; if (m) { m.upper.rotation.y = (slew * Math.PI) / 180; } }, [slew, sc, dark]);
+  useEffect(() => { const m = st.current.model; if (m) m.zones.visible = showZones; }, [showZones, sc, dark]);
+  useEffect(() => { if (st.current.controls) st.current.controls.autoRotate = spin; }, [spin]);
+
+  // rotate the camera around the target: dTheta left/right, dPhi up/down (degrees)
+  const orbit = (dTheta, dPhi) => {
+    const s = st.current; if (!s.camera) return;
+    const off = s.camera.position.clone().sub(s.controls.target);
+    const sp = new THREE.Spherical().setFromVector3(off);
+    sp.theta += (dTheta * Math.PI) / 180;
+    sp.phi = Math.min(Math.PI - 0.001, Math.max(0.001, sp.phi + (dPhi * Math.PI) / 180));
+    off.setFromSpherical(sp);
+    s.camera.position.copy(s.controls.target.clone().add(off)); s.controls.update();
+  };
+  const onKey = (e) => {
+    const m = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
+    if (m) { e.preventDefault(); orbit(...m); }
+  };
+  useEffect(() => {
+    const m = st.current.model; if (!m) return;
+    m.labels.visible = showLabels;
+    m.upper.traverse((o) => { if (o.isSprite) o.visible = showLabels; });
+  }, [showLabels, sc, dark]);
+
+  function frame(v) {
+    const s = st.current; if (!s.camera || !sc) return;
+    const hgt = Math.max((sc.tip || [0, 10])[1], 8);
+    const reach = Math.max(sc.radius_m || 10, 10);
+    const target = new THREE.Vector3(reach * 0.4, hgt * 0.4, 0);
+    const dist = Math.max(reach, hgt) * 2.1 + 10;
+    const d = new THREE.Vector3(...VIEWS[v]).normalize().multiplyScalar(dist);
+    s.camera.position.copy(target.clone().add(d)); s.controls.target.copy(target); s.controls.update();
+    setView(v);
+  }
+
+  const snapshot = () => {
+    const s = st.current; if (!s.renderer) return;
+    s.renderer.render(s.scene3, s.camera);
+    s.renderer.domElement.toBlob((b) => {
+      if (!b) return;
+      const url = URL.createObjectURL(b); const a = document.createElement('a');
+      a.href = url; a.download = `${title.replace(/\W+/g, '_')}_3D.png`; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+  };
+
+  if (!sc) return <p className="lp-muted">Enter the load, radius and rigging to build the 3D model.</p>;
+  const slewable = ['boom', 'tower'].includes(sc.family) && sc.type !== 'pick_and_carry_crane';
+  return (
+    <div className="l3d">
+      <div className="rd-bar">
+        <Segmented size="small" value={view} onChange={frame}
+          options={[{ value: 'iso', label: '3D' }, { value: 'side', label: 'Side' }, { value: 'back', label: 'Other side' }, { value: 'front', label: 'Front' },
+            { value: 'rear', label: 'Rear' }, { value: 'top', label: 'Top' }, { value: 'under', label: 'Below' }]} />
+        <span className="l3d-orbit" role="group" aria-label="Rotate the view">
+          <Tooltip title="Rotate left (←)"><Button size="small" icon={<ArrowLeftOutlined />} aria-label="Rotate left" onClick={() => orbit(-15, 0)} /></Tooltip>
+          <Tooltip title="Rotate right (→)"><Button size="small" icon={<ArrowRightOutlined />} aria-label="Rotate right" onClick={() => orbit(15, 0)} /></Tooltip>
+          <Tooltip title="Look from higher (↑)"><Button size="small" icon={<ArrowUpOutlined />} aria-label="Look from higher" onClick={() => orbit(0, -10)} /></Tooltip>
+          <Tooltip title="Look from lower (↓)"><Button size="small" icon={<ArrowDownOutlined />} aria-label="Look from lower" onClick={() => orbit(0, 10)} /></Tooltip>
+          <Tooltip title="Turn slowly all the way round"><Button size="small" type={spin ? 'primary' : 'default'} icon={<SyncOutlined spin={spin} />} aria-label="Auto rotate" aria-pressed={spin} onClick={() => setSpin(!spin)} /></Tooltip>
+        </span>
+        {slewable && (
+          <span className="l3d-slew"><span>Slew</span>
+            <Slider min={-180} max={180} value={slew} onChange={setSlew} tooltip={{ formatter: (x) => `${x}°` }} aria-label="Slew angle" />
+          </span>
+        )}
+        <span className="rd-tog"><Switch size="small" checked={showZones} onChange={setShowZones} /> Zones</span>
+        <span className="rd-tog"><Switch size="small" checked={showLabels} onChange={setShowLabels} /> Labels</span>
+        <span className="rd-tog"><Switch size="small" checked={dark} onChange={setDark} /> Dark</span>
+        <span className="ld-sp" />
+        <Tooltip title="Reset view"><Button size="small" icon={<ReloadOutlined />} aria-label="Reset view" onClick={() => { setSlew(0); setSpin(false); frame('iso'); }} /></Tooltip>
+        <Button size="small" icon={<CameraOutlined />} onClick={snapshot}>PNG</Button>
+      </div>
+      <div ref={host} className="l3d-canvas" style={{ height }} tabIndex={0} onKeyDown={onKey}
+        aria-label="3D view. Arrow keys rotate; drag to rotate, right-drag to pan, scroll to zoom." />
+      <p className="lp-muted l3d-help">Rotate freely all the way round and from any height, even from below: drag (one finger), or use the arrows. Right-drag or two fingers to pan, scroll or pinch to zoom.{slewable ? ' Move the slew slider to see the area the load and counterweight sweep.' : ''}</p>
+    </div>
+  );
+}

@@ -3,48 +3,61 @@
 // All numbers and the diagram geometry come from the server (lift_calc.py + lift_engineering.py).
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Alert, Button, Empty, Input, InputNumber, Progress, Radio, Select, Segmented, Space, Spin, Switch, Tag, message
+  Alert, Button, Dropdown, Empty, Input, InputNumber, Progress, Radio, Select, Segmented, Space, Spin, Switch, Tag, Tooltip, message
 } from 'antd';
 import {
   DownloadOutlined, ZoomInOutlined, ZoomOutOutlined, ExpandOutlined, PlusOutlined, DeleteOutlined, FilePdfOutlined, RobotOutlined,
-  ThunderboltOutlined, WarningFilled, CloseCircleFilled
+  ThunderboltOutlined, WarningFilled, CloseCircleFilled, DragOutlined, ColumnWidthOutlined, FontSizeOutlined, UndoOutlined, ClearOutlined,
+  BlockOutlined
 } from '@ant-design/icons';
 import api from '../../services/api';
 import WeatherSafetyAnalysis from '../../components/environmental/panels/WeatherSafetyAnalysis';
 
-const saveBlob = (blob, name) => {
-  const url = URL.createObjectURL(blob); const a = document.createElement('a');
-  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1500);
-};
+import { saveBlob, exportSvg, exportPng, printSvg } from './svgExport';
 
 // ───────────────────────────────────────────────────────────── rigging diagram
 const THEMES = {
   cad: {
     bg: '#0b1626', grid: '#15263c', stroke: '#e2e8f0', label: '#e2e8f0', dim: '#22d3ee', zone: '#f87171', cap: '#4ade80', warn: '#f87171',
-    power: '#ef4444', rope: '#cbd5e1', sling: '#c084fc', load: '#93c5fd', ground: '#94a3b8',
+    power: '#ef4444', rope: '#cbd5e1', sling: '#c084fc', load: '#93c5fd', ground: '#94a3b8', note: '#f0abfc', cursor: '#fde047',
     fill: { body: '#facc15', cab: '#38bdf8', wheel: '#1f2937', track: '#334155', counterweight: '#64748b', boom: '#facc15', steel: '#94a3b8',
       mast: '#facc15', pin: '#0f172a', block: '#fb923c', beam: '#60a5fa', load: 'rgba(96,165,250,.35)', mat: '#a16207', concrete: '#64748b',
       jack: '#64748b', dropzone: 'rgba(248,113,113,.18)', power: '#ef4444' },
   },
   print: {
     bg: '#ffffff', grid: '#eef2f7', stroke: '#1f2937', label: '#111827', dim: '#1d4ed8', zone: '#dc2626', cap: '#15803d', warn: '#dc2626',
-    power: '#dc2626', rope: '#334155', sling: '#7c3aed', load: '#1e3a8a', ground: '#475569',
+    power: '#dc2626', rope: '#334155', sling: '#7c3aed', load: '#1e3a8a', ground: '#475569', note: '#7e22ce', cursor: '#b45309',
     fill: { body: '#fcd34d', cab: '#bae6fd', wheel: '#334155', track: '#475569', counterweight: '#94a3b8', boom: '#fbbf24', steel: '#cbd5e1',
       mast: '#fcd34d', pin: '#111827', block: '#fb923c', beam: '#93c5fd', load: '#dbeafe', mat: '#b45309', concrete: '#d1d5db',
       jack: '#94a3b8', dropzone: 'rgba(220,38,38,.12)', power: '#dc2626' },
   },
 };
+const MONO = "Consolas, 'Courier New', monospace";
+const RD_TOOLS = [
+  { key: 'pan', label: 'Pan (P)', icon: <DragOutlined /> },
+  { key: 'measure', label: 'Measure distance (M)', icon: <ColumnWidthOutlined /> },
+  { key: 'note', label: 'Add a note (N)', icon: <FontSizeOutlined /> },
+];
 
-export function RiggingDiagram({ geo, title = 'Rigging diagram', height = 520, util, capacity }) {
+// notes: [{kind:'measure',x1,y1,x2,y2} | {kind:'note',x,y,text}] in metres. onNotes(list) saves them with the plan;
+// without onNotes (read-only plan) measurements are kept on screen only.
+export function RiggingDiagram({ geo, title = 'Rigging diagram', height = 520, util, capacity, notes, onNotes, extra }) {
   const wrap = useRef(null);
   const svgRef = useRef(null);
   const [W, setW] = useState(900);
   const [theme, setTheme] = useState('cad');
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [layers, setLayers] = useState({ dim: true, zone: true, label: true });
+  const [layers, setLayers] = useState({ dim: true, zone: true, label: true, grid: true, notes: true });
+  const [tool, setTool] = useState('pan');
+  const [snap, setSnap] = useState(true);
+  const [cursor, setCursor] = useState(null);
+  const [pending, setPending] = useState(null);
+  const [draft, setDraft] = useState(null);
+  const [localNotes, setLocalNotes] = useState([]);
   const drag = useRef(null);
+  const list = onNotes ? (Array.isArray(notes) ? notes : []) : localNotes;
+  const saveNotes = (n) => (onNotes ? onNotes(n) : setLocalNotes(n));
   useEffect(() => {
     const el = wrap.current; if (!el) return undefined;
     const ro = new ResizeObserver(() => setW(Math.max(300, el.clientWidth)));
@@ -61,10 +74,29 @@ export function RiggingDiagram({ geo, title = 'Rigging diagram', height = 520, u
   const ox = (W - bw * k) / 2 - b.minx * k + pan.x;
   const oy = height - (height - bh * k) / 2 + b.miny * k + pan.y;
   const X = (x) => ox + x * k; const Y = (y) => oy - y * k;
+  const step = [0.5, 1, 2, 5, 10, 20].find((s) => s * k >= 28) || 50;
   const sw = (w, min = 0.8) => Math.max(min, (w || 0.04) * k * 0.6);
   const colFor = (p) => (p.layer === 'dim' ? T.dim : p.layer === 'zone' ? T.zone : p.layer === 'cap' ? T.cap : p.layer === 'warn' ? T.warn
     : p.layer === 'power' ? T.power : p.layer === 'load' ? T.load : p.layer === 'ground' ? T.ground : T.label);
-  const show = (p) => (p.layer === 'dim' ? layers.dim : p.layer === 'zone' ? layers.zone : (p.kind === 'text' && p.layer === 'label') ? layers.label : true);
+  const show = (p) => (p.layer === 'note' ? false : p.layer === 'dim' ? layers.dim : p.layer === 'zone' ? layers.zone : (p.kind === 'text' && p.layer === 'label') ? layers.label : true);
+  const toM = (e) => {
+    const r = svgRef.current.getBoundingClientRect();
+    let x = (e.clientX - r.left - ox) / k; let y = (oy - (e.clientY - r.top)) / k;
+    if (snap) { const g = step >= 2 ? 0.5 : 0.1; x = Math.round(x / g) * g; y = Math.round(y / g) * g; }
+    return { x: Math.round(x * 1000) / 1000, y: Math.round(y * 1000) / 1000, sx: e.clientX - r.left, sy: e.clientY - r.top };
+  };
+  const dimEl = (key, x1, y1, x2, y2, text, color, dashed) => {
+    const a = { x: X(x1), y: Y(y1) }; const c = { x: X(x2), y: Y(y2) };
+    const mx = (a.x + c.x) / 2; const my = (a.y + c.y) / 2;
+    let ang = Math.atan2(c.y - a.y, c.x - a.x) * 180 / Math.PI; if (ang > 90 || ang < -90) ang += 180;
+    return (
+      <g key={key}>
+        <line x1={a.x} y1={a.y} x2={c.x} y2={c.y} stroke={color} strokeWidth={1.3} strokeDasharray={dashed ? '5 3' : undefined} markerStart="url(#rd-arr-n)" markerEnd="url(#rd-arr-n)" />
+        <text x={mx} y={my - 6} fill={color} fontSize={12} fontWeight={700} textAnchor="middle" fontFamily={MONO} transform={`rotate(${ang} ${mx} ${my})`}
+          paintOrder="stroke" stroke={T.bg} strokeWidth={3}>{text}</text>
+      </g>
+    );
+  };
   const els = [];
   geo.prims.forEach((p, i) => {
     if (!show(p)) return;
@@ -96,7 +128,7 @@ export function RiggingDiagram({ geo, title = 'Rigging diagram', height = 520, u
       els.push(
         <g key={key}>
           <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={T.dim} strokeWidth={1} markerStart="url(#rd-arr)" markerEnd="url(#rd-arr)" />
-          <text x={vertical ? mx - 6 : mx} y={vertical ? my : my - 5} fill={T.dim} fontSize={11} textAnchor="middle" fontFamily="Consolas, 'Courier New', monospace"
+          <text x={vertical ? mx - 6 : mx} y={vertical ? my : my - 5} fill={T.dim} fontSize={11} textAnchor="middle" fontFamily={MONO}
             transform={vertical ? `rotate(-90 ${mx - 6} ${my})` : undefined}>{p.text}</text>
         </g>,
       );
@@ -104,50 +136,117 @@ export function RiggingDiagram({ geo, title = 'Rigging diagram', height = 520, u
       const fs = Math.max(9, Math.min(17, (p.size || 0.5) * k * 0.95));
       const x = X(p.x); const y = Y(p.y);
       els.push(<text key={key} x={x} y={y} fill={colFor(p)} fontSize={fs} fontWeight={p.bold ? 700 : 400} textAnchor={p.anchor || 'start'}
-        fontFamily="Consolas, 'Courier New', monospace" transform={p.rot ? `rotate(${p.rot} ${x} ${y})` : undefined}>{p.text}</text>);
+        fontFamily={MONO} transform={p.rot ? `rotate(${p.rot} ${x} ${y})` : undefined}>{p.text}</text>);
     }
   });
-  // grid every "nice" metres
-  const step = [0.5, 1, 2, 5, 10, 20].find((s) => s * k >= 28) || 50;
+  const noteEls = !layers.notes ? [] : list.map((n, i) => {
+    if (n.kind === 'measure') {
+      const d = Math.hypot(n.x2 - n.x1, n.y2 - n.y1);
+      return dimEl(`n${i}`, n.x1, n.y1, n.x2, n.y2, `${d.toFixed(2)} m`, T.note);
+    }
+    if (n.kind === 'note') {
+      return (
+        <g key={`n${i}`}>
+          <circle cx={X(n.x)} cy={Y(n.y)} r={3} fill={T.note} />
+          <text x={X(n.x) + 6} y={Y(n.y) - 6} fill={T.note} fontSize={12} fontWeight={600} fontFamily={MONO} paintOrder="stroke" stroke={T.bg} strokeWidth={3}>{n.text}</text>
+        </g>
+      );
+    }
+    return null;
+  });
   const grid = [];
-  for (let gx = Math.floor((-ox / k) / step) * step; X(gx) < W; gx += step) grid.push(<line key={`gx${gx}`} x1={X(gx)} x2={X(gx)} y1={0} y2={height} stroke={T.grid} strokeWidth={1} />);
-  for (let gy = Math.floor(((oy - height) / k) / step) * step; Y(gy) > 0; gy += step) grid.push(<line key={`gy${gy}`} x1={0} x2={W} y1={Y(gy)} y2={Y(gy)} stroke={T.grid} strokeWidth={1} />);
+  if (layers.grid) {
+    for (let gx = Math.floor((-ox / k) / step) * step; X(gx) < W; gx += step) grid.push(<line key={`gx${gx}`} x1={X(gx)} x2={X(gx)} y1={0} y2={height} stroke={T.grid} strokeWidth={1} />);
+    for (let gy = Math.floor(((oy - height) / k) / step) * step; Y(gy) > 0; gy += step) grid.push(<line key={`gy${gy}`} x1={0} x2={W} y1={Y(gy)} y2={Y(gy)} stroke={T.grid} strokeWidth={1} />);
+  }
   const v = geo.values || {};
-  const exportSvg = () => {
-    const s = new XMLSerializer().serializeToString(svgRef.current);
-    saveBlob(new Blob([s], { type: 'image/svg+xml' }), `${title.replace(/\W+/g, '_')}.svg`);
+  const fit = () => { setZoom(1); setPan({ x: 0, y: 0 }); };
+  const cancel = () => { setPending(null); setDraft(null); };
+  const onKey = (e) => {
+    if (draft) return;
+    const kk = e.key.toLowerCase();
+    if (kk === 'escape') cancel();
+    else if (kk === 'm') setTool('measure');
+    else if (kk === 'n') setTool('note');
+    else if (kk === 'p' || kk === 'h') setTool('pan');
+    else if (kk === 'f') fit();
+    else if (kk === '+' || kk === '=') setZoom((z) => Math.min(8, z * 1.25));
+    else if (kk === '-') setZoom((z) => Math.max(0.3, z / 1.25));
+    else if ((e.ctrlKey || e.metaKey) && kk === 'z') { e.preventDefault(); if (list.length) saveNotes(list.slice(0, -1)); }
   };
-  const exportPng = () => {
-    const s = new XMLSerializer().serializeToString(svgRef.current);
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas'); c.width = W * 2; c.height = height * 2;
-      const ctx = c.getContext('2d'); ctx.scale(2, 2); ctx.drawImage(img, 0, 0);
-      c.toBlob((bl) => bl && saveBlob(bl, `${title.replace(/\W+/g, '_')}.png`));
-    };
-    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}`;
+  const onDown = (e) => {
+    if (draft) return;
+    if (tool === 'pan' || e.button === 1) {
+      drag.current = { x: e.clientX, y: e.clientY, p: pan };
+      if (e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId);
+      return;
+    }
+    const m = toM(e);
+    if (tool === 'measure') {
+      if (!pending) setPending(m);
+      else { saveNotes([...list, { kind: 'measure', x1: pending.x, y1: pending.y, x2: m.x, y2: m.y }]); setPending(null); }
+    } else if (tool === 'note') {
+      setDraft({ ...m, text: '' });
+    }
   };
+  const onMove = (e) => {
+    if (drag.current) { setPan({ x: drag.current.p.x + e.clientX - drag.current.x, y: drag.current.p.y + e.clientY - drag.current.y }); return; }
+    setCursor(toM(e));
+  };
+  const zoomAt = (e) => {
+    const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+    const nz = Math.max(0.3, Math.min(8, zoom * f));
+    const r = svgRef.current.getBoundingClientRect();
+    const sx = e.clientX - r.left; const sy = e.clientY - r.top;
+    const mx = (sx - ox) / k; const my = (oy - sy) / k;
+    const k2 = k * (nz / zoom);
+    const ox2 = (W - bw * k2) / 2 - b.minx * k2; const oy2 = height - (height - bh * k2) / 2 + b.miny * k2;
+    setZoom(nz); setPan({ x: sx - mx * k2 - ox2, y: sy - oy2 + my * k2 });
+  };
+  const footer = `Boom ${v.boom_angle_deg ?? '-'}°, tip ${v.tip_height_m ?? '-'} m, hook ${v.hook_height_m ?? '-'} m, sling ${v.sling_length_m ?? '-'} m. `
+    + `${capacity ? `Capacity ${capacity} t, ${util ?? '-'}% used. ` : ''}Dimensions in metres. Check against the crane maker's chart.`;
   return (
     <div className="rd">
-      <div className="rd-bar">
+      <div className="rd-bar" role="toolbar" aria-label="Rigging diagram tools">
+        {RD_TOOLS.map((t) => (
+          <Tooltip key={t.key} title={t.label}>
+            <Button size="small" type={tool === t.key ? 'primary' : 'default'} icon={t.icon} aria-label={t.label} aria-pressed={tool === t.key}
+              onClick={() => { cancel(); setTool(t.key); }} />
+          </Tooltip>
+        ))}
+        <Tooltip title="Undo last measurement or note (Ctrl+Z)"><Button size="small" icon={<UndoOutlined />} aria-label="Undo" disabled={!list.length} onClick={() => saveNotes(list.slice(0, -1))} /></Tooltip>
+        <Tooltip title="Remove all measurements and notes"><Button size="small" icon={<ClearOutlined />} aria-label="Clear measurements and notes" disabled={!list.length}
+          onClick={() => saveNotes([])} /></Tooltip>
+        <span className="rd-sep" />
         <Segmented size="small" value={theme} onChange={setTheme} options={[{ value: 'cad', label: 'CAD' }, { value: 'print', label: 'Print' }]} />
-        <span className="rd-tog"><Switch size="small" checked={layers.dim} onChange={(x) => setLayers({ ...layers, dim: x })} /> Dimensions</span>
-        <span className="rd-tog"><Switch size="small" checked={layers.zone} onChange={(x) => setLayers({ ...layers, zone: x })} /> Exclusion zone</span>
-        <span className="rd-tog"><Switch size="small" checked={layers.label} onChange={(x) => setLayers({ ...layers, label: x })} /> Labels</span>
+        <Dropdown trigger={['click']} menu={{
+          items: [['dim', 'Dimensions'], ['zone', 'Exclusion zone'], ['label', 'Labels'], ['grid', 'Grid'], ['notes', 'My measurements and notes']].map(([kk, lab]) => ({
+            key: kk, label: <span className="rd-layer"><Switch size="small" checked={layers[kk]} /> {lab}</span>,
+          })),
+          onClick: ({ key, domEvent }) => { domEvent.stopPropagation(); setLayers((l) => ({ ...l, [key]: !l[key] })); },
+        }}><Button size="small" icon={<BlockOutlined />}>Layers</Button></Dropdown>
+        <Tooltip title="Snap to 0.1 m (0.5 m when zoomed out)"><span className="rd-tog"><Switch size="small" checked={snap} onChange={setSnap} /> Snap</span></Tooltip>
         <span className="ld-sp" />
-        <Button size="small" icon={<ZoomInOutlined />} aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(6, z * 1.3))} />
-        <Button size="small" icon={<ZoomOutOutlined />} aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.4, z / 1.3))} />
-        <Button size="small" icon={<ExpandOutlined />} aria-label="Fit" onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }); }} />
-        <Button size="small" icon={<DownloadOutlined />} onClick={exportSvg}>SVG</Button>
-        <Button size="small" icon={<DownloadOutlined />} onClick={exportPng}>PNG</Button>
+        <Tooltip title="Zoom in (+)"><Button size="small" icon={<ZoomInOutlined />} aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(8, z * 1.25))} /></Tooltip>
+        <Tooltip title="Zoom out (-)"><Button size="small" icon={<ZoomOutOutlined />} aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.3, z / 1.25))} /></Tooltip>
+        <Tooltip title="Fit (F)"><Button size="small" icon={<ExpandOutlined />} aria-label="Fit to view" onClick={fit} /></Tooltip>
+        <Dropdown trigger={['click']} menu={{
+          items: [{ key: 'svg', label: 'Download SVG (vector)' }, { key: 'png', label: 'Download PNG (image)' }, { key: 'print', label: 'Print this view' }],
+          onClick: ({ key }) => {
+            if (key === 'svg') exportSvg(svgRef.current, `${title} side view`);
+            else if (key === 'png') exportPng(svgRef.current, `${title} side view`);
+            else printSvg(svgRef.current, `${title} - rigging diagram (side view)`, [], footer);
+          },
+        }}><Button size="small" icon={<DownloadOutlined />}>Export</Button></Dropdown>
+        {extra}
       </div>
-      <div ref={wrap} className="rd-canvas" style={{ height }}
-        onPointerDown={(e) => { drag.current = { x: e.clientX, y: e.clientY, p: pan }; e.currentTarget.setPointerCapture && e.currentTarget.setPointerCapture(e.pointerId); }}
-        onPointerMove={(e) => { if (drag.current) setPan({ x: drag.current.p.x + e.clientX - drag.current.x, y: drag.current.p.y + e.clientY - drag.current.y }); }}
-        onPointerUp={() => { drag.current = null; }} onPointerLeave={() => { drag.current = null; }}
-        onWheel={(e) => setZoom((z) => Math.max(0.4, Math.min(6, z * (e.deltaY < 0 ? 1.12 : 1 / 1.12))))}>
-        <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" width={W} height={height} role="img" aria-label={`${title}: side view of the lift`}
-          style={{ background: T.bg, display: 'block' }}>
+      <div ref={wrap} className={`rd-canvas rd-t-${tool}`} style={{ height }} tabIndex={0} onKeyDown={onKey}
+        aria-label="Rigging diagram. Keys: P pan, M measure, N note, F fit, plus and minus zoom, Escape cancel."
+        onPointerDown={onDown} onPointerMove={onMove}
+        onPointerUp={() => { drag.current = null; }} onPointerLeave={() => { drag.current = null; setCursor(null); }}
+        onWheel={zoomAt}>
+        <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" width={W} height={height} viewBox={`0 0 ${W} ${height}`} role="img"
+          aria-label={`${title}: side view of the lift`} style={{ background: T.bg, display: 'block' }}>
           <defs>
             <pattern id="rd-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
               <rect width="8" height="8" fill={theme === 'cad' ? 'rgba(248,113,113,.10)' : 'rgba(220,38,38,.07)'} />
@@ -156,18 +255,47 @@ export function RiggingDiagram({ geo, title = 'Rigging diagram', height = 520, u
             <marker id="rd-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 0 L 10 5 L 0 10 z" fill={T.dim} />
             </marker>
+            <marker id="rd-arr-n" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill={T.note} />
+            </marker>
           </defs>
           <rect width={W} height={height} fill={T.bg} />
           {grid}
           {els}
-          <g fontFamily="Consolas, 'Courier New', monospace" fontSize="11" fill={T.label}>
+          {noteEls}
+          {pending && cursor && dimEl('pend', pending.x, pending.y, cursor.x, cursor.y, `${Math.hypot(cursor.x - pending.x, cursor.y - pending.y).toFixed(2)} m`, T.cursor, true)}
+          {cursor && tool !== 'pan' && (
+            <g stroke={T.cursor} strokeWidth={0.8} opacity={0.8}>
+              <line x1={X(cursor.x) - 12} x2={X(cursor.x) + 12} y1={Y(cursor.y)} y2={Y(cursor.y)} />
+              <line x1={X(cursor.x)} x2={X(cursor.x)} y1={Y(cursor.y) - 12} y2={Y(cursor.y) + 12} />
+            </g>
+          )}
+          <g fontFamily={MONO} fontSize="11" fill={T.label}>
             <rect x={W - 290} y={height - 74} width={282} height={66} fill={T.bg} stroke={T.stroke} strokeWidth="1" />
             <text x={W - 282} y={height - 56} fontWeight="700">{title.slice(0, 38)}</text>
-            <text x={W - 282} y={height - 41}>{`Boom ${v.boom_angle_deg ?? '-'}°  Tip ${v.tip_height_m ?? '-'} m  Hook ${v.hook_height_m ?? '-'} m`}</text>
+            <text x={W - 282} y={height - 41}>{`${v.jib_angle_deg != null ? 'Jib' : 'Boom'} ${v.boom_angle_deg ?? v.jib_angle_deg ?? '-'}°  Tip ${v.tip_height_m ?? '-'} m  Hook ${v.hook_height_m ?? '-'} m`}</text>
             <text x={W - 282} y={height - 27}>{`Sling ${v.sling_length_m ?? '-'} m  Load bottom ${v.load_bottom_m ?? '-'} m`}</text>
-            <text x={W - 282} y={height - 13} fill={util > 100 ? T.warn : T.cap}>{capacity ? `Capacity ${capacity} t · ${util ?? '-'}% used` : 'Grid square = ' + step + ' m'}</text>
+            <text x={W - 282} y={height - 13} fill={util > 100 ? T.warn : T.cap}>{capacity ? `Capacity ${capacity} t · ${util ?? '-'}% used` : `Grid square = ${step} m`}</text>
           </g>
         </svg>
+        {draft && (
+          <div className="rd-note-in" style={{ left: Math.min(draft.sx, W - 250), top: Math.max(4, draft.sy - 44) }}>
+            <Input size="small" autoFocus maxLength={120} placeholder="Note text, Enter to add" value={draft.text}
+              onChange={(e) => setDraft({ ...draft, text: e.target.value })}
+              onPointerDown={(e) => e.stopPropagation()}
+              onKeyDown={(e) => {
+                e.stopPropagation();
+                if (e.key === 'Enter' && draft.text.trim()) { saveNotes([...list, { kind: 'note', x: draft.x, y: draft.y, text: draft.text.trim() }]); setDraft(null); }
+                if (e.key === 'Escape') setDraft(null);
+              }} />
+          </div>
+        )}
+      </div>
+      <div className="rd-status" aria-live="polite">
+        <span>{tool === 'measure' ? (pending ? 'Click the second point (Esc cancels)' : 'Click the first point to measure') : tool === 'note' ? 'Click where the note goes' : 'Drag to pan, scroll to zoom'}</span>
+        <span>{cursor ? `X ${cursor.x.toFixed(2)} m   Y ${cursor.y.toFixed(2)} m` : 'X -   Y -'}</span>
+        <span>Grid {step} m · Zoom {Math.round(zoom * 100)}%</span>
+        <span>{list.length ? `${list.length} measurement${list.length > 1 ? 's' : ''}/notes${onNotes ? ' (saved with the plan)' : ' (this screen only)'}` : ''}</span>
       </div>
       {geo.assumed && geo.assumed.length > 0 && <p className="lp-muted">Drawn with assumed values (not entered yet): {geo.assumed.join(', ')}.</p>}
     </div>
