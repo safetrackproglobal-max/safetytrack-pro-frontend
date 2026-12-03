@@ -8,7 +8,7 @@ import {
 import {
   ArrowLeftOutlined, SaveOutlined, SendOutlined, CheckOutlined, PlayCircleOutlined, FlagOutlined, FilePdfOutlined, CopyOutlined,
   DeleteOutlined, StopOutlined, UploadOutlined, EyeOutlined, DownloadOutlined, CloseCircleFilled, WarningFilled, CheckCircleFilled,
-  InfoCircleFilled, PlusOutlined
+  InfoCircleFilled, PlusOutlined, MobileOutlined
 } from '@ant-design/icons';
 import api from '../../services/api';
 import LiftWorkspace from './LiftWorkspace';
@@ -280,6 +280,7 @@ export default function LiftPlanPage() {
           {P.approve && <Button type="primary" icon={<CheckOutlined />} onClick={() => setModal('approve')}>Review</Button>}
           {P.run && plan.status === 'approved' && <Button type="primary" icon={<PlayCircleOutlined />} onClick={() => setModal('start')}>Start lift</Button>}
           {P.run && plan.status === 'in_progress' && <Button type="primary" icon={<FlagOutlined />} onClick={() => setModal('finish')}>Finish lift</Button>}
+          {['approved', 'in_progress'].includes(plan.status) && <Button type="primary" ghost icon={<MobileOutlined />} onClick={() => history.push(`/lifting/${id}/day`)}>Lift day (phone)</Button>}
           <Button icon={<FilePdfOutlined />} onClick={pdf}>PDF</Button>
           <Button icon={<CopyOutlined />} onClick={copy}>Copy</Button>
           {meta.is_staff && <Button onClick={() => { setTplName(form.title || ''); setTplOpen(true); }}>Save as template</Button>}
@@ -300,6 +301,10 @@ export default function LiftPlanPage() {
           message={revParam !== plan.current_rev ? `You opened Rev ${revParam} (from a printout or a link). The current revision is Rev ${plan.current_rev}.` : `Rev ${revParam} is being changed: the plan is back in draft.`}
           description="Do not work from the old printout. Check what changed and use the current plan."
           action={<Button size="small" onClick={() => openRev(revParam)}>See what changed</Button>} />
+      )}
+      {plan.stop_state && plan.stop_state.stopped && (
+        <Alert className="lp-alert" type="error" showIcon message={`LIFT STOPPED: ${plan.stop_state.text}`} description={`${plan.stop_state.by || ''} at ${plan.stop_state.at ? new Date(`${plan.stop_state.at}Z`).toLocaleTimeString() : ''}`}
+          action={<Button size="small" danger onClick={() => history.push(`/lifting/${id}/day`)}>Open the lift day screen</Button>} />
       )}
       {plan.approval_note && plan.status === 'draft' && <Alert className="lp-alert" type="warning" showIcon message="Returned for changes" description={plan.approval_note} />}
       {!canEdit && ['approved', 'in_progress'].includes(plan.status) && <Alert className="lp-alert" type="info" showIcon message="This plan is approved. Changes are locked; copy it to make a new version." />}

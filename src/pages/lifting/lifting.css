@@ -344,3 +344,9 @@ body.ws-noscroll { overflow: hidden; }
 .lc-kpis { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
 .lt-tpl p { margin: 6px 0; font-size: 13px; color: #334155; }
 .lr-changed td { background: #fffbeb; font-weight: 600; }
+
+/* quick start */
+.qs-steps { margin: 6px 0 16px; }
+.qs-body { min-height: 220px; }
+.lp-label { font-weight: 600; margin: 0 0 6px; }
+.qs-hz { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 12px; margin: 8px 0; }

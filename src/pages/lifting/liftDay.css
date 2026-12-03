@@ -1,0 +1,38 @@
+/* Lift day on a phone: big targets, high contrast, room for the STOP button at the bottom */
+.ld-page { max-width: 640px; margin: 0 auto; padding: 0 12px 120px; min-height: 100vh; background: #f1f5f9; font-size: 16px; color: #0f172a; }
+.ld-center { display: flex; align-items: center; justify-content: center; }
+.ld-head { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 10px 0; background: #f1f5f9; }
+.ld-title { flex: 1; display: grid; line-height: 1.2; min-width: 0; }
+.ld-title b { font-size: 18px; } .ld-title span { color: #475569; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ld-st { font-size: 13px; padding: 4px 8px; margin: 0; }
+.ld-net { display: flex; align-items: center; gap: 6px; font-size: 13px; padding: 6px 10px; border-radius: 8px; margin-bottom: 10px; }
+.ld-net.on { background: #ecfdf5; color: #166534; } .ld-net.off { background: #fff7ed; color: #9a3412; font-weight: 600; }
+.ld-stopped { background: #dc2626; color: #fff; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; display: grid; gap: 6px; font-size: 18px; }
+.ld-stopped p { margin: 0; font-size: 15px; } .ld-stopped .ant-btn { justify-self: start; }
+.ld-figs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+.ld-figs div { background: #fff; border-radius: 12px; padding: 10px 12px; display: grid; }
+.ld-figs span { font-size: 12px; color: #64748b; } .ld-figs b { font-size: 24px; font-variant-numeric: tabular-nums; } .ld-figs b.hot { color: #c2410c; }
+.ld-card { background: #fff; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+.ld-card h2 { font-size: 16px; margin: 0 0 8px; }
+.ld-card p { margin: 4px 0; }
+.ld-card .ok { color: #166534; } .ld-card .bad { color: #b91c1c; font-weight: 600; } .ld-card .warn { color: #b45309; }
+.ld-wind { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; }
+.ld-wind label, .ld-l { display: grid; gap: 4px; font-size: 13px; color: #475569; }
+.ld-wind .ant-input-number, .ld-l .ant-input-number { width: 100%; }
+.ld-q { display: grid; gap: 10px; }
+.ld-qtext { font-size: 18px; font-weight: 600; line-height: 1.35; }
+.ld-crit { margin-left: 8px; vertical-align: middle; }
+.ld-yn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ld-yn .ant-btn { height: 64px; font-size: 18px; font-weight: 600; }
+.ld-yn .ld-yes.sel { background: #16a34a; color: #fff; border-color: #16a34a; }
+.ld-yn .ld-no.sel { background: #dc2626; color: #fff; border-color: #dc2626; }
+.ld-yn .ld-na.sel { background: #64748b; color: #fff; border-color: #64748b; }
+.ld-finish { height: 56px; font-size: 18px; margin-bottom: 12px; }
+.ld-method { white-space: pre-wrap; font: inherit; font-size: 14px; margin: 8px 0 0; }
+.ld-muted { color: #64748b; font-size: 13px; }
+.ld-gap { margin: 10px 0; }
+.ld-stopbtn { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; width: min(616px, calc(100vw - 24px)); height: 72px; border: 0; border-radius: 16px;
+  background: #dc2626; color: #fff; font-size: 26px; font-weight: 800; letter-spacing: 2px; box-shadow: 0 8px 24px rgba(220, 38, 38, .45); cursor: pointer; z-index: 20; }
+.ld-stopbtn:focus-visible { outline: 4px solid #0f172a; outline-offset: 3px; }
+.ld-reasons { display: grid; gap: 8px; margin: 10px 0; }
+.ld-reasons .ant-btn { height: 52px; font-size: 16px; }

@@ -12,6 +12,7 @@ import api from '../../services/api';
 import { STATUS, CATEGORY } from './LiftPlanPage';
 import CraneLibrary from './CraneLibrary';
 import { CardsRegister, TemplatesPage } from './LiftAdmin';
+import QuickStart from './QuickStart';
 import { WeightTool, RiggingTool, GroundTool, WindTool, PowerTool, CapacityTool, normalizeMeta } from './LiftTools';
 import '../Modules/environmentalShell.css';
 import './lifting.css';
@@ -192,7 +193,7 @@ function NewPlan({ open, meta, template, onClose, onCreated }) {
   );
 }
 
-function Register({ meta, onNew }) {
+function Register({ meta, onNew, onQuick }) {
   const history = useHistory();
   const [rows, setRows] = useState(null);
   const [stats, setStats] = useState({});
@@ -221,6 +222,7 @@ function Register({ meta, onNew }) {
         <Select value={status} onChange={setStatus} style={{ width: 200 }} aria-label="Status filter"
           options={[{ value: 'open', label: 'Open' }, { value: 'all', label: 'All' }, ...Object.entries(STATUS).map(([k, [l]]) => ({ value: k, label: l }))]} />
         <span className="ld-sp" />
+        <Button icon={<ThunderboltOutlined />} onClick={onQuick}>Quick start (5 questions)</Button>
         <Button type="primary" icon={<PlusOutlined />} onClick={onNew}>New lift plan</Button>
       </div>
       {err && <Alert type="error" showIcon message={err} />}
@@ -260,6 +262,7 @@ export default function LiftingPage() {
   const [meta, setMeta] = useState(null);
   const [creating, setCreating] = useState(false);
   const [tpl, setTpl] = useState(null);
+  const [quick, setQuick] = useState(false);
   const tab = tabOf(location.search);
   useEffect(() => { api.get('/lifting/meta').then((r) => setMeta(normalizeMeta(r?.data?.data))).catch(() => setMeta(normalizeMeta(null))); }, []);
   const go = (key) => {
@@ -285,7 +288,8 @@ export default function LiftingPage() {
         <NavList groups={GROUPS} active={tab} onSelect={(g) => go(g.key)} label="Lifting sections" />
       </Drawer>
       {Tool ? (meta ? <Tool meta={meta} onUse={(t) => { setTpl(t); setCreating(true); }} /> : <div className="lp-loading"><Spin /></div>)
-        : <Register meta={meta} onNew={() => { setTpl(null); setCreating(true); }} />}
+        : <Register meta={meta} onNew={() => { setTpl(null); setCreating(true); }} onQuick={() => setQuick(true)} />}
+      <QuickStart open={quick} meta={meta} onClose={() => setQuick(false)} onCreated={(r) => { setQuick(false); history.push(`/lifting/${r.id}`); }} />
       <NewPlan open={creating} meta={meta} template={tpl} onClose={() => setCreating(false)} onCreated={(id) => { setCreating(false); history.push(`/lifting/${id}`); }} />
     </div>
   );

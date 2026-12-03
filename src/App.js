@@ -217,6 +217,7 @@ const InjuryCasesPage = lazyPage(() => import('./pages/InjuryCasesPage'));
 const EhsToolsPage = lazyPage(() => import('./pages/ehs/EhsToolsPage'));
 const LiftingPage = lazyPage(() => import('./pages/lifting/LiftingPage'));
 const LiftPlanPage = lazyPage(() => import('./pages/lifting/LiftPlanPage'));
+const LiftDayPage = lazyPage(() => import('./pages/lifting/LiftDayPage'));
 const SurveyPublicPage = lazyPage(() => import('./pages/ehs/SurveyPublicPage'));
 const EmergencyCardPage = lazyPage(() => import('./pages/ehs/EmergencyCardPage'));
 const WorkplaceVoicePage = lazyPage(() => import('./pages/WorkplaceVoicePage'));
@@ -1423,6 +1424,9 @@ const AppContent = () => {
             <DashboardLayoutWrapper>
               <LiftPlanPage />
             </DashboardLayoutWrapper>
+          </ProtectedRoute>
+          <ProtectedRoute path="/lifting/:id/day" exact>
+            <LiftDayPage />
           </ProtectedRoute>
 
           {/* EHS tools moved into one hub page (GHG emissions into Environmental); old links keep working */}
