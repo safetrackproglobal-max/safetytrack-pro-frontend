@@ -10,6 +10,13 @@ import {
   CheckCircleFilled, CrownOutlined, LockOutlined, UserOutlined, DatabaseOutlined, BankOutlined,
 } from '@ant-design/icons';
 import dashboardService from '../../services/dashboardService';
+
+// 0.9 -> "0.9 MB", 10000 -> "10 GB"
+const fmtMb = (mb) => {
+  const n = Number(mb) || 0;
+  if (n >= 1000) return `${Math.round(n / 100) / 10} GB`;
+  return `${n < 10 ? Math.round(n * 10) / 10 : Math.round(n)} MB`;
+};
 import './DashboardOverview.css';
 
 const { Text } = Typography;
@@ -279,7 +286,7 @@ const DashboardOverview = ({ title = 'Safety status', compact = false }) => {
             )}
             {acct.storage && (
               <div className="dov-acct-row dov-acct-col">
-                <Text>Storage <Text type="secondary">({acct.storage.used_mb} MB of {acct.storage.limit_mb} MB)</Text></Text>
+                <Text>Storage <Text type="secondary">({fmtMb(acct.storage.used_mb)} of {fmtMb(acct.storage.limit_mb)})</Text></Text>
                 <Progress percent={acct.storage.percent} size="small" status={acct.storage.percent >= 90 ? 'exception' : 'normal'} />
               </div>
             )}

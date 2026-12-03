@@ -40,6 +40,7 @@ import {
   PolarGrid, PolarAngleAxis, PolarRadiusAxis
 } from 'recharts';
 import weatherService from '../../../services/weatherService';
+import WeatherSafetyAnalysis from './WeatherSafetyAnalysis';
 import './WeatherPanel.css';
 
 const { Option } = Select;
@@ -659,6 +660,9 @@ const WeatherPanel = ({ initialLocation = 'auto:ip', onWeatherUpdate }) => {
           </Col>
         </Row>
       </Card>
+
+      {/* Weather safety analysis (rules + AI briefing) */}
+      <WeatherSafetyAnalysis location={location} />
 
       {/* ============================================================
           WEATHER DETAILS

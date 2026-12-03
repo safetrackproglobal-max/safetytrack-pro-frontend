@@ -309,14 +309,16 @@ export const AuthProvider = ({ children }) => {
     setLoading(true);
 
     try {
-      const { email, password } = credentials;
+      const { email, password, socialTicket } = credentials;
 
-      // ✅ Single endpoint — backend derives role from DB, not payload
-      const endpoint = '/auth/login';
+      // ✅ Single endpoint — backend derives role from DB, not payload.
+      // Google/Microsoft/LinkedIn: the one-time ticket from /login#social=... is swapped for the
+      // same login response, so everything below (MFA, consent, stages, storage) is shared.
+      const endpoint = socialTicket ? '/auth/oauth/exchange' : '/auth/login';
 
       const response = await api.post(
         endpoint,
-        { email, password },
+        socialTicket ? { ticket: socialTicket } : { email, password },
         {
           validateStatus: () => true,
           headers: { 'Content-Type': 'application/json' },
@@ -337,6 +339,20 @@ export const AuthProvider = ({ children }) => {
 
       // ---------- 200: success (but check stage gates first) ----------
       if (status === 200 && res?.success) {
+        // New person from Google/Microsoft/LinkedIn: no account yet, finish sign-up first.
+        if (res.stage === 'social_signup') {
+          return {
+            success: false,
+            social_signup: true,
+            signup_token: res.signup_token,
+            email: res.email,
+            name: res.name,
+            provider: res.provider,
+            provider_label: res.provider_label,
+            account_type: res.account_type,
+          };
+        }
+
         const receivedToken = res.token || res.access_token;
 
         // ✅ MFA required — do NOT set the real token yet

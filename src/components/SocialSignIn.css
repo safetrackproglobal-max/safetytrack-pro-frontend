@@ -1,0 +1,18 @@
+/* Provider buttons: white, outlined, logo left, as Google/Microsoft/LinkedIn ask in their brand rules. */
+.ssi { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.ssi-btn {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; min-height: 44px; padding: 0 16px; border-radius: 8px;
+  background: #fff; color: #1f1f1f; border: 1px solid #747775;
+  font: 500 15px/1.2 Roboto, 'Segoe UI', Arial, sans-serif; cursor: pointer;
+  transition: background-color .15s ease, box-shadow .15s ease;
+}
+.ssi-btn:hover:not(:disabled) { background: #f7f8fa; box-shadow: 0 1px 3px rgba(60, 64, 67, .2); }
+.ssi-btn:focus-visible { outline: 2px solid #1a73e8; outline-offset: 2px; }
+.ssi-btn:disabled { opacity: .6; cursor: default; }
+.ssi-icon { position: absolute; left: 14px; display: inline-flex; }
+.ssi-label { white-space: nowrap; }
+@media (max-width: 360px) { .ssi-btn { font-size: 14px; } .ssi-icon { position: static; } }
+
+.ssi-or { display: flex; align-items: center; gap: 12px; margin: 4px 0; color: #6b7280; font-size: 13px; }
+.ssi-or::before, .ssi-or::after { content: ''; flex: 1; height: 1px; background: #e5e7eb; }

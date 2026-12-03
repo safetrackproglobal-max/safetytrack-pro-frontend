@@ -9,7 +9,6 @@ import i18n from './i18n';
 import MainLayout from './Layouts/MainLayout';
 import DashboardLayout from './Layouts/DashboardLayout';
 import { NotificationProvider } from './context/NotificationContext';
-import NotificationBell from './components/NotificationBell';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { AdminProvider } from './context/AdminContext';
@@ -24,73 +23,29 @@ import AIService from './services/GeneralAIService';
 import notificationService from './services/notificationService';
 
 // ✅ ADD NEW COMPONENTS
-import ApprovalActions from './pages/ApprovalActions';
-import StatsOverview from './pages/StatsOverview';
-import PaymentCallbackPage from './pages/PaymentCallbackPage';
-import SafetyProDashboard from './pages/safetyproDashboard';
 import PerformanceDashboard from './pages/PerformanceDashboard';
 
 // ✅ ADD COMPANY SETUP AND RESUME REGISTRATION
-import CompanySetup from './pages/CompanySetup';
-import ResumeRegistration from './pages/ResumeRegistration';
 
 // Public Pages
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
-import ResetPasswordPage from './pages/ResetPasswordPage';
-import AccountStatusPage from './pages/AccountStatusPage';
-import GuardianConsentPage from './pages/GuardianConsentPage';
-import ReviewsPage from './pages/ReviewsPage';
-import AcceptInvitePage from './pages/AcceptInvitePage';
 import BillingBanner from './components/BillingBanner';
-import EmployeeLogin from './pages/EmployeeLogin';
-import FeaturesPage from './pages/FeaturesPage';
-import PricingPage from './pages/PricingPage';
-import TermsPolicy from './components/TermsPolicy';
-import ContactBrandInfo from './components/ContactBrandInfo';
-import ContactTeamPage from './pages/ContactTeamPage';
-import CommandCenter from './pages/CommandCenter';
-import InfoPage from './pages/InfoPage';
-import About from './pages/About';
-import AcceptTermsPage from './pages/AcceptTermsPage';
 
 // ✅ SEO marketing pages (solutions, industries, compliance guides, trust, demo)
 import { marketingRoutes } from './pages/marketing/marketingRoutes';
-import LibraryPage from './pages/library/LibraryPage';
-import LibraryDocPage from './pages/library/LibraryDocPage';
-import PracticeTestPage from './pages/library/PracticeTestPage';
 import './pages/marketing/marketing.css';
 // Dashboard Pages - Role Based
-import EmployeeDashboard from './pages/Dashboard/EmployeeDashboard';
-import UserDashboard from './pages/Dashboard/UserDashboard';
-import AdminDashboard from './pages/Dashboard/AdminDashboard';
-import DashboardPage from './pages/DashboardPage';
-import OccupationalHealthPage from './pages/Dashboard/OccupationalHealthPage';
 
 // User Profile & Settings
-import ProfilePage from './pages/ProfilePage';
-import SettingsPage from './pages/SettingsPage';
 
 // ✅ ADD ENVIRONMENTAL AI SERVICE IMPORT
 import environmentalAIService from './services/environmentalAIService';
 
 // Risk Assessment
-import RiskAssessmentPage from './pages/RiskAssessmentPage';
-import EnvironmentalCameraMonitoringPage from './pages/EnvironmentalCameraMonitoringPage';
 
 // AI Services
-import AIServiceTab from './components/AI/AIServiceTab';
-import AIServicesPage from './pages/AIServicesPage';
-import MedicalNERPage from './pages/AIServices/MedicalNERPage';
-import SymptomAnalysisPage from './pages/AIServices/SymptomAnalysisPage';
-import DiseasePredictionPage from './pages/AIServices/DiseasePredictionPage';
-import LabAnalysisPage from './pages/AIServices/LabAnalysisPage';
-import RiskAssessmentAIPage from './pages/AIServices/RiskAssessmentAIPage';
-import SafetyDocumentAnalysisPage from './pages/AIServices/SafetyDocumentAnalysisPage';
-import VideoAnalysisPage from './pages/AIServices/VideoAnalysisPage';
-import EnvironmentalAnalysisPage from './pages/AIServices/EnvironmentalAnalysisPage';
-import AIMedicalAnalysisTab from './pages/AIMedicalAnalysisTab';
 
 // Industry-specific API services
 import aviationApiService from './services/aviationApiService';
@@ -103,163 +58,227 @@ import miningSafetyService from './services/miningSafetyService';
 import oilGasSafetyService from './services/oilGasSafetyService';
 
 // Module Management Pages
-import HospitalManagement from './pages/Modules/HospitalManagement';
-import HSEManagement from './pages/Modules/HSEManagement';
-import EnvironmentalManagement from './pages/Modules/EnvironmentalManagement';
 import QualityManagement from './pages/Modules/QualityManagement';
-import SupplyChainManagement from './pages/Modules/SupplyChainManagement';
 
 // NEW: Industry-Specific HSE Pages
-import IndustryHSEDashboard from './pages/Modules/IndustryHSEDashboard';
-import IndustryWorkspace from './pages/Modules/Industries/IndustryWorkspace';
 import UpgradeModal from './components/UpgradeModal';
 
 // ✅ KEPT: Valid imports
-import IncidentPage from './pages/IncidentPage';
-import MonitoringPage from './pages/MonitoringPage';
-import PredictivePage from './pages/PredictivePage';
 
 // ============================================================
 // ✅ SAFETY FEATURE COMPONENT IMPORTS
 // ============================================================
-import SafetyObservations from './components/compliance/SafetyObservations';
-import LessonsLearned from './components/compliance/LessonsLearned';
 
-import FishboneDiagram from './components/incident/FishboneDiagram';
-import AIInvestigationAssistant from './components/incident/AIInvestigationAssistant';
-import IncidentTimeline from './components/incident/IncidentTimeline';
-import EditIncidentModal from './components/incident/EditIncidentModal';
-import CorrectiveActionTracker from './components/incident/CorrectiveActionTracker';
-import IncidentComments from './components/incident/IncidentComments';
-import InvestigationAssignment from './components/incident/InvestigationAssignment';
-import WitnessStatementForm from './components/incident/WitnessStatementForm';
-import AuditTrailViewer from './components/incident/AuditTrailViewer';
 
-import PredictiveAnalyticsDashboard from './components/analytics/PredictiveAnalyticsDashboard';
-import SimilarIncidentDetection from './components/analytics/SimilarIncidentDetection';
-import CostAnalysisModule from './components/analytics/CostAnalysisModule';
 
-import RegulatoryReporting from './components/compliance/RegulatoryReporting';
-import EscalationMatrix from './components/compliance/EscalationMatrix';
 
 // ============================================================
 // ✅ SAFETY DASHBOARD PAGES (Lazy)
 // ============================================================
-const SafetyDashboardPage = React.lazy(() => import('./pages/safety/SafetyDashboardPage').catch(() => ({ default: () => <div>Loading...</div> })));
-const SafetyObservationsPage = React.lazy(() => import('./pages/safety/SafetyObservationsPage').catch(() => ({ default: () => <div>Loading...</div> })));
-const LessonsLearnedPage = React.lazy(() => import('./pages/safety/LessonsLearnedPage').catch(() => ({ default: () => <div>Loading...</div> })));
-const PredictiveAnalyticsPage = React.lazy(() => import('./pages/safety/PredictiveAnalyticsPage').catch(() => ({ default: () => <div>Loading...</div> })));
-const CostAnalysisPage = React.lazy(() => import('./pages/safety/CostAnalysisPage').catch(() => ({ default: () => <div>Loading...</div> })));
-const RegulatoryCompliancePage = React.lazy(() => import('./pages/safety/RegulatoryCompliancePage').catch(() => ({ default: () => <div>Loading...</div> })));
-const EscalationManagementPage = React.lazy(() => import('./pages/safety/EscalationManagementPage').catch(() => ({ default: () => <div>Loading...</div> })));
-const InvestigationWorkspacePage = React.lazy(() => import('./pages/safety/InvestigationWorkspacePage').catch(() => ({ default: () => <div>Loading...</div> })));
 
 // Existing Protected Routes
-import BillingPage from './pages/BillingPage';
-import AIDocumentsPage from './pages/AIDocumentsPage';
-import ToolboxTalksPage from './pages/ToolboxTalksPage';
-import ReadyCheckPage from './pages/ReadyCheckPage';
-import RollCallPage from './pages/RollCallPage';
-import QrOpenPage from './pages/QrOpenPage';
-import ContractorsPage from './pages/ContractorsPage';
-import InspectionsPage from './pages/InspectionsPage';
-import CapaPage from './pages/CapaPage';
-import InjuryCasesPage from './pages/InjuryCasesPage';
-import EhsToolsPage from './pages/ehs/EhsToolsPage';
-import SurveyPublicPage from './pages/ehs/SurveyPublicPage';
-import EmergencyCardPage from './pages/ehs/EmergencyCardPage';
-import WorkplaceVoicePage from './pages/WorkplaceVoicePage';
 import { VoiceHome, VoiceReport, VoiceTrack, VoiceRewards } from './pages/voice/VoicePortal';
-import EquipmentTagPage from './pages/EquipmentTagPage';
-import VerifyCertificatePage from './pages/VerifyCertificatePage';
-import FreeToolsPage from './pages/tools/FreeToolsPage';
-import SharedRecordPage from './pages/SharedRecordPage';
-import NotificationsPage from './pages/NotificationsPage';
-import AnalyticsPage from './pages/AnalyticsPage';
-import TeamManagementPage from './pages/TeamManagementPage';
-import IntegrationsPage from './pages/IntegrationsPage';
-import AdminPage from './pages/AdminPage';
-import TemplatesPage from './pages/TemplatesPage';
-import EditorPage from './pages/EditorPage';
-import WorkflowPage from './pages/WorkflowPage';
-import ReferralPage from './pages/ReferralPage';
-import ReportsPage from './pages/ReportsPage';
-import ProjectUploadPage from './pages/ProjectUploadPage';
-import ComplianceCenterPage from './pages/ComplianceCenterPage';
-import SupplyChainPage from './pages/SupplyChainPage';
-import TemplateMarketplacePage from './pages/TemplateMarketplacePage';
 
 // ============================================================
 // DOCUMENT MANAGEMENT IMPORTS
 // ============================================================
-import DocumentControl from './components/DocumentControl';
-import DocumentManagementPage from './pages/DocumentManagementPage';
-import AccessControl from './components/documents/AccessControl';
-import RetentionPolicy from './components/documents/RetentionPolicy';
-import Watermarking from './components/documents/Watermarking';
-import WorkflowBuilder from './components/documents/WorkflowBuilder';
-import ComplianceReports from './components/documents/ComplianceReports';
-import DocumentBundles from './components/documents/DocumentBundles';
-import SharePortal from './components/documents/SharePortal';
-import SmartIntake from './components/documents/SmartIntake';
-import AdvancedSearch from './components/documents/AdvancedSearch';
-import DocumentAssistant from './components/documents/DocumentAssistant';
-import DocumentBI from './components/documents/DocumentBI';
-import AnomalyDetection from './components/documents/AnomalyDetection';
-import CustomReportBuilder from './components/documents/CustomReportBuilder';
-import PredictiveAnalytics from './components/documents/PredictiveAnalytics';
-import QualityManagementSystem from './components/documents/QualityManagement';
-import OfflineManager from './components/documents/OfflineManager';
-import IntegrationHub from './components/documents/IntegrationHub';
-import RealtimeCollaborativeEditor from './components/editor/RealtimeCollaborativeEditor';
-import DocumentReview from './components/documents/DocumentReview';
-import DocumentAudit from './components/documents/DocumentAudit';
-import DocumentIntegration from './components/documents/DocumentIntegration';
-import DocumentSearch from './components/documents/DocumentSearch';
-import DocumentBulk from './components/documents/DocumentBulk';
-import DocumentAnalytics from './components/documents/DocumentAnalytics';
-import DocumentEditor from './components/documents/DocumentEditor';
-import DocumentSignature from './components/documents/DocumentSignature';
-import DocumentDashboard from './components/documents/DocumentDashboard';
-import DocumentCompare from './components/documents/DocumentCompare';
-import TemplateLibrary from './components/documents/TemplateLibrary';
-import IncidentLinking from './components/documents/IncidentLinking';
-import SDSManagement from './components/documents/SDSManagement';
-import PTWIntegration from './components/documents/PTWIntegration';
-import AIClassification from './components/documents/AIClassification';
-import OCRProcessor from './components/documents/OCRProcessor';
-import ExpirationDashboard from './components/documents/ExpirationDashboard';
-import ApprovalChain from './components/documents/ApprovalChain';
-import ComplianceFramework from './components/documents/ComplianceFramework';
 
 // ============================================================
 // ✅ NEW: PDF EDITOR IMPORTS (Ribbon + PDF Viewer + Panels)
 // ============================================================
 import EditorRibbon from './components/editor/EditorRibbon';
-import PDFEditor from './components/editor/PDFEditor';
 import PageThumbnailPanel from './components/documents/PageThumbnailPanel';
 import PDFFormPanel from './components/documents/PDFFormPanel';
 import PDFSignaturePlacer from './components/documents/PDFSignaturePlacer';
 import './components/editor/EditorRibbon.css';
 
 // AI Components
-import RiskAssessment from './components/AI/RiskAssessment';
-import SafetyDocumentAnalyzer from './components/AI/SafetyDocumentAnalyzer';
-import VideoSafetyAnalysis from './components/AI/VideoSafetyAnalysis';
-import EnvironmentalDataAnalysis from './components/AI/EnvironmentalDataAnalysis';
-import DiseasePrediction from './components/AI/DiseasePrediction';
-import SymptomAnalyzer from './components/AI/SymptomAnalyzer';
-import LabResultAnalyzer from './components/AI/LabResultAnalyzer';
-import MedicalTextAnalysis from './components/AI/MedicalTextAnalysis';
-import AIChatAssistant from './components/AI/AIChatAssistant';
-import AIAnalysis from './components/AI/AIAnalysis';
-import VideoAI from './components/AI/VideoAi';
 // dark-mode.css is intentionally NOT imported: it darkened page backgrounds while antd
 // components stayed light, making text unreadable. The app uses one light theme.
 import './styles/main.css';
 import './pages/safetyproDashboard.css';
 import './pages/PerformanceDashboard.css';
 import './App.css';
+
+// ============================================================
+// Pages load on demand (keeps the first download small).
+// lazyPage: if a page file is missing because a new version was deployed while this tab was open,
+// reload once to get the new version instead of showing a broken page.
+// ============================================================
+const lazyPage = (load) => React.lazy(() => load().then((m) => {
+  try { sessionStorage.removeItem('chunk-reload'); } catch (e) { /* ignore */ }
+  return m;
+}).catch((err) => {
+  let reloaded = false;
+  try { reloaded = sessionStorage.getItem('chunk-reload') === '1'; } catch (e) { /* ignore */ }
+  if (!reloaded) {
+    try { sessionStorage.setItem('chunk-reload', '1'); } catch (e) { /* ignore */ }
+    window.location.reload();
+    return new Promise(() => {}); // wait for the reload
+  }
+  throw err;
+}));
+
+// One page crashing must not blank the whole app: show a message and keep the menu.
+class PageErrorBoundary extends React.Component {
+  constructor(props) { super(props); this.state = { failed: false }; }
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error) { console.error('Page error:', error); }
+  componentDidUpdate(prev) { if (this.state.failed && prev.resetKey !== this.props.resetKey) this.setState({ failed: false }); }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div role="alert" style={{ maxWidth: 560, margin: '48px auto', padding: 24, background: '#fff', border: '1px solid #e3eaf2', borderRadius: 14, textAlign: 'center' }}>
+        <h2 style={{ marginTop: 0, color: '#10263d' }}>This page could not be shown</h2>
+        <p style={{ color: '#55697f' }}>Something in the data for this page was not what we expected. Your other pages still work.</p>
+        <button type="button" onClick={() => window.location.reload()} style={{ height: 38, padding: '0 18px', border: 0, borderRadius: 10, background: '#1561c9', color: '#fff', fontWeight: 600, cursor: 'pointer' }}>Reload</button>
+      </div>
+    );
+  }
+}
+const PageArea = ({ children }) => {
+  const loc = useLocation();
+  return <PageErrorBoundary resetKey={loc.pathname + loc.search}><React.Suspense fallback={<RouteLoading />}>{children}</React.Suspense></PageErrorBoundary>;
+};
+
+const RouteLoading = () => (
+  <div role="status" aria-live="polite" style={{ minHeight: '40vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748b' }}>
+    Loading…
+  </div>
+);
+
+const PaymentCallbackPage = lazyPage(() => import('./pages/PaymentCallbackPage'));
+const SafetyProDashboard = lazyPage(() => import('./pages/safetyproDashboard'));
+const CompanySetup = lazyPage(() => import('./pages/CompanySetup'));
+const ResumeRegistration = lazyPage(() => import('./pages/ResumeRegistration'));
+const ResetPasswordPage = lazyPage(() => import('./pages/ResetPasswordPage'));
+const AccountStatusPage = lazyPage(() => import('./pages/AccountStatusPage'));
+const GuardianConsentPage = lazyPage(() => import('./pages/GuardianConsentPage'));
+const ReviewsPage = lazyPage(() => import('./pages/ReviewsPage'));
+const AcceptInvitePage = lazyPage(() => import('./pages/AcceptInvitePage'));
+const EmployeeLogin = lazyPage(() => import('./pages/EmployeeLogin'));
+const FeaturesPage = lazyPage(() => import('./pages/FeaturesPage'));
+const PricingPage = lazyPage(() => import('./pages/PricingPage'));
+const TermsPolicy = lazyPage(() => import('./components/TermsPolicy'));
+const ContactBrandInfo = lazyPage(() => import('./components/ContactBrandInfo'));
+const ContactTeamPage = lazyPage(() => import('./pages/ContactTeamPage'));
+const CommandCenter = lazyPage(() => import('./pages/CommandCenter'));
+const InfoPage = lazyPage(() => import('./pages/InfoPage'));
+const About = lazyPage(() => import('./pages/About'));
+const AcceptTermsPage = lazyPage(() => import('./pages/AcceptTermsPage'));
+const LibraryPage = lazyPage(() => import('./pages/library/LibraryPage'));
+const LibraryDocPage = lazyPage(() => import('./pages/library/LibraryDocPage'));
+const PracticeTestPage = lazyPage(() => import('./pages/library/PracticeTestPage'));
+const EmployeeDashboard = lazyPage(() => import('./pages/Dashboard/EmployeeDashboard'));
+const UserDashboard = lazyPage(() => import('./pages/Dashboard/UserDashboard'));
+const AdminDashboard = lazyPage(() => import('./pages/Dashboard/AdminDashboard'));
+const OccupationalHealthPage = lazyPage(() => import('./pages/Dashboard/OccupationalHealthPage'));
+const ProfilePage = lazyPage(() => import('./pages/ProfilePage'));
+const SettingsPage = lazyPage(() => import('./pages/SettingsPage'));
+const RiskAssessmentPage = lazyPage(() => import('./pages/RiskAssessmentPage'));
+const EnvironmentalCameraMonitoringPage = lazyPage(() => import('./pages/EnvironmentalCameraMonitoringPage'));
+const AIServiceTab = lazyPage(() => import('./components/AI/AIServiceTab'));
+const AIServicesPage = lazyPage(() => import('./pages/AIServicesPage'));
+const MedicalNERPage = lazyPage(() => import('./pages/AIServices/MedicalNERPage'));
+const SymptomAnalysisPage = lazyPage(() => import('./pages/AIServices/SymptomAnalysisPage'));
+const DiseasePredictionPage = lazyPage(() => import('./pages/AIServices/DiseasePredictionPage'));
+const LabAnalysisPage = lazyPage(() => import('./pages/AIServices/LabAnalysisPage'));
+const RiskAssessmentAIPage = lazyPage(() => import('./pages/AIServices/RiskAssessmentAIPage'));
+const SafetyDocumentAnalysisPage = lazyPage(() => import('./pages/AIServices/SafetyDocumentAnalysisPage'));
+const VideoAnalysisPage = lazyPage(() => import('./pages/AIServices/VideoAnalysisPage'));
+const EnvironmentalAnalysisPage = lazyPage(() => import('./pages/AIServices/EnvironmentalAnalysisPage'));
+const AIMedicalAnalysisTab = lazyPage(() => import('./pages/AIMedicalAnalysisTab'));
+const HospitalManagement = lazyPage(() => import('./pages/Modules/HospitalManagement'));
+const HSEManagement = lazyPage(() => import('./pages/Modules/HSEManagement'));
+const EnvironmentalManagement = lazyPage(() => import('./pages/Modules/EnvironmentalManagement'));
+const SupplyChainManagement = lazyPage(() => import('./pages/Modules/SupplyChainManagement'));
+const IndustryHSEDashboard = lazyPage(() => import('./pages/Modules/IndustryHSEDashboard'));
+const IndustryWorkspace = lazyPage(() => import('./pages/Modules/Industries/IndustryWorkspace'));
+const IncidentPage = lazyPage(() => import('./pages/IncidentPage'));
+const PredictivePage = lazyPage(() => import('./pages/PredictivePage'));
+const SafetyDashboardPage = lazyPage(() => import('./pages/safety/SafetyDashboardPage'));
+const SafetyObservationsPage = lazyPage(() => import('./pages/safety/SafetyObservationsPage'));
+const LessonsLearnedPage = lazyPage(() => import('./pages/safety/LessonsLearnedPage'));
+const PredictiveAnalyticsPage = lazyPage(() => import('./pages/safety/PredictiveAnalyticsPage'));
+const CostAnalysisPage = lazyPage(() => import('./pages/safety/CostAnalysisPage'));
+const RegulatoryCompliancePage = lazyPage(() => import('./pages/safety/RegulatoryCompliancePage'));
+const EscalationManagementPage = lazyPage(() => import('./pages/safety/EscalationManagementPage'));
+const InvestigationWorkspacePage = lazyPage(() => import('./pages/safety/InvestigationWorkspacePage'));
+const BillingPage = lazyPage(() => import('./pages/BillingPage'));
+const AIDocumentsPage = lazyPage(() => import('./pages/AIDocumentsPage'));
+const ToolboxTalksPage = lazyPage(() => import('./pages/ToolboxTalksPage'));
+const ReadyCheckPage = lazyPage(() => import('./pages/ReadyCheckPage'));
+const RollCallPage = lazyPage(() => import('./pages/RollCallPage'));
+const QrOpenPage = lazyPage(() => import('./pages/QrOpenPage'));
+const ContractorsPage = lazyPage(() => import('./pages/ContractorsPage'));
+const InspectionsPage = lazyPage(() => import('./pages/InspectionsPage'));
+const CapaPage = lazyPage(() => import('./pages/CapaPage'));
+const InjuryCasesPage = lazyPage(() => import('./pages/InjuryCasesPage'));
+const EhsToolsPage = lazyPage(() => import('./pages/ehs/EhsToolsPage'));
+const LiftingPage = lazyPage(() => import('./pages/lifting/LiftingPage'));
+const LiftPlanPage = lazyPage(() => import('./pages/lifting/LiftPlanPage'));
+const SurveyPublicPage = lazyPage(() => import('./pages/ehs/SurveyPublicPage'));
+const EmergencyCardPage = lazyPage(() => import('./pages/ehs/EmergencyCardPage'));
+const WorkplaceVoicePage = lazyPage(() => import('./pages/WorkplaceVoicePage'));
+const EquipmentTagPage = lazyPage(() => import('./pages/EquipmentTagPage'));
+const VerifyCertificatePage = lazyPage(() => import('./pages/VerifyCertificatePage'));
+const FreeToolsPage = lazyPage(() => import('./pages/tools/FreeToolsPage'));
+const SharedRecordPage = lazyPage(() => import('./pages/SharedRecordPage'));
+const NotificationsPage = lazyPage(() => import('./pages/NotificationsPage'));
+const AnalyticsPage = lazyPage(() => import('./pages/AnalyticsPage'));
+const TeamManagementPage = lazyPage(() => import('./pages/TeamManagementPage'));
+const IntegrationsPage = lazyPage(() => import('./pages/IntegrationsPage'));
+const TemplatesPage = lazyPage(() => import('./pages/TemplatesPage'));
+const EditorPage = lazyPage(() => import('./pages/EditorPage'));
+const WorkflowPage = lazyPage(() => import('./pages/WorkflowPage'));
+const ReferralPage = lazyPage(() => import('./pages/ReferralPage'));
+const ReportsPage = lazyPage(() => import('./pages/ReportsPage'));
+const ProjectUploadPage = lazyPage(() => import('./pages/ProjectUploadPage'));
+const ComplianceCenterPage = lazyPage(() => import('./pages/ComplianceCenterPage'));
+const SupplyChainPage = lazyPage(() => import('./pages/SupplyChainPage'));
+const TemplateMarketplacePage = lazyPage(() => import('./pages/TemplateMarketplacePage'));
+const DocumentControl = lazyPage(() => import('./components/DocumentControl'));
+const DocumentManagementPage = lazyPage(() => import('./pages/DocumentManagementPage'));
+const AccessControl = lazyPage(() => import('./components/documents/AccessControl'));
+const RetentionPolicy = lazyPage(() => import('./components/documents/RetentionPolicy'));
+const Watermarking = lazyPage(() => import('./components/documents/Watermarking'));
+const WorkflowBuilder = lazyPage(() => import('./components/documents/WorkflowBuilder'));
+const ComplianceReports = lazyPage(() => import('./components/documents/ComplianceReports'));
+const DocumentBundles = lazyPage(() => import('./components/documents/DocumentBundles'));
+const SharePortal = lazyPage(() => import('./components/documents/SharePortal'));
+const SmartIntake = lazyPage(() => import('./components/documents/SmartIntake'));
+const AdvancedSearch = lazyPage(() => import('./components/documents/AdvancedSearch'));
+const DocumentAssistant = lazyPage(() => import('./components/documents/DocumentAssistant'));
+const DocumentBI = lazyPage(() => import('./components/documents/DocumentBI'));
+const AnomalyDetection = lazyPage(() => import('./components/documents/AnomalyDetection'));
+const CustomReportBuilder = lazyPage(() => import('./components/documents/CustomReportBuilder'));
+const PredictiveAnalytics = lazyPage(() => import('./components/documents/PredictiveAnalytics'));
+const QualityManagementSystem = lazyPage(() => import('./components/documents/QualityManagement'));
+const OfflineManager = lazyPage(() => import('./components/documents/OfflineManager'));
+const IntegrationHub = lazyPage(() => import('./components/documents/IntegrationHub'));
+const RealtimeCollaborativeEditor = lazyPage(() => import('./components/editor/RealtimeCollaborativeEditor'));
+const DocumentReview = lazyPage(() => import('./components/documents/DocumentReview'));
+const DocumentAudit = lazyPage(() => import('./components/documents/DocumentAudit'));
+const DocumentIntegration = lazyPage(() => import('./components/documents/DocumentIntegration'));
+const DocumentSearch = lazyPage(() => import('./components/documents/DocumentSearch'));
+const DocumentBulk = lazyPage(() => import('./components/documents/DocumentBulk'));
+const DocumentAnalytics = lazyPage(() => import('./components/documents/DocumentAnalytics'));
+const DocumentEditor = lazyPage(() => import('./components/documents/DocumentEditor'));
+const DocumentSignature = lazyPage(() => import('./components/documents/DocumentSignature'));
+const DocumentDashboard = lazyPage(() => import('./components/documents/DocumentDashboard'));
+const DocumentCompare = lazyPage(() => import('./components/documents/DocumentCompare'));
+const TemplateLibrary = lazyPage(() => import('./components/documents/TemplateLibrary'));
+const IncidentLinking = lazyPage(() => import('./components/documents/IncidentLinking'));
+const SDSManagement = lazyPage(() => import('./components/documents/SDSManagement'));
+const PTWIntegration = lazyPage(() => import('./components/documents/PTWIntegration'));
+const AIClassification = lazyPage(() => import('./components/documents/AIClassification'));
+const OCRProcessor = lazyPage(() => import('./components/documents/OCRProcessor'));
+const ExpirationDashboard = lazyPage(() => import('./components/documents/ExpirationDashboard'));
+const ApprovalChain = lazyPage(() => import('./components/documents/ApprovalChain'));
+const ComplianceFramework = lazyPage(() => import('./components/documents/ComplianceFramework'));
+const PDFEditor = lazyPage(() => import('./components/editor/PDFEditor'));
+const VideoAI = lazyPage(() => import('./components/AI/VideoAi'));
+
 
 
 const NotFoundMeta = () => {
@@ -287,7 +306,7 @@ const FULL_PAGE_ROUTES = [
 // ============================================================
 const MainLayoutWrapper = ({ children }) => (
   <MainLayout>
-    {children}
+    <PageArea>{children}</PageArea>
   </MainLayout>
 );
 
@@ -306,7 +325,7 @@ const DashboardLayoutWrapper = ({ children }) => {
   console.log('🔍 [Layout] Path:', location.pathname, '| Full-page?', isFullPageRoute);
 
   if (isFullPageRoute) {
-    return <><AiWarningBar />{children}</>;
+    return <><AiWarningBar /><PageArea>{children}</PageArea></>;
   }
 
   const handleToggleSidebar = () => {
@@ -320,7 +339,7 @@ const DashboardLayoutWrapper = ({ children }) => {
     >
       <BillingBanner />
       <AiWarningBar />
-      {children}
+      <PageArea>{children}</PageArea>
     </DashboardLayout>
   );
 };
@@ -484,6 +503,7 @@ const AppContent = () => {
 
         <UpgradeModal />
 
+        <React.Suspense fallback={<RouteLoading />}>
         <Switch>
           {/* ============================================ */}
           {/* PUBLIC ROUTES */}
@@ -1325,11 +1345,8 @@ const AppContent = () => {
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 
-          <ProtectedRoute path="/monitoring">
-            <DashboardLayoutWrapper>
-              <MonitoringPage />
-            </DashboardLayoutWrapper>
-          </ProtectedRoute>
+          {/* /monitoring: its page file was empty (never worked); send people to the working page */}
+          <Route path="/monitoring" exact><Redirect to="/environmental-management" /></Route>
 
           <ProtectedRoute path="/predictive">
             <DashboardLayoutWrapper>
@@ -1397,6 +1414,17 @@ const AppContent = () => {
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 
+          <ProtectedRoute path="/lifting" exact>
+            <DashboardLayoutWrapper>
+              <LiftingPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+          <ProtectedRoute path="/lifting/:id" exact>
+            <DashboardLayoutWrapper>
+              <LiftPlanPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
           {/* EHS tools moved into one hub page (GHG emissions into Environmental); old links keep working */}
           <Route path="/emissions" exact><Redirect to="/environmental-management?tab=ghg" /></Route>
           <Route path="/legal-register" exact><Redirect to="/ehs-tools?tab=legal-register" /></Route>
@@ -1461,11 +1489,8 @@ const AppContent = () => {
   </DashboardLayoutWrapper>
 </ProtectedRoute>
 
-          <ProtectedRoute path="/admin">
-            <DashboardLayoutWrapper>
-              <AdminPage />
-            </DashboardLayoutWrapper>
-          </ProtectedRoute>
+          {/* /admin: its page file was empty (never worked); send people to the working page */}
+          <Route path="/admin" exact><Redirect to="/admin/dashboard" /></Route>
 
           <ProtectedRoute path="/templates">
             <DashboardLayoutWrapper>
@@ -1563,6 +1588,7 @@ const AppContent = () => {
             </MainLayoutWrapper>
           </Route>
         </Switch>
+        </React.Suspense>
       </ConsentGate>
       </NotificationProvider>
     </Router>

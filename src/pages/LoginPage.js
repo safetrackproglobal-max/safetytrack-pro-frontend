@@ -13,8 +13,8 @@
 //   admin not approved  -> /pending-approval
 //   guardian pending    -> /pending-approval?status=guardian
 //   company inactive    -> /pending-approval?status=company-inactive (employees)
-import React, { useState } from 'react';
-import { useHistory } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { useHistory, useLocation } from 'react-router-dom';
 import {
   Form,
   Input,
@@ -49,6 +49,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import VerificationModal from '../components/VerificationModal';
+import SocialSignIn, { SOCIAL_ERRORS, SOCIAL_SIGNUP_KEY } from '../components/SocialSignIn';
 import ManualPaymentModal from '../components/ManualPaymentModal';
 import PaymentService from '../services/paymentService';
 import {
@@ -83,6 +84,7 @@ const isCompanyAdmin = (u) => ['admin', 'company_admin'].includes(u?.user_type);
 
 function LoginPage() {
   const history = useHistory();
+  const location = useLocation();
   const { login, verifyMfa, forgotPassword } = useAuth();
   const { changeLanguage } = useLanguage();
   const [form] = Form.useForm();
@@ -165,54 +167,99 @@ function LoginPage() {
   // ============================================
   // SIGN IN
   // ============================================
+  // Shared by email/password sign-in and Google/Microsoft/LinkedIn sign-in.
+  const handleLoginResult = async (result, email = '') => {
+    if (result.social_signup) {
+      // First time with this provider and no account yet: finish sign-up (country, date of birth, terms).
+      try {
+        sessionStorage.setItem(SOCIAL_SIGNUP_KEY, JSON.stringify({
+          signup_token: result.signup_token,
+          email: result.email,
+          name: result.name,
+          provider_label: result.provider_label,
+          account_type: result.account_type,
+        }));
+      } catch (e) { /* storage blocked: sign-up page will ask them to start again */ }
+      history.push(result.account_type === 'admin' ? '/signup?type=admin' : '/signup');
+      return;
+    }
+
+    if (result.mfa_required) {
+      setMfaToken(result.mfa_token);
+      setMfaCode('');
+      return;
+    }
+
+    if (!result.success) {
+      if (result.needsVerification || result.requires_verification) {
+        setVerifyEmail(result.email || email);
+        setShowVerification(true);
+        message.info('Please verify your email first — enter the 6-digit code we sent you.');
+        return;
+      }
+      if (result.requires_approval) {
+        history.push('/pending-approval');
+        return;
+      }
+      if (result.requires_guardian_consent) {
+        history.push('/pending-approval?status=guardian');
+        return;
+      }
+      if (result.company_inactive) {
+        history.push('/pending-approval?status=company-inactive');
+        return;
+      }
+      setError(result.message || result.error || 'Sign in failed. Please try again.');
+      return;
+    }
+
+    const lang = result.user?.preferred_language;
+    if (lang) {
+      try { await changeLanguage(lang); } catch (e) { /* non-fatal */ }
+    }
+    await routeAfterLogin(result);
+  };
+
   const handleSubmit = async (values) => {
     setLoading(true);
     setError('');
     const email = values.email.trim().toLowerCase();
-
     try {
       const result = await login({ email, password: values.password }, !!values.rememberMe);
-
-      if (result.mfa_required) {
-        setMfaToken(result.mfa_token);
-        setMfaCode('');
-        return;
-      }
-
-      if (!result.success) {
-        if (result.needsVerification || result.requires_verification) {
-          setVerifyEmail(result.email || email);
-          setShowVerification(true);
-          message.info('Please verify your email first — enter the 6-digit code we sent you.');
-          return;
-        }
-        if (result.requires_approval) {
-          history.push('/pending-approval');
-          return;
-        }
-        if (result.requires_guardian_consent) {
-          history.push('/pending-approval?status=guardian');
-          return;
-        }
-        if (result.company_inactive) {
-          history.push('/pending-approval?status=company-inactive');
-          return;
-        }
-        setError(result.message || result.error || 'Sign in failed. Please try again.');
-        return;
-      }
-
-      const lang = result.user?.preferred_language;
-      if (lang) {
-        try { await changeLanguage(lang); } catch (e) { /* non-fatal */ }
-      }
-      await routeAfterLogin(result);
+      await handleLoginResult(result, email);
     } catch (err) {
       setError('Sign in failed. Please check your connection and try again.');
     } finally {
       setLoading(false);
     }
   };
+
+  // Back from Google/Microsoft/LinkedIn: /login#social=<one-time ticket> or #social_error=<code>
+  const socialHandled = useRef(''); // the hash already handled (StrictMode runs effects twice)
+  useEffect(() => {
+    const h = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+    const ticket = h.get('social');
+    const socialError = h.get('social_error');
+    if ((!ticket && !socialError) || socialHandled.current === location.hash) return;
+    socialHandled.current = location.hash;
+    history.replace('/login'); // take the ticket out of the address bar and history
+    if (socialError) {
+      setError(SOCIAL_ERRORS[socialError] || SOCIAL_ERRORS.default);
+      return;
+    }
+    (async () => {
+      setLoading(true);
+      setError('');
+      try {
+        const result = await login({ socialTicket: ticket }, true);
+        await handleLoginResult(result);
+      } catch (err) {
+        setError('Sign in failed. Please check your connection and try again.');
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, [location.hash]);
 
   const handleMfaSubmit = async () => {
     if (!/^\d{6}$/.test(mfaCode)) {
@@ -454,6 +501,8 @@ function LoginPage() {
               <Text type="secondary" style={{ fontSize: 12 }}>The code expires 5 minutes after you entered your password.</Text>
             </Space>
           ) : (
+            <>
+            <SocialSignIn disabled={loading} divider="or sign in with email" />
             <Form
               form={form}
               name="login"
@@ -497,6 +546,7 @@ function LoginPage() {
                 </Button>
               </Form.Item>
             </Form>
+            </>
           )}
 
           {!mfaToken && (

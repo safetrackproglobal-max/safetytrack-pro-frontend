@@ -5,6 +5,9 @@
 // ADMIN : form -> create -> 6-digit email code -> /pending-approval (our team approves) -> sign in -> company plan
 //
 // Backend: POST /api/auth/register (users)   POST /api/admin/register (admins)   POST /api/verify
+// Google/Microsoft/LinkedIn: /login stores {signup_token, email, name} in sessionStorage and sends new people
+// here; the form then hides email + password and posts to /api/auth/oauth/complete-signup (same server rules,
+// no 6-digit code because the provider already confirmed the email).
 // The server checks every rule again (age, password, consents, phone); this page only helps people get it right first time.
 import React, { useState, useEffect, useRef } from 'react';
 import { Form, Input, Button, Select, Alert, Checkbox, message } from 'antd';
@@ -12,6 +15,7 @@ import { UserOutlined, MailOutlined, LockOutlined, PhoneOutlined, BankOutlined, 
 import { Link, useHistory, useLocation } from 'react-router-dom';
 
 import VerificationModal from '../components/VerificationModal';
+import SocialSignIn, { SOCIAL_SIGNUP_KEY } from '../components/SocialSignIn';
 import { useLanguage } from '../context/LanguageContext';
 import api from '../services/api';
 import { POLICY_VERSIONS, MIN_AGE, MINOR_AGE_FLOOR, PASSWORD_RULES, passwordValidator, INDUSTRY_OPTIONS } from '../constants/accountFlow';
@@ -20,6 +24,13 @@ import './SignupPage.css';
 
 const SIGNUP_PHONE_PATTERN = /^[+\d\s()-]{7,20}$/; // same rule as backend _clean_phone (VARCHAR 20)
 const STATE_KEY = 'signupState2';
+
+const readSocial = () => {
+  try {
+    const s = JSON.parse(sessionStorage.getItem(SOCIAL_SIGNUP_KEY) || 'null');
+    return s && s.signup_token && s.email ? s : null;
+  } catch (e) { return null; }
+};
 
 const getAge = (dob) => {
   if (!dob) return null;
@@ -35,6 +46,11 @@ const getAge = (dob) => {
 const NEXT = {
   user: ['Fill in this form', 'Enter the 6-digit code we email you', 'Sign in. The Free plan starts straight away'],
   admin: ['Fill in this form', 'Enter the 6-digit code we email you', 'Our team approves your company, usually within 24 hours', 'Sign in, choose your company plan and add your people'],
+};
+// After Google/Microsoft/LinkedIn the email is already confirmed: no code step.
+const NEXT_SOCIAL = {
+  user: ['Fill in this form', 'You are signed in straight away on the Free plan'],
+  admin: ['Fill in this form', 'Our team approves your company, usually within 24 hours', 'Sign in, choose your company plan and add your people'],
 };
 const GETS = {
   user: ['Incident and near-miss reporting', 'Risk assessments and toolbox talks', 'Free safety documents with your logo', 'Upgrade any time from Billing'],
@@ -57,11 +73,18 @@ function SignupPage() {
   const [pendingEmail, setPendingEmail] = useState('');   // account created, waiting for the email code
   const [showVerification, setShowVerification] = useState(false);
   const doneRef = useRef(false);
+  const [social, setSocial] = useState(readSocial); // finishing sign-up after Google/Microsoft/LinkedIn
 
   const isAdmin = userType === 'admin';
 
+  const dropSocial = () => {
+    try { sessionStorage.removeItem(SOCIAL_SIGNUP_KEY); } catch (e) { /* ignore */ }
+    setSocial(null);
+  };
+
   // A refresh after the account was created should bring the code box back, not a blank form.
   useEffect(() => {
+    if (readSocial()) return; // finishing a Google/Microsoft/LinkedIn sign-up instead
     try {
       const s = JSON.parse(sessionStorage.getItem(STATE_KEY) || 'null');
       if (s && s.email) {
@@ -90,7 +113,7 @@ function SignupPage() {
   const handleSubmit = async (v) => {
     setError('');
     if (honeypot) { setError('Registration failed. Please try again.'); return; }
-    const email = v.email.toLowerCase().trim();
+    const email = social ? social.email : v.email.toLowerCase().trim();
     const payload = {
       name: v.name.trim(),
       email,
@@ -122,6 +145,10 @@ function SignupPage() {
     };
 
     setLoading(true);
+    if (social) {
+      await finishSocialSignup(payload);
+      return;
+    }
     try {
       const res = await api.post(isAdmin ? '/admin/register' : '/auth/register', payload, { validateStatus: () => true });
       const data = res.data || {};
@@ -140,6 +167,46 @@ function SignupPage() {
         return;
       }
       if (res.status === 409 && /version/i.test(data.error || '')) {
+        setError('Our terms were just updated. Please reload the page and try again.');
+      } else {
+        setError(data.error || data.message || 'Registration failed. Please try again.');
+      }
+    } catch (err) {
+      setError('Network error. Please check your connection and try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Google/Microsoft/LinkedIn: the server takes the email from the provider and sets no password.
+  const finishSocialSignup = async (payload) => {
+    const { email: _e, password: _p, ...rest } = payload;
+    try {
+      const res = await api.post('/auth/oauth/complete-signup', { ...rest, signup_token: social.signup_token },
+        { validateStatus: () => true });
+      const data = res.data || {};
+      if (res.status === 201 && data.success) {
+        dropSocial();
+        forget();
+        if (data.stage === 'social_ready' && data.ticket) {
+          history.push(`/login#social=${encodeURIComponent(data.ticket)}`); // signs them straight in
+          return;
+        }
+        if (data.stage === 'needs_guardian_consent') {
+          message.info(data.message);
+          history.push('/pending-approval?status=guardian');
+          return;
+        }
+        history.push('/pending-approval');
+        return;
+      }
+      if (data.code === 'signup_expired') {
+        dropSocial();
+        setError(data.error);
+      } else if (data.code === 'EMAIL_EXISTS') {
+        dropSocial();
+        setError('An account with this email already exists. Sign in instead.');
+      } else if (res.status === 409 && /version/i.test(data.error || '')) {
         setError('Our terms were just updated. Please reload the page and try again.');
       } else {
         setError(data.error || data.message || 'Registration failed. Please try again.');
@@ -171,7 +238,7 @@ function SignupPage() {
           <h2>What you get</h2>
           <ul className="su-gets">{GETS[userType].map((g) => <li key={g}><CheckOutlined aria-hidden="true" />{g}</li>)}</ul>
           <h2>What happens next</h2>
-          <ol className="su-next">{NEXT[userType].map((s) => <li key={s}>{s}</li>)}</ol>
+          <ol className="su-next">{(social ? NEXT_SOCIAL : NEXT)[userType].map((s) => <li key={s}>{s}</li>)}</ol>
           {!isAdmin && <p className="su-note">Employees don't sign up here. Your company administrator creates your account.</p>}
         </aside>
 
@@ -192,7 +259,20 @@ function SignupPage() {
               action={<Button type="primary" onClick={() => setShowVerification(true)}>Enter code</Button>} />
           ) : null}
 
+          {social ? (
+            <div className="su-social" role="status">
+              <p><strong>Signing up with {social.provider_label}</strong> as {social.email}</p>
+              <p className="su-social-sub">Your email is already confirmed, so there is no code to enter.
+                Add the details below to finish.</p>
+              <button type="button" className="su-linkbtn" onClick={dropSocial}>Use a different sign-up method</button>
+            </div>
+          ) : (
+            <SocialSignIn accountType={userType} verb="Sign up" disabled={loading}
+              divider={isAdmin ? 'or register with your work email' : 'or sign up with email'} />
+          )}
+
           <Form form={form} layout="vertical" requiredMark={false} onFinish={handleSubmit}
+            initialValues={social ? { name: social.name || undefined } : undefined}
             onFinishFailed={() => setError('')} scrollToFirstError size="large" className="su-form">
             {/* Honeypot: bots fill it, people never see it.
                 NOTE: do not name/id this like a real field (e.g. "company_url", "website", "url") and
@@ -221,6 +301,7 @@ function SignupPage() {
               <Input prefix={<UserOutlined />} autoComplete="name" />
             </Form.Item>
 
+            {!social && (<>
             <Form.Item name="email" label={isAdmin ? 'Work email' : 'Email'}
               rules={[{ required: true, message: 'Enter your email' }, { type: 'email', message: 'Enter a valid email' }]}>
               <Input prefix={<MailOutlined />} autoComplete="email" inputMode="email" placeholder="you@example.com" />
@@ -232,6 +313,7 @@ function SignupPage() {
             <ul className="su-pw" aria-label="Password rules">
               {pwOk.map((r) => <li key={r.id} className={r.ok ? 'ok' : ''}>{r.ok ? <CheckCircleFilled aria-hidden="true" /> : <span className="dot" aria-hidden="true" />}{r.label}</li>)}
             </ul>
+            </>)}
 
             <div className="su-row">
               <Form.Item name="country" label="Country" rules={[{ required: true, message: 'Choose your country' }]}>
@@ -258,7 +340,7 @@ function SignupPage() {
               <Form.Item name="guardianEmail" label="Parent or guardian email"
                 extra={`You are under ${MIN_AGE}, so a parent or guardian must approve your account before you can sign in.`}
                 rules={[{ required: true, message: 'Enter a parent or guardian email' }, { type: 'email', message: 'Enter a valid email' },
-                  { validator: (_, v) => (v && v.toLowerCase() === (form.getFieldValue('email') || '').toLowerCase()
+                  { validator: (_, v) => (v && v.toLowerCase() === (social ? social.email : (form.getFieldValue('email') || '')).toLowerCase()
                     ? Promise.reject(new Error('Use a different email from your own')) : Promise.resolve()) }]}>
                 <Input prefix={<MailOutlined />} />
               </Form.Item>
@@ -305,7 +387,7 @@ function SignupPage() {
             {error && <Alert type="error" showIcon message={error} className="su-alert" />}
 
             <Button type="primary" htmlType="submit" block loading={loading} className="su-submit">
-              {isAdmin ? 'Register company' : 'Create free account'}
+              {isAdmin ? 'Register company' : (social ? 'Finish sign-up' : 'Create free account')}
             </Button>
             <p className="su-fine">We record when you accepted and which version. <Link to="/data-use">How we use your data</Link></p>
           </Form>

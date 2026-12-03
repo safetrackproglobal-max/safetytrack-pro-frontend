@@ -48,3 +48,10 @@
 .su-login { text-align: center; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); }
 .su a { color: var(--blue); }
 .su-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Finishing sign-up after Google / Microsoft / LinkedIn */
+.su-social { margin: 0 0 16px; padding: 12px 14px; border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 10px; color: #1e3a8a; }
+.su-social p { margin: 0; overflow-wrap: anywhere; }
+.su-social-sub { margin-top: 4px !important; font-size: 13px; color: #334155; }
+.su-linkbtn { margin-top: 8px; padding: 0; border: 0; background: none; color: #1d4ed8; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.su-card .ssi { margin-bottom: 16px; }
