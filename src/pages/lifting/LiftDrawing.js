@@ -6,7 +6,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Dropdown, Input, InputNumber, Select, Slider, Tooltip } from 'antd';
 import {
   DragOutlined, AimOutlined, BorderOutlined, ThunderboltOutlined, NodeIndexOutlined, FontSizeOutlined, ColumnWidthOutlined,
-  DeleteOutlined, ZoomInOutlined, ZoomOutOutlined, ExpandOutlined, StopOutlined, EnvironmentOutlined, FlagOutlined, PictureOutlined, DownloadOutlined
+  DeleteOutlined, ZoomInOutlined, ZoomOutOutlined, ExpandOutlined, StopOutlined, EnvironmentOutlined, FlagOutlined, PictureOutlined, DownloadOutlined, GatewayOutlined
 } from '@ant-design/icons';
 import api from '../../services/api';
 import { exportSvg, exportPng, printSvg } from './svgExport';
@@ -19,6 +19,7 @@ const TOOLS = [
   { key: 'setdown', label: 'Set-down point', icon: <FlagOutlined /> },
   { key: 'obstacle', label: 'Obstacle / building', icon: <BorderOutlined /> },
   { key: 'exclusion', label: 'Exclusion zone', icon: <StopOutlined /> },
+  { key: 'underground', label: 'Underground (drain, void, trench, service)', icon: <GatewayOutlined /> },
   { key: 'powerline', label: 'Power line', icon: <ThunderboltOutlined /> },
   { key: 'path', label: 'Load path', icon: <NodeIndexOutlined /> },
   { key: 'measure', label: 'Measure', icon: <ColumnWidthOutlined /> },
@@ -26,7 +27,7 @@ const TOOLS = [
   { key: 'background', label: 'Move background', icon: <PictureOutlined /> },
 ];
 const LINE_TOOLS = ['powerline', 'path'];
-const NAMES = { crane: 'Crane', pick: 'Pick', setdown: 'Set-down', obstacle: 'Obstacle', exclusion: 'Exclusion zone', powerline: 'Power line', path: 'Load path', measure: 'Measure', text: 'Note' };
+const NAMES = { crane: 'Crane', pick: 'Pick', setdown: 'Set-down', obstacle: 'Obstacle', exclusion: 'Exclusion zone', underground: 'Underground', powerline: 'Power line', path: 'Load path', measure: 'Measure', text: 'Note' };
 const uid = () => Math.random().toString(36).slice(2, 10);
 const dist = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
 const r1 = (v) => Math.round(v * 10) / 10;
@@ -44,7 +45,7 @@ function bounds(shapes, planRadius, bg, bgAspect) {
   return { minx: Math.min(...xs), maxx: Math.max(...xs), miny: Math.min(...ys), maxy: Math.max(...ys) };
 }
 
-export default function LiftDrawing({ value, onChange, readOnly = false, files = [], planRadius = null, height = 520, title = 'Lift', slew = null, liftPath = null, presets = [] }) {
+export default function LiftDrawing({ value, onChange, readOnly = false, files = [], planRadius = null, height = 520, title = 'Lift', slew = null, liftPath = null, presets = [], ugKinds = [], pads = null, padSize = 1 }) {
   const shapes = useMemo(() => (value && Array.isArray(value.shapes) ? value.shapes : []), [value]);
   const bg = value && value.background ? value.background : null;
   const wrapRef = useRef(null);
@@ -159,7 +160,7 @@ export default function LiftDrawing({ value, onChange, readOnly = false, files =
       const s = { id: uid(), type: 'text', x: p.x, y: p.y, text: 'Note' };
       setShapes([...shapes, s]); setSel(s.id); setTool('select'); return;
     }
-    if (tool === 'obstacle' || tool === 'exclusion') {
+    if (tool === 'obstacle' || tool === 'exclusion' || tool === 'underground') {
       drag.current = { mode: 'rect', start: p };
       setDraft({ id: uid(), type: tool, x: p.x, y: p.y, w: 0, h: 0, label: '' });
       return;
@@ -224,7 +225,7 @@ export default function LiftDrawing({ value, onChange, readOnly = false, files =
   const poly = (pts) => pts.map((q) => { const s = S(q.x, q.y); return `${s.x},${s.y}`; }).join(' ');
   const renderShape = (s, isDraft) => {
     const on = s.id === sel && !isDraft;
-    if (s.type === 'obstacle' || s.type === 'exclusion') {
+    if (s.type === 'obstacle' || s.type === 'exclusion' || s.type === 'underground') {
       const a = S(s.x, s.y);
       return (
         <g key={s.id}>
@@ -356,6 +357,16 @@ export default function LiftDrawing({ value, onChange, readOnly = false, files =
             );
           }))}
           {shapes.map((s) => renderShape(s, false))}
+          {pads && pads.map((pd) => {
+            const q = S(pd.x, pd.y); const hs = (padSize / 2) * v.k;
+            return (
+              <g key={pd.name} className={`ld-pad ld-pad-${pd.level || 'ok'}`}>
+                <title>{`${pd.name}: ${pd.load_t != null ? `${pd.load_t} t` : ''}`}</title>
+                <rect x={q.x - hs} y={q.y - hs} width={hs * 2} height={hs * 2} />
+                {pd.load_t != null && <text x={q.x} y={q.y - hs - 4} textAnchor="middle" className="ld-label ld-strong">{pd.load_t} t</text>}
+              </g>
+            );
+          })}
           {liftPath && liftPath.frames && liftPath.frames.length > 1 && (
             <g className="ld-path" aria-label="Lift path">
               <polyline points={liftPath.frames.map((f) => { const q = S(f.x, f.y); return `${q.x},${q.y}`; }).join(' ')} className="ld-liftpath" />
@@ -381,7 +392,7 @@ export default function LiftDrawing({ value, onChange, readOnly = false, files =
       {!readOnly && (
         <div className="ld-panel">
           {draft && LINE_TOOLS.includes(draft.type) ? <span className="ld-hint">Click to add points. Double-click or press Enter to finish.</span>
-            : tool !== 'select' && tool !== 'background' ? <span className="ld-hint">{TOOLS.find((t) => t.key === tool)?.label}: {['obstacle', 'exclusion', 'measure'].includes(tool) ? 'drag on the drawing.' : 'click on the drawing.'}</span>
+            : tool !== 'select' && tool !== 'background' ? <span className="ld-hint">{TOOLS.find((t) => t.key === tool)?.label}: {['obstacle', 'exclusion', 'underground', 'measure'].includes(tool) ? 'drag on the drawing.' : 'click on the drawing.'}</span>
               : selected ? (
                 <div className="ld-edit">
                   <b>{NAMES[selected.type]}</b>
@@ -392,6 +403,14 @@ export default function LiftDrawing({ value, onChange, readOnly = false, files =
                       <span>Radius ring (m)</span><InputNumber size="small" min={0} max={500} value={selected.radius_m} placeholder={planRadius ? String(planRadius) : 'plan'} onChange={(x) => patchSel({ radius_m: x })} aria-label="Radius ring in metres" />
                       <span>Footprint (m)</span><InputNumber size="small" min={1} max={60} value={selected.footprint_m || 6} onChange={(x) => patchSel({ footprint_m: x })} aria-label="Footprint in metres" />
                       <span>Front points to (°)</span><InputNumber size="small" min={0} max={359} value={selected.heading_deg} placeholder="0 = up" onChange={(x) => patchSel({ heading_deg: x })} aria-label="Crane front bearing in degrees" />
+                    </>
+                  )}
+                  {selected.type === 'underground' && (
+                    <>
+                      <Select size="small" style={{ width: 190 }} placeholder="What is it" value={selected.kind} aria-label="Underground feature type"
+                        options={ugKinds.map((k) => ({ value: k.key, label: k.label }))} onChange={(v) => patchSel({ kind: v, label: selected.label || (ugKinds.find((k) => k.key === v) || {}).label })} />
+                      <span>Depth (m)</span><InputNumber size="small" min={0} max={100} value={selected.depth_m} placeholder="for the 45° check"
+                        onChange={(x) => patchSel({ depth_m: x })} aria-label="Depth in metres" />
                     </>
                   )}
                   {selected.type === 'obstacle' && presets.length > 0 && (

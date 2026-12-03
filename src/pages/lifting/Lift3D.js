@@ -261,7 +261,21 @@ function tube(a, b, r, color, opacity) {
 }
 
 // site objects from the plan view, for the lift path
-function buildSite(path, fixed, labels) {
+function buildSite(path, fixed, labels, ug) {
+  (ug || []).forEach((u) => {
+    if (u.x == null || u.w == null) return;
+    const depth = u.depth_m || 1;
+    const pts = [[u.x, u.y], [u.x + u.w, u.y], [u.x + u.w, u.y + u.h], [u.x, u.y + u.h]].map(([x, y]) => planTo3D(path, x, y));
+    const shape = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, z)));
+    const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false });
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xb45309, transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false }));
+    m.rotation.x = Math.PI / 2; m.position.y = -0.02; fixed.add(m);     // extruded downwards from the ground
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0xf59e0b }));
+    e.rotation.copy(m.rotation); e.position.copy(m.position); fixed.add(e);
+    const c = pts.reduce((a, q) => [a[0] + q[0] / 4, a[1] + q[1] / 4], [0, 0]);
+    const lb = label(`${u.label || 'Underground'} · ${u.depth_m != null ? `${u.depth_m} m deep` : 'depth not set'}`, '#fef3c7', 'rgba(120,53,15,.85)', 0.7);
+    lb.position.set(c[0], 0.8, c[1]); labels.add(lb);
+  });
   (path.obstacles || []).forEach((ob) => {
     const pts = [[ob.x, ob.y], [ob.x + ob.w, ob.y], [ob.x + ob.w, ob.y + ob.h], [ob.x, ob.y + ob.h]].map(([x, y]) => planTo3D(path, x, y));
     const shape = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, z)));
@@ -348,7 +362,7 @@ function buildScene(sc, opts) {
   else if (['forklift', 'telehandler', 'hoist', 'jacking'].includes(sc.family)) buildSimple(sc, upper);
   const anim = buildUpper(sc, upper) || {};
   Object.assign(anim, buildRig(sc, upper));
-  if (opts.path) buildSite(opts.path, fixed, labels);
+  if (opts.path) buildSite(opts.path, fixed, labels, opts.underground);
 
   // zones: slew/exclusion circle, tail swing and radius circle
   const L = sc.load || {};
@@ -465,7 +479,7 @@ const VIEWS = {
   top: [0.001, 1, 0.001], under: [0.001, -1, 0.001],
 };
 
-export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true, title = 'Lift', slewPath = null, liftPath = null }) {
+export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true, title = 'Lift', slewPath = null, liftPath = null, underground = null }) {
   const host = useRef(null);
   const st = useRef({});
   const [view, setView] = useState('iso');
@@ -534,11 +548,11 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
       s.model.root.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (o.material.map && o.material.map.dispose()); o.material.dispose(); } });
     }
     s.scene3.background = new THREE.Color(dark ? 0x0b1626 : 0xf8fafc);
-    s.model = buildScene(sc, { dark, slew: slewPath, path: liftPath });
+    s.model = buildScene(sc, { dark, slew: slewPath, path: liftPath, underground });
     s.scene3.add(s.model.root);
     const first = !s.framed; s.framed = true;
     if (first) frame('iso');
-  }, [sc, dark, slewPath, liftPath]);
+  }, [sc, dark, slewPath, liftPath, underground]);
 
   useEffect(() => { const m = st.current.model; if (m && !nF) { m.upper.rotation.y = (slew * Math.PI) / 180; } }, [slew, sc, dark, nF]);
   // lift path: pose for the current frame, and the player

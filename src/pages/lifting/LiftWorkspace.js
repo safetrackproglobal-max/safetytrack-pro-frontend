@@ -9,6 +9,7 @@ import api from '../../services/api';
 import { RiggingDiagram, LoadMeters } from './LiftEngineering';
 import LiftDrawing from './LiftDrawing';
 import { saveBlob, fileSafe } from './svgExport';
+import { padLevel } from './LiftGround';
 
 const Lift3D = lazy(() => import('./Lift3D'));
 
@@ -118,6 +119,15 @@ export default function LiftWorkspace({ plan, form, res, set, update, disabled, 
     </Dropdown>
   );
   const scene = res.diagram && res.diagram.scene;
+  const ge = res.ground_est;
+  const ugShapes = React.useMemo(() => ((form.drawing && form.drawing.shapes) || []).filter((s) => s.type === 'underground'), [form.drawing]);
+  const gMl = Number(d.ground?.mat_l_m) || null; const gMw = Number(d.ground?.mat_w_m) || null;
+  const padSize = gMl || (ge && ge.mat && ge.mat.mat_m) || Number(d.crane?.pad_m) || 0.6;
+  const allowKpa = Number(d.ground?.allowable_kpa) || null;
+  const pads = ge && ge.pads ? ge.pads.map((p, i) => {
+    const t = ge.worst && ge.worst.loads ? ge.worst.loads[i] : null;
+    return { ...p, load_t: t, level: padLevel(t, gMl && gMw ? gMl * gMw : padSize * padSize, allowKpa) };
+  }) : null;
   return (
     <ConfigProvider getPopupContainer={() => box.current || document.body}>
     <div ref={box} className={`ws${full ? ' ws-full' : ''}`}>
@@ -141,11 +151,11 @@ export default function LiftWorkspace({ plan, form, res, set, update, disabled, 
           )}
           {view === '3d' && (
             <Suspense fallback={<div className="ws-loading" style={{ height }}><Spin tip="Loading 3D" /></div>}>
-              <Lift3D scene={scene} height={height} title={title} slewPath={res.slew} liftPath={res.lift_path} />
+              <Lift3D scene={scene} height={height} title={title} slewPath={res.slew} liftPath={res.lift_path} underground={ugShapes} />
             </Suspense>
           )}
           {view === 'plan' && (
-            <LiftDrawing value={form.drawing} readOnly={disabled} files={plan.files || []} planRadius={d.crane?.radius_m} height={height} title={title} slew={res.slew} liftPath={res.lift_path} presets={(meta && meta.obstacle_presets) || []}
+            <LiftDrawing value={form.drawing} readOnly={disabled} files={plan.files || []} planRadius={d.crane?.radius_m} height={height} title={title} slew={res.slew} liftPath={res.lift_path} presets={(meta && meta.obstacle_presets) || []} ugKinds={(meta && meta.underground_kinds) || []} pads={pads} padSize={padSize}
               onChange={(dr) => update({ drawing: dr })} />
           )}
         </div>

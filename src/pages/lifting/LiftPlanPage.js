@@ -13,6 +13,7 @@ import {
 import api from '../../services/api';
 import LiftWorkspace from './LiftWorkspace';
 import LiftLive from './LiftLive';
+import GroundPanel from './LiftGround';
 import { CraneBadge } from './CraneLibrary';
 import { ChartHeat, CapacityCurves, CapacityRose, SlewProfile } from './CraneCharts';
 import { WeightParts, normalizeMeta } from './LiftTools';
@@ -444,6 +445,25 @@ export default function LiftPlanPage() {
                     <Num label="Mat length" unit="m" path="ground.mat_l_m" data={d} set={set} disabled={dis} step={0.1} />
                     <Num label="Mat width" unit="m" path="ground.mat_w_m" data={d} set={set} disabled={dis} step={0.1} />
                   </div>
+                  <h4 className="cl-h4">Estimate the outrigger / track loads</h4>
+                  <div className="lp-row">
+                    <Num label="Crane mass without counterweight" unit="t" path="crane.crane_mass_t" data={d} set={set} disabled={dis} step={0.5} />
+                    <Num label="Counterweight radius" unit="m" path="crane.cwt_radius_m" data={d} set={set} disabled={dis} step={0.1} hint="Slew centre to the counterweight" />
+                    {form.equipment_type === 'crawler_crane' ? (
+                      <>
+                        <Num label="Track length (on the ground)" unit="m" path="crane.track_length_m" data={d} set={set} disabled={dis} step={0.1} />
+                        <Num label="Track gauge (centre to centre)" unit="m" path="crane.track_gauge_m" data={d} set={set} disabled={dis} step={0.1} />
+                        <Num label="Track shoe width" unit="m" path="crane.track_width_m" data={d} set={set} disabled={dis} step={0.05} />
+                      </>
+                    ) : (
+                      <>
+                        <Num label="Outrigger base (along the carrier)" unit="m" path="crane.outrigger_base_m" data={d} set={set} disabled={dis} step={0.1} />
+                        <Num label="Outrigger spread (across)" unit="m" path="crane.outrigger_spread_m" data={d} set={set} disabled={dis} step={0.1} />
+                        <Num label="Outrigger pad (float) size" unit="m" path="crane.pad_m" data={d} set={set} disabled={dis} step={0.05} />
+                      </>
+                    )}
+                  </div>
+                  <GroundPanel res={res} d={d} />
                 </Section>
               )}
 
