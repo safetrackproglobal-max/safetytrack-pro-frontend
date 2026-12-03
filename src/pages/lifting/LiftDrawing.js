@@ -44,7 +44,7 @@ function bounds(shapes, planRadius, bg, bgAspect) {
   return { minx: Math.min(...xs), maxx: Math.max(...xs), miny: Math.min(...ys), maxy: Math.max(...ys) };
 }
 
-export default function LiftDrawing({ value, onChange, readOnly = false, files = [], planRadius = null, height = 520, title = 'Lift', slew = null }) {
+export default function LiftDrawing({ value, onChange, readOnly = false, files = [], planRadius = null, height = 520, title = 'Lift', slew = null, liftPath = null }) {
   const shapes = useMemo(() => (value && Array.isArray(value.shapes) ? value.shapes : []), [value]);
   const bg = value && value.background ? value.background : null;
   const wrapRef = useRef(null);
@@ -356,6 +356,21 @@ export default function LiftDrawing({ value, onChange, readOnly = false, files =
             );
           }))}
           {shapes.map((s) => renderShape(s, false))}
+          {liftPath && liftPath.frames && liftPath.frames.length > 1 && (
+            <g className="ld-path" aria-label="Lift path">
+              <polyline points={liftPath.frames.map((f) => { const q = S(f.x, f.y); return `${q.x},${q.y}`; }).join(' ')} className="ld-liftpath" />
+              {(liftPath.clashes || []).map((c) => {
+                const f = liftPath.frames[c.first_frame]; if (!f) return null;
+                const q = S(f.x, f.y);
+                return (
+                  <g key={`${c.kind}${c.what}${c.first_frame}`} className={`ld-clash ld-clash-${c.level}`}>
+                    <title>{c.text}</title>
+                    <circle cx={q.x} cy={q.y} r={11} /><text x={q.x} y={q.y + 4} textAnchor="middle">!</text>
+                  </g>
+                );
+              })}
+            </g>
+          )}
           {draft && renderShape(draft, true)}
           <g className="ld-scale">
             <line x1={16} y1={height - 18} x2={16 + step * v.k} y2={height - 18} />
@@ -378,6 +393,10 @@ export default function LiftDrawing({ value, onChange, readOnly = false, files =
                       <span>Footprint (m)</span><InputNumber size="small" min={1} max={60} value={selected.footprint_m || 6} onChange={(x) => patchSel({ footprint_m: x })} aria-label="Footprint in metres" />
                       <span>Front points to (°)</span><InputNumber size="small" min={0} max={359} value={selected.heading_deg} placeholder="0 = up" onChange={(x) => patchSel({ heading_deg: x })} aria-label="Crane front bearing in degrees" />
                     </>
+                  )}
+                  {(selected.type === 'obstacle' || selected.type === 'powerline') && (
+                    <><span>Height (m)</span><InputNumber size="small" min={0} max={500} value={selected.height_m} placeholder="needed for the path check"
+                      onChange={(x) => patchSel({ height_m: x })} aria-label="Height in metres" /></>
                   )}
                   {selected.w != null && (
                     <>

@@ -285,3 +285,20 @@ body.ws-noscroll { overflow: hidden; }
 .lp-slew { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .lp-details { margin-top: 8px; } .lp-details summary { cursor: pointer; color: #1d4ed8; margin-bottom: 6px; }
 .ld-heading { stroke: #191919; stroke-width: 2.5; }
+
+/* lift path: 3D player and plan-view overlay */
+.l3d-player { display: grid; gap: 6px; margin-bottom: 8px; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; }
+.l3d-pbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.l3d-time { flex: 1 1 220px; margin: 0 8px; }
+.l3d-now { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; color: #191919; }
+.l3d-now-ok .anticon { color: #0aac23; } .l3d-now-warn .anticon { color: #d97706; } .l3d-now-stop .anticon { color: #dc3c3d; }
+.l3d-now-stop { color: #991b1b; }
+.l3d-now-txt { flex-basis: 100%; font-size: 12.5px; }
+.l3d-clashes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; color: #475569; }
+.l3d-clear { color: #166534; } .l3d-clear .anticon { color: #0aac23; }
+.l3d-chip { border: 1px solid; border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 12px; cursor: pointer; background: #fff; }
+.l3d-chip-stop { border-color: #dc3c3d; color: #991b1b; } .l3d-chip-warn { border-color: #d97706; color: #92400e; }
+.l3d-chip:focus-visible { outline: 2px solid #257de0; outline-offset: 2px; }
+.ld-liftpath { fill: none; stroke: #191919; stroke-width: 1.5; stroke-dasharray: 6 4; opacity: .7; }
+.ld-clash circle { stroke: #fff; stroke-width: 2; } .ld-clash text { fill: #fff; font-weight: 700; font-size: 13px; }
+.ld-clash-stop circle { fill: #dc3c3d; } .ld-clash-warn circle { fill: #d97706; }

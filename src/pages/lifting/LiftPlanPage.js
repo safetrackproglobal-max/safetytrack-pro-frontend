@@ -484,6 +484,10 @@ export default function LiftPlanPage() {
                   <Num label="Pick radius" unit="m" path="crane.pick_radius_m" data={d} set={set} disabled={dis} step={0.5} />
                   <Num label="Set-down radius" unit="m" path="crane.setdown_radius_m" data={d} set={set} disabled={dis} step={0.5} />
                   <Num label="Set-down height" unit="m" path="crane.setdown_height_m" data={d} set={set} disabled={dis} step={0.5} />
+                  <Num label="Pick height (load bottom)" unit="m" path="crane.pick_height_m" data={d} set={set} disabled={dis} step={0.5} />
+                  <Num label="Travel height while slewing" unit="m" path="crane.travel_height_m" data={d} set={set} disabled={dis} step={0.5}
+                    hint={res.lift_path ? `Needed to clear what is drawn: ${res.lift_path.suggested_travel_height_m} m` : null} />
+                  <Num label="Minimum clearance" unit="m" path="crane.min_clearance_m" data={d} set={set} disabled={dis} step={0.25} max={10} hint="Default 1 m" />
                   {fam === 'boom' && <Num label="Outrigger spread" unit="m" path="crane.outrigger_spread_m" data={d} set={set} disabled={dis} step={0.5} />}
                   {fam === 'tower' && <Num label="Height under hook (tower)" unit="m" path="crane.tower_height_m" data={d} set={set} disabled={dis} step={0.5} />}
                   {form.equipment_type === 'self_erecting_tower_crane' && <Num label="Outrigger spread" unit="m" path="crane.outrigger_spread_m" data={d} set={set} disabled={dis} step={0.5} />}
