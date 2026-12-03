@@ -4,6 +4,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { STATUS as UST, utilStatus } from './CraneCharts';
 import { Button, Segmented, Slider, Switch, Tooltip } from 'antd';
 import {
   CameraOutlined, ReloadOutlined, ArrowLeftOutlined, ArrowRightOutlined, ArrowUpOutlined, ArrowDownOutlined, SyncOutlined,
@@ -295,6 +296,27 @@ function buildScene(sc, opts) {
     const pad = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ color: COL.zone, transparent: true, opacity: 0.15, depthWrite: false }));
     pad.rotation.x = -Math.PI / 2; pad.position.set(L.x ?? sc.radius_m ?? 0, zy, 0); zones.add(pad);
   }
+  // capacity along the slew (library chart): coloured path on the ground, starting at the pick (+X)
+  const sl = opts.slew;
+  if (sl && sl.points && sl.points.length > 1) {
+    const n = sl.points.length - 1;
+    sl.points.slice(1).forEach((q, i) => {
+      const p0 = sl.points[i];
+      const o0 = ((sl.span_deg * i) / n) * Math.PI / 180; const o1 = ((sl.span_deg * (i + 1)) / n) * Math.PI / 180;
+      const [st] = utilStatus(q.util_pct, q.capacity_t);
+      const seg = member([(p0.plan_radius_m ?? p0.radius_m) * Math.cos(o0), zy + 0.12, (p0.plan_radius_m ?? p0.radius_m) * Math.sin(o0)], [(q.plan_radius_m ?? q.radius_m) * Math.cos(o1), zy + 0.12, (q.plan_radius_m ?? q.radius_m) * Math.sin(o1)], 0.45, new THREE.Color(UST[st]).getHex(), true);
+      zones.add(seg);
+    });
+    const last = sl.points[n]; const oe = (sl.span_deg * Math.PI) / 180;
+    const sd = label('Set-down', '#ffffff', 'rgba(15,23,42,.85)', 0.8);
+    sd.position.set(last.radius_m * Math.cos(oe), zy + 1.2, last.radius_m * Math.sin(oe)); labels.add(sd);
+    if (sl.worst && sl.worst.capacity_t != null) {
+      const k = sl.points.indexOf(sl.points.find((x) => x.bearing === sl.worst.bearing));
+      const ow = ((sl.span_deg * Math.max(0, k)) / n) * Math.PI / 180;
+      const wl = label(`Lowest: ${sl.worst.capacity_t} t (${Math.round(sl.worst.util_pct)}%)`, '#ffffff', 'rgba(127,29,29,.85)', 0.8);
+      wl.position.set(sl.worst.radius_m * Math.cos(ow), zy + 2.4, sl.worst.radius_m * Math.sin(ow)); labels.add(wl);
+    }
+  }
   // drop zone under the load
   if ((L.bottom || 0) > 0.05) {
     const dz = new THREE.Mesh(new THREE.BoxGeometry(L.l || 2, L.bottom, L.w || 1.5),
@@ -340,7 +362,7 @@ const VIEWS = {
   top: [0.001, 1, 0.001], under: [0.001, -1, 0.001],
 };
 
-export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true, title = 'Lift' }) {
+export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true, title = 'Lift', slewPath = null }) {
   const host = useRef(null);
   const st = useRef({});
   const [view, setView] = useState('iso');
@@ -404,11 +426,11 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
       s.model.root.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (o.material.map && o.material.map.dispose()); o.material.dispose(); } });
     }
     s.scene3.background = new THREE.Color(dark ? 0x0b1626 : 0xf8fafc);
-    s.model = buildScene(sc, { dark });
+    s.model = buildScene(sc, { dark, slew: slewPath });
     s.scene3.add(s.model.root);
     const first = !s.framed; s.framed = true;
     if (first) frame('iso');
-  }, [sc, dark]);
+  }, [sc, dark, slewPath]);
 
   useEffect(() => { const m = st.current.model; if (m) { m.upper.rotation.y = (slew * Math.PI) / 180; } }, [slew, sc, dark]);
   useEffect(() => { const m = st.current.model; if (m) m.zones.visible = showZones; }, [showZones, sc, dark]);

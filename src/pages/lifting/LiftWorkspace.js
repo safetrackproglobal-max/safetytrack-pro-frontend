@@ -141,11 +141,11 @@ export default function LiftWorkspace({ plan, form, res, set, update, disabled }
           )}
           {view === '3d' && (
             <Suspense fallback={<div className="ws-loading" style={{ height }}><Spin tip="Loading 3D" /></div>}>
-              <Lift3D scene={scene} height={height} title={title} />
+              <Lift3D scene={scene} height={height} title={title} slewPath={res.slew} />
             </Suspense>
           )}
           {view === 'plan' && (
-            <LiftDrawing value={form.drawing} readOnly={disabled} files={plan.files || []} planRadius={d.crane?.radius_m} height={height} title={title}
+            <LiftDrawing value={form.drawing} readOnly={disabled} files={plan.files || []} planRadius={d.crane?.radius_m} height={height} title={title} slew={res.slew}
               onChange={(dr) => update({ drawing: dr })} />
           )}
         </div>

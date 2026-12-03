@@ -5,11 +5,12 @@ import { useHistory, useLocation } from 'react-router-dom';
 import { Alert, Button, Drawer, Empty, Input, Modal, Select, Spin, Tag } from 'antd';
 import {
   AppstoreOutlined, CalculatorOutlined, MenuOutlined, PlusOutlined, DashboardOutlined, GoldOutlined, LinkOutlined,
-  ColumnHeightOutlined, CloudOutlined, ThunderboltOutlined, ToolOutlined, SearchOutlined, SafetyCertificateOutlined, FileProtectOutlined, FilePdfOutlined
+  ColumnHeightOutlined, CloudOutlined, ThunderboltOutlined, ToolOutlined, DatabaseOutlined, SearchOutlined, SafetyCertificateOutlined, FileProtectOutlined, FilePdfOutlined
 } from '@ant-design/icons';
 import HoverNav, { NavList } from '../../components/nav/HoverNav';
 import api from '../../services/api';
 import { STATUS, CATEGORY } from './LiftPlanPage';
+import CraneLibrary from './CraneLibrary';
 import { WeightTool, RiggingTool, GroundTool, WindTool, PowerTool, CapacityTool, normalizeMeta } from './LiftTools';
 import '../Modules/environmentalShell.css';
 import './lifting.css';
@@ -33,7 +34,12 @@ const GROUPS = [
       { key: 'templates', label: 'Blank templates', hint: 'Method statement, checklists, logs', icon: <FilePdfOutlined /> },
     ],
   },
-  { key: 'equipment', label: 'Cranes and lifting gear', icon: <ToolOutlined /> },
+  {
+    key: 'g-cranes', label: 'Cranes and gear', icon: <ToolOutlined />, items: [
+      { key: 'cranes', label: 'Crane library and load charts', hint: "Each crane with the maker's charts, used by every plan", icon: <DatabaseOutlined /> },
+      { key: 'equipment', label: 'Equipment register', hint: 'Certificates and inspections of cranes and lifting gear', icon: <ToolOutlined /> },
+    ],
+  },
 ];
 const PSTAT = { draft: ['Draft', 'default'], issued: ['Issued', 'blue'], active: ['ACTIVE', 'green'], suspended: ['Suspended', 'orange'], closed: ['Closed', 'default'], cancelled: ['Cancelled', 'default'] };
 
@@ -129,7 +135,7 @@ function Templates({ meta }) {
   );
 }
 const TOOLS = { capacity: CapacityTool, weight: WeightTool, rigging: RiggingTool, ground: GroundTool, wind: WindTool, power: PowerTool,
-  permits: PermitRegister, safety: SafetyInstructions, templates: Templates };
+  permits: PermitRegister, safety: SafetyInstructions, templates: Templates, cranes: CraneLibrary };
 const tabOf = (search) => { const t = new URLSearchParams(search).get('tab'); return TOOLS[t] ? t : 'plans'; };
 // planned_start is the site's local time as typed (no timezone), so show it as it is.
 const fmt = (iso) => (iso ? new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : 'Not set');

@@ -10,6 +10,7 @@ import {
 } from '@ant-design/icons';
 import api from '../../services/api';
 import { exportSvg, exportPng, printSvg } from './svgExport';
+import { STATUS as UST, utilStatus } from './CraneCharts';
 
 const TOOLS = [
   { key: 'select', label: 'Select / move', icon: <DragOutlined /> },
@@ -43,7 +44,7 @@ function bounds(shapes, planRadius, bg, bgAspect) {
   return { minx: Math.min(...xs), maxx: Math.max(...xs), miny: Math.min(...ys), maxy: Math.max(...ys) };
 }
 
-export default function LiftDrawing({ value, onChange, readOnly = false, files = [], planRadius = null, height = 520, title = 'Lift' }) {
+export default function LiftDrawing({ value, onChange, readOnly = false, files = [], planRadius = null, height = 520, title = 'Lift', slew = null }) {
   const shapes = useMemo(() => (value && Array.isArray(value.shapes) ? value.shapes : []), [value]);
   const bg = value && value.background ? value.background : null;
   const wrapRef = useRef(null);
@@ -56,6 +57,7 @@ export default function LiftDrawing({ value, onChange, readOnly = false, files =
   const [bgUrl, setBgUrl] = useState(null);
   const [bgAspect, setBgAspect] = useState(0.7);
   const drag = useRef(null);
+  const touched = useRef(false);   // the user panned or zoomed: stop auto-fitting
 
   const emit = (next) => onChange && onChange({ ...(value || {}), ...next });
   const setShapes = (list) => emit({ shapes: list });
@@ -89,12 +91,13 @@ export default function LiftDrawing({ value, onChange, readOnly = false, files =
   }, [bg && bg.file_id, files]); // eslint-disable-line
 
   const fit = () => {
+    touched.current = false;
     const b = bounds(shapes, planRadius, bg, bgAspect);
     const w = Math.max(b.maxx - b.minx, 10); const h = Math.max(b.maxy - b.miny, 10);
     const k = Math.min((width - 40) / w, (height - 40) / h);
     setView({ cx: (b.minx + b.maxx) / 2, cy: (b.miny + b.maxy) / 2, k: Math.max(0.5, Math.min(k, 200)) });
   };
-  useEffect(() => { if (!view && width) fit(); }, [width]); // eslint-disable-line
+  useEffect(() => { if ((!view || !touched.current) && width) fit(); }, [width, height]); // eslint-disable-line
 
   const v = view || { cx: 0, cy: 0, k: 10 };
   const S = (x, y) => ({ x: width / 2 + (x - v.cx) * v.k, y: height / 2 + (y - v.cy) * v.k });
@@ -102,11 +105,11 @@ export default function LiftDrawing({ value, onChange, readOnly = false, files =
     const r = svgRef.current.getBoundingClientRect();
     return { x: r1((clientX - r.left - width / 2) / v.k + v.cx), y: r1((clientY - r.top - height / 2) / v.k + v.cy) };
   };
-  const zoom = (f, at) => setView((o) => {
+  const zoom = (f, at) => { touched.current = true; return setView((o) => {
     const c = o || v; const k = Math.max(0.3, Math.min(c.k * f, 300));
     if (!at) return { ...c, k };
     return { cx: at.x - (at.x - c.cx) * (c.k / k), cy: at.y - (at.y - c.cy) * (c.k / k), k };
-  });
+  }); };
 
   // grid step: about 60 px between lines
   const step = [1, 2, 5, 10, 20, 50, 100, 200, 500].find((s) => s * v.k >= 50) || 1000;
@@ -179,6 +182,7 @@ export default function LiftDrawing({ value, onChange, readOnly = false, files =
     }
     const p = W(e.clientX, e.clientY);
     if (d.mode === 'pan') {
+      touched.current = true;
       setView({ ...d.view, cx: d.view.cx - (e.clientX - d.start.x) / d.view.k, cy: d.view.cy - (e.clientY - d.start.y) / d.view.k });
     } else if (d.mode === 'move' && d.orig) {
       const dx = r1(p.x - d.start.x); const dy = r1(p.y - d.start.y); const o = d.orig;
@@ -255,7 +259,18 @@ export default function LiftDrawing({ value, onChange, readOnly = false, files =
           {rr > 0 && <circle cx={a.x} cy={a.y} r={rr} className="ld-radius" />}
           {rr > 0 && <text x={a.x + rr + 4} y={a.y} className="ld-label">R {r1(s.radius_m || planRadius)} m</text>}
           <rect x={a.x - half} y={a.y - half} width={half * 2} height={half * 2} className={`ld-crane${on ? ' ld-on' : ''}`} />
+          {s.heading_deg != null && (() => {
+            const h = (s.heading_deg * Math.PI) / 180; const L2 = half + 18;
+            return <line x1={a.x} y1={a.y} x2={a.x + Math.sin(h) * L2} y2={a.y - Math.cos(h) * L2} className="ld-heading" markerEnd="url(#ld-arrow)" />;
+          })()}
           <text x={a.x + half + 4} y={a.y - half} className="ld-label ld-strong">{s.label || 'Crane'}</text>
+          {slew && slew.points && shapes.find((x) => x.type === 'crane') === s && slew.points.slice(1).map((q, i) => {
+            const p0 = slew.points[i];
+            const P1 = S(s.x + (p0.plan_radius_m ?? p0.radius_m) * Math.sin((p0.bearing * Math.PI) / 180), s.y - (p0.plan_radius_m ?? p0.radius_m) * Math.cos((p0.bearing * Math.PI) / 180));
+            const P2 = S(s.x + (q.plan_radius_m ?? q.radius_m) * Math.sin((q.bearing * Math.PI) / 180), s.y - (q.plan_radius_m ?? q.radius_m) * Math.cos((q.bearing * Math.PI) / 180));
+            const [st] = utilStatus(q.util_pct, q.capacity_t);
+            return <line key={`sl${i}`} x1={P1.x} y1={P1.y} x2={P2.x} y2={P2.y} stroke={UST[st]} strokeWidth={5} strokeLinecap="round" opacity={0.9} />;
+          })}
         </g>
       );
     }
@@ -361,6 +376,7 @@ export default function LiftDrawing({ value, onChange, readOnly = false, files =
                     <>
                       <span>Radius ring (m)</span><InputNumber size="small" min={0} max={500} value={selected.radius_m} placeholder={planRadius ? String(planRadius) : 'plan'} onChange={(x) => patchSel({ radius_m: x })} aria-label="Radius ring in metres" />
                       <span>Footprint (m)</span><InputNumber size="small" min={1} max={60} value={selected.footprint_m || 6} onChange={(x) => patchSel({ footprint_m: x })} aria-label="Footprint in metres" />
+                      <span>Front points to (°)</span><InputNumber size="small" min={0} max={359} value={selected.heading_deg} placeholder="0 = up" onChange={(x) => patchSel({ heading_deg: x })} aria-label="Crane front bearing in degrees" />
                     </>
                   )}
                   {selected.w != null && (

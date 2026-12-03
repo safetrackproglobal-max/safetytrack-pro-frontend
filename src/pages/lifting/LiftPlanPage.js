@@ -12,6 +12,8 @@ import {
 } from '@ant-design/icons';
 import api from '../../services/api';
 import LiftWorkspace from './LiftWorkspace';
+import { CraneBadge } from './CraneLibrary';
+import { ChartHeat, CapacityCurves, CapacityRose, SlewProfile } from './CraneCharts';
 import { WeightParts, normalizeMeta } from './LiftTools';
 import { LoadMeters, OverloadPanel, LoadChartEditor, HazardsEditor, PermitsPanel, DocumentsPanel, AIReviewPanel, LiftWeatherPanel } from './LiftEngineering';
 import './lifting.css';
@@ -106,6 +108,14 @@ export default function LiftPlanPage() {
   const [viewer, setViewer] = useState(null);
   const [tab, setTab] = useState('plan');
   const calcTimer = useRef(null);
+  const [cranes, setCranes] = useState([]);
+  const [craneFull, setCraneFull] = useState(null);
+  useEffect(() => { api.get('/lifting/cranes').then((r) => setCranes(r.data.data || [])).catch(() => setCranes([])); }, []);
+  const modelId = form?.data?.crane?.model_id;
+  useEffect(() => {
+    if (!modelId) { setCraneFull(null); return; }
+    api.get(`/lifting/cranes/${modelId}`).then((r) => setCraneFull(r.data.data)).catch(() => setCraneFull(null));
+  }, [modelId]);
 
   const load = useCallback(async () => {
     try {
@@ -311,16 +321,42 @@ export default function LiftPlanPage() {
                   summary={{ net_t: res.net_t, cog: res.cog, parts: res.parts }} />
               </Section>
 
-              <Section id="lp-crane" title="3. Crane and capacity" note="Take the rated capacity from the maker's load chart for this configuration, at the largest radius in the lift.">
+              <Section id="lp-crane" title="3. Crane and capacity" note="Pick the crane from your crane library to read the maker's chart automatically, or type the rated capacity from the chart at the largest radius in the lift.">
+                <div className="lp-row">
+                  <label className="lp-f lp-wide"><span>Crane from the library</span>
+                    <Select value={d.crane?.model_id} disabled={dis} allowClear showSearch optionFilterProp="label"
+                      placeholder={cranes.length ? 'Choose a crane (its load charts are used)' : 'No cranes in the library yet (Lifting > Cranes and gear)'}
+                      options={cranes.map((c) => ({ value: c.id, label: `${c.maker} ${c.model}${c.example ? ' (EXAMPLE, made up)' : c.verified_at ? '' : ' (chart not checked)'}` }))}
+                      onChange={(v) => { const c = cranes.find((x) => x.id === v); set('crane', { ...(d.crane || {}), model_id: v || null, model_config: c && c.configs.length === 1 ? c.configs[0].id : null }); }} /></label>
+                  {d.crane?.model_id && craneFull && (
+                    <label className="lp-f lp-wide"><span>Configuration</span>
+                      <Select value={d.crane?.model_config} disabled={dis} placeholder="Counterweight / outriggers"
+                        options={(craneFull.configs || []).map((c) => ({ value: c.id, label: c.label }))} onChange={(v) => set('crane.model_config', v)} /></label>
+                  )}
+                  {d.crane?.model_id && craneFull && <span className="lp-f lp-badge"><CraneBadge c={craneFull} /></span>}
+                </div>
+                {d.crane?.model_id && craneFull && (() => {
+                  const cfg = (craneFull.configs_full || []).find((c) => c.id === d.crane?.model_config);
+                  return cfg ? (
+                    <div className="lp-booms"><span className="lp-muted">Boom lengths in the chart:</span>
+                      {cfg.boom_lengths.map((b) => (
+                        <Tag.CheckableTag key={b} checked={Number(d.crane?.boom_m) === b} onChange={() => !dis && set('crane.boom_m', b)}>{b} m</Tag.CheckableTag>
+                      ))}
+                    </div>
+                  ) : null;
+                })()}
                 <div className="lp-row">
                   <Sel label="Machine from the equipment register" path="crane.equipment_ids" data={d} set={set} disabled={dis} mode="multiple" allowClear
                     options={eqOpt(['crane', 'forklift', 'mewp', 'vehicle', 'machinery'])} placeholder={meta.equipment.length ? 'Choose (checks its certificate)' : 'No equipment registered'} />
-                  <Num label="Rated capacity" unit="t" path="crane.chart_capacity_t" data={d} set={set} disabled={dis} step={0.1} />
+                  <Num label="Rated capacity" unit="t" path="crane.chart_capacity_t" data={d} set={set} disabled={dis || !!d.crane?.model_id} step={0.1}
+                    hint={d.crane?.model_id ? `From the library chart: ${res.capacity_t ?? '-'} t` : null} />
                   <Num label="Radius / reach" unit="m" path="crane.radius_m" data={d} set={set} disabled={dis} step={0.5} />
                   <Num label="Boom / jib length" unit="m" path="crane.boom_m" data={d} set={set} disabled={dis} step={0.5} />
                 </div>
                 <div className="lp-row">
                   <Num label="Counterweight" unit="t" path="crane.counterweight_t" data={d} set={set} disabled={dis} step={0.5} />
+                  <Num label="Boom deflection allowance" unit="%" path="crane.deflection_pct" data={d} set={set} disabled={dis} step={0.5} max={15}
+                    hint={`Added to the radius before reading the chart. ${d.crane?.deflection_pct == null ? `Default for this machine: ${res.deflection_pct ?? 0} %` : ''}`} />
                   {etype.ground && <Sel label="Outriggers / tracks" path="crane.outriggers" data={d} set={set} disabled={dis}
                     options={[{ value: 'full', label: 'Fully extended' }, { value: 'partial', label: 'Part extended' }, { value: 'on_tyres', label: 'On tyres' }, { value: 'tracks', label: 'Tracks' }]} />}
                   <label className="lp-f lp-check"><Checkbox checked={!!d.crane?.rcl_tested} disabled={dis} onChange={(e) => set('crane.rcl_tested', e.target.checked)}>Rated capacity limiter set for this duty</Checkbox></label>
@@ -457,6 +493,43 @@ export default function LiftPlanPage() {
                   {fam === 'hoist' && <Num label="Beam height" unit="m" path="crane.beam_height_m" data={d} set={set} disabled={dis} step={0.5} />}
                 </div>
                 <LiftWorkspace plan={plan} form={form} res={res} set={set} update={update} disabled={dis} />
+              </Section>
+              <Section id="lp-slew" title="Capacity around the slew" note="With a library crane, capacity is checked every 2° from pick to set-down, using the front, side and rear charts. Draw the crane, pick and set-down in the plan view (set the crane's front direction there), or type the bearings here.">
+                <div className="lp-row">
+                  <Num label="Crane front points to (bearing)" unit="°" path="crane.heading_deg" data={d} set={set} disabled={dis} max={360}
+                    hint={res.drawing?.heading != null ? `Drawing: ${res.drawing.heading}°` : '0 = up the drawing (north)'} />
+                  <Num label="Pick bearing" unit="°" path="crane.pick_bearing_deg" data={d} set={set} disabled={dis} max={360}
+                    hint={res.drawing?.pick_bearing != null ? `Drawing: ${res.drawing.pick_bearing}°` : null} />
+                  <Num label="Set-down bearing" unit="°" path="crane.setdown_bearing_deg" data={d} set={set} disabled={dis} max={360}
+                    hint={res.drawing?.setdown_bearing != null ? `Drawing: ${res.drawing.setdown_bearing}°` : null} />
+                  <Sel label="Slew direction" path="crane.slew_dir" data={d} set={set} disabled={dis}
+                    options={[{ value: 'short', label: 'Shortest way' }, { value: 'cw', label: 'Clockwise' }, { value: 'ccw', label: 'Anticlockwise' }]} />
+                </div>
+                {!d.crane?.model_id ? <Alert type="info" showIcon message="Choose a crane from the library (Plan tab, section 3) to check every slew zone." /> : (
+                  <div className="lp-slew">
+                    <div>
+                      <h3 className="cl-h4">All round the crane at {res.governing_radius_m ?? '-'} m{res.deflection_pct ? ` (+${res.deflection_pct} % deflection)` : ''}</h3>
+                      <CapacityRose rose={res.rose} slew={res.slew} load={res.gross_t} heading={res.slew?.heading ?? d.crane?.heading_deg ?? res.drawing?.heading ?? 0} zones={res.model?.zones || []} />
+                    </div>
+                    <div>
+                      <h3 className="cl-h4">Capacity used along the slew</h3>
+                      {res.slew ? <SlewProfile slew={res.slew} /> : <p className="lp-muted">Enter the bearings (or draw the crane, pick and set-down) to see the slew profile.</p>}
+                      {craneFull && (() => {
+                        const cfg = (craneFull.configs_full || []).find((c) => c.id === d.crane?.model_config);
+                        const zn = (res.slew?.worst?.zone || '').split('/')[0] || (cfg?.zones || [])[0]?.name;
+                        return cfg ? (
+                          <>
+                            <h3 className="cl-h4">Chart used ({zn === '360' ? 'all round' : `over the ${zn}`})</h3>
+                            <CapacityCurves config={cfg} zone={zn} boom={Number(d.crane?.boom_m) || null} radius={res.governing_radius_m != null ? res.governing_radius_m * (1 + (res.deflection_pct || 0) / 100) : null} load={res.gross_t} height={240} />
+                            <details className="lp-details"><summary>Show the full chart table (this plan highlighted)</summary>
+                              <ChartHeat config={cfg} zone={zn} boom={Number(d.crane?.boom_m) || null} radius={res.governing_radius_m != null ? res.governing_radius_m * (1 + (res.deflection_pct || 0) / 100) : null} />
+                            </details>
+                          </>
+                        ) : null;
+                      })()}
+                    </div>
+                  </div>
+                )}
               </Section>
               <Section id="lp-capacity" title="Load against capacity" note="Every item that carries the load, checked against its own rating.">
                 <LoadMeters meters={res.meters} />
