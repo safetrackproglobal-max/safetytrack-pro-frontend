@@ -12,6 +12,7 @@ import {
 } from '@ant-design/icons';
 import api from '../../services/api';
 import LiftWorkspace from './LiftWorkspace';
+import LiftLive from './LiftLive';
 import { CraneBadge } from './CraneLibrary';
 import { ChartHeat, CapacityCurves, CapacityRose, SlewProfile } from './CraneCharts';
 import { WeightParts, normalizeMeta } from './LiftTools';
@@ -108,6 +109,14 @@ export default function LiftPlanPage() {
   const [viewer, setViewer] = useState(null);
   const [tab, setTab] = useState('plan');
   const calcTimer = useRef(null);
+  const [liveState, setLiveState] = useState(null);
+  const planStatus = plan?.status;
+  useEffect(() => {
+    if (!['approved', 'in_progress'].includes(planStatus)) { setLiveState(null); return undefined; }
+    const get = () => api.get(`/lifting/${id}/readings`).then((r) => setLiveState(r.data.data)).catch(() => {});
+    get(); const t = setInterval(get, 30000);
+    return () => clearInterval(t);
+  }, [id, planStatus]);
   const [cranes, setCranes] = useState([]);
   const [craneFull, setCraneFull] = useState(null);
   useEffect(() => { api.get('/lifting/cranes').then((r) => setCranes(r.data.data || [])).catch(() => setCranes([])); }, []);
@@ -265,6 +274,11 @@ export default function LiftPlanPage() {
 
       {error && <Alert className="lp-alert" type="error" showIcon closable onClose={() => { setError(''); setProblems([]); }} message={error}
         description={problems.length ? <ul className="lp-list">{problems.map((p) => <li key={p}>{p}</li>)}</ul> : null} />}
+      {liveState && liveState.state === 'stop' && (
+        <Alert className="lp-alert ll-banner" type="error" showIcon message="STOP - live readings are over the plan limits"
+          description={<ul className="lp-list">{liveState.messages.filter((m) => m.level === 'stop').map((m) => <li key={m.text}>{m.text}</li>)}</ul>}
+          action={<Button size="small" danger onClick={() => setTab('live')}>Open the lift-day readings</Button>} />
+      )}
       {plan.approval_note && plan.status === 'draft' && <Alert className="lp-alert" type="warning" showIcon message="Returned for changes" description={plan.approval_note} />}
       {!canEdit && ['approved', 'in_progress'].includes(plan.status) && <Alert className="lp-alert" type="info" showIcon message="This plan is approved. Changes are locked; copy it to make a new version." />}
 
@@ -488,6 +502,12 @@ export default function LiftPlanPage() {
                   <Num label="Travel height while slewing" unit="m" path="crane.travel_height_m" data={d} set={set} disabled={dis} step={0.5}
                     hint={res.lift_path ? `Needed to clear what is drawn: ${res.lift_path.suggested_travel_height_m} m` : null} />
                   <Num label="Minimum clearance" unit="m" path="crane.min_clearance_m" data={d} set={set} disabled={dis} step={0.25} max={10} hint="Default 1 m" />
+                  <Sel label="Load on the hook" path="crane.load_orientation" data={d} set={set} disabled={dis}
+                    options={[{ value: 'free', label: 'Free to turn (checked as a circle)' }, { value: 'tagline', label: 'Held by tag lines at an angle to the boom' }, { value: 'fixed', label: 'Kept facing one direction (guided)' }]} />
+                  {['tagline', 'fixed'].includes(d.crane?.load_orientation) && (
+                    <Num label={d.crane?.load_orientation === 'tagline' ? 'Load length to the boom line' : 'Load length direction from its pick position'} unit="°" path="crane.load_angle_deg" data={d} set={set} disabled={dis} max={180}
+                      hint="0 = along the boom, 90 = across it (following the slew)" />
+                  )}
                   {fam === 'boom' && <Num label="Outrigger spread" unit="m" path="crane.outrigger_spread_m" data={d} set={set} disabled={dis} step={0.5} />}
                   {fam === 'tower' && <Num label="Height under hook (tower)" unit="m" path="crane.tower_height_m" data={d} set={set} disabled={dis} step={0.5} />}
                   {form.equipment_type === 'self_erecting_tower_crane' && <Num label="Outrigger spread" unit="m" path="crane.outrigger_spread_m" data={d} set={set} disabled={dis} step={0.5} />}
@@ -496,7 +516,7 @@ export default function LiftPlanPage() {
                   {fam === 'overhead' && <Num label="Bridge span" unit="m" path="crane.span_m" data={d} set={set} disabled={dis} step={0.5} />}
                   {fam === 'hoist' && <Num label="Beam height" unit="m" path="crane.beam_height_m" data={d} set={set} disabled={dis} step={0.5} />}
                 </div>
-                <LiftWorkspace plan={plan} form={form} res={res} set={set} update={update} disabled={dis} />
+                <LiftWorkspace plan={plan} form={form} res={res} set={set} update={update} disabled={dis} meta={meta} />
               </Section>
               <Section id="lp-slew" title="Capacity around the slew" note="With a library crane, capacity is checked every 2° from pick to set-down, using the front, side and rear charts. Draw the crane, pick and set-down in the plan view (set the crane's front direction there), or type the bearings here.">
                 <div className="lp-row">
@@ -548,6 +568,11 @@ export default function LiftPlanPage() {
             ) },
             { key: 'permits', label: 'Permits', children: (
               <Section id="lp-permits" title="Lifting permits"><PermitsPanel plan={plan} meta={meta} onChanged={load} /></Section>
+            ) },
+            { key: 'live', label: `On the day${liveState && liveState.state !== 'ok' ? ' !' : ''}`, children: (
+              <Section id="lp-live" title="On the day: live readings and set-up" note="Wind, actual weight and the crane computer, checked against this plan as they come in.">
+                <LiftLive plan={plan} onChanged={load} />
+              </Section>
             ) },
             { key: 'docs', label: 'Documents and files', children: (<>
               <Section id="lp-docs" title="Documents for this lift"><DocumentsPanel plan={plan} meta={meta} /></Section>

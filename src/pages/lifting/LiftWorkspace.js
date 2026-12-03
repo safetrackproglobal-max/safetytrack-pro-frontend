@@ -60,7 +60,7 @@ function Inspector({ res, d, set, disabled }) {
   );
 }
 
-export default function LiftWorkspace({ plan, form, res, set, update, disabled }) {
+export default function LiftWorkspace({ plan, form, res, set, update, disabled, meta }) {
   const box = useRef(null);
   const [view, setView] = useState('side');
   const [full, setFull] = useState(false);
@@ -145,7 +145,7 @@ export default function LiftWorkspace({ plan, form, res, set, update, disabled }
             </Suspense>
           )}
           {view === 'plan' && (
-            <LiftDrawing value={form.drawing} readOnly={disabled} files={plan.files || []} planRadius={d.crane?.radius_m} height={height} title={title} slew={res.slew} liftPath={res.lift_path}
+            <LiftDrawing value={form.drawing} readOnly={disabled} files={plan.files || []} planRadius={d.crane?.radius_m} height={height} title={title} slew={res.slew} liftPath={res.lift_path} presets={(meta && meta.obstacle_presets) || []}
               onChange={(dr) => update({ drawing: dr })} />
           )}
         </div>

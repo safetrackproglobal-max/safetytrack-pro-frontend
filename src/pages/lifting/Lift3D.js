@@ -211,7 +211,10 @@ function buildRig(sc, upper) {
   const x = sc.radius_m ?? L.x ?? 0;
   const lx = L.x ?? x;
   const top = (L.bottom || 0) + (L.h || 1);
-  const grp = new THREE.Group(); upper.add(grp);
+  // outer moves with the hook; turn spins the load about the hook line (tag lines / guided loads)
+  const outer = new THREE.Group(); upper.add(outer);
+  const turn = new THREE.Group(); turn.position.set(x, 0, 0); outer.add(turn);
+  const grp = new THREE.Group(); grp.position.set(-x, 0, 0); turn.add(grp);
   let rope = null;
   if (sc.tip && sc.hook_y != null) { rope = line([[x, sc.tip[1], 0], [x, sc.hook_y + (sc.block_h || 0), 0]], COL.rope); upper.add(rope); }
   if (sc.hook_y != null) {
@@ -235,7 +238,7 @@ function buildRig(sc, upper) {
   grp.add(ld);
   const edges = new THREE.LineSegments(new THREE.EdgesGeometry(ld.geometry), new THREE.LineBasicMaterial({ color: 0x1e3a8a }));
   edges.position.copy(ld.position); grp.add(edges);
-  return { rig: grp, rope, load: ld, x0: x, lx0: lx, bottom0: L.bottom || 0, hook0: sc.hook_y, block: sc.block_h || 0, tipY: sc.tip ? sc.tip[1] : null };
+  return { rig: outer, turn, rope, load: ld, x0: x, lx0: lx, bottom0: L.bottom || 0, hook0: sc.hook_y, block: sc.block_h || 0, tipY: sc.tip ? sc.tip[1] : null };
 }
 
 // plan-view point (drawing metres, y down) -> crane-local 3D (x towards the pick at the start, z = clockwise side)
@@ -432,8 +435,13 @@ function buildScene(sc, opts) {
 
 // camera direction from the target for each preset (x = boom direction, y = up, z = side)
 // Put the crane in the pose of one lift-path frame: slew, boom angle or trolley, hook and load height.
-function applyFrame(m, f) {
+function applyFrame(m, f, path) {
   const a = m.anim; if (!a || !a.rig) return;
+  if (a.turn && path) {
+    const rel = path.load_angle_deg || 0;
+    const deg = path.orientation === 'tagline' ? rel : path.orientation === 'fixed' ? rel - f.o : 0;
+    a.turn.rotation.y = -(deg * Math.PI) / 180;
+  }
   m.upper.rotation.y = -(f.o * Math.PI) / 180;
   const r = f.r; const dy = f.bottom - (a.bottom0 || 0);
   let tipX = r; let tipY = a.tipY;
@@ -534,7 +542,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
 
   useEffect(() => { const m = st.current.model; if (m && !nF) { m.upper.rotation.y = (slew * Math.PI) / 180; } }, [slew, sc, dark, nF]);
   // lift path: pose for the current frame, and the player
-  useEffect(() => { const m = st.current.model; if (m && nF) applyFrame(m, frames[Math.min(fi, nF - 1)]); }, [fi, sc, dark, slewPath, liftPath]); // eslint-disable-line
+  useEffect(() => { const m = st.current.model; if (m && nF) applyFrame(m, frames[Math.min(fi, nF - 1)], liftPath); }, [fi, sc, dark, slewPath, liftPath]); // eslint-disable-line
   useEffect(() => {
     if (!playing || !nF) return undefined;
     const id = setInterval(() => setFi((i) => { if (i >= nF - 1) { setPlaying(false); return i; } return i + 1; }), 70 / speed);

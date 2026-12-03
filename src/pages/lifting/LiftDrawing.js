@@ -44,7 +44,7 @@ function bounds(shapes, planRadius, bg, bgAspect) {
   return { minx: Math.min(...xs), maxx: Math.max(...xs), miny: Math.min(...ys), maxy: Math.max(...ys) };
 }
 
-export default function LiftDrawing({ value, onChange, readOnly = false, files = [], planRadius = null, height = 520, title = 'Lift', slew = null, liftPath = null }) {
+export default function LiftDrawing({ value, onChange, readOnly = false, files = [], planRadius = null, height = 520, title = 'Lift', slew = null, liftPath = null, presets = [] }) {
   const shapes = useMemo(() => (value && Array.isArray(value.shapes) ? value.shapes : []), [value]);
   const bg = value && value.background ? value.background : null;
   const wrapRef = useRef(null);
@@ -394,9 +394,18 @@ export default function LiftDrawing({ value, onChange, readOnly = false, files =
                       <span>Front points to (°)</span><InputNumber size="small" min={0} max={359} value={selected.heading_deg} placeholder="0 = up" onChange={(x) => patchSel({ heading_deg: x })} aria-label="Crane front bearing in degrees" />
                     </>
                   )}
+                  {selected.type === 'obstacle' && presets.length > 0 && (
+                    <Select size="small" style={{ width: 210 }} placeholder="Typical object (estimated height)" value={selected.preset} allowClear aria-label="Typical object"
+                      options={presets.map((p) => ({ value: p.key, label: `${p.label} ~${p.height_m} m` }))}
+                      onChange={(v) => { const p = presets.find((x) => x.key === v); patchSel(p ? { preset: v, height_m: p.height_m, height_kind: 'estimated', label: selected.label || p.label } : { preset: undefined }); }} />
+                  )}
                   {(selected.type === 'obstacle' || selected.type === 'powerline') && (
                     <><span>Height (m)</span><InputNumber size="small" min={0} max={500} value={selected.height_m} placeholder="needed for the path check"
-                      onChange={(x) => patchSel({ height_m: x })} aria-label="Height in metres" /></>
+                      onChange={(x) => patchSel({ height_m: x, height_kind: selected.height_kind === 'measured' ? 'measured' : (selected.preset ? 'estimated' : 'measured') })} aria-label="Height in metres" />
+                      {selected.height_m != null && (
+                        <label className="ld-measured"><input type="checkbox" checked={selected.height_kind !== 'estimated'}
+                          onChange={(e) => patchSel({ height_kind: e.target.checked ? 'measured' : 'estimated' })} /> measured on site</label>
+                      )}</>
                   )}
                   {selected.w != null && (
                     <>

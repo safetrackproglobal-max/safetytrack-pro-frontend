@@ -302,3 +302,28 @@ body.ws-noscroll { overflow: hidden; }
 .ld-liftpath { fill: none; stroke: #191919; stroke-width: 1.5; stroke-dasharray: 6 4; opacity: .7; }
 .ld-clash circle { stroke: #fff; stroke-width: 2; } .ld-clash text { fill: #fff; font-weight: 700; font-size: 13px; }
 .ld-clash-stop circle { fill: #dc3c3d; } .ld-clash-warn circle { fill: #d97706; }
+
+/* lift day */
+.ll { display: grid; gap: 12px; }
+.ll-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.ll-card { border: 1px solid #e2e8f0; border-left: 5px solid #cbd5e1; border-radius: 12px; padding: 12px 14px; background: #fff; }
+.ll-card h3 { margin: 0; font-size: 13px; color: #475569; }
+.ll-card p { margin: 6px 0 2px; font-size: 13px; color: #191919; }
+.ll-ok { border-left-color: #0aac23; } .ll-warn { border-left-color: #fbb315; } .ll-stop { border-left-color: #dc3c3d; background: #fff7f7; }
+.ll-big { font-size: 28px; font-weight: 700; color: #0f172a; font-variant-numeric: tabular-nums; }
+.ll-big small { font-size: 13px; font-weight: 400; color: #64748b; }
+.ll-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.ll-grid h3, .ll > .lt-card h3 { margin: 0 0 8px; font-size: 14px; }
+.ll-chart { position: relative; } .ll-chart svg { width: 100%; height: auto; display: block; }
+.ll-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ll-thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+.ll-thumb { margin: 0; width: 150px; } .ll-thumb img, .ll-thumb-ph { width: 150px; height: 110px; object-fit: cover; border-radius: 8px; background: #e2e8f0; display: block; }
+.ll-thumb figcaption { font-size: 11px; color: #64748b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ll-dev-list { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 6px; }
+.ll-dev-list li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ll-dev-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ll-code { background: #0f172a; color: #e2e8f0; padding: 8px 10px; border-radius: 8px; font-size: 12px; white-space: pre-wrap; }
+.ll-table-wrap { overflow-x: auto; }
+.ll-table td { vertical-align: top; font-size: 12.5px; }
+.ll-row-stop td { background: #fef2f2; } .ll-row-warn td { background: #fffbeb; }
+.ld-measured { display: inline-flex; gap: 4px; align-items: center; font-size: 12px; }
