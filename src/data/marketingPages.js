@@ -1520,6 +1520,92 @@ export const SOLUTIONS = [
       }
     ]
   }
+,
+  {
+    slug: 'lift-planning-software',
+    name: 'Lift Planning & 3D Rigging',
+    summary: 'Lift plans with 2D CAD and 3D rigging drawings, capacity checks along the slew, clash checks, permits and a phone screen for the lift day.',
+    title: 'Lift Planning Software with 3D Rigging | SafeTrack Pro',
+    description:
+      'Crane lift planning software: 2D CAD and 3D rigging drawings, load chart checks along the slew, clash and ground checks, lifting permits and a lift-day phone app.',
+    h1: 'Lift planning software with 3D rigging diagrams and clash checks',
+    lead:
+      'Plan every crane and lifting operation in one place: the load, the crane and its chart, the rigging, the ground and the site. The plan is drawn to scale in 2D and 3D, checked as you type, approved with a revision number and run on the day from a phone.',
+    benefits: [
+      { title: 'See the lift before it happens', text: 'Side view CAD drawing, plan view and a 3D model you can rotate all the way round and play from pick to set-down, with clashes shown in red.' },
+      { title: 'Checks you can follow', text: 'Capacity, slings, ground, wind and power line distances are checked with the rule and source shown, and a stop is shown when a limit is passed.' },
+      { title: 'From plan to lift day', text: 'Permits, competence cards, approval with revisions, a QR code on the printed plan and a phone screen with a big STOP button that works with poor signal.' }
+    ],
+    capabilities: [
+      '20 machine types: mobile, crawler, tower (hammerhead, luffing, self-erecting), pick-and-carry, spider, derrick, floating, gantry, telehandler, forklift, hoists and more',
+      'Crane library: paste the maker\'s load chart; radius and boom length read the conservative way; front, side and rear charts',
+      'Capacity checked every 2 degrees of the slew, with a boom deflection allowance',
+      'Animated lift path with clash checks against obstacles, power lines, other cranes and the barriered area',
+      'Outrigger pad load and crawler track pressure estimates, mat sizing and the 45 degree rule for drains and voids',
+      'Sling angle factors, rigging and shackle checks, wind on large loads, power line minimum approach distances',
+      'Lifting permits of every type, document templates, hazards with a risk matrix and 12 starting templates',
+      'Lift day on a phone: checklist, wind and load-cell readings, connected devices, STOP and resume, offline queue',
+      'Drawing set PDF (A4 / A3) with title block, revision and QR code to the live plan'
+    ],
+    steps: [
+      { title: 'Plan', text: 'Five questions or a template start the plan' },
+      { title: 'Check', text: 'Capacity, path, ground and permits checked as you type' },
+      { title: 'Approve', text: 'Approval makes Rev A, B, C with a printable drawing set' },
+      { title: 'Lift', text: 'Run the day from a phone; anyone can stop the lift' }
+    ],
+    industries: ['construction', 'oil-and-gas', 'mining', 'manufacturing', 'maritime', 'chemical'],
+    related: ['crane-load-chart-software', 'permit-to-work-software', 'ai-risk-assessment-software'],
+    note:
+      'Estimates and checks use the figures you enter. They do not replace the crane maker\'s load charts, outrigger loads or a competent person\'s judgement.',
+    cta: { label: 'How a lift plan works', to: '/lift-planning-software/how-it-works' },
+    faqs: [
+      { q: 'Does it include crane load charts?', a: 'You add your own cranes with the maker\'s load charts by pasting them from Excel, CSV or the maker\'s table, and a supervisor confirms each chart. We do not supply manufacturer charts; a made-up example crane is included for training only and cannot be used for an approved lift.' },
+      { q: 'Can I see the lift in 3D?', a: 'Yes. The 3D model is built from the same figures as the drawings. You can rotate it all the way round, look from below, play the lift from pick to set-down and jump to any clash.' },
+      { q: 'Does it work without signal on site?', a: 'The lift day phone screen keeps a copy of the plan on the phone. Readings, STOP and resume made without signal are saved with their time and sent when the connection is back. Starting and finishing the lift need a connection.' },
+      { q: 'Which standards does it refer to?', a: 'Each check names its basis, for example EN 13414-1 sling factors, EN 13000 wind on loads, OSHA 1926.1408 power line distances and the ASME B30 and BS 7121 parts for each machine. Your local law and the maker\'s manual come first.' }
+    ],
+    keywords: ['lift planning software', 'crane lift plan software', 'rigging diagram software', '3D lift planning', 'critical lift plan', 'lift plan template', 'crane lift plan app', 'rigging plan', 'lifting operations software', 'lift study software']
+  },
+  {
+    slug: 'crane-load-chart-software',
+    name: 'Crane Load Charts & Capacity',
+    summary: 'Keep each crane\'s load charts once and check capacity at every radius, boom length and slew angle of the lift.',
+    title: 'Crane Load Chart & Capacity Check Software | SafeTrack Pro',
+    description:
+      "Store each crane's load charts and check capacity at every radius, boom length and slew zone of a lift, with a capacity rose and boom deflection allowance.",
+    h1: 'Crane load charts and capacity checked all the way round the slew',
+    lead:
+      'Paste the maker\'s chart once per crane and configuration. Every lift plan then reads the capacity for its boom length, radius and slew zone, and checks the whole slew, not just the pick and set-down.',
+    benefits: [
+      { title: 'Read the chart the safe way', text: 'A radius between two rows uses the next larger radius; a boom length between two columns uses the lower capacity of the two.' },
+      { title: 'Every zone on the slew', text: 'Front, side and rear charts are applied as the load slews, checked every 2 degrees, with any over-capacity arc shown in red.' },
+      { title: 'Charts you can trust', text: 'Each chart records its source and must be confirmed by a supervisor; any change to it clears the confirmation.' }
+    ],
+    capabilities: [
+      'Crane library per company with configurations (counterweight, outriggers)',
+      'Paste from Excel, CSV (comma or semicolon) or the maker\'s table',
+      'All-round, front, side and rear charts with sector angles',
+      'Heat-map table and capacity curves for each boom length',
+      'Capacity rose and slew profile for each lift',
+      'Boom deflection allowance added to the radius',
+      'Made-up example crane for training, blocked from approval'
+    ],
+    steps: [
+      { title: 'Add the crane', text: 'Paste the maker\'s chart' },
+      { title: 'Confirm', text: 'A supervisor checks it against the original' },
+      { title: 'Plan', text: 'Pick crane, configuration and boom length' },
+      { title: 'Check', text: 'Capacity read along the whole slew' }
+    ],
+    industries: ['construction', 'oil-and-gas', 'mining', 'maritime'],
+    related: ['lift-planning-software', 'permit-to-work-software'],
+    note: 'We do not supply or alter manufacturer load charts. Always use the chart for the exact crane, configuration and duty.',
+    cta: { label: 'How chart reading works', to: '/crane-load-chart-software/how-it-works' },
+    faqs: [
+      { q: 'How is capacity read between chart values?', a: 'Never by interpolating upwards. A radius between two rows uses the next larger radius, and a boom length between two columns uses the lower of the two neighbouring capacities. Beyond the chart there is no capacity.' },
+      { q: 'What is the boom deflection allowance?', a: 'Booms bend under load, so the real radius is a little larger. The plan adds an allowance (3 % for telescopic and 2 % for lattice booms by default, editable) before reading the chart.' }
+    ],
+    keywords: ['crane load chart software', 'crane capacity calculator', 'load chart reader', 'crane slew zone capacity', 'over the rear capacity', 'crane chart digital']
+  }
 ];
 
 /* ============================================================

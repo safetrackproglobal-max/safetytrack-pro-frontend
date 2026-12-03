@@ -22,12 +22,35 @@ function cssFor(prefixes) {
   return out.join('\n');
 }
 
-export function svgString(svg, prefixes) {
+// blob: -> data: URL through an <img> and a canvas (the site's security policy blocks fetch() of blob: URLs)
+const blobToDataUrl = (url) => new Promise((ok, bad) => {
+  const img = new Image();
+  img.onload = () => {
+    try {
+      const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0); ok(c.toDataURL('image/png'));
+    } catch (e) { bad(e); }
+  };
+  img.onerror = bad; img.src = url;
+});
+
+// Same as svgString, but drawing backgrounds held as blob: URLs are embedded so they appear in the file / print.
+export async function svgStringFull(svg, prefixes) {
+  const clone = svg.cloneNode(true);
+  const imgs = Array.from(clone.querySelectorAll('image')).filter((im) => /^blob:/.test(im.getAttribute('href') || ''));
+  await Promise.all(imgs.map(async (im) => {
+    try { im.setAttribute('href', await blobToDataUrl(im.getAttribute('href'))); } catch (e) { im.remove(); }
+  }));
+  const holder = document.createElement('div'); holder.style.display = 'none'; holder.appendChild(clone); document.body.appendChild(holder);
+  try { return svgString(clone, prefixes, true); } finally { holder.remove(); }
+}
+
+export function svgString(svg, prefixes, keepImages = false) {
   const clone = svg.cloneNode(true);
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
   clone.removeAttribute('class');
   if (!clone.getAttribute('viewBox')) clone.setAttribute('viewBox', `0 0 ${svg.getAttribute('width') || svg.clientWidth} ${svg.getAttribute('height') || svg.clientHeight}`);
-  clone.querySelectorAll('image').forEach((im) => { if (/^blob:/.test(im.getAttribute('href') || '')) im.remove(); });
+  if (!keepImages) clone.querySelectorAll('image').forEach((im) => { if (/^blob:/.test(im.getAttribute('href') || '')) im.remove(); });
   const css = cssFor(prefixes);
   if (css) {
     const st = document.createElementNS('http://www.w3.org/2000/svg', 'style');
@@ -37,12 +60,12 @@ export function svgString(svg, prefixes) {
   return new XMLSerializer().serializeToString(clone);
 }
 
-export function exportSvg(svg, name, prefixes) {
-  saveBlob(new Blob([svgString(svg, prefixes)], { type: 'image/svg+xml' }), `${fileSafe(name)}.svg`);
+export async function exportSvg(svg, name, prefixes) {
+  saveBlob(new Blob([await svgStringFull(svg, prefixes)], { type: 'image/svg+xml' }), `${fileSafe(name)}.svg`);
 }
 
-export function exportPng(svg, name, prefixes, scale = 2) {
-  const s = svgString(svg, prefixes);
+export async function exportPng(svg, name, prefixes, scale = 2) {
+  const s = await svgStringFull(svg, prefixes);
   const w = Number(svg.getAttribute('width')) || svg.clientWidth; const h = Number(svg.getAttribute('height')) || svg.clientHeight;
   const img = new Image();
   img.onload = () => {
@@ -55,8 +78,8 @@ export function exportPng(svg, name, prefixes, scale = 2) {
 }
 
 // Print one drawing on a landscape page with a simple header, through a hidden iframe (no pop-up needed).
-export function printSvg(svg, title, prefixes, footer = '') {
-  const s = svgString(svg, prefixes);
+export async function printSvg(svg, title, prefixes, footer = '') {
+  const s = await svgStringFull(svg, prefixes);
   const esc = (x) => String(x || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>
     @page { size: landscape; margin: 10mm; } body { margin: 0; font-family: Segoe UI, Arial, sans-serif; color: #111; }

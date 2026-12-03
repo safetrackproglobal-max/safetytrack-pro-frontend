@@ -1,7 +1,7 @@
 // Home page text. Pure JS: used by HomePage.js and scripts/prerender.mjs.
 export const HOME_TITLE = 'SafeTrack Pro Global | HSE & Safety Management Software';
 export const HOME_DESCRIPTION =
-  'HSE software for incidents, permits, inspections, CAPA with a one-click audit pack, and tools for oil and gas, mining, chemical, construction, hospital labs and ships. Free plan.';
+  'HSE software for incidents, permits, inspections, CAPA with an audit pack, lift planning with 3D rigging drawings, and tools for oil and gas, mining, chemical, construction, labs and ships. Free plan.';
 export const HOME_H1 = 'Safety management your workers and managers can trust';
 export const HOME_LEAD =
   'Report hazards, control permits and isolations, inspect from a phone, find root causes and prove every fix worked. When the auditor comes, download the audit pack in one click.';
@@ -14,6 +14,7 @@ export const DOORS = [
 ];
 
 export const SPOTLIGHTS = [
+  { title: 'Lift planning & 3D rigging', text: 'Crane lift plans drawn in 2D CAD and 3D, capacity checked along the slew, clash and ground checks, permits and a phone screen with STOP.', to: '/lift-planning-software', guide: '/lift-planning-software/how-it-works', guideLabel: 'How a lift plan works' },
   { title: 'Workplace Voice', text: 'Workers scan a code, speak in their language and follow what happens next. They choose anonymous, protected or named.', to: '/anonymous-safety-reporting', guide: '/anonymous-safety-reporting/how-it-works', guideLabel: 'Is it really anonymous?' },
   { title: 'AI camera monitoring', text: 'Checks live cameras and videos for people, PPE and hazards. No face recognition. A person checks every alert.', to: '/ai-camera-monitoring', guide: '/ai-camera-monitoring/how-it-works', guideLabel: 'What happens to the picture?' },
   { title: 'Environmental monitoring', text: 'Readings, sites, trends and reports, with area weather and air quality shown separately from your own measurements.', to: '/environmental-monitoring-software', guide: '/environmental-monitoring-software/how-it-works', guideLabel: 'Where do the numbers come from?' },
@@ -25,7 +26,7 @@ export const MODULE_GROUPS = [
   ['Involve people', ['anonymous-safety-reporting', 'toolbox-talk-generator', 'workforce-management-software', 'csp-practice-exam']],
   ['Control and prove', ['capa-software', 'safety-inspection-software', 'document-control-software', 'ai-hse-document-generator', 'compliance-management-software', 'hse-dashboard-software', 'hse-analytics-software']],
   ['Stop unsafe work', ['ready-check-software', 'scan-before-use-equipment-verification', 'simops-management-software', 'management-of-change-software', 'mining-critical-controls', 'ground-tarp-software', 'fit-for-shift-assessment']],
-  ['High-risk work', ['lockout-tagout-software', 'chemical-safety-software', 'laboratory-safety-software', 'enclosed-space-entry-software', 'hse-project-management-software']]
+  ['High-risk work', ['lift-planning-software', 'crane-load-chart-software', 'lockout-tagout-software', 'chemical-safety-software', 'laboratory-safety-software', 'enclosed-space-entry-software', 'hse-project-management-software']]
 ];
 
 // Tools built for each high-risk industry (home page section and prerendered text)
@@ -33,7 +34,7 @@ export const INDUSTRY_TOOLS = [
   { slug: 'oil-and-gas', name: 'Oil & Gas', points: ['Isolations verified by a second person', 'No gas test with a detector that missed its bump test', 'Shift handover and barrier health', 'SIMOPS, MOC and dropped objects'] },
   { slug: 'mining', name: 'Mining', points: ['Critical control checks in the field', 'Underground tag board and emergency roll call', 'Dust and silica exposure', 'Slope and tailings monitoring'] },
   { slug: 'chemical', name: 'Chemical', points: ['Register with storage compatibility', 'New-chemical approval before purchase', 'Exposure monitoring and mixtures', 'Seveso III and OSHA PSM thresholds'] },
-  { slug: 'construction', name: 'Construction', points: ['Scaffold tags checked before each shift', 'Excavations closed until safe to enter', 'Contractors and permits', 'AI camera PPE checks'] },
+  { slug: 'construction', name: 'Construction', points: ['Scaffold tags checked before each shift', 'Excavations closed until safe to enter', 'Lift plans with 3D rigging and clash checks', 'AI camera PPE checks'] },
   { slug: 'healthcare', name: 'Hospitals & labs', points: ['Sharps injury log with the PEP clock', 'Biological agents by risk group', 'Biosafety cabinet and eyewash checks', 'Lab readiness board'] },
   { slug: 'maritime', name: 'Maritime', points: ['Enclosed space entry against your limits', 'Attendant and rescue checks', 'Entry and rescue drills per vessel', 'Stop-entry alert'] },
 ];
@@ -58,6 +59,7 @@ export const HOME_FAQS = [
   { q: 'Which AI do you use, and can it be wrong?', a: 'Text features use a DeepSeek model through Tencent Cloud. Photo and video detection runs on our own server. AI can make mistakes, so a competent person must check every result independently.' },
   { q: 'Are you ISO 27001, SOC 2 or HIPAA certified?', a: 'No. The trust centre lists the security measures that exist and the certifications we do not hold.' },
   { q: 'Is the practice exam the official CSP exam?', a: 'No. It is an independent practice exam. It is not affiliated with BCSP and does not award the CSP credential or CEUs.' },
+  { q: 'Can I plan crane lifts?', a: 'Yes. Lift plans cover 20 machine types with 2D CAD and 3D rigging drawings, your own crane load charts, capacity along the slew, clash and ground checks, lifting permits, revisions with a QR code and a phone screen for the lift day.' },
   { q: 'Is there a free plan?', a: 'Yes. You can start free and see current paid plans on the pricing page. The free documents and free practice test need no account.' },
   { q: 'Where are you based?', a: 'Doha, Qatar. Email info@safetrackproglobal.com or call +974 3325 1705.' }
 ];

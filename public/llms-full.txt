@@ -471,3 +471,124 @@ Q: Is the full exam free?
 A: Yes. A free account can take one full 100-question exam every 24 hours. A paid plan is needed for the certificate of completion.
 Q: Does the certificate give CEUs?
 A: No. It is a certificate of completion for a practice exam and carries no CEUs or accreditation.
+
+---
+
+# Running the lift day on a phone
+URL: https://www.safetrackproglobal.com/lift-planning-software/lift-day
+
+One screen for the lift supervisor and crew, with big buttons and a STOP that works even with poor signal.
+
+
+## Before the lift
+1. Open the plan and tap "Lift day (phone)".
+2. Answer the pre-lift checklist one item at a time: critical items must be yes.
+3. Record the wind measured now and the names of the crew briefed.
+4. Start the lift. The server checks the permit, wind readings and competence cards first.
+
+## During the lift
+- Wind and gust readings typed in or sent by a connected anemometer
+- Load-cell and crane computer readings compared with the plan
+- Over the wind limit, 10 % heavier than planned or over 100 % on the crane computer: STOP banner and alert
+- Anyone can press STOP and choose the reason; the supervisor resumes only after the cause is dealt with
+
+## Connected devices
+A supervisor adds a device and gets a key shown once. The anemometer, load cell or gateway sends readings by HTTPS POST with that key. Only a fingerprint of the key is stored, and a device sends only to the lift it is connected to.
+
+## Without signal
+- The screen keeps a copy of the plan on the phone once opened
+- Readings, STOP and resume are saved with their time and sent automatically when the signal is back
+- Starting and finishing the lift need a connection
+
+## Questions
+Q: Who is told when someone presses STOP?
+A: The lift supervisor, the planner and the company's supervisors get an alert straight away, and the stop is written to the plan history with its time.
+
+---
+
+# How load charts are read and checked
+URL: https://www.safetrackproglobal.com/crane-load-chart-software/how-it-works
+
+The rules the plan uses when it reads your crane's chart, and what you must still check yourself.
+
+
+## Adding a crane
+1. Open Lifting > Cranes and gear > Crane library and add the crane.
+2. Paste the chart: first row the boom lengths, first column the radius, blank or "-" where lifting is not allowed.
+3. Add one configuration per counterweight and outrigger set-up, and front, side or rear charts if the maker gives them.
+4. A supervisor confirms the chart against the maker's original. Any change clears the confirmation.
+
+## Reading rules
+Situation | Rule used
+Radius between two chart rows | The next larger radius (lower capacity)
+Boom length between two columns | The lower capacity of the two neighbouring columns
+Beyond the last radius or boom length | No capacity: the lift cannot be made in that set-up
+Blank cell | Not allowed in that configuration
+No slew angles entered | The lowest of all zones is used everywhere
+
+## Along the slew
+- The slew from pick to set-down is checked every 2 degrees, shortest way or the direction you choose
+- A front, side or rear chart replaces the all-round chart inside its sector
+- The radius is increased by the boom deflection allowance before reading the chart
+- Any part of the slew over capacity is a stop, with the bearings and zone named
+
+## What it does not do
+- It does not supply or correct manufacturer charts
+- It does not replace the crane's rated capacity limiter or the operator's chart in the cab
+- The example crane is made up and blocks approval
+
+## Questions
+Q: Can I import a chart from a PDF?
+A: Copy the table from the maker's PDF or a spreadsheet and paste it. The parser accepts tabs, commas or semicolons (with decimal commas) and lists any cell it cannot read.
+
+---
+
+# How a lift plan works
+URL: https://www.safetrackproglobal.com/lift-planning-software/how-it-works
+
+From the first question to the last reading on the day: what you enter, what the plan checks, and what it cannot know.
+
+
+## Start the plan
+1. Answer five questions (what, which machine, how far, where, when and who) or pick one of 12 templates.
+2. The plan starts with the method, likely hazards, a drawing of the crane, pick and set-down, and draft permits.
+3. Optionally, AI drafts the method from your answers. A competent person checks it.
+
+## Load, crane and rigging
+- Weight from the maker, a drawing, a load cell or calculated from parts, with a contingency for estimates
+- Crane from your library: capacity read from its chart for the boom length, radius and slew zone
+- Sling arrangement, angle and WLL checked with EN 13414-1 mode factors; shackles checked per leg
+- Hook block and rigging added to the total lifted
+
+## Drawings and 3D
+- Side view CAD drawing to scale with dimensions, exclusion zone and capacity tag; measure and add notes
+- Plan view with obstacles, power lines, underground features and other cranes
+- 3D model you can rotate all the way round, view from below and play from pick to set-down
+- Drawing set PDF in A4 or A3 with a title block, revision and QR code
+
+## What is checked
+Check | Basis | Result
+Capacity along the slew | Your crane chart, every 2 degrees, with deflection allowance | Stop over 100 %, complex over 75 %, critical over 90 %
+Lift path | Obstacles and power lines drawn with heights | Clash = stop; unknown heights become site checks
+Power lines | OSHA 1926.1408 Table A distances | Inside the minimum approach distance = stop
+Ground | Rigid-base estimate or the maker's outrigger loads; 45 degree rule | Over the allowable pressure or inside the zone = stop
+Wind | Crane limit, reduced for large loads (EN 13000) | Over the limit = stop; readings lock the start
+People | Competence cards against the lift date | Expired or wrong machine = stop
+
+## Approval and the lift day
+1. Send for approval; a critical lift needs someone other than the planner.
+2. Approval makes a revision (Rev A, B, C). An old printout scanned with its QR code shows that it is out of date.
+3. On the day the supervisor runs the checklist on a phone, records wind and load readings, and starts the lift.
+4. Anyone can press STOP. The supervisor and planner are told at once, and the lift resumes only when the cause is dealt with.
+
+## What it cannot know
+- Figures you do not enter or that are wrong
+- The condition of the crane, rigging and ground on the day
+- Anything not drawn on the plan view
+- Estimates are not the maker's figures: use the maker's outrigger loads and charts
+
+## Questions
+Q: Who approves a lift plan?
+A: A supervisor or manager in your company. A critical lift must be approved by someone other than the person who planned it, and each approval is kept as a revision.
+Q: Can the plan be printed?
+A: Yes: the full plan PDF and a drawing set (side view, plan view and capacity around the slew) in A4 or A3, each with the revision and a QR code to the live plan.

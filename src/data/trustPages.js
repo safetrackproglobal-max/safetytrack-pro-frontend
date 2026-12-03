@@ -46,6 +46,73 @@ export const DATA_BY_FEATURE = [
 
 export const TRUST_PAGES = [
   {
+    path: '/lift-planning-software/how-it-works', nav: 'Lift planning guide', group: 'Product guides', parent: ['Lift planning software', '/lift-planning-software'],
+    title: 'How Lift Planning Works: 3D, Checks & Permits | SafeTrack',
+    description: 'Step by step: how a SafeTrack lift plan is made, drawn in 2D and 3D, checked for capacity, clashes and ground, approved with revisions and run on the day.',
+    h1: 'How a lift plan works',
+    lead: 'From the first question to the last reading on the day: what you enter, what the plan checks, and what it cannot know.',
+    sections: [
+      { h: 'Start the plan', steps: ['Answer five questions (what, which machine, how far, where, when and who) or pick one of 12 templates.', 'The plan starts with the method, likely hazards, a drawing of the crane, pick and set-down, and draft permits.', 'Optionally, AI drafts the method from your answers. A competent person checks it.'] },
+      { h: 'Load, crane and rigging', list: ['Weight from the maker, a drawing, a load cell or calculated from parts, with a contingency for estimates', 'Crane from your library: capacity read from its chart for the boom length, radius and slew zone', 'Sling arrangement, angle and WLL checked with EN 13414-1 mode factors; shackles checked per leg', 'Hook block and rigging added to the total lifted'] },
+      { h: 'Drawings and 3D', list: ['Side view CAD drawing to scale with dimensions, exclusion zone and capacity tag; measure and add notes', 'Plan view with obstacles, power lines, underground features and other cranes', '3D model you can rotate all the way round, view from below and play from pick to set-down', 'Drawing set PDF in A4 or A3 with a title block, revision and QR code'] },
+      { h: 'What is checked', table: { head: ['Check', 'Basis', 'Result'], rows: [
+        ['Capacity along the slew', 'Your crane chart, every 2 degrees, with deflection allowance', 'Stop over 100 %, complex over 75 %, critical over 90 %'],
+        ['Lift path', 'Obstacles and power lines drawn with heights', 'Clash = stop; unknown heights become site checks'],
+        ['Power lines', 'OSHA 1926.1408 Table A distances', 'Inside the minimum approach distance = stop'],
+        ['Ground', 'Rigid-base estimate or the maker\'s outrigger loads; 45 degree rule', 'Over the allowable pressure or inside the zone = stop'],
+        ['Wind', 'Crane limit, reduced for large loads (EN 13000)', 'Over the limit = stop; readings lock the start'],
+        ['People', 'Competence cards against the lift date', 'Expired or wrong machine = stop']
+      ] } },
+      { h: 'Approval and the lift day', steps: ['Send for approval; a critical lift needs someone other than the planner.', 'Approval makes a revision (Rev A, B, C). An old printout scanned with its QR code shows that it is out of date.', 'On the day the supervisor runs the checklist on a phone, records wind and load readings, and starts the lift.', 'Anyone can press STOP. The supervisor and planner are told at once, and the lift resumes only when the cause is dealt with.'] },
+      { h: 'What it cannot know', list: ['Figures you do not enter or that are wrong', 'The condition of the crane, rigging and ground on the day', 'Anything not drawn on the plan view', 'Estimates are not the maker\'s figures: use the maker\'s outrigger loads and charts'] }
+    ],
+    faqs: [
+      { q: 'Who approves a lift plan?', a: 'A supervisor or manager in your company. A critical lift must be approved by someone other than the person who planned it, and each approval is kept as a revision.' },
+      { q: 'Can the plan be printed?', a: 'Yes: the full plan PDF and a drawing set (side view, plan view and capacity around the slew) in A4 or A3, each with the revision and a QR code to the live plan.' }
+    ],
+    links: [['Lift planning software', '/lift-planning-software'], ['Crane load charts', '/crane-load-chart-software'], ['Lift day guide', '/lift-planning-software/lift-day'], ['Request a demo', '/demo']]
+  },
+  {
+    path: '/crane-load-chart-software/how-it-works', nav: 'Load chart guide', group: 'Product guides', parent: ['Crane load charts', '/crane-load-chart-software'],
+    title: 'How Crane Load Charts Are Read & Checked | SafeTrack Pro',
+    description: 'How crane load charts are read: next larger radius, lower boom column, front, side and rear zones along the slew, deflection allowance and confirmation.',
+    h1: 'How load charts are read and checked',
+    lead: 'The rules the plan uses when it reads your crane\'s chart, and what you must still check yourself.',
+    sections: [
+      { h: 'Adding a crane', steps: ['Open Lifting > Cranes and gear > Crane library and add the crane.', 'Paste the chart: first row the boom lengths, first column the radius, blank or "-" where lifting is not allowed.', 'Add one configuration per counterweight and outrigger set-up, and front, side or rear charts if the maker gives them.', 'A supervisor confirms the chart against the maker\'s original. Any change clears the confirmation.'] },
+      { h: 'Reading rules', table: { head: ['Situation', 'Rule used'], rows: [
+        ['Radius between two chart rows', 'The next larger radius (lower capacity)'],
+        ['Boom length between two columns', 'The lower capacity of the two neighbouring columns'],
+        ['Beyond the last radius or boom length', 'No capacity: the lift cannot be made in that set-up'],
+        ['Blank cell', 'Not allowed in that configuration'],
+        ['No slew angles entered', 'The lowest of all zones is used everywhere']
+      ] } },
+      { h: 'Along the slew', list: ['The slew from pick to set-down is checked every 2 degrees, shortest way or the direction you choose', 'A front, side or rear chart replaces the all-round chart inside its sector', 'The radius is increased by the boom deflection allowance before reading the chart', 'Any part of the slew over capacity is a stop, with the bearings and zone named'] },
+      { h: 'What it does not do', list: ['It does not supply or correct manufacturer charts', 'It does not replace the crane\'s rated capacity limiter or the operator\'s chart in the cab', 'The example crane is made up and blocks approval'] }
+    ],
+    faqs: [
+      { q: 'Can I import a chart from a PDF?', a: 'Copy the table from the maker\'s PDF or a spreadsheet and paste it. The parser accepts tabs, commas or semicolons (with decimal commas) and lists any cell it cannot read.' }
+    ],
+    links: [['Crane load charts', '/crane-load-chart-software'], ['Lift planning guide', '/lift-planning-software/how-it-works']]
+  },
+  {
+    path: '/lift-planning-software/lift-day', nav: 'Lift day guide', group: 'Product guides', parent: ['Lift planning software', '/lift-planning-software'],
+    title: 'Lift Day on a Phone: Checklist, Readings & STOP | SafeTrack',
+    description: 'The lift day phone screen: pre-lift checklist, wind and load-cell readings, connected devices, STOP and resume, and working without signal.',
+    h1: 'Running the lift day on a phone',
+    lead: 'One screen for the lift supervisor and crew, with big buttons and a STOP that works even with poor signal.',
+    sections: [
+      { h: 'Before the lift', steps: ['Open the plan and tap "Lift day (phone)".', 'Answer the pre-lift checklist one item at a time: critical items must be yes.', 'Record the wind measured now and the names of the crew briefed.', 'Start the lift. The server checks the permit, wind readings and competence cards first.'] },
+      { h: 'During the lift', list: ['Wind and gust readings typed in or sent by a connected anemometer', 'Load-cell and crane computer readings compared with the plan', 'Over the wind limit, 10 % heavier than planned or over 100 % on the crane computer: STOP banner and alert', 'Anyone can press STOP and choose the reason; the supervisor resumes only after the cause is dealt with'] },
+      { h: 'Connected devices', p: ['A supervisor adds a device and gets a key shown once. The anemometer, load cell or gateway sends readings by HTTPS POST with that key. Only a fingerprint of the key is stored, and a device sends only to the lift it is connected to.'] },
+      { h: 'Without signal', list: ['The screen keeps a copy of the plan on the phone once opened', 'Readings, STOP and resume are saved with their time and sent automatically when the signal is back', 'Starting and finishing the lift need a connection'] }
+    ],
+    faqs: [
+      { q: 'Who is told when someone presses STOP?', a: 'The lift supervisor, the planner and the company\'s supervisors get an alert straight away, and the stop is written to the plan history with its time.' }
+    ],
+    links: [['Lift planning software', '/lift-planning-software'], ['Lift planning guide', '/lift-planning-software/how-it-works']]
+  },
+  {
     path: '/csp-practice-exam/exam-guide', nav: 'Exam and certificate guide', group: 'Product guides', parent: ['CSP practice exam', '/csp-practice-exam'],
     title: 'CSP Practice Exam Guide: Rules, Scoring & Certificate | SafeTrack Pro',
     description: 'How the SafeTrack CSP-style practice exam works: free 10 questions, full 100-question timed mode, scoring, result bands, certificate of completion and what it is not.',

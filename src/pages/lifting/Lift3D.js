@@ -327,11 +327,40 @@ function buildOverhead(sc, grp) {
   if (sc.tip) grp.add(box(1.6, 0.7, 1.6, COL.steel, sc.tip[0], sc.tip[1] + 0.35, 0));
 }
 
+function wheelAt(grp, x, z, r, w) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, w, 20), mat(COL.dark));
+  m.rotation.x = Math.PI / 2; m.position.set(x, r, z); m.castShadow = true; grp.add(m);
+}
+
 function buildSimple(sc, grp) {
+  const L = sc.load || {};
   if (sc.family === 'forklift') {
-    grp.add(box(2.8, 1.4, 1.4, COL.body, -1.6, 1.1, 0)); grp.add(box(0.3, 3.2, 1.0, COL.steel, -0.05, 1.6, 0));
+    // counterbalance truck: body, counterweight, overhead guard, mast with carriage and two forks under the load
+    grp.add(box(2.6, 1.0, 1.3, COL.body, -1.5, 0.9, 0));
+    grp.add(box(0.7, 1.3, 1.3, COL.cwt, -3.1, 1.05, 0));
+    grp.add(box(0.6, 0.5, 0.6, COL.dark, -1.9, 1.65, 0));                       // seat
+    [[-2.6, 0.6], [-2.6, -0.6], [-1.0, 0.6], [-1.0, -0.6]].forEach(([x, z]) => grp.add(member([x, 1.4, z], [x, 2.5, z], 0.08, COL.steel)));
+    grp.add(box(1.8, 0.08, 1.3, COL.steel, -1.8, 2.5, 0));                       // overhead guard
+    [-2.4, -0.7].forEach((x) => [0.6, -0.6].forEach((z) => wheelAt(grp, x, z, 0.4, 0.3)));
+    const top = Math.max((L.bottom || 0) + (L.h || 1) + 1.0, 3.0);
+    [0.45, -0.45].forEach((z) => grp.add(box(0.12, top, 0.12, COL.steel, -0.05, top / 2, z)));
+    const fy = Math.max(0.05, (L.bottom || 0) - 0.05);
+    grp.add(box(0.1, 0.9, 1.1, COL.steel, 0.1, fy + 0.45, 0));                    // carriage
+    const fl = Math.max(1.0, (L.l || 1.2) * 0.9);
+    [0.35, -0.35].forEach((z) => grp.add(box(fl, 0.06, 0.12, COL.steel, 0.15 + fl / 2, fy, z)));
   } else if (sc.family === 'telehandler') {
-    grp.add(box(5, 1.3, 2.2, COL.body, -0.7, 1.25, 0)); grp.add(box(1.3, 1.6, 1.0, COL.cab, -0.55, 2.7, 0.5, { transparent: true, opacity: 0.85 }));
+    // telehandler: chassis, side cab, wheels, front stabilisers; the boom comes from buildUpper; carriage + forks at the head
+    grp.add(box(5.0, 1.0, 2.2, COL.body, -0.7, 1.1, 0));
+    grp.add(box(1.3, 1.6, 0.9, COL.cab, -0.6, 2.4, -0.75, { transparent: true, opacity: 0.85 }));
+    [-2.4, 1.0].forEach((x) => [1.05, -1.05].forEach((z) => wheelAt(grp, x, z, 0.6, 0.5)));
+    [1.1, -1.1].forEach((z) => { grp.add(member([1.6, 0.9, z * 0.9], [1.9, 0.12, z * 1.4], 0.14, COL.steel)); grp.add(box(0.5, 0.1, 0.5, COL.mat, 1.9, 0.05, z * 1.4)); });
+    if (sc.tip && !(sc.slings && sc.slings.legs)) {
+      const [tx, ty] = sc.tip;
+      const fy = ty - 0.5;
+      const x0 = (sc.radius_m ?? tx) - (L.l || 1.2) / 2;
+      grp.add(box(0.12, 1.0, 1.2, COL.steel, x0 - 0.06, fy + 0.5, 0));
+      [0.35, -0.35].forEach((z) => grp.add(box(L.l || 1.2, 0.06, 0.12, COL.steel, x0 + (L.l || 1.2) / 2, fy, z)));
+    }
   } else if (sc.family === 'hoist' && sc.tip) {
     const H = sc.tip[1] + 0.9;
     [-4, 4].forEach((x) => grp.add(member([x, 0, 0], [x * 0.6, H, 0], 0.25, COL.steel)));

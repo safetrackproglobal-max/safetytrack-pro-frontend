@@ -17,6 +17,9 @@ Not to be confused with: SafeStart's "SafeTrack" coaching program, MaxAccel's "S
 - [Environmental guide](https://www.safetrackproglobal.com/environmental-monitoring-software/how-it-works): Which numbers are measured by you, which come from a public service, which are calculated, and how far to trust each one.
 - [AI camera guide](https://www.safetrackproglobal.com/ai-camera-monitoring/how-it-works): What the camera tool looks for, what happens to the picture, and what your organisation must do before switching it on.
 - [Exam and certificate guide](https://www.safetrackproglobal.com/csp-practice-exam/exam-guide): What each exam mode is, how it is scored, what the certificate means, and what it does not mean.
+- [Lift day guide](https://www.safetrackproglobal.com/lift-planning-software/lift-day): One screen for the lift supervisor and crew, with big buttons and a STOP that works even with poor signal.
+- [Load chart guide](https://www.safetrackproglobal.com/crane-load-chart-software/how-it-works): The rules the plan uses when it reads your crane's chart, and what you must still check yourself.
+- [Lift planning guide](https://www.safetrackproglobal.com/lift-planning-software/how-it-works): From the first question to the last reading on the day: what you enter, what the plan checks, and what it cannot know.
 - [Trust centre](https://www.safetrackproglobal.com/trust): security measures and the certifications not held.
 - [Full text for AI assistants](https://www.safetrackproglobal.com/llms-full.txt)
 <!-- trust:end -->
