@@ -5,12 +5,13 @@ import { useHistory, useLocation } from 'react-router-dom';
 import { Alert, Button, Drawer, Empty, Input, Modal, Select, Spin, Tag } from 'antd';
 import {
   AppstoreOutlined, CalculatorOutlined, MenuOutlined, PlusOutlined, DashboardOutlined, GoldOutlined, LinkOutlined,
-  ColumnHeightOutlined, CloudOutlined, ThunderboltOutlined, ToolOutlined, DatabaseOutlined, SearchOutlined, SafetyCertificateOutlined, FileProtectOutlined, FilePdfOutlined
+  ColumnHeightOutlined, CloudOutlined, ThunderboltOutlined, ToolOutlined, DatabaseOutlined, IdcardOutlined, FileAddOutlined, SearchOutlined, SafetyCertificateOutlined, FileProtectOutlined, FilePdfOutlined
 } from '@ant-design/icons';
 import HoverNav, { NavList } from '../../components/nav/HoverNav';
 import api from '../../services/api';
 import { STATUS, CATEGORY } from './LiftPlanPage';
 import CraneLibrary from './CraneLibrary';
+import { CardsRegister, TemplatesPage } from './LiftAdmin';
 import { WeightTool, RiggingTool, GroundTool, WindTool, PowerTool, CapacityTool, normalizeMeta } from './LiftTools';
 import '../Modules/environmentalShell.css';
 import './lifting.css';
@@ -32,11 +33,13 @@ const GROUPS = [
       { key: 'permits', label: 'Lifting permits', hint: 'All permits, by status', icon: <FileProtectOutlined /> },
       { key: 'safety', label: 'Safety instructions', hint: 'Golden rules, machine rules, hand signals', icon: <SafetyCertificateOutlined /> },
       { key: 'templates', label: 'Blank templates', hint: 'Method statement, checklists, logs', icon: <FilePdfOutlined /> },
+      { key: 'plan-templates', label: 'Lift plan templates', hint: 'Start a plan already filled in for common lifts', icon: <FileAddOutlined /> },
     ],
   },
   {
     key: 'g-cranes', label: 'Cranes and gear', icon: <ToolOutlined />, items: [
       { key: 'cranes', label: 'Crane library and load charts', hint: "Each crane with the maker's charts, used by every plan", icon: <DatabaseOutlined /> },
+      { key: 'cards', label: 'Competence cards', hint: 'Operator, rigger and signaller cards, checked on the lift date', icon: <IdcardOutlined /> },
       { key: 'equipment', label: 'Equipment register', hint: 'Certificates and inspections of cranes and lifting gear', icon: <ToolOutlined /> },
     ],
   },
@@ -135,15 +138,25 @@ function Templates({ meta }) {
   );
 }
 const TOOLS = { capacity: CapacityTool, weight: WeightTool, rigging: RiggingTool, ground: GroundTool, wind: WindTool, power: PowerTool,
-  permits: PermitRegister, safety: SafetyInstructions, templates: Templates, cranes: CraneLibrary };
+  permits: PermitRegister, safety: SafetyInstructions, templates: Templates, cranes: CraneLibrary, cards: CardsRegister, 'plan-templates': TemplatesPage };
 const tabOf = (search) => { const t = new URLSearchParams(search).get('tab'); return TOOLS[t] ? t : 'plans'; };
 // planned_start is the site's local time as typed (no timezone), so show it as it is.
 const fmt = (iso) => (iso ? new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : 'Not set');
 
-function NewPlan({ open, meta, onClose, onCreated }) {
+function NewPlan({ open, meta, template, onClose, onCreated }) {
   const [v, setV] = useState({ title: '', equipment_type: 'mobile_crane', lift_method: 'single', site: '', planned_start: '', industry: undefined });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const [tpls, setTpls] = useState([]);
+  const pick = (t) => setV((o) => (t ? { ...o, template: t.key, equipment_type: t.equipment_type, lift_method: t.lift_method, industry: t.industry || o.industry }
+    : { ...o, template: undefined }));
+  useEffect(() => {
+    if (!open) return;
+    api.get('/lifting/plan-templates').then((r) => setTpls(r.data.data || [])).catch(() => setTpls([]));
+    setV({ title: '', equipment_type: 'mobile_crane', lift_method: 'single', site: '', planned_start: '', industry: undefined });
+    if (template) pick(template);
+  }, [open, template]); // eslint-disable-line
+  const chosen = tpls.find((t) => t.key === v.template);
   const create = async () => {
     if (!v.title.trim()) { setErr('Give the lift a title.'); return; }
     setBusy(true); setErr('');
@@ -155,6 +168,11 @@ function NewPlan({ open, meta, onClose, onCreated }) {
   return (
     <Modal open={open} title="New lift plan" okText="Create and open" confirmLoading={busy} onOk={create} onCancel={onClose}>
       <div className="lp-stack">
+        <label className="lp-f"><span>Start from a template (optional)</span>
+          <Select allowClear showSearch optionFilterProp="label" value={v.template} placeholder="Blank plan" onChange={(k) => pick(tpls.find((t) => t.key === k))}
+            options={[{ label: 'Company templates', options: tpls.filter((t) => t.company).map((t) => ({ value: t.key, label: t.label })) },
+              { label: 'Built-in templates', options: tpls.filter((t) => !t.company).map((t) => ({ value: t.key, label: t.label })) }].filter((g) => g.options.length)} /></label>
+        {chosen && <Alert type="info" showIcon message={chosen.label} description={`${chosen.description} The method, likely hazards and set-up are filled in; enter the weights, capacity and radius for this job.`} />}
         <label className="lp-f"><span>What are you lifting?</span><Input autoFocus value={v.title} placeholder="e.g. Lift pump skid onto plinth P-3" onChange={(e) => setV({ ...v, title: e.target.value })} /></label>
         <label className="lp-f"><span>Lifting equipment</span>
           <Select value={v.equipment_type} showSearch optionFilterProp="label" onChange={(x) => setV({ ...v, equipment_type: x })}
@@ -241,6 +259,7 @@ export default function LiftingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [meta, setMeta] = useState(null);
   const [creating, setCreating] = useState(false);
+  const [tpl, setTpl] = useState(null);
   const tab = tabOf(location.search);
   useEffect(() => { api.get('/lifting/meta').then((r) => setMeta(normalizeMeta(r?.data?.data))).catch(() => setMeta(normalizeMeta(null))); }, []);
   const go = (key) => {
@@ -265,8 +284,9 @@ export default function LiftingPage() {
       <Drawer title="Lifting operations" placement="left" open={menuOpen} onClose={() => setMenuOpen(false)} width={300} rootClassName="hn-drawer">
         <NavList groups={GROUPS} active={tab} onSelect={(g) => go(g.key)} label="Lifting sections" />
       </Drawer>
-      {Tool ? (meta ? <Tool meta={meta} /> : <div className="lp-loading"><Spin /></div>) : <Register meta={meta} onNew={() => setCreating(true)} />}
-      <NewPlan open={creating} meta={meta} onClose={() => setCreating(false)} onCreated={(id) => { setCreating(false); history.push(`/lifting/${id}`); }} />
+      {Tool ? (meta ? <Tool meta={meta} onUse={(t) => { setTpl(t); setCreating(true); }} /> : <div className="lp-loading"><Spin /></div>)
+        : <Register meta={meta} onNew={() => { setTpl(null); setCreating(true); }} />}
+      <NewPlan open={creating} meta={meta} template={tpl} onClose={() => setCreating(false)} onCreated={(id) => { setCreating(false); history.push(`/lifting/${id}`); }} />
     </div>
   );
 }

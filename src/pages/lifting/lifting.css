@@ -339,3 +339,8 @@ body.ws-noscroll { overflow: hidden; }
 .lg-sketch { width: 100%; max-width: 300px; height: auto; display: block; }
 .lg-mat p { margin: 6px 0; font-size: 13px; }
 .lg-ug-list li { margin: 4px 0; }
+
+/* templates, cards, revisions */
+.lc-kpis { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+.lt-tpl p { margin: 6px 0; font-size: 13px; color: #334155; }
+.lr-changed td { background: #fffbeb; font-weight: 600; }

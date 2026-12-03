@@ -1,7 +1,7 @@
 // One lift plan: inputs on the left, live checks on the right (numbers come from the server, lift_calc.py).
 // Workflow: draft -> submitted -> approved -> in progress -> completed / stopped.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { useHistory, useParams } from 'react-router-dom';
+import { useHistory, useLocation, useParams } from 'react-router-dom';
 import {
   Alert, Button, Checkbox, Empty, Input, InputNumber, Modal, Progress, Radio, Select, Spin, Switch, Tabs, Tag, Upload, message
 } from 'antd';
@@ -118,6 +118,19 @@ export default function LiftPlanPage() {
     get(); const t = setInterval(get, 30000);
     return () => clearInterval(t);
   }, [id, planStatus]);
+  const [cards, setCards] = useState([]);
+  useEffect(() => { api.get('/lifting/cards').then((r) => setCards(r.data.data || [])).catch(() => setCards([])); }, []);
+  const location = useLocation();
+  const revParam = (new URLSearchParams(location.search).get('rev') || '').toUpperCase();
+  const [revView, setRevView] = useState(null);
+  const [tplOpen, setTplOpen] = useState(false);
+  const [tplName, setTplName] = useState('');
+  const openRev = async (rv) => {
+    try { const r = await api.get(`/lifting/${id}/revisions/${rv}`); setRevView(r.data.data); } catch (e) { message.error(e?.response?.data?.error || 'Revision not found'); }
+  };
+  const saveTemplate = async () => {
+    try { await api.post('/lifting/plan-templates', { plan_id: Number(id), name: tplName }); message.success('Saved as a company template'); setTplOpen(false); } catch (e) { message.error(e?.response?.data?.error || 'Could not save the template'); }
+  };
   const [cranes, setCranes] = useState([]);
   const [craneFull, setCraneFull] = useState(null);
   useEffect(() => { api.get('/lifting/cranes').then((r) => setCranes(r.data.data || [])).catch(() => setCranes([])); }, []);
@@ -147,7 +160,7 @@ export default function LiftPlanPage() {
     clearTimeout(calcTimer.current);
     calcTimer.current = setTimeout(async () => {
       try {
-        const r = await api.post('/lifting/calc', { data: f.data, drawing: f.drawing, equipment_type: f.equipment_type, lift_method: f.lift_method });
+        const r = await api.post('/lifting/calc', { data: f.data, drawing: f.drawing, equipment_type: f.equipment_type, lift_method: f.lift_method, planned_start: f.planned_start || null });
         setResult(r.data.data);
       } catch (e) { /* keep the last result */ }
     }, 450);
@@ -256,6 +269,7 @@ export default function LiftPlanPage() {
           <h1>{plan.ref} · {form.title || 'Lift plan'}</h1>
           <div className="lp-tags">
             <Tag color={stColor}>{stLabel}</Tag><Tag color={catColor}>{catLabel} lift</Tag>
+            {plan.current_rev && <Tag color="geekblue">Rev {plan.current_rev}{plan.status === 'draft' ? ' (changes since)' : ''}</Tag>}
             {dirty && <Tag color="purple">Unsaved changes</Tag>}
             {plan.approved_by_name && <span className="lp-muted">Approved by {plan.approved_by_name}</span>}
           </div>
@@ -268,6 +282,7 @@ export default function LiftPlanPage() {
           {P.run && plan.status === 'in_progress' && <Button type="primary" icon={<FlagOutlined />} onClick={() => setModal('finish')}>Finish lift</Button>}
           <Button icon={<FilePdfOutlined />} onClick={pdf}>PDF</Button>
           <Button icon={<CopyOutlined />} onClick={copy}>Copy</Button>
+          {meta.is_staff && <Button onClick={() => { setTplName(form.title || ''); setTplOpen(true); }}>Save as template</Button>}
           {P.cancel && <Button icon={<StopOutlined />} onClick={() => setModal('cancel')}>Cancel</Button>}
           {P.delete && <Button danger icon={<DeleteOutlined />} onClick={remove} aria-label="Delete draft" />}
         </div>
@@ -279,6 +294,12 @@ export default function LiftPlanPage() {
         <Alert className="lp-alert ll-banner" type="error" showIcon message="STOP - live readings are over the plan limits"
           description={<ul className="lp-list">{liveState.messages.filter((m) => m.level === 'stop').map((m) => <li key={m.text}>{m.text}</li>)}</ul>}
           action={<Button size="small" danger onClick={() => setTab('live')}>Open the lift-day readings</Button>} />
+      )}
+      {revParam && plan.current_rev && (revParam !== plan.current_rev || plan.status === 'draft') && (
+        <Alert className="lp-alert" type="warning" showIcon
+          message={revParam !== plan.current_rev ? `You opened Rev ${revParam} (from a printout or a link). The current revision is Rev ${plan.current_rev}.` : `Rev ${revParam} is being changed: the plan is back in draft.`}
+          description="Do not work from the old printout. Check what changed and use the current plan."
+          action={<Button size="small" onClick={() => openRev(revParam)}>See what changed</Button>} />
       )}
       {plan.approval_note && plan.status === 'draft' && <Alert className="lp-alert" type="warning" showIcon message="Returned for changes" description={plan.approval_note} />}
       {!canEdit && ['approved', 'in_progress'].includes(plan.status) && <Alert className="lp-alert" type="info" showIcon message="This plan is approved. Changes are locked; copy it to make a new version." />}
@@ -315,6 +336,18 @@ export default function LiftPlanPage() {
                   <Txt label="Signaller / banksman" path="people.signaller" data={d} set={set} disabled={dis} />
                   <Txt label="Riggers / slingers" path="people.riggers" data={d} set={set} disabled={dis} placeholder="Names" />
                 </div>
+                {cards.length > 0 && (
+                  <div className="lp-row lp-sub">
+                    {[['operator', 'Operator card', false], ['signaller', 'Signaller card', false], ['rigger', 'Rigger / slinger cards', true],
+                      ['appointed_person', 'Appointed person card', false], ['supervisor', 'Supervisor card', false]].map(([role, label, multi]) => (
+                      <label key={role} className="lp-f"><span>{label}</span>
+                        <Select allowClear mode={multi ? 'multiple' : undefined} disabled={dis} placeholder="From the competence register"
+                          value={multi ? (d.people?.cards?.[role] || []) : d.people?.cards?.[role]}
+                          options={cards.filter((c) => c.role === role).map((c) => ({ value: c.id, label: `${c.person_name}${c.card_no ? ` (${c.card_no})` : ''}${c.state === 'expired' ? ' - EXPIRED' : c.state === 'expiring' ? ' - expiring' : ''}` }))}
+                          onChange={(v) => set('people', { ...(d.people || {}), cards: { ...(d.people?.cards || {}), [role]: v } })} /></label>
+                    ))}
+                  </div>
+                )}
               </Section>
 
               <Section id="lp-load" title="2. Load and weight" note="Add the parts to work out the weight and centre of gravity, or type the weight if you know it.">
@@ -628,6 +661,23 @@ export default function LiftPlanPage() {
               <Section id="lp-weather" title="Weather and air on the day"><LiftWeatherPanel plan={plan} /></Section>
             </>) },
             { key: 'history', label: 'History', children: (<>
+              <Section id="lp-revs" title="Revisions" note="A new revision is made each time the plan is approved. Printed plans carry the revision and a QR code to this page.">
+                {(plan.revisions || []).length === 0 ? <p className="lp-muted">No revision yet: Rev A is made when the plan is first approved.</p> : (
+                  <table className="lt-table">
+                    <thead><tr><th>Rev</th><th>Approved</th><th>By</th><th>Note</th><th>Total lifted</th><th>Capacity used</th><th aria-label="Compare" /></tr></thead>
+                    <tbody>
+                      {plan.revisions.slice().reverse().map((rv) => (
+                        <tr key={rv.rev}>
+                          <td><b>Rev {rv.rev}</b>{rv.rev === plan.current_rev ? <Tag color="geekblue" style={{ marginLeft: 6 }}>current</Tag> : null}</td>
+                          <td>{rv.created_at ? new Date(`${rv.created_at}Z`).toLocaleString() : ''}</td><td>{rv.by || '-'}</td><td>{rv.reason || '-'}</td>
+                          <td>{rv.figures?.gross_t ?? '-'} t</td><td>{rv.figures?.utilization_pct ?? '-'} %</td>
+                          <td><Button size="small" onClick={() => openRev(rv.rev)}>Compare with now</Button></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </Section>
               {(plan.checklist?.answers || plan.completed_at) && (
                 <Section id="lp-run" title="On the day">
                   {plan.checklist?.answers && (
@@ -699,6 +749,34 @@ export default function LiftPlanPage() {
         </aside>
       </div>
 
+      <Modal open={tplOpen} title="Save as a company template" okText="Save" onOk={saveTemplate} onCancel={() => setTplOpen(false)}>
+        <p className="lp-muted">The set-up, method and hazards are kept. People, the crane picked from the library and the bearings are left out.</p>
+        <Input value={tplName} maxLength={160} onChange={(e) => setTplName(e.target.value)} placeholder="Template name" />
+      </Modal>
+      <Modal open={!!revView} title={revView ? `Rev ${revView.rev} compared with the plan now` : ''} footer={null} width="min(900px, 96vw)" onCancel={() => setRevView(null)}>
+        {revView && (
+          <div className="lp-stack">
+            <p className="lp-muted">Rev {revView.rev} approved {revView.created_at ? new Date(`${revView.created_at}Z`).toLocaleString() : ''}{revView.reason ? ` - ${revView.reason}` : ''}. Current revision: Rev {revView.current_rev}.</p>
+            <table className="lt-table">
+              <thead><tr><th>Figure</th><th>Rev {revView.rev}</th><th>Now</th></tr></thead>
+              <tbody>
+                {Object.entries(revView.snapshot.figures || {}).map(([k, v]) => (
+                  <tr key={k} className={String(v) !== String(revView.figures_now[k]) ? 'lr-changed' : ''}><td>{k.replace(/_/g, ' ')}</td><td>{v ?? '-'}</td><td>{revView.figures_now[k] ?? '-'}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <h4 className="cl-h4">{revView.changes.length ? `${revView.changes.length} changed field${revView.changes.length > 1 ? 's' : ''}` : 'No fields changed'}</h4>
+            {revView.changes.length > 0 && (
+              <div className="ll-table-wrap">
+                <table className="lt-table">
+                  <thead><tr><th>Field</th><th>Was</th><th>Now</th></tr></thead>
+                  <tbody>{revView.changes.map((c) => <tr key={c.field}><td>{c.field.replace(/^data\./, '').replace(/\./g, ' > ').replace(/_/g, ' ')}</td><td>{c.was == null ? '-' : String(c.was).slice(0, 120)}</td><td>{c.now == null ? '-' : String(c.now).slice(0, 120)}</td></tr>)}</tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
+      </Modal>
       <ApproveModal open={modal === 'approve'} busy={busy === 'approve'} onClose={() => setModal('')} onAct={(dec, note) => act('approve', { decision: dec, note }, dec === 'approve' ? 'Approved' : 'Returned')} critical={plan.category === 'critical'} />
       <StartModal open={modal === 'start'} busy={busy === 'start'} items={plan.checklist_items || []} people={meta.people} windLimit={res.wind_limit_ms}
         problems={problems} onClose={() => { setModal(''); setProblems([]); setError(''); }} onStart={(body) => act('start', body, 'Lift started')} />
