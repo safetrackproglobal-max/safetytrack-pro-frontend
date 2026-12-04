@@ -90,6 +90,75 @@ function HeroVideo() {
   );
 }
 
+// Video tutorials on YouTube. Click-to-play: only the thumbnail loads until someone presses play, then the
+// privacy-enhanced (youtube-nocookie) player replaces it.
+const TOUR = [
+  { id: '2_Ttf7_f4uI', lang: 'en', label: 'English', time: '2:58' },
+  { id: '1Z2-Xcj8spk', lang: 'fr', label: 'Français', time: '3:11' },
+  { id: '2x9FcgHHfqE', lang: 'ar', label: 'العربية', time: '4:28' },
+];
+const TUTORIALS = [
+  { id: 'I5GcL7fvnu8', title: 'Create your free account', text: 'Sign up, verify your email and open your safety dashboard.', time: '1:48' },
+  { id: 'MGGJT73M5tk', title: 'Set up your company', text: 'Register your company, then add a first incident, Ready Check, inspection, risk assessment, document, toolbox talk and contractor.', time: '3:31' },
+  { id: 'UPaHF7f334w', title: 'Plan a crane lift', text: 'Quick start, automatic checks, drawings and 3D, permits, approval and the lift day screen on a phone.', time: '3:01' },
+];
+
+function YouTube({ id, title, lang }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => { setOn(false); }, [id]);
+  return (
+    <div className="hm-yt">
+      {on ? (
+        <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${lang ? `&hl=${lang}&cc_lang_pref=${lang}` : ''}`} title={title}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+      ) : (
+        <button type="button" onClick={() => setOn(true)} aria-label={`Play video: ${title}`}>
+          <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+          <span className="hm-yt-play" aria-hidden="true" />
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Videos() {
+  const [lang, setLang] = useState('en');
+  const tour = TOUR.find((t) => t.lang === lang) || TOUR[0];
+  return (
+    <section className="hm-sec" id="videos">
+      <div className="hm-wrap">
+        <h2 className="hm-h2">Watch how it works</h2>
+        <p className="hm-intro">Short videos recorded in the real app. Start with the tour, then follow the step-by-step tutorials.</p>
+        <div className="hm-vid-grid">
+          <div className="hm-vid-main">
+            <YouTube id={tour.id} title={`SafeTrackPro Global product tour (${tour.label})`} lang={tour.lang} />
+            <div className="hm-vid-bar">
+              <strong>Product tour · {tour.time}</strong>
+              <div className="hm-vid-langs" role="group" aria-label="Tour language">
+                {TOUR.map((t) => (
+                  <button type="button" key={t.lang} lang={t.lang} aria-pressed={t.lang === lang} onClick={() => setLang(t.lang)}>{t.label}</button>
+                ))}
+              </div>
+            </div>
+          </div>
+          <ol className="hm-vid-list">
+            {TUTORIALS.map((v) => (
+              <li key={v.id}>
+                <YouTube id={v.id} title={`Tutorial: ${v.title}`} />
+                <div>
+                  <h3>{v.title} <span>{v.time}</span></h3>
+                  <p>{v.text}</p>
+                  <a href={`https://youtu.be/${v.id}`} target="_blank" rel="noopener noreferrer">Open on YouTube</a>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function HomePage() {
   const { isRTL } = useLanguage();
   return (
@@ -105,6 +174,7 @@ export default function HomePage() {
             <div className="hm-actions">
               <Link className="hm-btn" to="/signup">Create a free account</Link>
               <Link className="hm-btn light" to="/voice">Report a concern</Link>
+              <a className="hm-textlink" href="#videos">Watch the 3-minute tour</a>
               <Link className="hm-textlink" to="/demo">Book a demo</Link>
             </div>
             <p className="hm-small">No card needed for the free plan. <Link to="/data-use">See how we use your data</Link>.</p>
@@ -128,6 +198,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <Videos />
 
       <section className="hm-sec alt" id="trust">
         <div className="hm-wrap">
