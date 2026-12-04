@@ -1522,6 +1522,50 @@ export const SOLUTIONS = [
   }
 ,
   {
+    slug: 'site-check-software',
+    name: 'AI Site Check & Inspection Readiness',
+    summary: 'Photo, video and camera checks that mark only problems, a fix list with after-photo proof and a pre-inspection report.',
+    title: 'AI Site Safety Check & Inspection Readiness | SafeTrack',
+    description:
+      'Find safety problems from site photos, video and cameras before an inspector does: missing PPE, uncontrolled hazards, fire risks, then fix and prove it.',
+    h1: 'Find and fix site safety problems before the inspector does',
+    lead:
+      'Take a photo, upload a video or connect a camera. SafeTrack AI marks only what is wrong or missing, gives what to do and the standard, sends each problem to the person who fixes it and closes it only when an after photo shows it is gone.',
+    benefits: [
+      { title: 'Only problems, never noise', text: 'Boxes go on a worker without a hard hat, a spill with no cone, hot work with no extinguisher. People and hazards that are properly controlled get no box.' },
+      { title: 'Fixed, and proven', text: 'Each problem gets an owner and a due date from its risk. The fix is closed with an after photo the detector checks again, and repeats become a root-cause CAPA.' },
+      { title: 'Ready for the inspection', text: 'A readiness score per site, what to fix first, and a pre-inspection report with before and after photos of everything fixed.' }
+    ],
+    capabilities: [
+      'Photos and short videos from a phone, plus live monitoring from phone and CCTV cameras',
+      'Missing PPE: hard hat, high-visibility clothing, eye protection, gloves, masks; harness at height',
+      'Hazards with missing controls: open excavations without barriers, spills and wet floors without cones, spoil at the edge',
+      'Fire: fire and smoke alerts to supervisors at once, hot work without an extinguisher or next to gas cylinders, blocked extinguishers and exits',
+      'People close to moving plant and forklifts, phone use at vehicles, people under suspended loads',
+      'Optional AI second look that confirms doubtful findings and spots problems the detector does not know, always marked "to confirm"',
+      'Fix list with owners, due dates, after-photo proof and supervisor override with a reason',
+      'Readiness score per site, repeat problems and a pre-inspection PDF'
+    ],
+    steps: [
+      { title: 'Check', text: 'Photo, video or camera; only problems are marked' },
+      { title: 'Assign', text: 'Each problem gets an owner and a due date from its risk' },
+      { title: 'Fix', text: 'Closed only when an after photo shows it is gone' },
+      { title: 'Be ready', text: 'Readiness score and the pre-inspection report' }
+    ],
+    industries: ['construction', 'manufacturing', 'oil-and-gas', 'mining', 'chemical', 'healthcare'],
+    related: ['ai-risk-assessment-software', 'lift-planning-software', 'permit-to-work-software'],
+    note:
+      'A camera only sees what is in the picture: it cannot check permits, training, gas levels or hidden faults. Findings the model is not yet reliable on are shown as "to confirm". It supports, and does not replace, an inspection by a competent person.',
+    cta: { label: 'Open Site check', to: '/site-check' },
+    faqs: [
+      { q: 'Does it draw boxes on everything it sees?', a: 'No. It marks only problems. A worker in a hard hat and high-visibility clothing, or a wet floor with a warning cone, gets no box: the control is in place.' },
+      { q: 'How is a fix proven?', a: 'The person fixing it takes an after photo of the same place. The detector checks it again and the problem closes only if it is no longer seen. The same photo as before is refused. A supervisor can close it with a written reason when the camera is wrong.' },
+      { q: 'Can it use our existing CCTV?', a: 'Yes. Live monitoring works with phone cameras and CCTV streams and reports problems only, with alerts for fire, smoke and a person down.' },
+      { q: 'How accurate is it?', a: 'Each kind of finding was measured on test pictures the model had not seen. Only kinds that passed are reported as found; the rest are shown as "to confirm" until there is enough evidence.' }
+    ],
+    keywords: ['AI site safety inspection', 'PPE detection software', 'construction safety camera AI', 'site inspection app', 'hazard detection from photos', 'inspection readiness', 'CCTV safety monitoring', 'fire hazard detection', 'safety violation detection', 'corrective action tracking']
+  },
+  {
     slug: 'lift-planning-software',
     name: 'Lift Planning & 3D Rigging',
     summary: 'Lift plans with 2D CAD and 3D rigging drawings, capacity checks along the slew, clash checks, permits and a phone screen for the lift day.',

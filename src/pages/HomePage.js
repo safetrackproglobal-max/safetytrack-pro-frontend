@@ -63,6 +63,33 @@ function Plans() {
   );
 }
 
+// Hero background: SafeTrack AI checking open-licence site footage (boxes only on problems). Still picture for people who
+// ask for less motion or save data; the video never blocks the page (muted, no controls needed, poster first).
+const DEMO_CREDITS = [
+  ['Subhashish Panigrahi', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Man_welding_a_metal_structure_in_a_newly_constructed_house_in_Bengaluru,_India.webm'],
+  ['Acabashi', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Building_construction_crane_Moira_Close_Broadwater_Farm_Haringey_2025_92.webm'],
+  ['Роман Рябенко', 'CC0', 'https://commons.wikimedia.org/wiki/File:Welding_a_water_supply_pipe.webm'],
+];
+
+function HeroVideo() {
+  const [play, setPlay] = useState(false);
+  useEffect(() => {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const save = navigator.connection && navigator.connection.saveData;
+    setPlay(!reduce && !save);
+  }, []);
+  return (
+    <div className="hm-bgvideo" aria-hidden="true">
+      {play ? (
+        <video autoPlay muted loop playsInline preload="metadata" poster="/img/site-check-demo-poster.jpg">
+          <source src="/video/site-check-demo.webm" type="video/webm" />
+          <source src="/video/site-check-demo.mp4" type="video/mp4" />
+        </video>
+      ) : <img src="/img/site-check-demo-poster.jpg" alt="" />}
+    </div>
+  );
+}
+
 export default function HomePage() {
   const { isRTL } = useLanguage();
   return (
@@ -70,6 +97,7 @@ export default function HomePage() {
       <Seo title={HOME_TITLE} description={HOME_DESCRIPTION} canonical={`${SITE_URL}/`} image={`${SITE_URL}/android-chrome-512x512.png`} jsonLd={JSON_LD} />
 
       <section className="hm-hero">
+        <HeroVideo />
         <div className="hm-wrap hm-hero-grid">
           <div>
             <h1>{HOME_H1}</h1>
@@ -81,11 +109,12 @@ export default function HomePage() {
             </div>
             <p className="hm-small">No card needed for the free plan. <Link to="/data-use">See how we use your data</Link>.</p>
           </div>
-          <figure className="hm-shot">
-            <img src="/img/workplace-voice-dashboard.webp" width="1600" height="900" alt="Workplace Voice inbox in SafeTrack Pro: worker reports sorted by risk, project and status" />
-            <figcaption>Workplace Voice inbox. Sample data.</figcaption>
-          </figure>
+          <div className="hm-livetag" aria-hidden="true"><span className="dot" />SafeTrack AI live check · demo footage</div>
         </div>
+        <p className="hm-wrap hm-credit">
+          Background: SafeTrack AI checking real site footage. It marks only problems (no hard hat, no high-vis, working at height without a harness) and stays quiet when everyone is protected. <Link to="/site-check-software">How the site check works</Link>.
+          {' '}Footage via Wikimedia Commons: {DEMO_CREDITS.map(([who, lic, url], i) => <span key={url}>{i ? ', ' : ''}<a href={url} target="_blank" rel="noopener noreferrer">{who}</a> ({lic})</span>)}; boxes added by SafeTrack. The edited clip is shared under CC BY-SA 4.0.
+        </p>
       </section>
 
       <section className="hm-sec hm-doors" aria-label="Start here">
@@ -120,6 +149,10 @@ export default function HomePage() {
         <div className="hm-wrap">
           <h2 className="hm-h2">Four tools, fully explained</h2>
           <p className="hm-intro">Each one has a public guide: what it does, what it stores, and where it can be wrong.</p>
+          <figure className="hm-shot hm-shot-tools">
+            <img src="/img/workplace-voice-dashboard.webp" width="1600" height="900" alt="Workplace Voice inbox in SafeTrack Pro: worker reports sorted by risk, project and status" />
+            <figcaption>Workplace Voice inbox. Sample data.</figcaption>
+          </figure>
           <div className="hm-grid hm-2">
             {SPOTLIGHTS.map((s) => (
               <div className="hm-card" key={s.to}>
