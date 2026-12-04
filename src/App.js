@@ -216,6 +216,7 @@ const CapaPage = lazyPage(() => import('./pages/CapaPage'));
 const InjuryCasesPage = lazyPage(() => import('./pages/InjuryCasesPage'));
 const EhsToolsPage = lazyPage(() => import('./pages/ehs/EhsToolsPage'));
 const LiftingPage = lazyPage(() => import('./pages/lifting/LiftingPage'));
+const SiteCheckPage = lazyPage(() => import('./pages/sitecheck/SiteCheckPage'));
 const LiftPlanPage = lazyPage(() => import('./pages/lifting/LiftPlanPage'));
 const LiftDayPage = lazyPage(() => import('./pages/lifting/LiftDayPage'));
 const SurveyPublicPage = lazyPage(() => import('./pages/ehs/SurveyPublicPage'));
@@ -1400,6 +1401,12 @@ const AppContent = () => {
           <ProtectedRoute path="/capa">
             <DashboardLayoutWrapper>
               <CapaPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/site-check">
+            <DashboardLayoutWrapper>
+              <SiteCheckPage />
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 

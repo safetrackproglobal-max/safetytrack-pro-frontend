@@ -1017,7 +1017,7 @@ const EnvironmentalCameraMonitoringPage = () => {
           </Col>
 
           {/* Photo / video hazard check (43-class model) */}
-          <Col span={24}><SafetyVisionPanel /></Col>
+          <Col span={24}><SafetyVisionPanel onOpenIssues={(rid) => { window.location.href = `/site-check?tab=issues&report=${rid}`; }} /></Col>
 
           {/* Camera Type Tabs */}
           <Col span={24}>
