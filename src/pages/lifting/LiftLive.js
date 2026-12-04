@@ -7,6 +7,7 @@ import {
   CopyOutlined, ReloadOutlined,
 } from '@ant-design/icons';
 import api from '../../services/api';
+import { errData } from './errors';
 
 const ICON = {
   ok: <CheckCircleFilled className="lp-i-ok" aria-label="OK" />, warn: <WarningFilled className="lp-i-warn" aria-label="Check" />,
@@ -69,9 +70,9 @@ function Devices({ plan, canRead }) {
   const load = useCallback(() => api.get('/lifting/devices').then((r) => { setList(r.data.data || []); setCanEdit(!!r.data.can_edit); }).catch(() => {}), []);
   useEffect(() => { if (canRead) load(); }, [load, canRead]);
   const create = async () => {
-    try { const r = await api.post('/lifting/devices', { name, kind, plan_id: plan.id }); setNewKey(r.data.data); setName(''); load(); } catch (e) { message.error(e?.response?.data?.error || 'Could not add the device'); }
+    try { const r = await api.post('/lifting/devices', { name, kind, plan_id: plan.id }); setNewKey(r.data.data); setName(''); load(); } catch (e) { message.error(errData(e).error || 'Could not add the device'); }
   };
-  const bind = async (d, pid) => { try { await api.put(`/lifting/devices/${d.id}`, { plan_id: pid }); load(); } catch (e) { message.error(e?.response?.data?.error || 'Could not change'); } };
+  const bind = async (d, pid) => { try { await api.put(`/lifting/devices/${d.id}`, { plan_id: pid }); load(); } catch (e) { message.error(errData(e).error || 'Could not change'); } };
   const mine = list.filter((d) => d.plan_id === plan.id && d.active);
   const free = list.filter((d) => d.plan_id !== plan.id && d.active);
   const url = `${(api.defaults && api.defaults.baseURL) || ''}/lifting/ingest`;
@@ -132,16 +133,16 @@ export default function LiftLive({ plan, onChanged }) {
   }, [load, open]);
   const add = async () => {
     setBusy('add');
-    try { const r = await api.post(`/lifting/${plan.id}/readings`, { kind, ...f }); setLive(r.data.data); setF({}); message.success('Reading saved'); } catch (e) { message.error(e?.response?.data?.error || 'Could not save'); } finally { setBusy(''); }
+    try { const r = await api.post(`/lifting/${plan.id}/readings`, { kind, ...f }); setLive(r.data.data); setF({}); message.success('Reading saved'); } catch (e) { message.error(errData(e).error || 'Could not save'); } finally { setBusy(''); }
   };
-  const del = async (r) => { try { await api.delete(`/lifting/readings/${r.id}`); load(); } catch (e) { message.error(e?.response?.data?.error || 'Could not remove'); } };
+  const del = async (r) => { try { await api.delete(`/lifting/readings/${r.id}`); load(); } catch (e) { message.error(errData(e).error || 'Could not remove'); } };
   const importCsv = async ({ file, onSuccess, onError }) => {
     const fd = new FormData(); fd.append('file', file);
-    try { const r = await api.post(`/lifting/${plan.id}/readings/import`, fd); setLive(r.data.data.live); message.success(`${r.data.data.imported} readings imported`); onSuccess && onSuccess(); } catch (e) { onError && onError(e); message.error(e?.response?.data?.error || 'Import failed'); }
+    try { const r = await api.post(`/lifting/${plan.id}/readings/import`, fd); setLive(r.data.data.live); message.success(`${r.data.data.imported} readings imported`); onSuccess && onSuccess(); } catch (e) { onError && onError(e); message.error(errData(e).error || 'Import failed'); }
   };
   const uploadSetup = async ({ file, onSuccess, onError }) => {
     const fd = new FormData(); fd.append('file', file); fd.append('kind', 'setup');
-    try { await api.post(`/lifting/${plan.id}/files`, fd); message.success('Set-up photo added'); onSuccess && onSuccess(); onChanged && onChanged(); } catch (e) { onError && onError(e); message.error(e?.response?.data?.error || 'Upload failed'); }
+    try { await api.post(`/lifting/${plan.id}/files`, fd); message.success('Set-up photo added'); onSuccess && onSuccess(); onChanged && onChanged(); } catch (e) { onError && onError(e); message.error(errData(e).error || 'Upload failed'); }
   };
   if (!live) return <div className="lp-loading">Loading…</div>;
   const L = live.latest || {};

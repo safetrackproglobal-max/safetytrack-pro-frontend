@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Alert, Button, Empty, Input, Modal, Popconfirm, Select, Spin, Tag, message } from 'antd';
 import { PlusOutlined, IdcardOutlined, DeleteOutlined, FileAddOutlined } from '@ant-design/icons';
 import api from '../../services/api';
+import { errData } from './errors';
 
 const STATE = { ok: ['In date', 'green'], expiring: ['Expires within 30 days', 'orange'], expired: ['EXPIRED', 'red'] };
 
@@ -21,7 +22,7 @@ function CardForm({ open, card, roles, workers, meta, onClose, onSaved }) {
       const body = { ...v, expires_on: v.expires_on || null };
       if (card) await api.put(`/lifting/cards/${card.id}`, body); else await api.post('/lifting/cards', body);
       onSaved();
-    } catch (e) { setErr(e?.response?.data?.error || 'Could not save'); } finally { setBusy(false); }
+    } catch (e) { setErr(errData(e).error || 'Could not save'); } finally { setBusy(false); }
   };
   const who = v.user_id ? 'user' : v.worker_id ? 'worker' : 'name';
   return (
@@ -65,7 +66,7 @@ export function CardsRegister({ meta }) {
   if (!d) return <div className="lp-loading"><Spin /></div>;
   const rows = d.data.filter((c) => !role || c.role === role);
   const counts = d.data.reduce((a, c) => ({ ...a, [c.state]: (a[c.state] || 0) + 1 }), {});
-  const del = async (c) => { try { await api.delete(`/lifting/cards/${c.id}`); load(); } catch (e) { message.error(e?.response?.data?.error || 'Could not remove'); } };
+  const del = async (c) => { try { await api.delete(`/lifting/cards/${c.id}`); load(); } catch (e) { message.error(errData(e).error || 'Could not remove'); } };
   return (
     <div className="cl">
       <div className="lt-card">
@@ -120,7 +121,7 @@ export function TemplatesPage({ meta, onUse }) {
   if (!d) return <div className="lp-loading"><Spin /></div>;
   const lab = (list, k) => (list.find((x) => x.key === k) || {}).label || k;
   const rows = d.data.filter((t) => !ind || t.industry === ind);
-  const del = async (t) => { try { await api.delete(`/lifting/plan-templates/${t.id}`); load(); } catch (e) { message.error(e?.response?.data?.error || 'Could not delete'); } };
+  const del = async (t) => { try { await api.delete(`/lifting/plan-templates/${t.id}`); load(); } catch (e) { message.error(errData(e).error || 'Could not delete'); } };
   return (
     <div className="cl">
       <div className="lt-card">

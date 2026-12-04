@@ -14,6 +14,7 @@ import api from '../../services/api';
 import WeatherSafetyAnalysis from '../../components/environmental/panels/WeatherSafetyAnalysis';
 
 import { saveBlob, exportSvg, exportPng, printSvg } from './svgExport';
+import { errData } from './errors';
 
 // ───────────────────────────────────────────────────────────── rigging diagram
 const THEMES = {
@@ -458,15 +459,15 @@ export function PermitsPanel({ plan, meta, onChanged }) {
   const act = async (t, action, body) => {
     setErr(null);
     try { await api.post(`/lifting/permits/${t.id}/${action}`, body || {}); message.success('Done'); await load(); onChanged && onChanged(); } catch (e) {
-      setErr({ id: t.id, msg: e?.response?.data?.error || 'That did not work', problems: e?.response?.data?.problems || [] });
+      setErr({ id: t.id, msg: errData(e).error || 'That did not work', problems: errData(e).problems || [] });
     }
   };
   const save = async (t) => {
     setErr(null);
-    try { await api.put(`/lifting/permits/${t.id}`, edit[t.id] || {}); message.success('Saved'); await load(); } catch (e) { setErr({ id: t.id, msg: e?.response?.data?.error || 'Could not save', problems: [] }); }
+    try { await api.put(`/lifting/permits/${t.id}`, edit[t.id] || {}); message.success('Saved'); await load(); } catch (e) { setErr({ id: t.id, msg: errData(e).error || 'Could not save', problems: [] }); }
   };
   const create = async () => {
-    try { await api.post(`/lifting/${plan.id}/permits`, { ptype: newType }); setNewType(undefined); await load(); } catch (e) { message.error(e?.response?.data?.error || 'Could not create'); }
+    try { await api.post(`/lifting/${plan.id}/permits`, { ptype: newType }); setNewType(undefined); await load(); } catch (e) { message.error(errData(e).error || 'Could not create'); }
   };
   const pdf = async (t) => { try { const r = await api.get(`/lifting/${plan.id}/permits/${t.id}/pdf`, { responseType: 'blob' }); saveBlob(r.data, `${t.number}.pdf`); } catch (e) { message.error('PDF failed'); } };
   const ed = (t, k, v) => setEdit({ ...edit, [t.id]: { ...(edit[t.id] || {}), [k]: v } });
@@ -559,7 +560,7 @@ export function AIReviewPanel({ plan, onBeforeRun }) {
   const [err, setErr] = useState('');
   const run = async () => {
     setBusy(true); setErr('');
-    try { if (onBeforeRun) await onBeforeRun(); const r = await api.post(`/lifting/${plan.id}/ai-review`); setRev(r.data.data); } catch (e) { setErr(e?.response?.data?.error || 'The AI review failed.'); } finally { setBusy(false); }
+    try { if (onBeforeRun) await onBeforeRun(); const r = await api.post(`/lifting/${plan.id}/ai-review`); setRev(r.data.data); } catch (e) { setErr(errData(e).error || 'The AI review failed.'); } finally { setBusy(false); }
   };
   const [vl, vt] = rev ? (VERDICT[rev.verdict] || VERDICT.needs_changes) : [];
   return (

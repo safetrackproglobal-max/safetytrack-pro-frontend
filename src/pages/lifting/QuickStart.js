@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Alert, Button, Checkbox, Input, InputNumber, Modal, Select, Slider, Steps, Switch } from 'antd';
 import { ThunderboltOutlined } from '@ant-design/icons';
 import api from '../../services/api';
+import { errData } from './errors';
 
 const HZ = [['power_line', 'Overhead power line nearby'], ['public_area', 'Public or road next to the lift'], ['over_people', 'Load passes over occupied areas'],
   ['over_live_plant', 'Over live plant / process equipment'], ['over_water', 'Over water or from a vessel'], ['night', 'At night or in poor light'],
@@ -29,7 +30,7 @@ export default function QuickStart({ open, meta, onClose, onCreated }) {
   const create = async () => {
     setBusy(true); setErr(null);
     try { const r = await api.post('/lifting/quick', a); onCreated(r.data.data); } catch (e) {
-      setErr({ msg: e?.response?.data?.error || 'Could not create the plan', list: e?.response?.data?.problems || [] });
+      setErr({ msg: errData(e).error || 'Could not create the plan', list: errData(e).problems || [] });
     } finally { setBusy(false); }
   };
   const steps = [

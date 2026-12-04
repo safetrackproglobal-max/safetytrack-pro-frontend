@@ -19,6 +19,7 @@ import { ChartHeat, CapacityCurves, CapacityRose, SlewProfile } from './CraneCha
 import { WeightParts, normalizeMeta } from './LiftTools';
 import { LoadMeters, OverloadPanel, LoadChartEditor, HazardsEditor, PermitsPanel, DocumentsPanel, AIReviewPanel, LiftWeatherPanel } from './LiftEngineering';
 import './lifting.css';
+import { errData } from './errors';
 
 export const STATUS = {
   draft: ['Draft', 'default'], submitted: ['Waiting for approval', 'gold'], approved: ['Approved', 'blue'], in_progress: ['In progress', 'processing'],
@@ -126,10 +127,10 @@ export default function LiftPlanPage() {
   const [tplOpen, setTplOpen] = useState(false);
   const [tplName, setTplName] = useState('');
   const openRev = async (rv) => {
-    try { const r = await api.get(`/lifting/${id}/revisions/${rv}`); setRevView(r.data.data); } catch (e) { message.error(e?.response?.data?.error || 'Revision not found'); }
+    try { const r = await api.get(`/lifting/${id}/revisions/${rv}`); setRevView(r.data.data); } catch (e) { message.error(errData(e).error || 'Revision not found'); }
   };
   const saveTemplate = async () => {
-    try { await api.post('/lifting/plan-templates', { plan_id: Number(id), name: tplName }); message.success('Saved as a company template'); setTplOpen(false); } catch (e) { message.error(e?.response?.data?.error || 'Could not save the template'); }
+    try { await api.post('/lifting/plan-templates', { plan_id: Number(id), name: tplName }); message.success('Saved as a company template'); setTplOpen(false); } catch (e) { message.error(errData(e).error || 'Could not save the template'); }
   };
   const [cranes, setCranes] = useState([]);
   const [craneFull, setCraneFull] = useState(null);
@@ -188,7 +189,7 @@ export default function LiftPlanPage() {
       await load();
       return true;
     } catch (e) {
-      setError(e?.response?.data?.error || 'Could not save.');
+      setError(errData(e).error || 'Could not save.');
       return false;
     } finally { setBusy(''); }
   };
@@ -202,7 +203,7 @@ export default function LiftPlanPage() {
       await load();
       return true;
     } catch (e) {
-      const d = e?.response?.data || {};
+      const d = errData(e);
       setError(d.error || 'That did not work.');
       setProblems([...(d.problems || []), ...(d.stops || []), ...((d.missing || []).map((m) => `Missing: ${m}`))]);
       return false;
@@ -235,11 +236,11 @@ export default function LiftPlanPage() {
   const uploadFile = async ({ file, onSuccess, onError }) => {
     const fd = new FormData(); fd.append('file', file); fd.append('kind', upKind);
     try { await api.post(`/lifting/${id}/files`, fd); onSuccess && onSuccess(); message.success('Uploaded'); await load(); } catch (e) {
-      onError && onError(e); message.error(e?.response?.data?.error || 'Upload failed');
+      onError && onError(e); message.error(errData(e).error || 'Upload failed');
     }
   };
   const delFile = async (f) => {
-    try { await api.delete(`/lifting/files/${f.id}`); await load(); } catch (e) { message.error(e?.response?.data?.error || 'Could not remove'); }
+    try { await api.delete(`/lifting/files/${f.id}`); await load(); } catch (e) { message.error(errData(e).error || 'Could not remove'); }
   };
 
   if (error && !plan) return <div className="lp-wrap"><Alert type="error" showIcon message={error} action={<Button onClick={() => history.push('/lifting')}>Back</Button>} /></div>;

@@ -16,6 +16,7 @@ import QuickStart from './QuickStart';
 import { WeightTool, RiggingTool, GroundTool, WindTool, PowerTool, CapacityTool, normalizeMeta } from './LiftTools';
 import '../Modules/environmentalShell.css';
 import './lifting.css';
+import { errData } from './errors';
 
 const GROUPS = [
   { key: 'plans', label: 'Lift plans', icon: <AppstoreOutlined /> },
@@ -164,7 +165,7 @@ function NewPlan({ open, meta, template, onClose, onCreated }) {
     try {
       const r = await api.post('/lifting', { ...v, planned_start: v.planned_start || null });
       onCreated(r.data.data.id);
-    } catch (e) { setErr(e?.response?.data?.error || 'Could not create the plan.'); } finally { setBusy(false); }
+    } catch (e) { setErr(errData(e).error || 'Could not create the plan.'); } finally { setBusy(false); }
   };
   return (
     <Modal open={open} title="New lift plan" okText="Create and open" confirmLoading={busy} onOk={create} onCancel={onClose}>

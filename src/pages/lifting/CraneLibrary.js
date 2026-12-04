@@ -5,6 +5,7 @@ import { Alert, Button, Drawer, Empty, Input, InputNumber, Modal, Popconfirm, Se
 import { PlusOutlined, CheckCircleFilled, ExperimentOutlined, DeleteOutlined, SafetyCertificateOutlined } from '@ant-design/icons';
 import api from '../../services/api';
 import { ChartHeat, CapacityCurves } from './CraneCharts';
+import { errData } from './errors';
 
 const ZONES = [
   { value: '360', label: 'All round (360°)' }, { value: 'rear', label: 'Over the rear' }, { value: 'side', label: 'Over the side' }, { value: 'front', label: 'Over the front' },
@@ -41,7 +42,7 @@ function ZoneEditor({ cfg, setCfg, zone, disabled }) {
         zones: [...others, { name: zone, from_deg: z ? z.from_deg : a, to_deg: z ? z.to_deg : b, table: g.table }] });
       setText('');
       message.success(`Chart read: ${g.boom_lengths.length} boom lengths, ${g.radii.length} radii`);
-    } catch (e) { setProbs([e?.response?.data?.error || 'Could not read the chart']); } finally { setBusy(false); }
+    } catch (e) { setProbs([errData(e).error || 'Could not read the chart']); } finally { setBusy(false); }
   };
   return (
     <div className="cl-zone">
@@ -102,7 +103,7 @@ function CraneEditor({ open, crane, meta, canEdit, onClose, onSaved }) {
       message.success(crane ? 'Crane updated. Ask a supervisor to check the chart again.' : 'Crane added to the library');
       onSaved(r.data.data);
     } catch (e) {
-      setProblems(e?.response?.data?.problems || [e?.response?.data?.error || 'Could not save']);
+      setProblems(errData(e).problems || [errData(e).error || 'Could not save']);
     } finally { setBusy(''); }
   };
   const verify = () => Modal.confirm({
@@ -110,11 +111,11 @@ function CraneEditor({ open, crane, meta, canEdit, onClose, onSaved }) {
     content: 'I have checked every figure, every configuration and every zone against the maker\'s load chart for this crane.',
     okText: 'I have checked it',
     onOk: async () => {
-      try { const r = await api.post(`/lifting/cranes/${crane.id}/verify`); message.success('Chart confirmed'); onSaved({ ...crane, ...r.data.data }); } catch (e) { message.error(e?.response?.data?.error || 'Could not confirm'); }
+      try { const r = await api.post(`/lifting/cranes/${crane.id}/verify`); message.success('Chart confirmed'); onSaved({ ...crane, ...r.data.data }); } catch (e) { message.error(errData(e).error || 'Could not confirm'); }
     },
   });
   const archive = async () => {
-    try { await api.delete(`/lifting/cranes/${crane.id}`); message.success('Crane removed from the library'); onSaved(null); } catch (e) { message.error(e?.response?.data?.error || 'Could not remove'); }
+    try { await api.delete(`/lifting/cranes/${crane.id}`); message.success('Crane removed from the library'); onSaved(null); } catch (e) { message.error(errData(e).error || 'Could not remove'); }
   };
   const zonesHere = (cfg?.zones || []).map((z) => z.name);
   const addZone = (n) => { setZone(n); };
@@ -182,7 +183,7 @@ export default function CraneLibrary({ meta }) {
   };
   const addExample = async () => {
     setBusy(true);
-    try { const r = await api.post('/lifting/cranes', { example: true }); await load(); setSel(r.data.data); setOpen(true); } catch (e) { message.error(e?.response?.data?.error || 'Could not add'); } finally { setBusy(false); }
+    try { const r = await api.post('/lifting/cranes', { example: true }); await load(); setSel(r.data.data); setOpen(true); } catch (e) { message.error(errData(e).error || 'Could not add'); } finally { setBusy(false); }
   };
   if (!list) return <div className="lp-loading"><Spin /></div>;
   return (

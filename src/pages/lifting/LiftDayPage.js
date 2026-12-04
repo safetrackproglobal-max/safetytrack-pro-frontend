@@ -9,13 +9,14 @@ import {
 } from '@ant-design/icons';
 import api from '../../services/api';
 import './liftDay.css';
+import { errData, isOffline } from './errors';
 
 const uid = () => { try { return String(JSON.parse(localStorage.getItem('user') || '{}').id || '0'); } catch (e) { return '0'; } };
 const cacheKey = (id) => `lift:day:${uid()}:${id}`;
 const qKey = () => `lift:q:${uid()}`;
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage full */ } };
-const offlineErr = (e) => !e?.response || navigator.onLine === false;
+const offlineErr = isOffline;
 const queue = () => read(qKey(), []);
 
 export async function flushLiftQueue() {
@@ -81,7 +82,7 @@ export default function LiftDayPage() {
         message.warning('No signal: saved on the phone and will be sent automatically.');
         return true;
       }
-      message.error(e?.response?.data?.error || 'Not saved'); return false;
+      message.error(errData(e).error || 'Not saved'); return false;
     }
   };
 
@@ -103,13 +104,13 @@ export default function LiftDayPage() {
       message.success('Lift started'); setStep(0); load();
     } catch (e) {
       if (offlineErr(e)) message.error('Starting the lift needs signal: the server checks the permit, wind and checklist.');
-      else setProblems(e?.response?.data?.problems || [e?.response?.data?.error || 'Could not start']);
+      else setProblems(errData(e).problems || [errData(e).error || 'Could not start']);
     } finally { setBusy(''); }
   };
   const finish = async (outcome) => {
     setBusy('finish');
     try { await api.post(`/lifting/${id}/complete`, { outcome, note, near_miss: false }); message.success('Lift closed'); setFinishOpen(false); load(); } catch (e) {
-      message.error(offlineErr(e) ? 'Finishing needs signal. Try again when connected.' : (e?.response?.data?.error || 'Could not finish'));
+      message.error(offlineErr(e) ? 'Finishing needs signal. Try again when connected.' : (errData(e).error || 'Could not finish'));
     } finally { setBusy(''); }
   };
   const saveWind = async () => {
