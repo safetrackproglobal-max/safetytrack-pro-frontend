@@ -7,12 +7,10 @@ import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
 const BASE = `${process.env.PUBLIC_URL || ''}/pdfjs`;
 pdfjsLib.GlobalWorkerOptions.workerSrc = `${BASE}/pdf.worker.min.js?v=${pdfjsLib.version}`;
 
-// Pages are only drawn to a canvas: PDF JavaScript is never run (enableScripting off, GHSA-hq66-cqwq-w95j / CVE-2026-16633)
-// and fonts are never compiled with eval (isEvalSupported off). The CSP also blocks inline scripts.
+// Pages are only drawn to a canvas (no viewer, no annotation layer), so PDF JavaScript is never run; the CSP also blocks
+// inline scripts. pdfjs-dist 6.2.108+ fixes GHSA-hq66-cqwq-w95j / CVE-2026-16633 and no longer compiles fonts with eval.
 export const openPdf = (data) => pdfjsLib.getDocument({
   data,
-  enableScripting: false,
-  isEvalSupported: false,
   cMapUrl: `${BASE}/cmaps/`,
   cMapPacked: true,
   standardFontDataUrl: `${BASE}/standard_fonts/`,
