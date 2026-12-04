@@ -1522,6 +1522,7 @@ export const SOLUTIONS = [
   }
 ,
   {
+    video: { id: 'Os6AXVK-ll0', title: 'SafeTrack AI live check: safety problems found on real site video', note: 'SafeTrack AI on open-licence footage from Wikimedia Commons (Subhashish Panigrahi, CC BY-SA 4.0; Acabashi, CC BY-SA 4.0; Roman Ryabenko, CC0). Boxes added by SafeTrack; the clip is shared under CC BY-SA 4.0.' },
     slug: 'site-check-software',
     name: 'AI Site Check & Inspection Readiness',
     summary: 'Photo, video and camera checks that mark only problems, a fix list with after-photo proof and a pre-inspection report.',
@@ -1566,6 +1567,7 @@ export const SOLUTIONS = [
     keywords: ['AI site safety inspection', 'PPE detection software', 'construction safety camera AI', 'site inspection app', 'hazard detection from photos', 'inspection readiness', 'CCTV safety monitoring', 'fire hazard detection', 'safety violation detection', 'corrective action tracking']
   },
   {
+    video: { id: 'UPaHF7f334w', title: 'How to plan a crane lift in SafeTrackPro Global, start to finish', note: "Recorded in the live app. The checks use the numbers you enter; they do not replace the crane maker's load chart or a competent person." },
     slug: 'lift-planning-software',
     name: 'Lift Planning & 3D Rigging',
     summary: 'Lift plans with 2D CAD and 3D rigging drawings, capacity checks along the slew, clash checks, permits and a phone screen for the lift day.',
@@ -1611,6 +1613,7 @@ export const SOLUTIONS = [
     keywords: ['lift planning software', 'crane lift plan software', 'rigging diagram software', '3D lift planning', 'critical lift plan', 'lift plan template', 'crane lift plan app', 'rigging plan', 'lifting operations software', 'lift study software']
   },
   {
+    video: { id: 'UPaHF7f334w', title: 'How to plan a crane lift in SafeTrackPro Global, start to finish', note: "Recorded in the live app. The checks use the numbers you enter; they do not replace the crane maker's load chart or a competent person." },
     slug: 'crane-load-chart-software',
     name: 'Crane Load Charts & Capacity',
     summary: 'Keep each crane\'s load charts once and check capacity at every radius, boom length and slew angle of the lift.',

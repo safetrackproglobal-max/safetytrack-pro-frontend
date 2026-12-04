@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import Seo from '../components/SEO';
+import YouTubeLite from '../components/YouTubeLite';
 import { SITE_URL, SOLUTIONS, SOLUTIONS_BY_SLUG, INDUSTRIES, COMPLIANCE_PAGES } from '../data/marketingPages';
 import { TRUST_PAGES, AI_WARNING } from '../data/trustPages';
 import { HOME_TITLE, HOME_DESCRIPTION, HOME_H1, HOME_LEAD, DOORS, SPOTLIGHTS, MODULE_GROUPS, TRUST_POINTS, STEPS, HOME_FAQS, OTHER_PAGES, INDUSTRY_TOOLS } from '../data/homeContent';
@@ -71,27 +72,52 @@ const DEMO_CREDITS = [
   ['Роман Рябенко', 'CC0', 'https://commons.wikimedia.org/wiki/File:Welding_a_water_supply_pipe.webm'],
 ];
 
-function HeroVideo() {
+// Background video: still picture for people who ask for less motion or save data. lazy = load only when the section
+// comes near the screen (the warehouse band sits mid-page).
+function BgVideo({ name, lazy = false }) {
   const [play, setPlay] = useState(false);
+  const ref = useRef(null);
   useEffect(() => {
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const save = navigator.connection && navigator.connection.saveData;
-    setPlay(!reduce && !save);
-  }, []);
+    if (reduce || save) return undefined;
+    if (!lazy || !('IntersectionObserver' in window)) { setPlay(true); return undefined; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setPlay(true); io.disconnect(); } }, { rootMargin: '300px 0px' });
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, [lazy]);
+  const poster = `/img/${name}-poster.jpg`;
   return (
-    <div className="hm-bgvideo" aria-hidden="true">
+    <div className="hm-bgvideo" aria-hidden="true" ref={ref}>
       {play ? (
-        <video autoPlay muted loop playsInline preload="metadata" poster="/img/site-check-demo-poster.jpg">
-          <source src="/video/site-check-demo.webm" type="video/webm" />
-          <source src="/video/site-check-demo.mp4" type="video/mp4" />
+        <video autoPlay muted loop playsInline preload="metadata" poster={poster}>
+          <source src={`/video/${name}.webm`} type="video/webm" />
+          <source src={`/video/${name}.mp4`} type="video/mp4" />
         </video>
-      ) : <img src="/img/site-check-demo-poster.jpg" alt="" />}
+      ) : <img src={poster} alt="" loading={lazy ? 'lazy' : undefined} />}
     </div>
   );
 }
 
-// Video tutorials on YouTube. Click-to-play: only the thumbnail loads until someone presses play, then the
-// privacy-enhanced (youtube-nocookie) player replaces it.
+function WarehouseBand() {
+  return (
+    <section className="hm-band" aria-labelledby="hm-band-h">
+      <BgVideo name="warehouse-check-demo" lazy />
+      <div className="hm-wrap hm-band-inner">
+        <div className="hm-livetag" aria-hidden="true"><span className="dot ok" />Warehouse camera · demo footage</div>
+        <h2 id="hm-band-h">No problem, no box</h2>
+        <p>SafeTrack AI watching a working warehouse floor. Every worker it can see clearly is wearing high-visibility clothing, so nothing is marked and nobody is alerted. A box appears only when something is wrong: a missing vest, a blocked exit, a spill, a forklift too close to people.</p>
+        <div className="hm-actions">
+          <Link className="hm-btn" to="/site-check-software">See how the site check works</Link>
+          <a className="hm-textlink" href="https://youtu.be/Os6AXVK-ll0" target="_blank" rel="noopener noreferrer">Watch it find problems on a building site</a>
+        </div>
+        <p className="hm-credit">Footage: <a href="https://commons.wikimedia.org/wiki/File:Amazon_warehouse_BHX4_loading_docks_1.webm" target="_blank" rel="noopener noreferrer">Amazon warehouse BHX4 loading docks</a> by domdomegg, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, via Wikimedia Commons; status panel added by SafeTrack. Workers too small in the picture to judge are not counted.</p>
+      </div>
+    </section>
+  );
+}
+
+// Video tutorials on YouTube (click-to-play, see components/YouTubeLite).
 const TOUR = [
   { id: '2_Ttf7_f4uI', lang: 'en', label: 'English', time: '2:58' },
   { id: '1Z2-Xcj8spk', lang: 'fr', label: 'Français', time: '3:11' },
@@ -101,25 +127,8 @@ const TUTORIALS = [
   { id: 'I5GcL7fvnu8', title: 'Create your free account', text: 'Sign up, verify your email and open your safety dashboard.', time: '1:48' },
   { id: 'MGGJT73M5tk', title: 'Set up your company', text: 'Register your company, then add a first incident, Ready Check, inspection, risk assessment, document, toolbox talk and contractor.', time: '3:31' },
   { id: 'UPaHF7f334w', title: 'Plan a crane lift', text: 'Quick start, automatic checks, drawings and 3D, permits, approval and the lift day screen on a phone.', time: '3:01' },
+  { id: 'Os6AXVK-ll0', title: 'SafeTrack AI live check', text: 'AI on real site video: boxes only on safety problems, nothing marked when the crew is protected.', time: '0:42' },
 ];
-
-function YouTube({ id, title, lang }) {
-  const [on, setOn] = useState(false);
-  useEffect(() => { setOn(false); }, [id]);
-  return (
-    <div className="hm-yt">
-      {on ? (
-        <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${lang ? `&hl=${lang}&cc_lang_pref=${lang}` : ''}`} title={title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-      ) : (
-        <button type="button" onClick={() => setOn(true)} aria-label={`Play video: ${title}`}>
-          <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
-          <span className="hm-yt-play" aria-hidden="true" />
-        </button>
-      )}
-    </div>
-  );
-}
 
 function Videos() {
   const [lang, setLang] = useState('en');
@@ -131,7 +140,7 @@ function Videos() {
         <p className="hm-intro">Short videos recorded in the real app. Start with the tour, then follow the step-by-step tutorials.</p>
         <div className="hm-vid-grid">
           <div className="hm-vid-main">
-            <YouTube id={tour.id} title={`SafeTrackPro Global product tour (${tour.label})`} lang={tour.lang} />
+            <YouTubeLite id={tour.id} title={`SafeTrackPro Global product tour (${tour.label})`} lang={tour.lang} />
             <div className="hm-vid-bar">
               <strong>Product tour · {tour.time}</strong>
               <div className="hm-vid-langs" role="group" aria-label="Tour language">
@@ -144,7 +153,7 @@ function Videos() {
           <ol className="hm-vid-list">
             {TUTORIALS.map((v) => (
               <li key={v.id}>
-                <YouTube id={v.id} title={`Tutorial: ${v.title}`} />
+                <YouTubeLite id={v.id} title={`Tutorial: ${v.title}`} />
                 <div>
                   <h3>{v.title} <span>{v.time}</span></h3>
                   <p>{v.text}</p>
@@ -166,7 +175,7 @@ export default function HomePage() {
       <Seo title={HOME_TITLE} description={HOME_DESCRIPTION} canonical={`${SITE_URL}/`} image={`${SITE_URL}/android-chrome-512x512.png`} jsonLd={JSON_LD} />
 
       <section className="hm-hero">
-        <HeroVideo />
+        <BgVideo name="site-check-demo" />
         <div className="hm-wrap hm-hero-grid">
           <div>
             <h1>{HOME_H1}</h1>
@@ -270,6 +279,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <WarehouseBand />
 
       <section className="hm-sec">
         <div className="hm-wrap hm-split">

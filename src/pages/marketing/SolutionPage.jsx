@@ -1,5 +1,6 @@
 import React from 'react';
 import Seo from '../../components/SEO';
+import YouTubeLite from '../../components/YouTubeLite';
 import {
   SITE_URL,
   SOLUTIONS_BY_SLUG,
@@ -65,6 +66,15 @@ export default function SolutionPage({ slug }) {
         lead={page.lead}
         primary={page.cta}
       />
+
+      {page.video && (
+        <Section title="See it working">
+          <div className="mk-video">
+            <YouTubeLite id={page.video.id} title={page.video.title} />
+            {page.video.note && <p>{page.video.note} <a href={`https://youtu.be/${page.video.id}`} target="_blank" rel="noopener noreferrer">Open on YouTube</a></p>}
+          </div>
+        </Section>
+      )}
 
       <Section title={`Why teams choose ${page.name}`}>
         <CardGrid items={page.benefits} />
