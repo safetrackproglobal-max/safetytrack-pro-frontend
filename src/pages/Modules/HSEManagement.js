@@ -1,7 +1,7 @@
 // src/pages/Modules/HSEManagement.js
-import React, { useState } from 'react';
+import React from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
-import { Card, Row, Col, Button, Space, Typography, Avatar, Tag, Divider, Tabs } from 'antd';
+import { Card, Row, Col, Button, Space, Typography, Avatar, Tag, Divider } from 'antd';
 import {
   ThunderboltOutlined,
   BuildOutlined,
@@ -37,7 +37,6 @@ const HSE_TOOLS = [
 import IndustryWorkspace from './Industries/IndustryWorkspace';
 
 const { Title, Paragraph } = Typography;
-const { TabPane } = Tabs;
 
 const industries = [
   {
@@ -125,7 +124,6 @@ const industries = [
 const HSEManagement = () => {
   const history = useHistory();
   const location = useLocation();
-  const [activeTab, setActiveTab] = useState('selector');
 
   // Get industry ID from URL or default to selector
   const getCurrentIndustry = () => {
@@ -137,19 +135,8 @@ const HSEManagement = () => {
     return 'selector';
   };
 
-  // stay on /hse-management/... so the tabs remain (the old /modules/hse/... links still open the industry workspace)
-  const handleTabChange = (key) => {
-    if (key === 'selector') {
-      history.push('/hse-management');
-    } else {
-      history.push(`/hse-management/industry/${key}`);
-    }
-    setActiveTab(key);
-  };
-
   const handleIndustrySelect = (industryId) => {
     history.push(`/hse-management/industry/${industryId}`);
-    setActiveTab(industryId);
   };
 
   const renderIndustrySelector = () => (
@@ -252,56 +239,15 @@ const HSEManagement = () => {
     
     return (
       <div style={{ padding: '0' }}>
-        <IndustryComponent industryId={industryId} />
+        <IndustryComponent key={industryId} industryId={industryId} />
       </div>
     );
   };
 
-  return (
-    <div>
-      <Tabs
-        activeKey={getCurrentIndustry()}
-        onChange={handleTabChange}
-        type="card"
-        size="large"
-        style={{ margin: '0' }}
-        tabBarStyle={{ padding: '0 24px', margin: '0' }}
-        destroyInactiveTabPane={false}
-      >
-        <TabPane 
-          tab={
-            <Space>
-              <SafetyCertificateOutlined />
-              Industry Selector
-            </Space>
-          } 
-          key="selector"
-        >
-          {renderIndustrySelector()}
-        </TabPane>
-
-        {industries.map(industry => (
-          <TabPane 
-            tab={
-              <Space>
-                {industry.icon}
-                {industry.name}
-                <Tag color={
-                  industry.risk === 'Very High' ? 'red' : 
-                  industry.risk === 'High' ? 'orange' : 'green'
-                }>
-                  {industry.risk}
-                </Tag>
-              </Space>
-            } 
-            key={industry.id}
-          >
-            {renderIndustryContent(industry.id)}
-          </TabPane>
-        ))}
-      </Tabs>
-    </div>
-  );
+  // each industry is its own page with its own header (sections, industry switcher); the selector is the HSE home
+  const current = getCurrentIndustry();
+  if (current !== 'selector') return renderIndustryContent(current);
+  return <div>{renderIndustrySelector()}</div>;
 };
 
 export default HSEManagement;

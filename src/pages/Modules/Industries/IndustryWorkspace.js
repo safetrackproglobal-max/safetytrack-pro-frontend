@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 import {
-  Alert, Button, Card, Col, Empty, Form, Input, InputNumber, Modal, Popconfirm, Row, Select, Skeleton, Space, Statistic, Table, Tabs,
+  Alert, Button, Card, Col, Empty, Form, Input, InputNumber, Modal, Popconfirm, Row, Select, Skeleton, Space, Statistic, Table,
   Tag, Typography, message,
 } from 'antd';
 import {
@@ -24,8 +24,15 @@ import { RiskCalc, NoiseCalc, GasCalc } from '../../../components/tools/Calculat
 import { useConstructionTabs } from './construction/Construction';
 import { useHealthcareTabs } from './healthcare/LabSafety';
 import { useMaritimeTabs } from './maritime/Maritime';
+import IndustryHeader from './IndustryHeader';
+import IndustryHazards from './IndustryHazards';
+import { industryGroups } from './industryNav';
+import { BuildOutlined, GoldOutlined, MedicineBoxOutlined, RocketOutlined } from '@ant-design/icons';
 
-const { Title, Text, Paragraph } = Typography;
+const LOGO = { oil_gas: <ThunderboltOutlined />, construction: <BuildOutlined />, healthcare: <MedicineBoxOutlined />, mining: <GoldOutlined />,
+  chemical: <ExperimentOutlined />, aviation: <RocketOutlined />, maritime: <RocketOutlined />, general: <SafetyCertificateOutlined /> };
+
+const { Text, Paragraph } = Typography;
 
 export const INDUSTRIES = {
   construction: {
@@ -70,11 +77,6 @@ export const INDUSTRIES = {
   },
 };
 
-const TASK_NAMES = {
-  height: 'Working at height', excavation: 'Excavation or trench', confined: 'Confined space', energy: 'Isolation (electrical, machine)',
-  lifting: 'Lifting and cranes', vehicle: 'Vehicles and plant', hotwork: 'Hot work', chemical: 'Chemicals', pressure: 'Pressure systems',
-  machinery: 'Machinery and tools', heat: 'Heat and heavy work', general: 'Other work',
-};
 
 // ------------------------------------------------------------------ calculators (formulas shown, inputs checked)
 // ------------------------------------------------------------------ page
@@ -119,12 +121,7 @@ const IndustryWorkspace = ({ industryId }) => {
     { icon: <ExperimentOutlined />, title: 'AI documents', text: `Generate ${cfg.name} procedures and plans`, to: '/ai-documents' },
   ];
   return (
-    <div style={{ padding: 16, maxWidth: 1300, margin: '0 auto' }}>
-      <div style={{ borderLeft: `6px solid ${cfg.color}`, paddingLeft: 12, marginBottom: 12 }}>
-        <Title level={2} style={{ margin: 0 }}>{cfg.name} HSE</Title>
-        <Text type="secondary">{cfg.intro}</Text>
-      </div>
-      {err && <Alert type="error" showIcon message={err} action={<Button onClick={load}>Try again</Button>} style={{ marginBottom: 12 }} />}
+    <div>
       {(() => {
         const T = {
           overview: { key: 'overview', label: 'Overview', children: (
@@ -151,30 +148,7 @@ const IndustryWorkspace = ({ industryId }) => {
             </Row>
           </div>
         ) },
-          hazards: { key: 'hazards', label: 'Hazards and controls', children: (
-          <div>
-            <Card size="small" title="Before high-risk work" style={{ marginBottom: 16, borderRadius: 12 }}>
-              <Space wrap>{cfg.tasks.map((t) => <Button key={t} onClick={() => go(`/ready-check?task=${t}`)}>{TASK_NAMES[t]}</Button>)}</Space>
-              <Paragraph type="secondary" style={{ marginTop: 8, marginBottom: 0 }}>Opens Ready Check for that job: one missing life-saving control means stop.</Paragraph>
-            </Card>
-            {!d && !err && <Skeleton active />}
-            {d && d.hazards.length === 0 && <Empty description="No hazards in the knowledge base for this industry yet" />}
-            {d && d.hazards.map((h) => (
-              <Card key={h.id} size="small" style={{ marginBottom: 8, borderRadius: 12 }} title={<Space wrap><Text strong>{h.name}</Text><Tag>{h.category}</Tag><Tag color={h.severity >= 5 ? 'red' : h.severity >= 4 ? 'volcano' : 'gold'}>Severity {h.severity}/5</Tag></Space>}>
-                <Paragraph style={{ marginBottom: 6 }}>{h.description}</Paragraph>
-                {h.risks.length > 0 && <ul style={{ margin: 0, paddingLeft: 18 }}>{h.risks.map((r) => <li key={r}>{r}</li>)}</ul>}
-                {h.controls.length > 0 && <div style={{ marginTop: 8 }}><Text strong>Controls</Text>{h.controls.map((c) => <div key={c.description}><Tag>{c.type}</Tag>{c.description}{c.verification ? <Text type="secondary"> (check: {c.verification})</Text> : null}</div>)}</div>}
-              </Card>
-            ))}
-            <Card size="small" title="Standards to know" style={{ marginTop: 16, borderRadius: 12 }}>
-              <ul style={{ margin: 0, paddingLeft: 18 }}>{cfg.standards.map((s) => <li key={s}>{s}</li>)}</ul>
-              {d && d.regulations.length > 0 && (
-                <div style={{ marginTop: 8 }}>{d.regulations.map((r) => <div key={r.reference}><Text strong>{r.reference}</Text> {r.title} <Text type="secondary">({r.jurisdiction})</Text></div>)}</div>
-              )}
-              <Paragraph type="secondary" style={{ marginTop: 8, marginBottom: 0 }}>Reference list only. Check which laws apply in your country.</Paragraph>
-            </Card>
-          </div>
-        ) },
+          hazards: { key: 'hazards', label: 'Hazards and controls', children: <IndustryHazards industry={key} cfg={cfg} regulations={d?.regulations} onTab={setTab} /> },
           tools: { key: 'tools', label: <span><CalculatorOutlined /> Calculators</span>, children: (
           <Row gutter={[16, 16]}>
             {calcs.map((c) => <Col xs={24} lg={12} key={c.key}><Card title={c.label} style={{ borderRadius: 12, height: '100%' }}>{c.children}</Card></Col>)}
@@ -210,7 +184,18 @@ const IndustryWorkspace = ({ industryId }) => {
           { key: 'rules', label: <span><BookOutlined /> Rules by country</span>, children: chem.rules },
         ] : cfg.og ? [T.overview, ...ogTabs, T.hazards, T.tools, T.documents] : key === 'mining' ? [T.overview, ...mnTabs, T.hazards, T.tools, T.documents] : key === 'general' ? [T.overview, ...gnTabs, T.hazards, T.tools, T.documents] : key === 'construction' ? [T.overview, ...cnTabs, T.hazards, T.tools, T.documents] : key === 'healthcare' ? [T.overview, ...hcTabs, T.hazards, T.tools, T.documents] : key === 'maritime' ? [T.overview, ...mrTabs, T.hazards, T.tools, T.documents] : [T.overview, T.hazards, T.tools, T.documents];
         const active = items.some((t) => t.key === tabParam) ? tabParam : 'overview';
-        return <Tabs activeKey={active} onChange={setTab} items={items} />;
+        const groups = industryGroups(key, items);
+        const current = items.find((t) => t.key === active);
+        return (
+          <>
+            <IndustryHeader industry={key} cfg={cfg} industries={INDUSTRIES} groups={groups} active={active} onSelect={setTab} icon={LOGO[key]} />
+            <div className="ih-body">
+              {active === 'overview' && <Paragraph type="secondary" style={{ marginBottom: 12 }}>{cfg.intro}</Paragraph>}
+              {err && <Alert type="error" showIcon message={err} action={<Button onClick={load}>Try again</Button>} style={{ marginBottom: 12 }} />}
+              <div key={active}>{current?.children}</div>
+            </div>
+          </>
+        );
       })()}
       {chem.drawer}
     </div>

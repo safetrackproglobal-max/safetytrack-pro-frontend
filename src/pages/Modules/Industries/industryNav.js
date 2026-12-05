@@ -1,0 +1,140 @@
+// Header sections for each industry page (HSE > industry). Every tab key the industry's hooks return must be listed in
+// a group here; a tab that is not listed still appears, under "More", so new tabs never disappear.
+import React from 'react';
+import {
+  AimOutlined, AlertOutlined, ApartmentOutlined, AuditOutlined, BarChartOutlined, BookOutlined, BuildOutlined, CalculatorOutlined,
+  CarOutlined, CheckSquareOutlined, ClusterOutlined, CloudOutlined, DashboardOutlined, DeleteRowOutlined, ExperimentOutlined,
+  FallOutlined, FileTextOutlined, FireOutlined, FolderOutlined, InboxOutlined, LineChartOutlined, LockOutlined, MedicineBoxOutlined,
+  SafetyCertificateOutlined, SafetyOutlined, SettingOutlined, SoundOutlined, SwapOutlined, TeamOutlined, ThunderboltOutlined, ToolOutlined,
+  WarningOutlined, AppstoreOutlined, BlockOutlined,
+} from '@ant-design/icons';
+
+const i = (key, label, hint, icon) => ({ key, label, hint, icon });
+
+// industry-specific groups
+const BY_INDUSTRY = {
+  oil_gas: [
+    { key: 'g-work', label: 'Work control', icon: <LockOutlined />, items: [
+      i('permits', 'Permits and isolations', 'Isolations, start-of-work gate', <LockOutlined />),
+      i('gas', 'Gas tests', 'Readings against limits', <ExperimentOutlined />),
+      i('lsr', 'Life-Saving Rules', 'IOGP rules and checks on permits', <SafetyCertificateOutlined />),
+      i('simops', 'SIMOPS', 'Jobs that clash in one area', <SwapOutlined />),
+      i('zones', 'Zones', 'H2S, flare and restricted areas', <AlertOutlined />),
+      i('bypass', 'Bypassed devices', 'Authorised, with an end time', <WarningOutlined />),
+    ] },
+    { key: 'g-process', label: 'Process safety', icon: <FireOutlined />, items: [
+      i('barriers', 'Barrier health', 'Weak barriers by area', <DashboardOutlined />),
+      i('pse', 'Process safety events', 'Tier 1, 2, 3 leaks and releases', <FireOutlined />),
+      i('moc', 'Change (MOC)', 'Management of change and PSSR', <ApartmentOutlined />),
+      i('detectors', 'Gas detectors', 'Bump tests and calibration', <SafetyOutlined />),
+      i('benchmark', 'IOGP benchmark', 'Your rates against IOGP 2024', <BarChartOutlined />),
+    ] },
+    { key: 'g-site', label: 'Shift and site', icon: <TeamOutlined />, items: [
+      i('handover', 'Shift handover', 'Built from what is live now', <TeamOutlined />),
+      i('drops', 'Dropped objects', 'Surveys and findings', <FallOutlined />),
+    ] },
+  ],
+  mining: [
+    { key: 'g-controls', label: 'Critical controls', icon: <SafetyOutlined />, items: [
+      i('controls', 'Critical controls', 'Verification and blind spots', <SafetyOutlined />),
+      i('tarp', 'Ground TARP', 'Trigger levels and actions', <AimOutlined />),
+      i('blast', 'Blasting', 'Clearance before firing', <FireOutlined />),
+      i('monitoring', 'Slope and tailings', 'Readings against limits', <LineChartOutlined />),
+    ] },
+    { key: 'g-people', label: 'People', icon: <TeamOutlined />, items: [
+      i('fatigue', 'Fit for shift', 'Fatigue check before work', <AlertOutlined />),
+      i('tagboard', 'Underground tag board', 'Who is underground now', <TeamOutlined />),
+      i('exposure', 'Dust and silica', 'Exposure against limits', <CloudOutlined />),
+    ] },
+    { key: 'g-plant', label: 'Mobile plant', icon: <CarOutlined />, items: [
+      i('fleet', 'Fleet pre-start', 'Checks before the shift', <CarOutlined />),
+    ] },
+  ],
+  general: [
+    { key: 'g-machines', label: 'Machines', icon: <ToolOutlined />, items: [
+      i('lockout', 'Machine lockout', 'Isolation steps per machine', <LockOutlined />),
+      i('guarding', 'Guarding', 'Guard checks and findings', <ToolOutlined />),
+    ] },
+    { key: 'g-warehouse', label: 'Warehouse', icon: <InboxOutlined />, items: [
+      i('racking', 'Racking', 'Damage reports, red / amber / green', <BuildOutlined />),
+      i('traffic', 'Forklift traffic', 'Zones and pedestrian routes', <CarOutlined />),
+      i('lifting', 'Manual handling', 'NIOSH lifting calculator', <InboxOutlined />),
+    ] },
+  ],
+  construction: [
+    { key: 'g-site', label: 'Site work', icon: <BuildOutlined />, items: [
+      i('scaffolds', 'Scaffold tags', 'Inspections and tag status', <BuildOutlined />),
+      i('excavations', 'Excavations', 'Daily checks and protection', <WarningOutlined />),
+      { key: 'lift-link', label: 'Lifting operations', hint: 'Lift plans and crane checks', icon: <ApartmentOutlined />, to: '/lifting' },
+    ] },
+  ],
+  healthcare: [
+    { key: 'g-clinical', label: 'Lab and clinical', icon: <MedicineBoxOutlined />, items: [
+      i('board', 'Lab readiness', 'What needs attention', <ExperimentOutlined />),
+      i('exposures', 'Sharps and exposures', 'Exposure clock and follow-up', <MedicineBoxOutlined />),
+      i('agents', 'Biological agents', 'Agents and containment', <SafetyOutlined />),
+      i('lab', 'Lab safety', 'Checks and equipment', <ExperimentOutlined />),
+    ] },
+  ],
+  maritime: [
+    { key: 'g-vessel', label: 'Enclosed spaces', icon: <TeamOutlined />, items: [
+      i('spaces', 'Enclosed spaces', 'Entry with atmosphere tests', <TeamOutlined />),
+      i('drills', 'Entry and rescue drills', 'Drills and due dates', <AlertOutlined />),
+      i('msettings', 'Limits', 'Company gas limits', <SettingOutlined />),
+    ] },
+  ],
+  chemical: [
+    { key: 'g-chem', label: 'Chemicals', icon: <SafetyOutlined />, items: [
+      i('register', 'Chemical register', 'GHS hazards and SDS', <SafetyOutlined />),
+      i('compatibility', 'Mixing and storage check', 'Incompatible pairs', <SwapOutlined />),
+      i('alerts', 'Alerts', 'Missing SDS, expiry, limits', <AlertOutlined />),
+      i('approval', 'New chemical approval', 'Check before it arrives', <CheckSquareOutlined />),
+    ] },
+    { key: 'g-control', label: 'Exposure and response', icon: <CloudOutlined />, items: [
+      i('exposure', 'Exposure monitoring', 'Results against limits', <CloudOutlined />),
+      i('spill', 'Spill response', 'What to do for each chemical', <ThunderboltOutlined />),
+      i('waste', 'Waste', 'Waste log and segregation', <DeleteRowOutlined />),
+      i('majorhazard', 'Major-hazard thresholds', 'Seveso / PSM quantities', <ClusterOutlined />),
+      i('lab', 'Chemical lab', 'Lab calculators', <ExperimentOutlined />),
+    ] },
+  ],
+  aviation: [],
+};
+
+// the app tools every industry uses (links to their own pages)
+const DAILY = { key: 'g-daily', label: 'Daily HSE', icon: <AppstoreOutlined />, items: [
+  { key: 'd-rc', label: 'Ready Check', hint: 'Life-saving controls before a job', icon: <SafetyCertificateOutlined />, to: '/ready-check' },
+  { key: 'd-inc', label: 'Incidents', hint: 'Report and investigate', icon: <WarningOutlined />, to: '/incidents' },
+  { key: 'd-ra', label: 'Risk assessment', hint: 'Hazards, ratings, controls', icon: <AuditOutlined />, to: '/risk-assessment' },
+  { key: 'd-insp', label: 'Inspections', hint: 'Checklists and actions', icon: <CheckSquareOutlined />, to: '/inspections' },
+  { key: 'd-capa', label: 'CAPA', hint: 'Actions tracked to closure', icon: <AimOutlined />, to: '/capa' },
+  { key: 'd-ptw', label: 'Permits to work', hint: 'Issue and approve permits', icon: <FileTextOutlined />, to: '/document-management?tab=ptw' },
+  { key: 'd-tbt', label: 'Toolbox talks', hint: 'Daily talk with attendance', icon: <SoundOutlined />, to: '/toolbox-talks' },
+  { key: 'd-roll', label: 'Roll call', hint: 'Evacuation and drills', icon: <AlertOutlined />, to: '/roll-call' },
+  { key: 'd-con', label: 'Contractors', hint: 'Approval and gate check', icon: <TeamOutlined />, to: '/contractors' },
+  { key: 'd-ai', label: 'AI documents', hint: 'Procedures and plans', icon: <ExperimentOutlined />, to: '/ai-documents' },
+] };
+
+/** groups for HoverNav. tabs = [{ key, label }] the page really has. */
+export const industryGroups = (industry, tabs) => {
+  const have = new Set(tabs.map((t) => t.key));
+  const listed = new Set();
+  const own = (BY_INDUSTRY[industry] || []).map((g) => ({ ...g, items: g.items.filter((x) => x.to || have.has(x.key)) }))
+    .filter((g) => g.items.length);
+  own.forEach((g) => g.items.forEach((x) => listed.add(x.key)));
+  const tools = { key: 'g-tools', label: 'Tools and documents', icon: <CalculatorOutlined />, items: [
+    have.has('tools') && i('tools', 'Calculators', 'Risk matrix, noise, gas', <CalculatorOutlined />),
+    have.has('documents') && i('documents', 'Documents', 'Your documents for this industry', <FolderOutlined />),
+    have.has('rules') && i('rules', 'Rules by country', 'Chemical laws and limits', <BookOutlined />),
+  ].filter(Boolean) };
+  ['overview', 'hazards', 'tools', 'documents', 'rules'].forEach((k) => listed.add(k));
+  const more = tabs.filter((t) => !listed.has(t.key)).map((t) => ({ key: t.key, label: t.label, icon: <BlockOutlined /> }));
+  return [
+    { key: 'overview', label: 'Overview', icon: <DashboardOutlined /> },
+    { key: 'hazards', label: 'Hazards and controls', icon: <WarningOutlined /> },
+    ...own,
+    ...(more.length ? [{ key: 'g-more', label: 'More', icon: <AppstoreOutlined />, items: more }] : []),
+    ...(tools.items.length ? [tools] : []),
+    DAILY,
+  ];
+};
