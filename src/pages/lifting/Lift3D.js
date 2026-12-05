@@ -520,6 +520,12 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
   const [fi, setFi] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
+  // free control: the user moves the crane and the load by hand (slew, radius, hoist, turn) and inspects the load
+  const [free, setFree] = useState(false);
+  const [mr, setMr] = useState(null);           // hook radius (m)
+  const [mh, setMh] = useState(0);              // load raised above its start (m)
+  const [mt, setMt] = useState(null);           // load turn on the hook (deg)
+  const [fade, setFade] = useState(false);
   const frames = (liftPath && liftPath.frames) || [];
   const nF = frames.length;
 
@@ -583,9 +589,14 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
     if (first) frame('iso');
   }, [sc, dark, slewPath, liftPath, underground]);
 
-  useEffect(() => { const m = st.current.model; if (m && !nF) { m.upper.rotation.y = (slew * Math.PI) / 180; } }, [slew, sc, dark, nF]);
+  useEffect(() => {
+    const m = st.current.model; if (!m || nF || free) return;
+    m.upper.rotation.y = (slew * Math.PI) / 180;
+    const L_ = sc.load || {}; const r_ = sc.radius_m ?? L_.x ?? 10;
+    if (m.anim && m.anim.turn) m.anim.turn.rotation.y = (L_.l || 0) > Math.max(4, r_ * 0.8) ? -Math.PI / 2 : 0;   // long load across the boom
+  }, [slew, sc, dark, nF, free]);
   // lift path: pose for the current frame, and the player
-  useEffect(() => { const m = st.current.model; if (m && nF) applyFrame(m, frames[Math.min(fi, nF - 1)], liftPath); }, [fi, sc, dark, slewPath, liftPath]); // eslint-disable-line
+  useEffect(() => { const m = st.current.model; if (m && nF && !free) applyFrame(m, frames[Math.min(fi, nF - 1)], liftPath); }, [fi, sc, dark, slewPath, liftPath, free]); // eslint-disable-line
   useEffect(() => {
     if (!playing || !nF) return undefined;
     const id = setInterval(() => setFi((i) => { if (i >= nF - 1) { setPlaying(false); return i; } return i + 1; }), 70 / speed);
@@ -614,6 +625,46 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
     m.labels.visible = showLabels;
     m.upper.traverse((o) => { if (o.isSprite) o.visible = showLabels; });
   }, [showLabels, sc, dark]);
+
+  // ---- free control
+  const L0 = (sc && sc.load) || {};
+  const r0 = sc ? (sc.radius_m ?? L0.x ?? 10) : 10;
+  const longLoad = (L0.l || 0) > Math.max(4, r0 * 0.8);           // long loads hang across the boom, not through the crane
+  const turnDef = longLoad ? 90 : 0;
+  const anim = () => (st.current.model && st.current.model.anim) || {};
+  const canRadius = () => !!(anim().boom || anim().trolley);
+  const rMax = () => { const a = anim(); if (a.boom) return Math.max(r0, a.boom.base[0] + a.boom.L * 0.97); return Math.max(r0 * 1.6, (sc && sc.tip ? sc.tip[0] : r0) * 1.05); };
+  const hMax = () => { const a = anim(); return Math.max(1, (a.tipY != null && a.hook0 != null ? a.tipY - a.hook0 - (a.block || 0) - 1 : 15)); };
+  useEffect(() => {
+    if (!free) return;
+    const m = st.current.model; if (!m || !m.anim) return;
+    applyFrame(m, { o: -slew, r: mr ?? r0, bottom: (m.anim.bottom0 || 0) + mh, clash: null },
+      { orientation: 'tagline', load_angle_deg: mt ?? turnDef });
+  }, [free, slew, mr, mh, mt, sc, dark, slewPath, liftPath]); // eslint-disable-line
+  useEffect(() => {                                              // fade everything except the hook, rigging and load
+    const m = st.current.model; if (!m) return;
+    const rig = m.anim && m.anim.rig;
+    const inRig = (o) => { for (let p = o; p; p = p.parent) if (p === rig) return true; return false; };
+    m.root.traverse((o) => {
+      if (!o.material || o.isSprite || inRig(o)) return;
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      mats.forEach((mt_) => {
+        if (mt_.userData.op0 === undefined) mt_.userData.op0 = { t: mt_.transparent, o: mt_.opacity };
+        mt_.transparent = fade ? true : mt_.userData.op0.t; mt_.opacity = fade ? Math.min(0.15, mt_.userData.op0.o) : mt_.userData.op0.o; mt_.needsUpdate = true;
+      });
+    });
+  }, [fade, sc, dark, slewPath, liftPath]);
+  const focusLoad = () => {
+    const s = st.current; const ld = anim().load; if (!s.camera || !ld) return;
+    const p = new THREE.Vector3(); ld.getWorldPosition(p);
+    const size = Math.max(L0.l || 2, L0.h || 1, L0.w || 1.5);
+    const off = s.camera.position.clone().sub(s.controls.target).normalize().multiplyScalar(size * 2.4 + 4);
+    s.controls.target.copy(p); s.camera.position.copy(p.clone().add(off)); s.controls.update(); setSpin(false);
+  };
+  const startFree = (on) => {
+    setFree(on); setPlaying(false);
+    if (on) { setMr(r0); setMh(0); setMt(turnDef); }
+  };
 
   function frame(v) {
     const s = st.current; if (!s.camera || !sc) return;
@@ -652,11 +703,12 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
           <Tooltip title="Look from lower (↓)"><Button size="small" icon={<ArrowDownOutlined />} aria-label="Look from lower" onClick={() => orbit(0, 10)} /></Tooltip>
           <Tooltip title="Turn slowly all the way round"><Button size="small" type={spin ? 'primary' : 'default'} icon={<SyncOutlined spin={spin} />} aria-label="Auto rotate" aria-pressed={spin} onClick={() => setSpin(!spin)} /></Tooltip>
         </span>
-        {slewable && !nF && (
+        {slewable && (!nF || free) && (
           <span className="l3d-slew"><span>Slew</span>
             <Slider min={-180} max={180} value={slew} onChange={setSlew} tooltip={{ formatter: (x) => `${x}°` }} aria-label="Slew angle" />
           </span>
         )}
+        <span className="rd-tog"><Switch size="small" checked={free} onChange={startFree} aria-label="Free control of crane and load" /> Free control</span>
         <span className="rd-tog"><Switch size="small" checked={showZones} onChange={setShowZones} /> Zones</span>
         <span className="rd-tog"><Switch size="small" checked={showLabels} onChange={setShowLabels} /> Labels</span>
         <span className="rd-tog"><Switch size="small" checked={dark} onChange={setDark} /> Dark</span>
@@ -664,7 +716,24 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
         <Tooltip title="Reset view"><Button size="small" icon={<ReloadOutlined />} aria-label="Reset view" onClick={() => { setSlew(0); setSpin(false); frame('iso'); }} /></Tooltip>
         <Button size="small" icon={<CameraOutlined />} onClick={snapshot}>PNG</Button>
       </div>
-      {nF > 0 && (() => {
+      {free && (
+        <div className="l3d-free" role="group" aria-label="Move the load">
+          <b>Load {L0.weight_t ? `${L0.weight_t} t` : ''}{L0.l ? ` · ${L0.l} x ${L0.w || '?'} x ${L0.h || '?'} m` : ''}</b>
+          {canRadius() && (
+            <span className="l3d-ctl"><span>Radius</span>
+              <Slider min={2} max={Math.round(rMax())} step={0.5} value={mr ?? r0} onChange={setMr} tooltip={{ formatter: (x) => `${x} m` }} aria-label="Hook radius" /></span>
+          )}
+          <span className="l3d-ctl"><span>Hoist</span>
+            <Slider min={0} max={Math.round(hMax())} step={0.25} value={mh} onChange={setMh} tooltip={{ formatter: (x) => `+${x} m` }} aria-label="Raise or lower the load" /></span>
+          <span className="l3d-ctl"><span>Turn load</span>
+            <Slider min={-180} max={180} value={mt ?? turnDef} onChange={setMt} tooltip={{ formatter: (x) => `${x}°` }} aria-label="Turn the load on the hook" /></span>
+          <Button size="small" type="primary" onClick={focusLoad}>Focus load</Button>
+          <span className="rd-tog"><Switch size="small" checked={fade} onChange={setFade} /> Fade crane</span>
+          <Button size="small" onClick={() => { setMr(r0); setMh(0); setMt(turnDef); setSlew(0); }}>Back to the plan</Button>
+          <span className="lp-muted">For looking and explaining only: the checks, radius and capacity of the plan do not change.</span>
+        </div>
+      )}
+      {nF > 0 && !free && (() => {
         const f = frames[Math.min(fi, nF - 1)];
         const clashes = liftPath.clashes || [];
         const here = clashes.filter((c) => fi >= c.first_frame && fi <= c.last_frame);

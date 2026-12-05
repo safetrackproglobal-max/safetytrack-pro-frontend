@@ -68,6 +68,7 @@ const BY_INDUSTRY = {
     { key: 'g-site', label: 'Site work', icon: <BuildOutlined />, items: [
       i('scaffolds', 'Scaffold tags', 'Inspections and tag status', <BuildOutlined />),
       i('excavations', 'Excavations', 'Daily checks and protection', <WarningOutlined />),
+      i('tempworks', 'Temporary works', 'Design check, permit to load and strike', <ApartmentOutlined />),
       { key: 'lift-link', label: 'Lifting operations', hint: 'Lift plans and crane checks', icon: <ApartmentOutlined />, to: '/lifting' },
     ] },
   ],
