@@ -29,6 +29,9 @@ const BY_INDUSTRY = {
       i('detectors', 'Gas detectors', 'Bump tests and calibration', <SafetyOutlined />),
       i('benchmark', 'IOGP benchmark', 'Your rates against IOGP 2024', <BarChartOutlined />),
     ] },
+    { key: 'g-plant', label: 'Plant integrity', icon: <ApartmentOutlined />, items: [
+      i('integrity', 'Asset integrity', 'Equipment, thickness, remaining life, deferrals', <ApartmentOutlined />),
+    ] },
     { key: 'g-site', label: 'Shift and site', icon: <TeamOutlined />, items: [
       i('handover', 'Shift handover', 'Built from what is live now', <TeamOutlined />),
       i('drops', 'Dropped objects', 'Surveys and findings', <FallOutlined />),

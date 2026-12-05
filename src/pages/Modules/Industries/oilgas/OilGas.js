@@ -10,6 +10,7 @@ import { AlertOutlined, ApartmentOutlined, BarChartOutlined, DashboardOutlined, 
 import { apiGet, apiPost, apiPut, apiDelete } from '../../../../services/api';
 import { Barriers, Detectors, Drops, Handover } from './OilGas2';
 import { Benchmark, LifeSavingRules, ProcessSafety } from './OilGas3';
+import { AssetIntegrity } from './OilGas4';
 
 const { Text, Paragraph } = Typography;
 const err = (e) => e?.response?.data?.error || e?.data?.error || e?.message || 'Something went wrong';
@@ -434,5 +435,6 @@ export const useOilGasTabs = (enabled) => {
     { key: 'lsr', label: <span><SafetyCertificateOutlined /> Life-Saving Rules</span>, children: <LifeSavingRules /> },
     { key: 'pse', label: <span><FireOutlined /> Process safety events</span>, children: <ProcessSafety /> },
     { key: 'benchmark', label: <span><BarChartOutlined /> IOGP benchmark</span>, children: <Benchmark /> },
+    { key: 'integrity', label: <span><ApartmentOutlined /> Asset integrity</span>, children: <AssetIntegrity /> },
   ];
 };
