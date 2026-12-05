@@ -180,6 +180,56 @@ const T = {
   },
 };
 
+// IOGP Life-Saving Rules checks added 2026-12-05 (Swahili falls back to English until checked by a native speaker)
+Object.assign(T.fr, {
+  driving: 'Conduite (trajet)', 'driving.belt': 'Tout le monde dans le véhicule portera la ceinture',
+  'driving.speed': 'Je respecterai la limite de vitesse et ralentirai selon l’état de la route', 'driving.phone': 'Je n’utiliserai ni téléphone ni appareil en conduisant',
+  'driving.fit': 'Je suis en forme, reposé et pleinement attentif', 'driving.journey': 'Le plan de trajet est approuvé et quelqu’un connaît mon itinéraire et mon heure d’arrivée',
+  bypass: 'Contourner ou désactiver une sécurité', 'bypass.know': 'Je comprends l’équipement de sécurité et la procédure qui s’appliquent à cette tâche',
+  'bypass.auth': 'J’ai l’autorisation de contourner ou désactiver cette sécurité', 'bypass.comp': 'Les mesures compensatoires sont en place pendant la désactivation',
+  'bypass.barrier': 'J’ai l’autorisation avant de franchir une barrière',
+  workauth: 'Travail sous permis', 'workauth.needed': 'J’ai vérifié si ce travail demande un permis', 'workauth.auth': 'Je suis autorisé à faire ce travail',
+  'workauth.understand': 'Je comprends le permis et ses conditions', 'workauth.controls': 'Les dangers du permis sont maîtrisés et on peut commencer en sécurité',
+  'workauth.change': 'Nous nous arrêterons pour réévaluer si les conditions changent',
+  lineoffire: 'Ligne de tir', 'lineoffire.position': 'Je suis hors de la trajectoire des objets en mouvement, véhicules, libérations de pression et chutes d’objets',
+  'lineoffire.barrier': 'Les barrières et zones d’exclusion sont en place et respectées', 'lineoffire.secure': 'Les objets libres sont fixés et les risques de chute d’objets sont signalés',
+  'hotwork.gastest': 'En zone dangereuse : un test de gaz est fait et le gaz est surveillé en continu',
+  'confined.isolate': 'Les sources d’énergie et les conduites vers l’espace sont isolées', 'confined.ba': 'L’appareil respiratoire est vérifié et porté si nécessaire',
+  'height.pfe': 'J’ai inspecté mon harnais et ma longe avant usage',
+});
+Object.assign(T.es, {
+  driving: 'Conducción (viaje)', 'driving.belt': 'Todos en el vehículo usarán el cinturón de seguridad',
+  'driving.speed': 'Respetaré el límite de velocidad y reduciré según el estado de la vía', 'driving.phone': 'No usaré el teléfono ni ningún aparato mientras conduzco',
+  'driving.fit': 'Estoy en condiciones, descansado y totalmente alerta', 'driving.journey': 'El plan de viaje está aprobado y alguien conoce mi ruta y hora de llegada',
+  bypass: 'Anular o desactivar un control de seguridad', 'bypass.know': 'Entiendo el equipo de seguridad y el procedimiento que aplican a esta tarea',
+  'bypass.auth': 'Tengo autorización para anular o desactivar este control', 'bypass.comp': 'Las medidas compensatorias están en marcha mientras está anulado',
+  'bypass.barrier': 'Tengo autorización antes de cruzar cualquier barrera',
+  workauth: 'Trabajo con permiso', 'workauth.needed': 'Confirmé si este trabajo necesita un permiso', 'workauth.auth': 'Estoy autorizado para hacer este trabajo',
+  'workauth.understand': 'Entiendo el permiso y sus condiciones', 'workauth.controls': 'Los peligros del permiso están controlados y es seguro empezar',
+  'workauth.change': 'Pararemos y volveremos a evaluar si cambian las condiciones',
+  lineoffire: 'Línea de fuego', 'lineoffire.position': 'Estoy fuera del camino de objetos en movimiento, vehículos, liberaciones de presión y caída de objetos',
+  'lineoffire.barrier': 'Las barreras y zonas de exclusión están puestas y todos las respetan', 'lineoffire.secure': 'Los objetos sueltos están asegurados y se reportan posibles caídas de objetos',
+  'hotwork.gastest': 'En zona peligrosa: se hizo la prueba de gas y el gas se vigila todo el tiempo',
+  'confined.isolate': 'Las fuentes de energía y las líneas hacia el espacio están aisladas', 'confined.ba': 'El equipo de respiración está revisado y se usa cuando hace falta',
+  'height.pfe': 'Revisé mi arnés y mi línea de vida antes de usarlos',
+});
+Object.assign(T.pt, {
+  driving: 'Condução (viagem)', 'driving.belt': 'Todos no veículo vão usar o cinto de segurança',
+  'driving.speed': 'Vou respeitar o limite de velocidade e abrandar conforme a estrada', 'driving.phone': 'Não vou usar o telemóvel nem outro aparelho a conduzir',
+  'driving.fit': 'Estou apto, descansado e totalmente atento', 'driving.journey': 'O plano de viagem está aprovado e alguém sabe a minha rota e hora de chegada',
+  bypass: 'Anular ou desativar um controlo de segurança', 'bypass.know': 'Compreendo o equipamento de segurança e o procedimento desta tarefa',
+  'bypass.auth': 'Tenho autorização para anular ou desativar este controlo', 'bypass.comp': 'As medidas compensatórias estão em vigor enquanto está anulado',
+  'bypass.barrier': 'Tenho autorização antes de atravessar qualquer barreira',
+  workauth: 'Trabalho com autorização', 'workauth.needed': 'Confirmei se este trabalho precisa de autorização', 'workauth.auth': 'Estou autorizado a fazer este trabalho',
+  'workauth.understand': 'Compreendo a autorização e as suas condições', 'workauth.controls': 'Os perigos da autorização estão controlados e é seguro começar',
+  'workauth.change': 'Paramos e reavaliamos se as condições mudarem',
+  lineoffire: 'Linha de fogo', 'lineoffire.position': 'Estou fora do caminho de objetos em movimento, veículos, libertações de pressão e queda de objetos',
+  'lineoffire.barrier': 'As barreiras e zonas de exclusão estão montadas e todos as respeitam', 'lineoffire.secure': 'Os objetos soltos estão presos e as possíveis quedas de objetos são comunicadas',
+  'hotwork.gastest': 'Em zona perigosa: foi feito o teste de gás e o gás é monitorizado sempre',
+  'confined.isolate': 'As fontes de energia e as linhas para o espaço estão isoladas', 'confined.ba': 'O aparelho respiratório está verificado e é usado quando necessário',
+  'height.pfe': 'Inspecionei o meu arnês e talabarte antes de usar',
+});
+
 export const UI_EN = {
   what: 'What are you about to do?', other: 'Choose other work', seeNow: 'Answer only what you can see right now. Not sure means No.',
   yes: 'Yes, I see it', no: 'No', na: 'Not needed', left: 'question(s) left', confirm: 'Confirm controls',

@@ -6,9 +6,10 @@ import {
   Alert, Button, Card, Checkbox, Col, DatePicker, Descriptions, Drawer, Empty, Form, Input, InputNumber, Modal, Row, Select, Space, Table, Tag, Typography, message,
 } from 'antd';
 import dayjs from 'dayjs';
-import { AlertOutlined, ApartmentOutlined, DashboardOutlined, ExperimentOutlined, FallOutlined, LockOutlined, PlusOutlined, ReloadOutlined, SafetyOutlined, SwapOutlined, TeamOutlined, WarningOutlined } from '@ant-design/icons';
+import { AlertOutlined, ApartmentOutlined, BarChartOutlined, DashboardOutlined, ExperimentOutlined, FallOutlined, FireOutlined, LockOutlined, PlusOutlined, ReloadOutlined, SafetyCertificateOutlined, SafetyOutlined, SwapOutlined, TeamOutlined, WarningOutlined } from '@ant-design/icons';
 import { apiGet, apiPost, apiPut, apiDelete } from '../../../../services/api';
 import { Barriers, Detectors, Drops, Handover } from './OilGas2';
+import { Benchmark, LifeSavingRules, ProcessSafety } from './OilGas3';
 
 const { Text, Paragraph } = Typography;
 const err = (e) => e?.response?.data?.error || e?.data?.error || e?.message || 'Something went wrong';
@@ -64,6 +65,7 @@ const GasTable = ({ rows }) => (
 
 // ------------------------------------------------------------------ one permit: isolations + gas tests
 const PermitDrawer = ({ permit, meta, onClose, onChanged }) => {
+  const history = useHistory();
   const [iso, setIso] = useState([]);
   const [gas, setGas] = useState([]);
   const [adding, setAdding] = useState(false);
@@ -128,7 +130,8 @@ const PermitDrawer = ({ permit, meta, onClose, onChanged }) => {
               placeholder="Supervisors only: reason to start despite the blockers (logged and e-mailed to all supervisors)" />
           )}
           <Space><Button type="primary" danger={!gate.ready} onClick={start} disabled={!gate.ready && override.trim().length < 10}>{gate.ready ? 'Start work' : 'Start with override'}</Button>
-            <Button onClick={load}>Check again</Button></Space>
+            <Button onClick={load}>Check again</Button>
+            {gate.lsr_task && <Button onClick={() => history.push(`/ready-check?task=${gate.lsr_task}&permit=${permit.id}`)}>Start Life-Saving Rules check ({gate.lsr_task_name})</Button>}</Space>
         </Card>
       )}
       <Card size="small" style={{ marginTop: 12, borderRadius: 12 }} title={<span><LockOutlined /> Isolation points ({open.length} in place)</span>} extra={!['closed', 'cancelled'].includes(permit.status) && <Button size="small" icon={<PlusOutlined />} onClick={() => setAdding(true)}>Add isolation</Button>}>
@@ -428,5 +431,8 @@ export const useOilGasTabs = (enabled) => {
     { key: 'zones', label: <span><AlertOutlined /> Zones</span>, children: <Zones /> },
     { key: 'detectors', label: <span><SafetyOutlined /> Gas detectors</span>, children: <Detectors /> },
     { key: 'drops', label: <span><FallOutlined /> Dropped objects</span>, children: <Drops /> },
+    { key: 'lsr', label: <span><SafetyCertificateOutlined /> Life-Saving Rules</span>, children: <LifeSavingRules /> },
+    { key: 'pse', label: <span><FireOutlined /> Process safety events</span>, children: <ProcessSafety /> },
+    { key: 'benchmark', label: <span><BarChartOutlined /> IOGP benchmark</span>, children: <Benchmark /> },
   ];
 };

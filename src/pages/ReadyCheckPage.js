@@ -16,7 +16,7 @@ const { Title, Text, Paragraph } = Typography;
 const { TextArea } = Input;
 const PICTURE = {
   height: '🪜', excavation: '⛏️', confined: '🕳️', energy: '⚡', lifting: '🏗️', vehicle: '🚜', hotwork: '🔥', chemical: '🧪',
-  pressure: '💨', machinery: '⚙️', heat: '🌡️', general: '🦺',
+  pressure: '💨', machinery: '⚙️', heat: '🌡️', general: '🦺', driving: '🚗', bypass: '🛑', workauth: '📋', lineoffire: '🎯',
 };
 const STATUS = {
   working: ['blue', 'Working'], stopped: ['red', 'Stopped'], released: ['green', 'Released'], finished: ['default', 'Finished'],
@@ -63,7 +63,7 @@ const Before = ({ data, t }) => {
 };
 
 // ------------------------------------------------------------------ the worker's check
-const Check = ({ meta, cached, onSaved, startTask }) => {
+const Check = ({ meta, cached, onSaved, startTask, permitId }) => {
   const [lang, setLang] = useState(() => { try { return localStorage.getItem('rc:lang') || 'en'; } catch (e) { return 'en'; } });
   const t = ui(lang);
   const chooseLang = (v) => { setLang(v); try { localStorage.setItem('rc:lang', v); } catch (e) { /* optional */ } };
@@ -99,6 +99,7 @@ const Check = ({ meta, cached, onSaved, startTask }) => {
     setBusy(true);
     const payload = {
       client_id: ref.current, task_key: task.key, answers, location: place, crew_size: crew || 1, done_at: new Date().toISOString(),
+      ...(permitId && /^\d+$/.test(permitId) ? { permit_id: Number(permitId) } : {}),
       ...(lone && !missing.length ? { is_lone: true, minutes: minutes || 60 } : {}),
     };
     try {
@@ -167,6 +168,7 @@ const Check = ({ meta, cached, onSaved, startTask }) => {
     <div>
       <Button type="text" icon={<ArrowLeftOutlined />} onClick={reset} style={{ paddingLeft: 0 }}>{t.other}</Button>
       <Title level={3} style={{ marginTop: 4 }}><span aria-hidden="true">{PICTURE[task.key]}</span> {taskName(lang, task)}</Title>
+      {permitId && /^\d+$/.test(permitId) && <Alert type="info" showIcon style={{ marginBottom: 12 }} message="This check is for a permit to work" description="Your answers are linked to the permit. A supervisor sees them before work starts." />}
       <Before data={before} t={t} />
       <Paragraph type="secondary">{t.seeNow}</Paragraph>
       {task.controls.map((c, i) => (
@@ -406,7 +408,7 @@ const ReadyCheckPage = () => {
       {!meta && !err && <Skeleton active />}
       {meta && (
         <Tabs activeKey={tab === 'board' && !meta.is_staff ? 'check' : tab} onChange={(k) => history.replace(`/ready-check?tab=${k}`)} items={[
-          { key: 'check', label: 'Check', children: <Check meta={meta} cached={cached} onSaved={afterSave} startTask={params.get('task')} /> },
+          { key: 'check', label: 'Check', children: <Check meta={meta} cached={cached} onSaved={afterSave} startTask={params.get('task')} permitId={params.get('permit')} /> },
           { key: 'mine', label: 'My checks', children: <History rows={mine} /> },
           ...(meta.is_staff ? [{ key: 'board', label: 'Board', children: <Board meta={meta} now={now} onChange={loadMine} /> }] : []),
         ]} />
