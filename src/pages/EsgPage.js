@@ -6,6 +6,7 @@ import { useHistory } from 'react-router-dom';
 import { Alert, Button, Card, Col, Empty, Progress, Row, Segmented, Select, Skeleton, Space, Table, Tag, Typography, message } from 'antd';
 import { FileExcelOutlined, FilePdfOutlined } from '@ant-design/icons';
 import { apiDownload, apiGet } from '../services/api';
+import { EsgCharts, EsgChecks, EsgClimate, EsgNarrative } from './EsgCharts';
 
 const { Title, Text, Paragraph } = Typography;
 const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
@@ -24,6 +25,8 @@ export default function EsgPage() {
   const [d, setD] = useState(null);
   const [e, setE] = useState('');
   const [pillar, setPillar] = useState('all');
+  const [location, setLocationRaw] = useState(() => { try { return localStorage.getItem('esg:location') || ''; } catch (x) { return ''; } });
+  const setLocation = (v) => { setLocationRaw(v); try { localStorage.setItem('esg:location', v); } catch (x) { /* optional */ } };
   useEffect(() => { setD(null); setE(''); apiGet(`/esg?year=${year}`).then((r) => setD(r.data)).catch((x) => setE(err(x))); }, [year]);
   const rows = useMemo(() => (d?.metrics || []).filter((m) => pillar === 'all' || m.pillar === pillar).map((m, i) => ({ ...m, key: i })), [d, pillar]);
   const dl = async (fmt_) => { try { await apiDownload(`/esg/export?year=${year}${fmt_ === 'xlsx' ? '&format=xlsx' : ''}`, `esg-${year}.${fmt_}`); } catch (x) { message.error(err(x)); } };
@@ -57,6 +60,10 @@ export default function EsgPage() {
           </Col>
         ))}
       </Row>
+      <EsgChecks year={year} onGo={(to) => history.push(to)} />
+      <EsgCharts year={year} />
+      <EsgClimate year={year} location={location} setLocation={setLocation} />
+      <EsgNarrative year={year} location={location} />
       {gaps.length > 0 && (
         <Card size="small" style={{ borderRadius: 12, marginBottom: 12, background: '#fffbe6', borderColor: '#ffe58f' }} title={`To collect before you publish (${gaps.length})`}>
           {gaps.map((g) => (
