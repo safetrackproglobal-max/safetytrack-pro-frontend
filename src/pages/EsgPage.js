@@ -1,0 +1,86 @@
+// ESG reporting hub for every industry: figures from the company's own records mapped to GRI disclosures, with the
+// source of each figure, "not measured" where records are missing, data completeness and what to collect next,
+// year-on-year change, PDF report with GRI content index and Excel export. Data: /api/esg.
+import React, { useEffect, useMemo, useState } from 'react';
+import { useHistory } from 'react-router-dom';
+import { Alert, Button, Card, Col, Empty, Progress, Row, Segmented, Select, Skeleton, Space, Table, Tag, Typography, message } from 'antd';
+import { FileExcelOutlined, FilePdfOutlined } from '@ant-design/icons';
+import { apiDownload, apiGet } from '../services/api';
+
+const { Title, Text, Paragraph } = Typography;
+const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
+const PILLAR = { E: ['Environment', '#389e0d'], S: ['Social', '#1677ff'], G: ['Governance', '#722ed1'] };
+const LINK = { 'Environmental > GHG emissions': '/environmental-management?tab=ghg', 'GHG inventory / hours worked': '/environmental-management?tab=ghg', 'Environmental > GHG target': '/environmental-management?tab=ghg',
+  'Chemical > Waste log': '/hse-management/industry/chemical?tab=waste', 'Chemical > Spills': '/hse-management/industry/chemical?tab=spill',
+  'Analytics > Man-hours': '/analytics', 'Incidents + injury outcomes': '/analytics', 'Incidents + man-hours': '/analytics', 'Incidents': '/incidents',
+'Workplace Voice': '/workplace-voice', 'EHS tools > Supplier evaluation': '/supplier-evaluation',
+  'EHS tools > Legal register': '/legal-register', CAPA: '/capa', 'Environmental > Incidents': '/environmental-management' };
+
+const fmt = (v) => (typeof v === 'number' ? v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : v);
+
+export default function EsgPage() {
+  const history = useHistory();
+  const [year, setYear] = useState(new Date().getFullYear());
+  const [d, setD] = useState(null);
+  const [e, setE] = useState('');
+  const [pillar, setPillar] = useState('all');
+  useEffect(() => { setD(null); setE(''); apiGet(`/esg?year=${year}`).then((r) => setD(r.data)).catch((x) => setE(err(x))); }, [year]);
+  const rows = useMemo(() => (d?.metrics || []).filter((m) => pillar === 'all' || m.pillar === pillar).map((m, i) => ({ ...m, key: i })), [d, pillar]);
+  const dl = async (fmt_) => { try { await apiDownload(`/esg/export?year=${year}${fmt_ === 'xlsx' ? '&format=xlsx' : ''}`, `esg-${year}.${fmt_}`); } catch (x) { message.error(err(x)); } };
+  if (e) return <div style={{ padding: 16 }}><Alert type="warning" showIcon message={e} /></div>;
+  if (!d) return <div style={{ padding: 16 }}><Skeleton active /></div>;
+  const gaps = d.metrics.filter((m) => !m.measured);
+  return (
+    <div style={{ padding: 16, maxWidth: 1300, margin: '0 auto' }}>
+      <div style={{ borderLeft: '6px solid #389e0d', paddingLeft: 12, marginBottom: 12 }}>
+        <Title level={2} style={{ margin: 0 }}>ESG reporting</Title>
+        <Text type="secondary">Environment, social and governance figures from your own records, ready for a sustainability report (GRI).</Text>
+      </div>
+      <Space wrap style={{ marginBottom: 12 }}>
+        <Select value={year} onChange={setYear} style={{ width: 110 }} options={d.years.slice().reverse().map((y) => ({ value: y, label: y }))} />
+        <Button type="primary" icon={<FilePdfOutlined />} onClick={() => dl('pdf')}>ESG report (PDF with GRI index)</Button>
+        <Button icon={<FileExcelOutlined />} onClick={() => dl('xlsx')}>Excel</Button>
+      </Space>
+      <Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
+        <Col xs={24} md={8}>
+          <Card size="small" style={{ borderRadius: 12, height: '100%' }} title="Data completeness">
+            <Progress type="circle" size={96} percent={d.completeness_pct} strokeColor={d.completeness_pct >= 80 ? '#389e0d' : d.completeness_pct >= 50 ? '#d48806' : '#cf1322'} />
+            <div style={{ marginTop: 8 }}><Text>{d.measured} of {d.total} figures measured</Text></div>
+          </Card>
+        </Col>
+        {['E', 'S', 'G'].map((p) => (
+          <Col xs={8} md={5} key={p}>
+            <Card size="small" style={{ borderRadius: 12, height: '100%', borderTop: `4px solid ${PILLAR[p][1]}` }} title={PILLAR[p][0]}>
+              <Title level={3} style={{ margin: 0 }}>{d.pillars[p].measured}/{d.pillars[p].total}</Title>
+              <Text type="secondary">figures measured</Text>
+            </Card>
+          </Col>
+        ))}
+      </Row>
+      {gaps.length > 0 && (
+        <Card size="small" style={{ borderRadius: 12, marginBottom: 12, background: '#fffbe6', borderColor: '#ffe58f' }} title={`To collect before you publish (${gaps.length})`}>
+          {gaps.map((g) => (
+            <div key={g.label} style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '4px 0' }}>
+              <Tag>{g.code}</Tag><Text style={{ flex: 1 }}>{g.label}{g.note ? <Text type="secondary"> - {g.note}</Text> : null}</Text>
+              {LINK[g.source] && <Button size="small" onClick={() => history.push(LINK[g.source])}>Add data</Button>}
+            </div>
+          ))}
+        </Card>
+      )}
+      <Card style={{ borderRadius: 12 }}>
+        <Segmented value={pillar} onChange={setPillar} style={{ marginBottom: 12 }}
+          options={[{ value: 'all', label: 'All' }, { value: 'E', label: 'Environment' }, { value: 'S', label: 'Social' }, { value: 'G', label: 'Governance' }]} />
+        <Table size="small" pagination={false} dataSource={rows} scroll={{ x: 900 }} locale={{ emptyText: <Empty /> }}
+          columns={[
+            { title: '', dataIndex: 'pillar', width: 40, render: (p) => <Tag color={PILLAR[p][1]}>{p}</Tag> },
+            { title: 'Disclosure', dataIndex: 'code', width: 130 },
+            { title: 'Figure', dataIndex: 'label' },
+            { title: String(year), render: (_, m) => (m.measured ? <Text strong>{fmt(m.value)} <Text type="secondary">{m.unit}</Text></Text> : <Tag color="gold">not measured</Tag>) },
+            { title: String(year - 1), render: (_, m) => { const p = d.previous?.[m.label]; return p === null || p === undefined ? <Text type="secondary">-</Text> : <Text type="secondary">{fmt(p)}</Text>; } },
+            { title: 'Where it comes from', render: (_, m) => <div><Text style={{ fontSize: 12 }}>{m.source}</Text>{m.note && <div><Text type="secondary" style={{ fontSize: 12 }}>{m.note}</Text></div>}</div> },
+          ]} />
+        <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 8 }}>{d.basis}</Paragraph>
+      </Card>
+    </div>
+  );
+}

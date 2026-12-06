@@ -208,6 +208,7 @@ const BillingPage = lazyPage(() => import('./pages/BillingPage'));
 const AIDocumentsPage = lazyPage(() => import('./pages/AIDocumentsPage'));
 const ToolboxTalksPage = lazyPage(() => import('./pages/ToolboxTalksPage'));
 const ReadyCheckPage = lazyPage(() => import('./pages/ReadyCheckPage'));
+const EsgPage = lazyPage(() => import('./pages/EsgPage'));
 const RollCallPage = lazyPage(() => import('./pages/RollCallPage'));
 const QrOpenPage = lazyPage(() => import('./pages/QrOpenPage'));
 const ContractorsPage = lazyPage(() => import('./pages/ContractorsPage'));
@@ -1449,6 +1450,12 @@ const AppContent = () => {
           <ProtectedRoute path="/contractors">
             <DashboardLayoutWrapper>
               <ContractorsPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/esg">
+            <DashboardLayoutWrapper>
+              <EsgPage />
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 

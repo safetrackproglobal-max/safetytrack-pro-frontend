@@ -118,6 +118,7 @@ const DAILY = { key: 'g-daily', label: 'Daily HSE', icon: <AppstoreOutlined />, 
   { key: 'd-roll', label: 'Roll call', hint: 'Evacuation and drills', icon: <AlertOutlined />, to: '/roll-call' },
   { key: 'd-con', label: 'Contractors', hint: 'Approval and gate check', icon: <TeamOutlined />, to: '/contractors' },
   { key: 'd-ai', label: 'AI documents', hint: 'Procedures and plans', icon: <ExperimentOutlined />, to: '/ai-documents' },
+  { key: 'd-esg', label: 'ESG reporting', hint: 'GRI figures from your records', icon: <BarChartOutlined />, to: '/esg' },
 ] };
 
 /** groups for HoverNav. tabs = [{ key, label }] the page really has. */

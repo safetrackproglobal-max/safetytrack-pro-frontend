@@ -34,6 +34,7 @@ export const ControlRoom = () => {
       </div>
       <Space wrap style={{ marginBottom: 16 }}>
         <Button type="primary" icon={<FilePdfOutlined />} onClick={pdf}>One-page PDF for the executive team</Button>
+        <Button icon={<FilePdfOutlined />} onClick={async () => { try { await apiDownload('/mining/shift-briefing.pdf', `pre-shift-briefing-${new Date().toISOString().slice(0, 10)}.pdf`); } catch (x) { message.error(err(x)); } }}>Print pre-shift briefing</Button>
         <Button icon={<ReloadOutlined />} onClick={load}>Refresh</Button>
         <span><Switch checked={!!d.brief?.weekly} onChange={brief} /> <Text>E-mail this to company admins every Monday</Text></span>
       </Space>
