@@ -38,6 +38,7 @@ const BY_INDUSTRY = {
     ] },
   ],
   mining: [
+    { key: 'controlroom', label: 'Control room', icon: <AlertOutlined /> },
     { key: 'g-controls', label: 'Critical controls', icon: <SafetyOutlined />, items: [
       i('controls', 'Critical controls', 'Verification and blind spots', <SafetyOutlined />),
       i('tarp', 'Ground TARP', 'Trigger levels and actions', <AimOutlined />),
@@ -123,9 +124,10 @@ const DAILY = { key: 'g-daily', label: 'Daily HSE', icon: <AppstoreOutlined />, 
 export const industryGroups = (industry, tabs) => {
   const have = new Set(tabs.map((t) => t.key));
   const listed = new Set();
-  const own = (BY_INDUSTRY[industry] || []).map((g) => ({ ...g, items: g.items.filter((x) => x.to || have.has(x.key)) }))
-    .filter((g) => g.items.length);
-  own.forEach((g) => g.items.forEach((x) => listed.add(x.key)));
+  const own = (BY_INDUSTRY[industry] || [])
+    .map((g) => (g.items ? { ...g, items: g.items.filter((x) => x.to || have.has(x.key)) } : g))   // a group without items is one top-level section
+    .filter((g) => (g.items ? g.items.length : have.has(g.key)));
+  own.forEach((g) => (g.items ? g.items.forEach((x) => listed.add(x.key)) : listed.add(g.key)));
   const tools = { key: 'g-tools', label: 'Tools and documents', icon: <CalculatorOutlined />, items: [
     have.has('tools') && i('tools', 'Calculators', 'Risk matrix, noise, gas', <CalculatorOutlined />),
     have.has('documents') && i('documents', 'Documents', 'Your documents for this industry', <FolderOutlined />),

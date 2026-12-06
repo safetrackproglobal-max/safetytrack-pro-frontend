@@ -7,6 +7,7 @@ import dayjs from 'dayjs';
 import { AimOutlined, AlertOutlined, CarOutlined, CloudOutlined, FireOutlined, LineChartOutlined, PlusOutlined, SafetyOutlined, TeamOutlined } from '@ant-design/icons';
 import { apiGet, apiPost } from '../../../../services/api';
 import { Exposure, Fleet, Monitoring, TagBoard } from './Mining2';
+import { ControlRoom } from './ControlRoom';
 
 const { Text, Paragraph } = Typography;
 const err = (e) => e?.response?.data?.error || e?.data?.error || e?.message || 'Something went wrong';
@@ -246,6 +247,7 @@ const Blasts = () => {
 };
 
 export const useMiningTabs = (enabled) => (enabled ? [
+  { key: 'controlroom', label: <span><AlertOutlined /> Fatal risk control room</span>, children: <ControlRoom /> },
   { key: 'controls', label: <span><SafetyOutlined /> Critical controls</span>, children: <Controls /> },
   { key: 'fatigue', label: <span><AlertOutlined /> Fit for shift</span>, children: <Fatigue /> },
   { key: 'tarp', label: <span><AimOutlined /> Ground TARP</span>, children: <Tarps /> },
