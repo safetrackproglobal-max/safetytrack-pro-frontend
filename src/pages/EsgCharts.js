@@ -187,3 +187,60 @@ export const EsgChecks = ({ year, onGo }) => {
     </Card>
   );
 };
+
+// Report readiness: verdict, completeness by pillar, and per framework which disclosures the records support.
+export const EsgReadiness = ({ year, d }) => {
+  const [r, setR] = useState(null);
+  const [open, setOpen] = useState(null);
+  useEffect(() => { setR(null); apiGet(`/esg/readiness?year=${year}`).then((x) => setR(x.data)).catch(() => setR({ error: true })); }, [year]);
+  const pill = ['E', 'S', 'G'].map((p) => ({ name: { E: 'Environment', S: 'Social', G: 'Governance' }[p], measured: d.pillars[p].measured, missing: d.pillars[p].total - d.pillars[p].measured }));
+  const fw = r && !r.error ? r.frameworks.map((f) => ({ ...f, missingN: f.total - f.available })) : [];
+  return (
+    <Card style={{ borderRadius: 12, marginBottom: 12 }}>
+      <Row gutter={[16, 16]}>
+        <Col xs={24} md={7}>
+          <Text type="secondary">Data completeness</Text>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 6 }}>
+            <div style={{ fontSize: 40, fontWeight: 700, color: d.completeness_pct >= 80 ? '#389e0d' : d.completeness_pct >= 50 ? '#d48806' : '#cf1322' }}>{d.completeness_pct}%</div>
+            <Text>{d.measured} of {d.total} figures measured</Text>
+          </div>
+          {r && !r.error && (
+            <Alert style={{ marginTop: 10 }} type={r.ready ? 'success' : 'warning'} showIcon
+              message={r.ready ? 'Ready to draft the report' : 'Not ready to publish yet'}
+              description={r.ready ? 'Completeness and data confidence are high and no data errors were found.' : <ul style={{ paddingLeft: 16, margin: 0 }}>{r.reasons.map((x) => <li key={x}>{x}</li>)}</ul>} />
+          )}
+        </Col>
+        <Col xs={24} md={8}>
+          <Text strong>Figures measured by pillar</Text>
+          <div style={{ width: '100%', height: 170 }}>
+            <ResponsiveContainer><BarChart data={pill} layout="vertical" margin={{ top: 8, right: 12, left: 8, bottom: 0 }}>
+              <CartesianGrid stroke="#eef2f6" horizontal={false} /><XAxis type="number" tick={axis} allowDecimals={false} /><YAxis type="category" dataKey="name" tick={axis} width={92} /><Tooltip /><Legend wrapperStyle={{ fontSize: 12 }} />
+              <Bar isAnimationActive={false} dataKey="measured" name="Measured" stackId="p" fill={C[2]} /><Bar isAnimationActive={false} dataKey="missing" name="Not measured" stackId="p" fill="#d9d9d9" radius={[0, 4, 4, 0]} />
+            </BarChart></ResponsiveContainer>
+          </div>
+        </Col>
+        <Col xs={24} md={9}>
+          <Text strong>Readiness by reporting framework</Text>
+          {!r ? <Skeleton active paragraph={{ rows: 3 }} /> : r.error ? <Text type="secondary">Not available.</Text> : (
+            <>
+              <div style={{ width: '100%', height: 170 }}>
+                <ResponsiveContainer><BarChart data={fw} layout="vertical" margin={{ top: 8, right: 12, left: 8, bottom: 0 }}>
+                  <CartesianGrid stroke="#eef2f6" horizontal={false} /><XAxis type="number" tick={axis} allowDecimals={false} /><YAxis type="category" dataKey="key" tick={axis} width={70} /><Tooltip /><Legend wrapperStyle={{ fontSize: 12 }} />
+                  <Bar isAnimationActive={false} dataKey="available" name="Supported by your records" stackId="f" fill={C[0]} />
+                  <Bar isAnimationActive={false} dataKey="missingN" name="Missing" stackId="f" fill="#d9d9d9" radius={[0, 4, 4, 0]} />
+                </BarChart></ResponsiveContainer>
+              </div>
+              <Space wrap size={4}>{fw.map((f) => (
+                <Tag key={f.key} color={f.pct >= 80 ? 'green' : f.pct >= 50 ? 'gold' : 'red'} style={{ cursor: f.missing.length ? 'pointer' : 'default' }}
+                  onClick={() => setOpen(open === f.key ? null : f.key)}>{f.key}: {f.pct}%{f.missing.length ? ' ▾' : ''}</Tag>))}</Space>
+              {open && (() => { const f = fw.find((x) => x.key === open); return (
+                <div style={{ marginTop: 6 }}><Text strong style={{ fontSize: 12 }}>{f.name}: missing</Text>
+                  <ul style={{ paddingLeft: 16, margin: 0 }}>{f.missing.map((x) => <li key={x} style={{ fontSize: 12 }}>{x}</li>)}</ul></div>); })()}
+            </>
+          )}
+        </Col>
+      </Row>
+      {r && !r.error && <Paragraph type="secondary" style={{ fontSize: 12, margin: '10px 0 0' }}>{r.note}</Paragraph>}
+    </Card>
+  );
+};

@@ -6,7 +6,7 @@ import { useHistory } from 'react-router-dom';
 import { Alert, Button, Card, Col, Empty, Progress, Row, Segmented, Select, Skeleton, Space, Table, Tag, Typography, message } from 'antd';
 import { FileExcelOutlined, FilePdfOutlined } from '@ant-design/icons';
 import { apiDownload, apiGet } from '../services/api';
-import { EsgCharts, EsgChecks, EsgClimate, EsgNarrative } from './EsgCharts';
+import { EsgCharts, EsgChecks, EsgClimate, EsgNarrative, EsgReadiness } from './EsgCharts';
 
 const { Title, Text, Paragraph } = Typography;
 const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
@@ -44,22 +44,7 @@ export default function EsgPage() {
         <Button type="primary" icon={<FilePdfOutlined />} onClick={() => dl('pdf')}>ESG report (PDF with GRI index)</Button>
         <Button icon={<FileExcelOutlined />} onClick={() => dl('xlsx')}>Excel</Button>
       </Space>
-      <Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
-        <Col xs={24} md={8}>
-          <Card size="small" style={{ borderRadius: 12, height: '100%' }} title="Data completeness">
-            <Progress type="circle" size={96} percent={d.completeness_pct} strokeColor={d.completeness_pct >= 80 ? '#389e0d' : d.completeness_pct >= 50 ? '#d48806' : '#cf1322'} />
-            <div style={{ marginTop: 8 }}><Text>{d.measured} of {d.total} figures measured</Text></div>
-          </Card>
-        </Col>
-        {['E', 'S', 'G'].map((p) => (
-          <Col xs={8} md={5} key={p}>
-            <Card size="small" style={{ borderRadius: 12, height: '100%', borderTop: `4px solid ${PILLAR[p][1]}` }} title={PILLAR[p][0]}>
-              <Title level={3} style={{ margin: 0 }}>{d.pillars[p].measured}/{d.pillars[p].total}</Title>
-              <Text type="secondary">figures measured</Text>
-            </Card>
-          </Col>
-        ))}
-      </Row>
+      <EsgReadiness year={year} d={d} />
       <EsgChecks year={year} onGo={(to) => history.push(to)} />
       <EsgCharts year={year} />
       <EsgClimate year={year} location={location} setLocation={setLocation} />
