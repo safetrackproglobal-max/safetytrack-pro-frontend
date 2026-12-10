@@ -5,7 +5,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { buildReal, craneMaterials, hookBlock, liveRod, rodMesh, rbox, setRod, skyTexture, groundTexture, TYPE_INFO, person, cabSide, blindSector } from './craneModels';
+import { buildReal, craneMaterials, hookBlock, liveRod, rodMesh, rbox, setRod, skyTexture, groundTexture, TYPE_INFO, person, cabSide, blindSector, loadShape } from './craneModels';
 import { STATUS as UST, utilStatus } from './CraneCharts';
 import { Button, Segmented, Slider, Switch, Tooltip, message } from 'antd';
 import {
@@ -207,7 +207,7 @@ function buildUpper(sc, grp) {
   return anim;
 }
 
-function buildRig(sc, upper, real) {
+function buildRig(sc, upper, real, info = {}) {
   // hook, rigging and load move together (rig group); the rope is redrawn each frame from the tip to the hook
   const L = sc.load || {};
   const x = sc.radius_m ?? L.x ?? 0;
@@ -248,6 +248,11 @@ function buildRig(sc, upper, real) {
   grp.add(ld);
   const edges = new THREE.LineSegments(new THREE.EdgesGeometry(ld.geometry), new THREE.LineBasicMaterial({ color: 0x1e3a8a }));
   edges.position.copy(ld.position); grp.add(edges);
+  const shp = real && info.load_shape && info.load_shape !== 'box' ? loadShape(info.load_shape, L.l || 2, L.h || 1, L.w || 1.5, ld.material) : null;
+  if (shp) {                    // the box stays (invisible) for tag lines, focus and clash colour; the shape shows instead
+    ld.material.opacity = 1; ld.material.transparent = false; ld.visible = false; edges.visible = false;
+    shp.position.copy(ld.position); grp.add(shp);
+  }
   return { rig: outer, turn, rope, ropes, load: ld, x0: x, lx0: lx, bottom0: L.bottom || 0, hook0: sc.hook_y, block: sc.block_h || 0, tipY: sc.tip ? sc.tip[1] : null };
 }
 
@@ -399,7 +404,7 @@ function buildScene(sc, opts) {
   grid.position.y = (sc.type === 'offshore_crane' ? -6 : 0) + 0.01; fixed.add(grid);
   if (real) { grid.material.transparent = true; grid.material.opacity = 0.22; }
   let anim;
-  if (real) anim = buildReal(sc, fixed, upper, craneMaterials(opts.dark), opts.info || {});
+  if (real) anim = buildReal(sc, fixed, upper, craneMaterials(opts.dark), { ...(opts.info || {}), lite: opts.lite });
   else {
     if (sc.family === 'tower' && sc.type !== 'self_erecting_tower_crane') fixed.add(box(6, 1.5, 6, COL.concrete, 0, -0.74, 0));
     buildBase(sc, fixed);
@@ -407,7 +412,7 @@ function buildScene(sc, opts) {
     else if (['forklift', 'telehandler', 'hoist', 'jacking'].includes(sc.family)) buildSimple(sc, upper);
     anim = buildUpper(sc, upper) || {};
   }
-  Object.assign(anim, buildRig(sc, upper, real));
+  Object.assign(anim, buildRig(sc, upper, real, opts.info || {}));
   if (opts.path) buildSite(opts.path, fixed, labels, opts.underground);
 
   // zones: slew/exclusion circle, tail swing and radius circle
@@ -496,6 +501,30 @@ function buildScene(sc, opts) {
         bl.position.set(br * Math.cos(o), zy + 0.9, br * Math.sin(o)); bl.userData.zone = true; upper.add(bl);
       }
     }
+  }
+  // wind: steady sideways push on the load (side-on, the direction is not in the plan); gusts make it swing further
+  const wi = (opts.info || {}).wind;
+  if (real && wi && wi.forecast_ms && sc.hook_y != null && sc.tip && anim.rig) {
+    const mass = (wi.mass_t || L.t || 1) * 1000; const A = wi.area_m2 || (L.l || 2) * (L.h || 1); const cd = wi.cd || 1.2;
+    const push = (v) => { const F = 0.5 * 1.225 * v * v * cd * A; const pend = Math.max(1, sc.tip[1] - ((L.bottom || 0) + (L.h || 1) / 2)); return { F, d: pend * (F / (mass * 9.81)) }; };
+    const now = push(wi.forecast_ms); const lim = wi.limit_ms ? push(wi.limit_ms) : null;
+    const lx = L.x ?? sc.radius_m ?? 0; const ly = (L.bottom || 0) + (L.h || 1) / 2; const lw = (L.w || 1.5) / 2;
+    const wg = new THREE.Group(); wg.userData.wind = true; anim.rig.add(wg);
+    const am = new THREE.MeshBasicMaterial({ color: 0x0ea5e9, toneMapped: false });
+    [-0.6, 0.6].forEach((dy) => {
+      const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.2, 10), am); sh.rotation.x = Math.PI / 2; sh.position.set(lx, ly + dy, -(lw + 2.6)); wg.add(sh);
+      const hd = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.5, 14), am); hd.rotation.x = Math.PI / 2; hd.position.set(lx, ly + dy, -(lw + 1.25)); wg.add(hd);
+    });
+    if (now.d >= 0.25) {
+      const gh = new THREE.Mesh(new THREE.BoxGeometry(L.l || 2, L.h || 1, L.w || 1.5), new THREE.MeshBasicMaterial({ color: 0x0ea5e9, wireframe: true, transparent: true, opacity: 0.6, toneMapped: false }));
+      gh.position.set(lx, ly, now.d); wg.add(gh);
+    }
+    const cm = (d) => (d < 0.02 ? 'under 2 cm' : d < 1 ? `about ${Math.round(d * 100)} cm` : `about ${d.toFixed(1)} m`);
+    const wl = label(`Wind ${wi.forecast_ms} m/s: load pushed ${cm(now.d)}${lim ? ` · ${cm(lim.d)} at the ${wi.limit_ms} m/s limit` : ''}`, '#e0f2fe', 'rgba(7,89,133,.9)', 0.62);
+    wl.position.set(lx, ly + (L.h || 1) / 2 + 2.3, -(lw + 1.8)); wg.add(wl);
+    const wl2 = label('Estimate, side-on: gusts make it swing further', '#e0f2fe', 'rgba(7,89,133,.8)', 0.45);
+    wl2.position.set(lx, ly + (L.h || 1) / 2 + 1.55, -(lw + 1.8)); wg.add(wl2);
+    anim.windInfo = { now, lim };
   }
   // power line along Z with its minimum approach distance
   if (sc.power && sc.power.x != null && sc.power.h != null) {
@@ -594,6 +623,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
   const [showZones, setShowZones] = useState(true);
   const [showLabels, setShowLabels] = useState(true);
   const [showPeople, setShowPeople] = useState(true);
+  const [showWind, setShowWind] = useState(true);
   const [look, setLookState] = useState(readLook);
   const real = look === 'real';
   const setLook = (v) => { setLookState(v); try { localStorage.setItem(LOOK_KEY, v); } catch (e) { /* private mode */ } };
@@ -617,7 +647,9 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
   useEffect(() => {
     const el = host.current; if (!el) return undefined;
     const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    // phones and small screens: lower resolution, smaller shadow map and lighter lattices so the view stays smooth
+    const lite = (window.innerWidth || 1200) < 760 || (navigator.hardwareConcurrency || 8) <= 4;
+    renderer.setPixelRatio(Math.min(lite ? 1.25 : 2, window.devicePixelRatio || 1));
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     el.appendChild(renderer.domElement);
     renderer.domElement.setAttribute('aria-label', `${title}: 3D model of the lift`);
@@ -630,7 +662,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
     controls.minDistance = 2; controls.maxDistance = 1500; controls.autoRotateSpeed = 1.2;
     scene3.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.1));
     const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-    sun.position.set(40, 80, 30); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004;
+    sun.position.set(40, 80, 30); sun.castShadow = true; sun.shadow.mapSize.set(lite ? 1024 : 2048, lite ? 1024 : 2048); sun.shadow.bias = -0.0004;
     Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, far: 300 });
     scene3.add(sun);
     let envTex = null;
@@ -653,7 +685,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
       renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
     });
     ro.observe(el);
-    st.current = { renderer, scene3, camera, controls, envTex, sun };
+    st.current = { renderer, scene3, camera, controls, envTex, sun, lite };
     return () => {
       cancelAnimationFrame(raf); ro.disconnect(); controls.dispose();
       scene3.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (o.material.map && o.material.map.dispose()); o.material.dispose(); } });
@@ -676,7 +708,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
     s.renderer.toneMapping = real ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
     s.renderer.toneMappingExposure = real ? 1.05 : 1;
     if (s.sun) s.sun.intensity = real ? (dark ? 1.0 : 2.2) : 1.6;
-    s.model = buildScene(sc, { dark, slew: slewPath, path: liftPath, underground, real, info });
+    s.model = buildScene(sc, { dark, slew: slewPath, path: liftPath, underground, real, info, lite: s.lite });
     s.scene3.add(s.model.root);
     const first = !s.framed; s.framed = true;
     if (first) frame('iso');
@@ -727,6 +759,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
     m.upper.traverse((o) => { if (o.userData.zone) o.visible = showZones; });
   }, [showZones, sc, dark, real, info]);
   useEffect(() => { const m = st.current.model; if (m && m.people) m.people.forEach((o) => { o.visible = showPeople; }); }, [showPeople, sc, dark, real, info]);
+  useEffect(() => { const m = st.current.model; if (m) m.root.traverse((o) => { if (o.userData.wind) o.visible = showWind; }); }, [showWind, sc, dark, real, info]);
   useEffect(() => { if (st.current.controls) st.current.controls.autoRotate = spin; }, [spin]);
 
   // rotate the camera around the target: dTheta left/right, dPhi up/down (degrees)
@@ -845,6 +878,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
         <span className="rd-tog"><Switch size="small" checked={showZones} onChange={setShowZones} /> Zones</span>
         <span className="rd-tog"><Switch size="small" checked={showLabels} onChange={setShowLabels} /> Labels</span>
         {real && <span className="rd-tog"><Switch size="small" checked={showPeople} onChange={setShowPeople} aria-label="Show people and tag lines" /> People</span>}
+        {real && info && info.wind && info.wind.forecast_ms ? <span className="rd-tog"><Switch size="small" checked={showWind} onChange={setShowWind} aria-label="Show wind on the load" /> Wind</span> : null}
         <span className="rd-tog"><Switch size="small" checked={dark} onChange={setDark} /> Dark</span>
         <span className="ld-sp" />
         <Tooltip title="Reset view"><Button size="small" icon={<ReloadOutlined />} aria-label="Reset view" onClick={() => { setSlew(0); setSpin(false); frame('iso'); }} /></Tooltip>

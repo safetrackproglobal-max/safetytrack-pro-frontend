@@ -131,7 +131,8 @@ export function latticeGeos(a, b, { w, h = w, tri = false, bays, chord, lace, ta
   const upv = up ? V(up) : (Math.abs(dir.y) > 0.95 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0));
   const s = new THREE.Vector3().crossVectors(dir, upv).normalize();
   const n = new THREE.Vector3().crossVectors(s, dir).normalize();
-  const nb = Math.max(2, bays || Math.round(len / Math.max(w, 0.8)));
+  const nb0 = Math.max(2, bays || Math.round(len / Math.max(w, 0.8)));
+  const nb = LITE ? Math.max(2, Math.round(nb0 / 2)) : nb0;
   const cs = tri ? [[-0.5, -0.5], [0.5, -0.5], [0, 0.5]] : [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]];
   const st = [];
   for (let i = 0; i <= nb; i += 1) {
@@ -152,6 +153,7 @@ export function latticeGeos(a, b, { w, h = w, tri = false, bays, chord, lace, ta
   }
   return geos;
 }
+let LITE = false;                                  // phones / small screens: fewer lattice bays
 const BOOM_TAPER = (t) => (t < 0.1 ? 0.55 + 4.5 * t : t > 0.86 ? 1 - ((t - 0.86) / 0.14) * 0.45 : 1);
 
 // crawler track: pads around a stadium-shaped loop (length along x, height h, width w at side z)
@@ -663,6 +665,7 @@ function jacks(sc, fixed, M) {
 // ---------------------------------------------------------------- entry point
 export function buildReal(sc, fixed, upper, M, info0 = {}) {
   const info = { ...info0, padTags: [] };
+  LITE = !!info.lite;
   const anim = { onBoom: [], padTags: info.padTags }; const t = sc.type; const fam = sc.family;
   if (fam === 'overhead') overhead(sc, fixed, M, anim);
   else if (fam === 'forklift') forklift(sc, upper, M);
@@ -754,4 +757,44 @@ export function blindSector(r0, r1) {
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x7c3aed, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
   m.rotation.x = -Math.PI / 2; m.position.y = 0.06;
   return m;
+}
+
+// ---------------------------------------------------------------- load shapes (inside the load's l x h x w box, centred on 0)
+// all parts share the load material so the clash colour still shows on the whole load
+export const LOAD_SHAPES = ['box', 'skid', 'pipe', 'beam', 'container', 'vessel'];
+export function loadShape(shape, l, h, w, M) {
+  const g = new THREE.Group();
+  const add = (m) => { m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
+  if (shape === 'pipe') {
+    const r = Math.min(h, w) / 2; const c = new THREE.CylinderGeometry(r, r, l, 28); c.rotateZ(Math.PI / 2); add(new THREE.Mesh(c, M));
+    const ir = new THREE.CylinderGeometry(r * 0.82, r * 0.82, l + 0.01, 28, 1, true); ir.rotateZ(Math.PI / 2);
+    add(new THREE.Mesh(ir, new THREE.MeshStandardMaterial({ color: 0x1e293b, side: THREE.BackSide })));
+  } else if (shape === 'beam') {
+    const tf = Math.max(0.03, h * 0.1); const tw = Math.max(0.02, w * 0.08);
+    add(new THREE.Mesh(new THREE.BoxGeometry(l, tf, w), M)).position.y = h / 2 - tf / 2;
+    add(new THREE.Mesh(new THREE.BoxGeometry(l, tf, w), M)).position.y = -h / 2 + tf / 2;
+    add(new THREE.Mesh(new THREE.BoxGeometry(l, h - 2 * tf, tw), M));
+  } else if (shape === 'container') {
+    add(new THREE.Mesh(new THREE.BoxGeometry(l * 0.985, h * 0.97, w * 0.97), M));
+    const n = Math.max(6, Math.round(l / 0.3)); const rib = [];
+    for (let i = 0; i < n; i += 1) [1, -1].forEach((sg) => { const b = new THREE.BoxGeometry(0.06, h * 0.9, 0.03); b.translate(-l / 2 + (l * (i + 0.5)) / n, 0, sg * w * 0.49); rib.push(b); });
+    add(new THREE.Mesh(mergeGeometries(rib, false), M));
+    [[1, 1, 1], [1, 1, -1], [1, -1, 1], [1, -1, -1], [-1, 1, 1], [-1, 1, -1], [-1, -1, 1], [-1, -1, -1]].forEach(([a, b, c]) => {
+      add(new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.16), M)).position.set(a * (l / 2 - 0.09), b * (h / 2 - 0.06), c * (w / 2 - 0.08));
+    });
+  } else if (shape === 'vessel') {
+    const r = Math.min(h, w) / 2; const body = Math.max(0.1, l - 2 * r * 0.6);
+    const c = new THREE.CylinderGeometry(r, r, body, 32); c.rotateZ(Math.PI / 2); add(new THREE.Mesh(c, M));
+    [1, -1].forEach((sg) => { const hd = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 14), M); hd.scale.set(0.6, 1, 1); hd.position.x = sg * body / 2; add(hd); });
+    [0.3, -0.3].forEach((f) => add(new THREE.Mesh(new THREE.BoxGeometry(0.2, h * 0.25, w * 0.9), M)).position.set(f * l, -h / 2 + h * 0.125, 0));
+  } else if (shape === 'skid') {
+    const bh = Math.max(0.15, h * 0.15);
+    [w / 2 - 0.08, -w / 2 + 0.08].forEach((z) => add(new THREE.Mesh(new THREE.BoxGeometry(l, bh, 0.16), M)).position.set(0, -h / 2 + bh / 2, z));
+    for (let i = 0; i < 4; i += 1) add(new THREE.Mesh(new THREE.BoxGeometry(0.14, bh * 0.8, w), M)).position.set(-l / 2 + 0.07 + (i * (l - 0.14)) / 3, -h / 2 + bh / 2, 0);
+    add(new THREE.Mesh(new THREE.BoxGeometry(l * 0.45, h * 0.55, w * 0.7), M)).position.set(-l * 0.2, -h / 2 + bh + h * 0.275, 0);
+    const pr = Math.min(h, w) * 0.16; const py = -h / 2 + bh + h * 0.3;
+    const c = new THREE.CylinderGeometry(pr, pr, h * 0.6, 20); add(new THREE.Mesh(c, M)).position.set(l * 0.25, py, 0);
+    const c2 = new THREE.CylinderGeometry(pr * 0.5, pr * 0.5, l * 0.45, 12); c2.rotateZ(Math.PI / 2); add(new THREE.Mesh(c2, M)).position.set(l * 0.02, py + h * 0.22, w * 0.2);
+  } else return null;
+  return g;
 }

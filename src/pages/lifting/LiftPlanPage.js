@@ -370,6 +370,9 @@ export default function LiftPlanPage() {
                   <Num label="Length" unit="m" path="load.dims.l" data={d} set={set} disabled={dis} step={0.1} />
                   <Num label="Width" unit="m" path="load.dims.w" data={d} set={set} disabled={dis} step={0.1} />
                   <Num label="Height" unit="m" path="load.dims.h" data={d} set={set} disabled={dis} step={0.1} />
+                  <Sel label="Load shape (3D view)" path="load.shape" data={d} set={set} disabled={dis} placeholder="Box"
+                    options={[{ value: 'box', label: 'Box / crate' }, { value: 'skid', label: 'Skid with equipment' }, { value: 'pipe', label: 'Pipe or pipe spool' },
+                      { value: 'beam', label: 'Steel beam (I-section)' }, { value: 'container', label: 'Shipping container' }, { value: 'vessel', label: 'Vessel / tank (lying)' }]} />
                 </div>
                 <WeightParts items={d.load?.items || []} meta={meta} disabled={dis} onChange={(items) => set('load.items', items)}
                   summary={{ net_t: res.net_t, cog: res.cog, parts: res.parts }} />

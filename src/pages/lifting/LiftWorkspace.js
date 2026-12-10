@@ -131,7 +131,8 @@ export default function LiftWorkspace({ plan, form, res, set, update, disabled, 
   // what the 3D model shows from the plan: outrigger set-up, counterweight, pad loads (ground estimate), tower top, people
   const LEGN = ['Front right', 'Front left', 'Rear left', 'Rear right'];
   const info3dKey = JSON.stringify([d.crane?.outriggers, d.crane?.counterweight_t, d.crane?.tower_top, d.people?.signaller, d.people?.riggers,
-    ge && ge.method, ge && ge.base_m, ge && ge.spread_m, ge && ge.worst && ge.worst.loads, gMl, gMw, allowKpa]);
+    ge && ge.method, ge && ge.base_m, ge && ge.spread_m, ge && ge.worst && ge.worst.loads, gMl, gMw, allowKpa,
+    d.load?.shape, d.wind?.forecast_ms, d.wind?.crane_limit_ms, d.wind?.sail_area_m2, d.wind?.drag_coef, res.gross_t]);
   const info3d = React.useMemo(() => {
     const loads = ge && ge.method === 'outriggers' && ge.worst && ge.worst.loads;
     return {
@@ -139,6 +140,9 @@ export default function LiftWorkspace({ plan, form, res, set, update, disabled, 
       base_m: (ge && ge.base_m) || null, spread_m: (ge && ge.spread_m) || null, mat: gMl && gMw ? [gMl, gMw] : null,
       pads: loads ? loads.map((t, i) => ({ name: LEGN[i], load_t: t, level: padLevel(t, gMl && gMw ? gMl * gMw : padSize * padSize, allowKpa) })) : null,
       people: { signaller: d.people?.signaller || null, riggers: d.people?.riggers || null },
+      load_shape: d.load?.shape || null,
+      wind: Number(d.wind?.forecast_ms) ? { forecast_ms: Number(d.wind.forecast_ms), limit_ms: Number(d.wind?.crane_limit_ms) || null,
+        area_m2: Number(d.wind?.sail_area_m2) || null, cd: Number(d.wind?.drag_coef) || null, mass_t: Number(res.gross_t) || null } : null,
     };
   }, [info3dKey]); // eslint-disable-line
   return (
