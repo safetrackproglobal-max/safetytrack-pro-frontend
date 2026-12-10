@@ -128,6 +128,19 @@ export default function LiftWorkspace({ plan, form, res, set, update, disabled, 
     const t = ge.worst && ge.worst.loads ? ge.worst.loads[i] : null;
     return { ...p, load_t: t, level: padLevel(t, gMl && gMw ? gMl * gMw : padSize * padSize, allowKpa) };
   }) : null;
+  // what the 3D model shows from the plan: outrigger set-up, counterweight, pad loads (ground estimate), tower top, people
+  const LEGN = ['Front right', 'Front left', 'Rear left', 'Rear right'];
+  const info3dKey = JSON.stringify([d.crane?.outriggers, d.crane?.counterweight_t, d.crane?.tower_top, d.people?.signaller, d.people?.riggers,
+    ge && ge.method, ge && ge.base_m, ge && ge.spread_m, ge && ge.worst && ge.worst.loads, gMl, gMw, allowKpa]);
+  const info3d = React.useMemo(() => {
+    const loads = ge && ge.method === 'outriggers' && ge.worst && ge.worst.loads;
+    return {
+      outriggers: d.crane?.outriggers || null, cwt_t: Number(d.crane?.counterweight_t) || null, tower_top: d.crane?.tower_top || null,
+      base_m: (ge && ge.base_m) || null, spread_m: (ge && ge.spread_m) || null, mat: gMl && gMw ? [gMl, gMw] : null,
+      pads: loads ? loads.map((t, i) => ({ name: LEGN[i], load_t: t, level: padLevel(t, gMl && gMw ? gMl * gMw : padSize * padSize, allowKpa) })) : null,
+      people: { signaller: d.people?.signaller || null, riggers: d.people?.riggers || null },
+    };
+  }, [info3dKey]); // eslint-disable-line
   return (
     <ConfigProvider getPopupContainer={() => box.current || document.body}>
     <div ref={box} className={`ws${full ? ' ws-full' : ''}`}>
@@ -152,7 +165,7 @@ export default function LiftWorkspace({ plan, form, res, set, update, disabled, 
           {view === '3d' && (
             <Suspense fallback={<div className="ws-loading" style={{ height }}><Spin tip="Loading 3D" /></div>}>
               <Lift3D scene={scene} height={height} title={title} slewPath={res.slew} liftPath={res.lift_path} underground={ugShapes}
-                typeLabel={((meta && meta.equipment_types) || []).find((t) => t.key === form.equipment_type)?.label} />
+                typeLabel={((meta && meta.equipment_types) || []).find((t) => t.key === form.equipment_type)?.label} info={info3d} />
             </Suspense>
           )}
           {view === 'plan' && (

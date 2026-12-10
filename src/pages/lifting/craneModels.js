@@ -251,7 +251,19 @@ function latticeBoom(g, M, L, W) {
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // ---------------------------------------------------------------- machines
-function wheeled(sc, fixed, upper, M, anim, loader) {
+const PAD_COL = { ok: 0x16a34a, warn: 0xd97706, stop: 0xdc2626 };
+// pad loads from the ground estimate come in the order front right, front left, rear left, rear right (right = +z)
+const LEG_SIDE = { 'Front right': [1, 1], 'Front left': [1, -1], 'Rear left': [-1, -1], 'Rear right': [-1, 1] };
+function padMat(M, info, x, z, size) {
+  const pad = (info.pads || []).find((p) => { const k = LEG_SIDE[p.name]; return k && Math.sign(k[0]) === Math.sign(x - (info.padCx || 0)) && Math.sign(k[1]) === Math.sign(z); });
+  const [ml, mw] = info.mat || [size, size];
+  const mat = pad ? new THREE.MeshStandardMaterial({ color: PAD_COL[pad.level] || PAD_COL.ok, roughness: 0.7, emissive: PAD_COL[pad.level] || 0, emissiveIntensity: 0.25 }) : M.timber;
+  const m = rbox(mat, ml || size, 0.18, mw || size, x, 0.09, z, 0.02);
+  if (pad && pad.load_t != null) info.padTags.push({ pos: [x, 0.9, z], text: `${pad.name}: ${pad.load_t} t`, level: pad.level });
+  return m;
+}
+
+function wheeled(sc, fixed, upper, M, anim, loader, info = {}) {
   const base = sc.boom_base || [0, loader ? 2.4 : 2.8]; const tip = sc.tip;
   fixed.add(rbox(M.dark, 11.2, 0.45, 1.0, -0.7, 1.05, 0));                                   // chassis frame
   if (!loader) {
@@ -267,18 +279,26 @@ function wheeled(sc, fixed, upper, M, anim, loader) {
   const axles = loader ? [-4.6, -3.2, 3.6] : [-4.8, -3.3, 0.9, 2.4, 3.9];
   const tr = loader ? 0.52 : 0.62;
   axles.forEach((x) => [1.0, -1.0].forEach((z) => tyre(fixed, M, x, z, tr, 0.5)));
-  const sp = (sc.outrigger_spread_m || (loader ? 5.5 : 7)) / 2;
-  (loader ? [-5.6, 1.6] : [-5.7, 3.15]).forEach((x) => {
+  const setup = info.outriggers || 'full';
+  const onTyres = setup === 'on_tyres';
+  const spread = info.spread_m || sc.outrigger_spread_m || (loader ? 5.5 : 7) * (setup === 'partial' ? 0.75 : 1);
+  const sp = onTyres ? 1.25 : spread / 2;
+  const cx = loader ? -2.0 : -1.28; const B = info.base_m || (loader ? 7.2 : 8.85);
+  info.padCx = cx;
+  [cx - B / 2, cx + B / 2].forEach((x) => {
     fixed.add(rbox(M.paint, 0.55, 0.42, 2.5, x, 1.15, 0, 0.04));
     [1, -1].forEach((s) => {
       const bl = Math.max(0.2, sp - 1.25);
-      fixed.add(rbox(M.paint, 0.4, 0.32, bl, x, 1.15, s * (1.25 + bl / 2), 0.03));
+      if (!onTyres) fixed.add(rbox(M.paint, 0.4, 0.32, bl, x, 1.15, s * (1.25 + bl / 2), 0.03));
       fixed.add(cylY(M.paint, 0.16, 0.6, x, 0.75, s * sp, 16));
+      if (onTyres) return;                                                                   // jacks up, carrier on its tyres
       fixed.add(cylY(M.chrome, 0.1, 0.5, x, 0.28, s * sp, 12));
       fixed.add(cylY(M.dark, 0.36, 0.1, x, 0.18, s * sp, 24));
-      fixed.add(rbox(M.timber, 1.2, 0.18, 1.2, x, 0.09, s * sp, 0.02));
+      fixed.add(padMat(M, info, x, s * sp, 1.2));
     });
   });
+  if (onTyres) info.padTags.push({ pos: [3.9, 4.3, 1.4], text: 'On tyres: use the on-rubber chart', level: 'warn' });
+  else if (setup === 'partial') info.padTags.push({ pos: [cx + B / 2, 2.4, sp + 0.6], text: 'Outriggers part extended', level: 'warn' });
   upper.add(cylY(M.dark, loader ? 0.6 : 1.15, 0.22, 0, 2.1, 0, 40));                          // slewing ring
   if (!loader) {
     upper.add(rbox(M.paint, 4.6, 0.5, 2.5, -1.9, 2.57, 0, 0.06));                           // superstructure frame
@@ -287,7 +307,9 @@ function wheeled(sc, fixed, upper, M, anim, loader) {
     [1, -1].forEach((s) => upper.add(rbox(M.paint, 1.4, 0.9, 0.1, -0.2, 2.95, s * 0.52)));    // boom foot plates
     upper.add(cab(M, 1.7, 1.55, 0.9, 1.0, 2.35, 1.05));                                      // crane cab beside the boom
     const tail = sc.tail_m || 5;
-    slabs(upper, M, 3, 1.4, 0.42, 2.5, -tail + 0.7, 2.82, 0);
+    const nS = info.cwt_t ? clamp(Math.ceil(info.cwt_t / 6), 1, 8) : 3;
+    slabs(upper, M, nS, 1.4, 0.42, 2.5, -tail + 0.7, 2.82, 0);
+    if (info.cwt_t) info.padTags.push({ pos: [-tail + 0.7, 3.2 + nS * 0.42, 0], text: `Counterweight ${info.cwt_t} t`, level: 'info', upper: true });
   } else {
     upper.add(cylY(M.paint, 0.42, base[1] - 2.3, 0, 2.3, 0, 24));                           // column
     upper.add(rbox(M.dark, 0.5, 0.9, 0.4, -0.6, 2.6, 1.0, 0.05));                            // control stand
@@ -303,7 +325,7 @@ function wheeled(sc, fixed, upper, M, anim, loader) {
   }
 }
 
-function crawler(sc, fixed, upper, M, anim, excavator) {
+function crawler(sc, fixed, upper, M, anim, excavator, info = {}) {
   const base = sc.boom_base || [0, excavator ? 2.0 : 2.6]; const tip = sc.tip;
   const tl = excavator ? 4.6 : 7.2; const th = excavator ? 0.9 : 1.2; const tz = excavator ? 1.25 : 1.6;
   [tz, -tz].forEach((z) => addTrack(fixed, M, tl, th, excavator ? 0.7 : 0.95, z));
@@ -331,7 +353,9 @@ function crawler(sc, fixed, upper, M, anim, excavator) {
   const W = tip ? clamp(Math.hypot(tip[0] - base[0], tip[1] - base[1]) / 30, 1.1, 2.0) : 1.4;
   [1, -1].forEach((s) => upper.add(rbox(M.paint, 1.3, 1.0, 0.14, -0.1, base[1], s * (W * 0.3 + 0.12))));
   const tail = sc.tail_m || 5.5;
-  slabs(upper, M, 4, 1.5, 0.46, 3.0, -tail + 0.75, fy + 0.5, 0);
+  const nS = info.cwt_t ? clamp(Math.ceil(info.cwt_t / 10), 1, 9) : 4;
+  slabs(upper, M, nS, 1.5, 0.46, 3.0, -tail + 0.75, fy + 0.5, 0);
+  if (info.cwt_t) info.padTags.push({ pos: [-tail + 0.75, fy + 1.0 + nS * 0.46, 0], text: `Counterweight ${info.cwt_t} t`, level: 'info', upper: true });
   const G = [-1.9, base[1] + 3.8];
   const legs = [];
   [0.75, -0.75].forEach((z) => { legs.push(rodGeo([-0.8, fy + 0.5, z], [G[0], G[1], z * 0.8], 0.11), rodGeo([-3.5, fy + 0.5, z], [G[0], G[1], z * 0.8], 0.11)); });
@@ -344,8 +368,9 @@ function crawler(sc, fixed, upper, M, anim, excavator) {
   }
 }
 
-function hammerhead(sc, fixed, upper, M, anim) {
+function hammerhead(sc, fixed, upper, M, anim, info = {}) {
   const v = sc.values || {}; const H = v.tower_height_m || 20; const J = v.jib_m || 30; const CJ = 0.3 * J;
+  const flat = info.tower_top === 'flat_top';
   fixed.add(rbox(M.concrete, 6, 1.5, 6, 0, -0.74, 0, 0.05));
   const mh = H - 1.3;
   fixed.add(merged(latticeGeos([0, 0, 0], [0, mh, 0], { w: 1.8, bays: Math.max(4, Math.round(mh / 1.9)), chord: 0.09, lace: 0.04 }), M.paint));
@@ -361,11 +386,13 @@ function hammerhead(sc, fixed, upper, M, anim) {
   upper.add(cylZ(M.rope, 0.38, 1.0, -CJ + 3.4, H + 0.85, 0));
   upper.add(rbox(M.dark, 0.8, 0.7, 0.7, -CJ + 3.4, H + 0.75, 0.9, 0.06));
   const A = [0, H + 7.5, 0]; const cat = [];
+  if (!flat) {
   [[0.9, 0.9], [0.9, -0.9], [-0.9, 0.9], [-0.9, -0.9]].forEach(([x, z]) => cat.push(rodGeo([x, H, z], A, 0.09)));
   [2.5, 5].forEach((y) => { const k = 1 - y / 7.5; [[1, 1, 1, -1], [1, -1, -1, -1], [-1, -1, -1, 1], [-1, 1, 1, 1]].forEach(([a, b, c, d]) => cat.push(rodGeo([a * 0.9 * k, H + y, b * 0.9 * k], [c * 0.9 * k, H + y, d * 0.9 * k], 0.04))); });
   upper.add(merged(cat, M.paint));
   upper.add(merged([rodGeo(A, [0.38 * J, H + 1.6, 0], 0.05), rodGeo(A, [0.75 * J, H + 1.6, 0], 0.05),
     rodGeo(A, [-CJ + 0.3, H + 0.35, 0.8], 0.05), rodGeo(A, [-CJ + 0.3, H + 0.35, -0.8], 0.05)], M.steel));
+  } else upper.add(merged(latticeGeos([0, H + 0.8, 0], [-CJ + 0.4, H + 0.8, 0], { w: 1.3, h: 1.6, tri: true, bays: Math.max(3, Math.round(CJ / 2)), chord: 0.07, lace: 0.035, up: [0, 1, 0] }), M.paint));
   upper.add(cab(M, 1.8, 2.0, 1.5, 1.8, H - 2.1, 1.75));
   if (sc.tip) {
     const tg = new THREE.Group(); tg.position.x = sc.tip[0];
@@ -634,17 +661,18 @@ function jacks(sc, fixed, M) {
 }
 
 // ---------------------------------------------------------------- entry point
-export function buildReal(sc, fixed, upper, M) {
-  const anim = { onBoom: [] }; const t = sc.type; const fam = sc.family;
+export function buildReal(sc, fixed, upper, M, info0 = {}) {
+  const info = { ...info0, padTags: [] };
+  const anim = { onBoom: [], padTags: info.padTags }; const t = sc.type; const fam = sc.family;
   if (fam === 'overhead') overhead(sc, fixed, M, anim);
   else if (fam === 'forklift') forklift(sc, upper, M);
   else if (fam === 'telehandler') telehandler(sc, upper, M);
   else if (fam === 'jacking') jacks(sc, fixed, M);
   else if (fam === 'hoist') hoistFrame(sc, fixed, M);
-  else if (t === 'tower_crane' || (fam === 'tower' && !['luffing_tower_crane', 'self_erecting_tower_crane'].includes(t))) hammerhead(sc, fixed, upper, M, anim);
+  else if (t === 'tower_crane' || (fam === 'tower' && !['luffing_tower_crane', 'self_erecting_tower_crane'].includes(t))) hammerhead(sc, fixed, upper, M, anim, info);
   else if (t === 'luffing_tower_crane') luffingTower(sc, fixed, upper, M, anim);
   else if (t === 'self_erecting_tower_crane') selfErecting(sc, fixed, upper, M, anim);
-  else if (t === 'crawler_crane') crawler(sc, fixed, upper, M, anim, false);
+  else if (t === 'crawler_crane') crawler(sc, fixed, upper, M, anim, false, info);
   else if (t === 'excavator') crawler(sc, fixed, upper, M, anim, true);
   else if (t === 'offshore_crane') offshore(sc, fixed, upper, M, anim);
   else if (t === 'port_crane') harbour(sc, fixed, upper, M, anim);
@@ -652,7 +680,7 @@ export function buildReal(sc, fixed, upper, M) {
   else if (t === 'derrick_crane') derrick(sc, fixed, upper, M, anim);
   else if (t === 'spider_crane') spider(sc, fixed, upper, M, anim);
   else if (t === 'pick_and_carry_crane') pickCarry(sc, fixed, upper, M, anim);
-  else if (fam === 'boom') wheeled(sc, fixed, upper, M, anim, t === 'loader_crane');
+  else if (fam === 'boom') wheeled(sc, fixed, upper, M, anim, t === 'loader_crane', info);
   if (anim.boom) anim.onBoom.forEach((fn) => fn(anim.boom.a0));
   return anim;
 }
@@ -695,4 +723,35 @@ export function groundTexture(dark, size) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping; t.repeat.set(size / 8, size / 8); t.anisotropy = 4;
   return t;
+}
+
+// ---------------------------------------------------------------- people on the ground
+export function person(vest = 0xd9f99d) {
+  const g = new THREE.Group();
+  const P = (c, r = 0.7) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+  const trousers = P(0x1e3a8a); const skin = P(0x8d5a3b); const v = P(vest, 0.5); const hat = P(0xffffff, 0.4);
+  [0.11, -0.11].forEach((z) => { const l = cylY(trousers, 0.075, 0.85, 0, 0, z, 10); g.add(l); });
+  g.add(rbox(v, 0.28, 0.62, 0.44, 0, 1.15, 0, 0.08));
+  [0.27, -0.27].forEach((z) => g.add(rodMesh(v, [0, 1.42, z], [0.1, 0.9, z * 1.15], 0.055)));
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 10), skin); head.position.y = 1.6; g.add(head);
+  const hh = new THREE.Mesh(new THREE.SphereGeometry(0.15, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), hat); hh.position.y = 1.64; g.add(hh);
+  g.add(rbox(P(0xf97316, 0.5), 0.29, 0.06, 0.45, 0, 1.1, 0));                                 // reflective band
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  return g;
+}
+
+// where the operator sits, for the blind side (null = operated from the ground or no cab view to model)
+export function cabSide(sc) {
+  const t = sc.type;
+  if (['spider_crane', 'self_erecting_tower_crane', 'hoist', 'vacuum', 'jacking', 'overhead_crane', 'gantry_crane', 'derrick_crane'].includes(t)) return null;
+  if (sc.family === 'tower' || sc.family === 'forklift' || sc.family === 'telehandler') return null;
+  return 1;                                                                                    // cab on the right (+z) of the boom
+}
+
+// approximate blind side on the ground: the side away from the cab, behind the boom and the machinery house
+export function blindSector(r0, r1) {
+  const g = new THREE.RingGeometry(Math.max(0.5, r0), r1, 48, 1, (20 * Math.PI) / 180, (145 * Math.PI) / 180);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x7c3aed, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.06;
+  return m;
 }

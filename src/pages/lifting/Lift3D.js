@@ -5,9 +5,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { buildReal, craneMaterials, hookBlock, liveRod, rodMesh, rbox, setRod, skyTexture, groundTexture, TYPE_INFO } from './craneModels';
+import { buildReal, craneMaterials, hookBlock, liveRod, rodMesh, rbox, setRod, skyTexture, groundTexture, TYPE_INFO, person, cabSide, blindSector } from './craneModels';
 import { STATUS as UST, utilStatus } from './CraneCharts';
-import { Button, Segmented, Slider, Switch, Tooltip } from 'antd';
+import { Button, Segmented, Slider, Switch, Tooltip, message } from 'antd';
 import {
   CameraOutlined, ReloadOutlined, ArrowLeftOutlined, ArrowRightOutlined, ArrowUpOutlined, ArrowDownOutlined, SyncOutlined,
   CaretRightOutlined, PauseOutlined, StepBackwardOutlined, WarningFilled, CloseCircleFilled, CheckCircleFilled,
@@ -399,7 +399,7 @@ function buildScene(sc, opts) {
   grid.position.y = (sc.type === 'offshore_crane' ? -6 : 0) + 0.01; fixed.add(grid);
   if (real) { grid.material.transparent = true; grid.material.opacity = 0.22; }
   let anim;
-  if (real) anim = buildReal(sc, fixed, upper, craneMaterials(opts.dark));
+  if (real) anim = buildReal(sc, fixed, upper, craneMaterials(opts.dark), opts.info || {});
   else {
     if (sc.family === 'tower' && sc.type !== 'self_erecting_tower_crane') fixed.add(box(6, 1.5, 6, COL.concrete, 0, -0.74, 0));
     buildBase(sc, fixed);
@@ -460,6 +460,43 @@ function buildScene(sc, opts) {
     dz.scale.y = Math.max(0.001, b0); dz.position.set(L.x ?? sc.radius_m ?? 0, b0 / 2, 0); dz.visible = b0 > 0.05; upper.add(dz);
     anim.dz = dz;
   }
+  // plan details on the model: pad loads, outrigger set-up, counterweight
+  const TAGC = { ok: ['#dcfce7', 'rgba(20,83,45,.88)'], warn: ['#fef3c7', 'rgba(146,64,14,.9)'], stop: ['#fee2e2', 'rgba(153,27,27,.92)'], info: ['#e2e8f0', 'rgba(30,41,59,.85)'] };
+  (anim.padTags || []).forEach((t) => {
+    const [fg, bg] = TAGC[t.level] || TAGC.info; const lb = label(t.text, fg, bg, 0.7);
+    lb.position.set(...t.pos); (t.upper ? upper : labels).add(lb);
+  });
+  // people, tag lines and the operator's blind side (real look, cranes with a hook, on land)
+  const people = [];
+  const land = !['offshore_crane', 'floating_crane'].includes(sc.type);
+  if (real && land && sc.hook_y != null) {
+    const info = opts.info || {}; const pp = info.people || {};
+    const tags = [0, 1].map(() => {
+      const pr = person(0xd9f99d); upper.add(pr);
+      const rope = liveRod(new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.8 }), 0.018); upper.add(rope);
+      people.push(pr, rope); return { person: pr, rope };
+    });
+    anim.tags = tags;
+    const tl = label(`Tag line${pp.riggers ? `: ${pp.riggers}` : ''}`, '#fef9c3', 'rgba(113,63,18,.85)', 0.6);
+    tags[0].person.add(tl); tl.position.set(0, 2.3, 0); people.push(tl);
+    if (slewing) {
+      const rz = (sc.radius_m || 0) + (L.l || 2) / 2 + (sc.exclusion_m ?? 3);
+      const place = (deg, r, vest, text, face) => {
+        const o = (deg * Math.PI) / 180; const pr = person(vest); pr.position.set(r * Math.cos(o), zy, r * Math.sin(o));
+        pr.rotation.y = face === 'in' ? Math.PI - o : -o; fixed.add(pr);
+        const lb = label(text, '#ffffff', 'rgba(15,23,42,.85)', 0.65); lb.position.set(pr.position.x, zy + 2.5, pr.position.z); labels.add(lb);
+        people.push(pr, lb);
+      };
+      place(48, Math.max(6, rz * 0.82), 0xf97316, `Signaller${pp.signaller ? `: ${pp.signaller}` : ''}`, 'in');
+      place(-135, rz + 1.2, 0xd9f99d, 'Zone guard', 'out');
+      if (cabSide(sc)) {
+        const bs = blindSector((sc.tail_m || 2) + 1, rz); bs.userData.zone = true; upper.add(bs);
+        const o = (-95 * Math.PI) / 180; const br = ((sc.tail_m || 2) + 1 + rz) / 2;
+        const bl = label('Operator blind side (approx.): signaller needed', '#ede9fe', 'rgba(76,29,149,.88)', 0.65);
+        bl.position.set(br * Math.cos(o), zy + 0.9, br * Math.sin(o)); bl.userData.zone = true; upper.add(bl);
+      }
+    }
+  }
   // power line along Z with its minimum approach distance
   if (sc.power && sc.power.x != null && sc.power.h != null) {
     const { x, h, mad } = sc.power;
@@ -490,7 +527,25 @@ function buildScene(sc, opts) {
     const rl = label(`Radius ${sc.radius_m} m`, '#cffafe', 'rgba(8,51,68,.85)', 0.8);
     rl.position.set(sc.radius_m / 2, zy + 0.7, 0); upper.add(rl);
   }
-  return { root, upper, zones, labels, size, slewing, ground, grid, anim };
+  const model = { root, upper, zones, labels, size, slewing, ground, grid, anim, people };
+  updateTags(model);
+  return model;
+}
+
+// tag-line holders stand 4 m out from each end of the load and hold a line to its bottom corner; follows the load each frame
+function updateTags(m) {
+  const a = m.anim; if (!a || !a.tags || !a.load) return;
+  m.root.updateMatrixWorld(true);
+  const P = a.load.geometry.parameters || {}; const hw = (P.width || 2) / 2; const hh = (P.height || 1) / 2;
+  [-1, 1].forEach((sgn, i) => {
+    const end = a.load.localToWorld(new THREE.Vector3(sgn * hw, -hh, 0)); m.upper.worldToLocal(end);
+    const ctr = a.load.localToWorld(new THREE.Vector3(0, -hh, 0)); m.upper.worldToLocal(ctr);
+    const dir = end.clone().sub(ctr); dir.y = 0; if (dir.lengthSq() < 1e-6) dir.set(sgn, 0, 0); dir.normalize();
+    const foot = end.clone().addScaledVector(dir, 4); foot.y = 0;
+    const t = a.tags[i]; t.person.position.copy(foot); t.person.rotation.y = Math.atan2(dir.z, -dir.x);
+    const hand = foot.clone().addScaledVector(dir, -0.35); hand.y = 1.0;
+    setRod(t.rope, end, hand);
+  });
 }
 
 // camera direction from the target for each preset (x = boom direction, y = up, z = side)
@@ -515,6 +570,7 @@ function applyFrame(m, f, path) {
   if (a.rope && tipY != null && a.hook0 != null) a.rope.geometry.setFromPoints([new THREE.Vector3(tipX, tipY, 0), new THREE.Vector3(r, a.hook0 + a.block + dy, 0)]);
   if (a.ropes && tipY != null && a.hook0 != null) a.ropes.forEach(([m, dz]) => setRod(m, [tipX, tipY, dz], [r, a.hook0 + a.block + dy, dz]));
   if (a.dz) { a.dz.visible = f.bottom > 0.05; a.dz.scale.y = Math.max(0.001, f.bottom); a.dz.position.set(a.lx0 + (r - a.x0), f.bottom / 2, 0); }
+  updateTags(m);
   if (a.load) {
     a.load.material.emissive = new THREE.Color(f.clash === 'stop' ? 0xdc2626 : f.clash === 'warn' ? 0xd97706 : 0x000000);
     a.load.material.emissiveIntensity = f.clash ? 0.9 : 0;
@@ -530,13 +586,14 @@ const VIEWS = {
 const LOOK_KEY = 'lift3d:look';
 const readLook = () => { try { return localStorage.getItem(LOOK_KEY) === 'diagram' ? 'diagram' : 'real'; } catch (e) { return 'real'; } };
 
-export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true, title = 'Lift', slewPath = null, liftPath = null, underground = null, typeLabel = null }) {
+export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true, title = 'Lift', slewPath = null, liftPath = null, underground = null, typeLabel = null, info = null }) {
   const host = useRef(null);
   const st = useRef({});
   const [view, setView] = useState('iso');
   const [slew, setSlew] = useState(0);
   const [showZones, setShowZones] = useState(true);
   const [showLabels, setShowLabels] = useState(true);
+  const [showPeople, setShowPeople] = useState(true);
   const [look, setLookState] = useState(readLook);
   const real = look === 'real';
   const setLook = (v) => { setLookState(v); try { localStorage.setItem(LOOK_KEY, v); } catch (e) { /* private mode */ } };
@@ -545,6 +602,8 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
   const [fi, setFi] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
+  const [rec, setRec] = useState(false);
+  const recRef = useRef(null);
   // free control: the user moves the crane and the load by hand (slew, radius, hoist, turn) and inspects the load
   const [free, setFree] = useState(false);
   const [mr, setMr] = useState(null);           // hook radius (m)
@@ -617,11 +676,11 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
     s.renderer.toneMapping = real ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
     s.renderer.toneMappingExposure = real ? 1.05 : 1;
     if (s.sun) s.sun.intensity = real ? (dark ? 1.0 : 2.2) : 1.6;
-    s.model = buildScene(sc, { dark, slew: slewPath, path: liftPath, underground, real });
+    s.model = buildScene(sc, { dark, slew: slewPath, path: liftPath, underground, real, info });
     s.scene3.add(s.model.root);
     const first = !s.framed; s.framed = true;
     if (first) frame('iso');
-  }, [sc, dark, slewPath, liftPath, underground, real]);
+  }, [sc, dark, slewPath, liftPath, underground, real, info]);
 
   useEffect(() => {
     const m = st.current.model; if (!m || nF || free) return;
@@ -629,6 +688,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
     const L_ = sc.load || {}; const r_ = sc.radius_m ?? L_.x ?? 10;
     const sl_ = ['boom', 'tower'].includes(sc.family) && sc.type !== 'pick_and_carry_crane';
     if (m.anim && m.anim.turn) m.anim.turn.rotation.y = sl_ && (L_.l || 0) > Math.max(4, r_ * 0.8) ? -Math.PI / 2 : 0;   // long load across the boom (slewing cranes)
+    updateTags(m);
   }, [slew, sc, dark, nF, free, real]);
   // lift path: pose for the current frame, and the player
   useEffect(() => { const m = st.current.model; if (m && nF && !free) applyFrame(m, frames[Math.min(fi, nF - 1)], liftPath); }, [fi, sc, dark, slewPath, liftPath, free, real]); // eslint-disable-line
@@ -638,7 +698,35 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
     return () => clearInterval(id);
   }, [playing, speed, nF]);
   useEffect(() => { if (fi > nF - 1) setFi(Math.max(0, nF - 1)); }, [nF]); // eslint-disable-line
-  useEffect(() => { const m = st.current.model; if (m) m.zones.visible = showZones; }, [showZones, sc, dark, real]);
+  // record the played lift as a video for the briefing (the canvas only: labels in the 3D scene are included)
+  const startRec = () => {
+    const c = st.current.renderer && st.current.renderer.domElement;
+    if (!c || !c.captureStream || typeof MediaRecorder === 'undefined') { message.warning('This browser cannot record video. Try Chrome or Edge on a computer.'); return; }
+    const mime = ['video/mp4;codecs=avc1', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find((t) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
+    let mr;
+    try { mr = new MediaRecorder(c.captureStream(30), mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : undefined); } catch (e) { message.error('Recording could not start.'); return; }
+    const chunks = [];
+    mr.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = () => {
+      const type = mr.mimeType || 'video/webm'; const b = new Blob(chunks, { type });
+      const url = URL.createObjectURL(b); const a = document.createElement('a');
+      a.href = url; a.download = `${title.replace(/\W+/g, '_')}_lift.${type.includes('mp4') ? 'mp4' : 'webm'}`; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000); setRec(false); recRef.current = null;
+      message.success('Lift video saved to your downloads.');
+    };
+    recRef.current = mr; mr.start(250); setRec(true); setFree(false); setFi(0); setPlaying(true);
+  };
+  useEffect(() => {
+    const mr = recRef.current;
+    if (rec && !playing && mr && mr.state === 'recording') { const id = setTimeout(() => { if (mr.state === 'recording') mr.stop(); }, 700); return () => clearTimeout(id); }
+    return undefined;
+  }, [playing, rec]);
+  useEffect(() => {
+    const m = st.current.model; if (!m) return;
+    m.zones.visible = showZones;
+    m.upper.traverse((o) => { if (o.userData.zone) o.visible = showZones; });
+  }, [showZones, sc, dark, real, info]);
+  useEffect(() => { const m = st.current.model; if (m && m.people) m.people.forEach((o) => { o.visible = showPeople; }); }, [showPeople, sc, dark, real, info]);
   useEffect(() => { if (st.current.controls) st.current.controls.autoRotate = spin; }, [spin]);
 
   // rotate the camera around the target: dTheta left/right, dPhi up/down (degrees)
@@ -658,8 +746,8 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
   useEffect(() => {
     const m = st.current.model; if (!m) return;
     m.labels.visible = showLabels;
-    m.upper.traverse((o) => { if (o.isSprite) o.visible = showLabels; });
-  }, [showLabels, sc, dark, real]);
+    m.upper.traverse((o) => { if (o.isSprite) o.visible = showLabels && !(o.userData.zone && !showZones); });
+  }, [showLabels, showZones, sc, dark, real, info]);
 
   // ---- free control
   const L0 = (sc && sc.load) || {};
@@ -756,6 +844,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
         <span className="rd-tog"><Switch size="small" checked={free} onChange={startFree} aria-label="Free control of crane and load" /> Free control</span>
         <span className="rd-tog"><Switch size="small" checked={showZones} onChange={setShowZones} /> Zones</span>
         <span className="rd-tog"><Switch size="small" checked={showLabels} onChange={setShowLabels} /> Labels</span>
+        {real && <span className="rd-tog"><Switch size="small" checked={showPeople} onChange={setShowPeople} aria-label="Show people and tag lines" /> People</span>}
         <span className="rd-tog"><Switch size="small" checked={dark} onChange={setDark} /> Dark</span>
         <span className="ld-sp" />
         <Tooltip title="Reset view"><Button size="small" icon={<ReloadOutlined />} aria-label="Reset view" onClick={() => { setSlew(0); setSpin(false); frame('iso'); }} /></Tooltip>
@@ -791,6 +880,9 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
               <Slider className="l3d-time" min={0} max={nF - 1} value={Math.min(fi, nF - 1)} onChange={(x) => { setPlaying(false); setFi(x); }}
                 tooltip={{ formatter: (x) => PHASE[frames[x]?.phase] || '' }} aria-label="Lift path timeline" />
               <Segmented size="small" value={speed} onChange={setSpeed} options={[{ value: 0.5, label: '½×' }, { value: 1, label: '1×' }, { value: 2, label: '2×' }]} />
+              <Tooltip title="Plays the lift from the start and saves it as a video for the briefing. Pause stops the recording.">
+                <Button size="small" danger={rec} disabled={rec} onClick={startRec} data-testid="l3d-rec">{rec ? 'Recording…' : 'Record the lift'}</Button>
+              </Tooltip>
             </div>
             <div className={`l3d-now l3d-now-${f.clash || 'ok'}`} aria-live="polite">
               {f.clash === 'stop' ? <CloseCircleFilled /> : f.clash === 'warn' ? <WarningFilled /> : <CheckCircleFilled />}
@@ -816,14 +908,15 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
         <div ref={host} className="l3d-canvas" style={{ height }} tabIndex={0} onKeyDown={onKey}
           aria-label="3D view. Arrow keys rotate; drag to rotate, right-drag to pan, scroll to zoom." />
         {(() => {
-          const info = TYPE_INFO[sc.type] || [sc.type ? String(sc.type).replace(/_/g, ' ') : 'Lifting equipment', ''];
+          const flatTop = sc.type === 'tower_crane' && info && info.tower_top === 'flat_top';
+          const ti = flatTop ? ['Flat-top tower crane', 'Trolley jib with no top section or tie bars'] : TYPE_INFO[sc.type] || [sc.type ? String(sc.type).replace(/_/g, ' ') : 'Lifting equipment', ''];
           const v = sc.values || {};
           const dims = [v.boom_m && sc.family === 'boom' ? `boom ${v.boom_m} m` : null, v.jib_m ? `jib ${v.jib_m} m` : null,
             v.tower_height_m ? `tower ${v.tower_height_m} m` : null, v.span_m ? `span ${v.span_m} m` : null,
             v.boom_angle_deg != null && sc.family === 'boom' ? `boom angle ${v.boom_angle_deg}°` : null].filter(Boolean).join(' · ');
           return (
-            <div className="l3d-plate" data-testid="l3d-plate" title={`${info[1] || ''}${typeLabel ? `\nPlan type: ${typeLabel}` : ''}\nGeneric model, not a particular make. Sizes come from this plan.`}>
-              <b>{info[0]}</b>
+            <div className="l3d-plate" data-testid="l3d-plate" title={`${ti[1] || ''}${typeLabel ? `\nPlan type: ${typeLabel}` : ''}\nGeneric model, not a particular make. Sizes come from this plan.`}>
+              <b>{ti[0]}</b>
               {dims && <span>{dims}</span>}
               {real && <small>Generic model · sizes from this plan</small>}
             </div>

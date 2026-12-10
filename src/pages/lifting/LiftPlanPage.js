@@ -426,6 +426,8 @@ export default function LiftPlanPage() {
                 )}
                 {fam === 'tower' && (
                   <div className="lp-row lp-sub">
+                    {form.equipment_type === 'tower_crane' && <Sel label="Tower top" path="crane.tower_top" data={d} set={set} disabled={dis}
+                      options={[{ value: 'hammerhead', label: 'Hammerhead (top section with tie bars)' }, { value: 'flat_top', label: 'Flat-top (no top section)' }]} />}
                     {form.equipment_type === 'luffing_tower_crane' && <Num label="Out-of-service jib radius (maker)" unit="m" path="crane.oos_radius_m" data={d} set={set} disabled={dis} step={0.5}
                       hint="Where the jib is parked when the crane is left" />}
                     <label className="lp-f lp-check"><Checkbox checked={!!d.crane?.anti_collision} disabled={dis} onChange={(e) => set('crane.anti_collision', e.target.checked)}>Zoning / anti-collision system set for this lift</Checkbox></label>
