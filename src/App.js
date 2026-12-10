@@ -210,6 +210,8 @@ const ToolboxTalksPage = lazyPage(() => import('./pages/ToolboxTalksPage'));
 const ReadyCheckPage = lazyPage(() => import('./pages/ReadyCheckPage'));
 const EsgPage = lazyPage(() => import('./pages/EsgPage'));
 const RollCallPage = lazyPage(() => import('./pages/RollCallPage'));
+const TodayOnSitePage = lazyPage(() => import('./pages/TodayOnSitePage'));
+const CompetencePage = lazyPage(() => import('./pages/CompetencePage'));
 const QrOpenPage = lazyPage(() => import('./pages/QrOpenPage'));
 const ContractorsPage = lazyPage(() => import('./pages/ContractorsPage'));
 const InspectionsPage = lazyPage(() => import('./pages/InspectionsPage'));
@@ -1387,6 +1389,18 @@ const AppContent = () => {
           <ProtectedRoute path="/roll-call">
             <DashboardLayoutWrapper>
               <RollCallPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/today">
+            <DashboardLayoutWrapper>
+              <TodayOnSitePage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/competence">
+            <DashboardLayoutWrapper>
+              <CompetencePage />
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 

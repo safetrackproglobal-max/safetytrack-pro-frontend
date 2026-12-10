@@ -1,0 +1,29 @@
+.cm-page { padding: 16px; max-width: 1600px; margin: 0 auto; }
+.cm-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.cm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.cm-kpis > div { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.cm-kpis b { font-size: 22px; color: #0f172a; }
+.cm-kpis span { font-size: 12.5px; color: #475569; }
+.cm-kpis .cm-k-red { border-color: #fca5a5; background: #fef2f2; }
+.cm-kpis .cm-k-amber { border-color: #fcd34d; background: #fffbeb; }
+.cm-person { display: flex; flex-direction: column; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; }
+.cm-person b { color: #1561c9; }
+.cm-person span { font-size: 12px; color: #64748b; }
+.cm-col { display: inline-block; max-width: 86px; white-space: normal; line-height: 1.2; font-size: 11.5px; }
+.cm-cellbtn { background: none; border: 0; padding: 0; cursor: pointer; }
+.cm-cell { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 24px; padding: 0 4px; border-radius: 6px;
+  font-weight: 700; font-size: 12px; }
+.cm-ok { background: #dcfce7; color: #166534; }
+.cm-soon { background: #fef3c7; color: #92400e; }
+.cm-bad { background: #fee2e2; color: #991b1b; }
+.cm-need { background: #fff; color: #b91c1c; border: 2px dashed #dc2626; font-size: 9.5px; }
+.cm-none { background: #f8fafc; }
+.cm-v { position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: #1561c9; border: 2px solid #fff; }
+.cm-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12.5px; color: #475569; align-items: center; }
+.cm-rec { border: 1px solid #e2e8f0; border-left-width: 5px; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; background: #fff; }
+.cm-rec.cm-ok { border-left-color: #16a34a; } .cm-rec.cm-soon { border-left-color: #d97706; } .cm-rec.cm-bad { border-left-color: #dc2626; }
+.cm-rec-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cm-f { display: inline-flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: #475569; }
+.cm-foot { margin-top: 14px; font-size: 12px; }
+.cm-table .ant-table-thead > tr > th { vertical-align: bottom; }
+@media (max-width: 600px) { .cm-page { padding: 10px; } }

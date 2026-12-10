@@ -29,7 +29,9 @@ const HSE_TOOLS = [
   { path: '/safety/observations', name: 'Observations', text: 'Safe and unsafe acts and conditions', icon: <EyeOutlined />, color: '#13c2c2' },
   { path: '/ready-check', name: 'Ready Check', text: 'Pre-task life-saving controls', icon: <SafetyOutlined />, color: '#389e0d' },
   { path: '/roll-call', name: 'Roll Call', text: 'Evacuation and drills', icon: <AlertOutlined />, color: '#eb2f96' },
+  { path: '/today', name: 'Today on site', text: 'One board for today: act now, work, people', icon: <AlertOutlined />, color: '#dc2626' },
   { path: '/contractors', name: 'Contractors', text: 'Approval, documents, gate check', icon: <TeamOutlined />, color: '#722ed1' },
+  { path: '/competence', name: 'Competence matrix', text: 'Who is trained for what, expiry alerts', icon: <SafetyOutlined />, color: '#0f766e' },
   { path: '/toolbox-talks', name: 'Toolbox Talks', text: 'Daily talks with attendance', icon: <SoundOutlined />, color: '#faad14' },
 ];
 

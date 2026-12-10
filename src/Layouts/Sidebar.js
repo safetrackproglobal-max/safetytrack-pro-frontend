@@ -93,6 +93,7 @@ function Sidebar({ collapsed, userType, userModule, currentPath, onNavigate, onC
 
   const adminMenuItems = [
     { key: dashboardPath, icon: <DashboardOutlined />, label: 'Dashboard' },
+    { key: '/today', icon: <AlertOutlined />, label: 'Today on site' },
     { key: '/ready-check', icon: <SafetyCertificateOutlined />, label: 'Ready Check' },
     { key: '/incidents', icon: <WarningOutlined />, label: 'Incidents' },
     { key: '/risk-assessment', icon: <ExceptionOutlined />, label: 'Risk Assessment' },
@@ -104,6 +105,7 @@ function Sidebar({ collapsed, userType, userModule, currentPath, onNavigate, onC
     { key: '/ehs-tools', icon: <AppstoreOutlined />, label: 'EHS Tools' },
     { key: '/lifting', icon: <VerticalAlignTopOutlined />, label: 'Lifting Operations' },
     { key: '/contractors', icon: <TeamOutlined />, label: 'Contractors' },
+    { key: '/competence', icon: <SafetyCertificateOutlined />, label: 'Competence' },
     { key: '/toolbox-talks', icon: <SoundOutlined />, label: 'Toolbox Talks' },
     { key: '/workplace-voice', icon: <AudioOutlined />, label: 'Workplace Voice' },
     { key: '/analytics', icon: <BarChartOutlined />, label: 'Analytics' },
@@ -132,12 +134,14 @@ function Sidebar({ collapsed, userType, userModule, currentPath, onNavigate, onC
     { key: '/incidents', icon: <SafetyCertificateOutlined />, label: 'Report Incident' },
     { key: '/tasks', icon: <AppstoreOutlined />, label: 'My Tasks' },
     { key: '/training', icon: <ProfileOutlined />, label: 'Training' },
+    { key: '/competence', icon: <SafetyCertificateOutlined />, label: 'My competence' },
     { key: '/camera-monitoring', icon: <CameraOutlined />, label: 'Safety Monitoring' },
     { key: '/document-management', icon: <FolderOpenOutlined />, label: 'Document Management' }
   ];
 
   const superAdminMenuItems = [
     { key: dashboardPath, icon: <DashboardOutlined />, label: 'Dashboard' },
+    { key: '/today', icon: <AlertOutlined />, label: 'Today on site' },
     { key: '/ready-check', icon: <SafetyCertificateOutlined />, label: 'Ready Check' },
     { key: '/incidents', icon: <WarningOutlined />, label: 'Incidents' },
     { key: '/risk-assessment', icon: <ExceptionOutlined />, label: 'Risk Assessment' },
@@ -149,6 +153,7 @@ function Sidebar({ collapsed, userType, userModule, currentPath, onNavigate, onC
     { key: '/ehs-tools', icon: <AppstoreOutlined />, label: 'EHS Tools' },
     { key: '/lifting', icon: <VerticalAlignTopOutlined />, label: 'Lifting Operations' },
     { key: '/contractors', icon: <TeamOutlined />, label: 'Contractors' },
+    { key: '/competence', icon: <SafetyCertificateOutlined />, label: 'Competence' },
     { key: '/toolbox-talks', icon: <SoundOutlined />, label: 'Toolbox Talks' },
     { key: '/workplace-voice', icon: <AudioOutlined />, label: 'Workplace Voice' },
     { key: '/analytics', icon: <BarChartOutlined />, label: 'Analytics' },
@@ -214,6 +219,7 @@ function Sidebar({ collapsed, userType, userModule, currentPath, onNavigate, onC
     { key: '/ehs-tools', icon: <AppstoreOutlined />, label: 'EHS Tools' },
     { key: '/lifting', icon: <VerticalAlignTopOutlined />, label: 'Lifting Operations' },
       { key: '/contractors', icon: <TeamOutlined />, label: 'Contractors' },
+    { key: '/competence', icon: <SafetyCertificateOutlined />, label: 'Competence' },
     { key: '/toolbox-talks', icon: <SoundOutlined />, label: 'Toolbox Talks' },
       { key: '/workplace-voice', icon: <AudioOutlined />, label: 'Workplace Voice' },
       { key: '/analytics', icon: <BarChartOutlined />, label: 'Analytics' },
