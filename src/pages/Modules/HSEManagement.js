@@ -33,6 +33,7 @@ const HSE_TOOLS = [
   { path: '/contractors', name: 'Contractors', text: 'Approval, documents, gate check', icon: <TeamOutlined />, color: '#722ed1' },
   { path: '/competence', name: 'Competence matrix', text: 'Who is trained for what, expiry alerts', icon: <SafetyOutlined />, color: '#0f766e' },
   { path: '/site-sign-in', name: 'Site sign-in', text: 'QR sign-in at the gate, who is on site now', icon: <TeamOutlined />, color: '#0369a1' },
+  { path: '/satellite', name: 'Satellite monitoring', text: 'Land disturbed, flooding and fires seen from space', icon: <TeamOutlined />, color: '#0072B2' },
   { path: '/sif', name: 'SIF review', text: 'Near misses that could have killed: energy and direct controls', icon: <AlertOutlined />, color: '#b91c1c' },
   { path: '/toolbox-talks', name: 'Toolbox Talks', text: 'Daily talks with attendance', icon: <SoundOutlined />, color: '#faad14' },
 ];

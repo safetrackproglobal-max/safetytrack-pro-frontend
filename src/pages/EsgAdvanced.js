@@ -222,7 +222,7 @@ export const EsgData = ({ year, onChanged }) => {
   return (
     <Card style={card} title="ESG data you measure yourself" extra={!d.locked && <Button type="primary" icon={<PlusOutlined />} onClick={() => { form.resetFields(); form.setFieldsValue({ period: `${year}-${String(Math.min(12, new Date().getFullYear() === year ? new Date().getMonth() + 1 : 12)).padStart(2, '0')}` }); setEdit({}); }}>Add a reading</Button>}>
       {d.locked && <Alert type="info" showIcon icon={<LockOutlined />} style={{ marginBottom: 10 }} message={`${year} is published and locked. Start a restatement to change it.`} />}
-      <Paragraph type="secondary" style={{ fontSize: 12 }}>Energy, water, land, people and governance figures from meters, invoices and HR. Each reading needs its evidence (meter, invoice or document number): auditors ask for it. A figure joins the ESG report once you enter it.</Paragraph>
+      <Paragraph type="secondary" style={{ fontSize: 12 }}>Energy, water, land, people and governance figures from meters, invoices and HR. Each reading needs its evidence (meter, invoice or document number): auditors ask for it. A figure joins the ESG report once you enter it. Land disturbed and rehabilitated can come from <a href="/satellite">Satellite monitoring</a>.</Paragraph>
       <Table size="small" rowKey="id" dataSource={d.rows} pagination={{ pageSize: 20, hideOnSinglePage: true }} scroll={{ x: 900 }} locale={{ emptyText: <Empty description="No readings for this year yet" /> }}
         columns={[
           { title: 'Month', dataIndex: 'period', width: 90 },

@@ -214,6 +214,7 @@ const TodayOnSitePage = lazyPage(() => import('./pages/TodayOnSitePage'));
 const CompetencePage = lazyPage(() => import('./pages/CompetencePage'));
 const SifPage = lazyPage(() => import('./pages/SifPage'));
 const SiteSignInPage = lazyPage(() => import('./pages/SiteSignInPage'));
+const SatellitePage = lazyPage(() => import('./pages/SatellitePage'));
 const SiteSignInPublic = lazyPage(() => import('./pages/SiteSignInPublic'));
 const QrOpenPage = lazyPage(() => import('./pages/QrOpenPage'));
 const ContractorsPage = lazyPage(() => import('./pages/ContractorsPage'));
@@ -1417,6 +1418,12 @@ const AppContent = () => {
           <ProtectedRoute path="/site-sign-in">
             <DashboardLayoutWrapper>
               <SiteSignInPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/satellite">
+            <DashboardLayoutWrapper>
+              <SatellitePage />
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 

@@ -1,0 +1,364 @@
+// Satellite monitoring: site boundaries watched by Sentinel-2 (land, cloud-free pictures, year-on-year change), Sentinel-1
+// radar (water / flooding), NASA FIRMS (fires near the site) and the Planet daily scene finder. Alerts feed Today on site
+// and CAPA; land figures go to the ESG data register as evidence. Data: /api/satellite/* (app.py SATELLITE MONITORING).
+// Charts: Okabe-Ito colours in fixed order, one axis (hectares).
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useHistory } from 'react-router-dom';
+import {
+  Alert, Badge, Button, Card, Col, DatePicker, Empty, Form, Input, InputNumber, List, Modal, Popconfirm, Row, Segmented, Select, Skeleton,
+  Space, Statistic, Table, Tag, Tooltip as AntTip, Typography, Upload, message,
+} from 'antd';
+import {
+  AimOutlined, CloudOutlined, DeleteOutlined, EditOutlined, FireOutlined, GlobalOutlined, PlusOutlined, ReloadOutlined, SendOutlined, UploadOutlined,
+} from '@ant-design/icons';
+import { CircleMarker, ImageOverlay, MapContainer, Polygon, Polyline, Rectangle, TileLayer, Tooltip as MapTip, useMap, useMapEvents } from 'react-leaflet';
+import 'leaflet/dist/leaflet.css';
+import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import api, { apiDelete, apiGet, apiPost, apiPut } from '../services/api';
+import dayjs from 'dayjs';
+
+const { Title, Text, Paragraph } = Typography;
+const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
+const C = { bare: '#D55E00', sparse: '#E69F00', dense: '#009E73', water: '#0072B2' };
+const LV = { red: 'red', amber: 'orange' };
+const fmt = (v, d = 1) => (typeof v === 'number' ? v.toLocaleString(undefined, { maximumFractionDigits: d }) : '-');
+const axis = { fontSize: 12, fill: '#55697f' };
+const card = { borderRadius: 12, marginBottom: 12 };
+const toLL = (g) => (g?.coordinates || []).map((poly) => poly.map((ring) => ring.map(([x, y]) => [y, x])));
+const bounds = (bb) => [[bb[1], bb[0]], [bb[3], bb[2]]];
+
+const FitTo = ({ bb }) => {
+  const map = useMap();
+  const key = bb ? bb.join(',') : '';
+  useEffect(() => { if (bb) map.fitBounds(bounds(bb), { padding: [16, 16] }); }, [key]); // eslint-disable-line
+  return null;
+};
+
+const DrawLayer = ({ drawing, pts, setPts }) => {
+  useMapEvents({ click: (e) => { if (drawing) setPts((p) => [...p, [e.latlng.lat, e.latlng.lng]]); } });
+  if (!pts.length) return null;
+  return <>
+    <Polyline positions={pts.length > 2 ? [...pts, pts[0]] : pts} pathOptions={{ color: '#E69F00', weight: 3, dashArray: '6 4' }} />
+    {pts.map((p, i) => <CircleMarker key={i} center={p} radius={5} pathOptions={{ color: '#fff', weight: 2, fillColor: '#E69F00', fillOpacity: 1 }} />)}
+  </>;
+};
+
+// authenticated PNG -> object URL for an ImageOverlay
+const useBlobUrl = (path) => {
+  const [url, setUrl] = useState(null);
+  useEffect(() => {
+    let live = true; let made = null;
+    setUrl(null);
+    if (path) {
+      api.get(path, { responseType: 'blob' }).then((r) => { if (live) { made = URL.createObjectURL(r.data); setUrl(made); } }).catch(() => {});
+    }
+    return () => { live = false; if (made) URL.revokeObjectURL(made); };
+  }, [path]);
+  return url;
+};
+
+const SiteForm = ({ form, kinds }) => (
+  <Form form={form} layout="vertical">
+    <Row gutter={12}>
+      <Col span={14}><Form.Item name="name" label="Site name" rules={[{ required: true, min: 2 }]}><Input maxLength={120} /></Form.Item></Col>
+      <Col span={10}><Form.Item name="kind" label="Type"><Select options={Object.entries(kinds).map(([k, v]) => ({ value: k, label: v }))} /></Form.Item></Col>
+      <Col span={8}><Form.Item name="buffer_m" label="Watch around it (m)" tooltip="Land and water just outside the boundary are watched too."><InputNumber min={0} max={10000} step={250} style={{ width: '100%' }} /></Form.Item></Col>
+      <Col span={8}><Form.Item name="fire_km" label="Fire alert distance (km)"><InputNumber min={0.5} max={50} step={0.5} style={{ width: '100%' }} /></Form.Item></Col>
+      <Col span={8}><Form.Item name="permitted_ha" label="Permitted area (ha)" tooltip="From the mining lease / permit, if you know it."><InputNumber min={0} style={{ width: '100%' }} /></Form.Item></Col>
+    </Row>
+  </Form>
+);
+
+export default function SatellitePage() {
+  const history = useHistory();
+  const [home, setHome] = useState(null);
+  const [e, setE] = useState('');
+  const [sel, setSel] = useState(null);
+  const [site, setSite] = useState(null);
+  const [layer, setLayer] = useState('truecolor');
+  const [drawing, setDrawing] = useState(false);
+  const [pts, setPts] = useState([]);
+  const [modal, setModal] = useState(null);         // {mode:'new'|'edit', geometry?}
+  const [pending, setPending] = useState(null);     // modal hidden while the user draws on the map
+  const [act, setAct] = useState(null);             // {alert, kind:'dismiss'|'action'}
+  const [planet, setPlanet] = useState(null);
+  const [people, setPeople] = useState([]);
+  const [form] = Form.useForm();
+  const [aform] = Form.useForm();
+
+  const loadHome = useCallback(() => apiGet('/satellite').then((r) => { setHome(r.data); return r.data; }).catch((x) => setE(err(x))), []);
+  const [esgYear, setEsgYearRaw] = useState(new Date().getFullYear() - 1);
+  const loadSite = useCallback((id, y) => apiGet(`/satellite/sites/${id}?esg_year=${y || ''}`).then((r) => setSite(r.data)).catch((x) => message.error(err(x))), []);
+  const setEsgYear = (y) => { setEsgYearRaw(y); if (sel) loadSite(sel, y); };
+  useEffect(() => { loadHome().then((d) => { if (d && d.sites.length) setSel(d.sites[0].id); }); }, [loadHome]);
+  useEffect(() => { apiGet('/inspections/people').then((r) => setPeople(r.data || [])).catch(() => setPeople([])); }, []);
+  useEffect(() => { setSite(null); setPlanet(null); if (sel) loadSite(sel, esgYear); }, [sel, loadSite]); // eslint-disable-line
+  useEffect(() => {        // poll while an analysis runs
+    if (!site?.site?.running) return undefined;
+    const t = setInterval(() => { loadSite(site.site.id, esgYear); loadHome(); }, 8000);
+    return () => clearInterval(t);
+  }, [site, loadSite, loadHome, esgYear]);
+
+  const img = site?.images?.[layer];
+  const overlayUrl = useBlobUrl(img ? `/satellite/images/${img.id}` : null);
+
+  const openNew = (geometry) => { form.resetFields(); form.setFieldsValue({ kind: 'mine', buffer_m: 1000, fire_km: 5 }); setModal({ mode: 'new', geometry }); };
+  const finishDraw = () => {
+    if (pts.length < 3) { message.warning('Click at least 3 corners on the map.'); return; }
+    const ring = [...pts.map(([la, lo]) => [lo, la]), [pts[0][1], pts[0][0]]];
+    setDrawing(false);
+    if (pending) { setModal({ ...pending, geometry: { type: 'Polygon', coordinates: [ring] } }); setPending(null); } else openNew({ type: 'Polygon', coordinates: [ring] });
+  };
+  const readFile = (file) => {
+    const rd = new FileReader();
+    rd.onload = () => {
+      const txt = String(rd.result || '');
+      const geometry = /^\s*</.test(txt) ? txt : (() => { try { return JSON.parse(txt); } catch (x) { return null; } })();
+      if (!geometry) { message.error('That file is not GeoJSON or KML.'); return; }
+      if (modal) setModal({ ...modal, geometry }); else openNew(geometry);
+    };
+    rd.readAsText(file);
+    return false;
+  };
+  const saveSite = async () => {
+    const v = await form.validateFields();
+    const g = modal.geometry;
+    const body = { ...v, ...(g ? (typeof g === 'string' ? { kml: g } : { geometry: g }) : {}) };
+    try {
+      if (modal.mode === 'new') {
+        const r = await apiPost('/satellite/sites', body);
+        message.success(r.analysis ? 'Site saved. The first analysis is running: about 2 minutes.' : 'Site saved.');
+        setModal(null); setPts([]); await loadHome(); setSel(r.data.id); loadSite(r.data.id);
+      } else {
+        await apiPut(`/satellite/sites/${modal.id}`, body);
+        message.success(g ? 'Boundary changed: run the analysis again.' : 'Saved');
+        setModal(null); setPts([]); loadHome(); loadSite(modal.id);
+      }
+    } catch (x) { message.error(err(x)); }
+  };
+  const refresh = async (what = 'all') => {
+    try { await apiPost(`/satellite/sites/${sel}/refresh`, { what }); message.info('Analysis started'); loadSite(sel); } catch (x) { message.error(err(x)); }
+  };
+  const delSite = async () => { try { await apiDelete(`/satellite/sites/${sel}`); setSel(null); const d = await loadHome(); if (d?.sites.length) setSel(d.sites[0].id); } catch (x) { message.error(err(x)); } };
+  const review = async (a, status, note) => {
+    try { await apiPost(`/satellite/alerts/${a.id}`, { status, note }); setAct(null); loadHome(); if (sel) loadSite(sel); } catch (x) { message.error(err(x)); }
+  };
+  const raise = async () => {
+    const v = await aform.validateFields();
+    try {
+      const r = await apiPost(`/satellite/alerts/${act.alert.id}/action`, { ...v, due_date: v.due_date.format('YYYY-MM-DD') });
+      message.success(`Corrective action ${r.data.number} raised`); setAct(null); loadHome(); if (sel) loadSite(sel);
+    } catch (x) { message.error(err(x)); }
+  };
+  const toEsg = async () => {
+    try { const r = await apiPost(`/satellite/sites/${sel}/to-esg`, { year: site?.esg?.year || esgYear }); message.success(`${r.data.length} figure(s) added to ESG data`); } catch (x) { message.error(err(x)); }
+  };
+  const findScenes = async () => { try { const r = await apiGet(`/satellite/sites/${sel}/planet?days=30`); setPlanet(r.data); } catch (x) { message.error(err(x)); } };
+
+  const land = useMemo(() => (site?.land || []).map((o) => {
+    const i = o.data.inside;
+    const seen = (i.water || 0) + (i.bare || 0) + (i.sparse || 0) + (i.dense || 0);
+    return { m: dayjs(o.data.month + '-01').format('MMM YY'), ...i, nodata: Math.max(0, Math.round(((i.area_ha || 0) - seen) * 100) / 100), clear: i.clear_pct };
+  }), [site]);
+  if (e) return <div style={{ padding: 16 }}><Alert type="warning" showIcon message={e} /></div>;
+  if (!home) return <div style={{ padding: 16 }}><Skeleton active /></div>;
+  const cfg = home.configured;
+  const s = site?.site;
+  const fires = (home.alerts || []).filter((a) => a.kind === 'fire' && a.status === 'open' && a.lat != null);
+  const lastLand = site?.land?.length ? site.land[site.land.length - 1].data : null;
+  const ch = site?.change?.data;
+  const water = site?.water?.length ? site.water[site.water.length - 1].data : null;
+  const openAlerts = (home.alerts || []).filter((a) => a.status === 'open');
+
+  return (
+    <div style={{ padding: 16, maxWidth: 1400, margin: '0 auto' }}>
+      <div style={{ borderLeft: '6px solid #0072B2', paddingLeft: 12, marginBottom: 12 }}>
+        <Title level={2} style={{ margin: 0 }}><GlobalOutlined /> Satellite monitoring</Title>
+        <Text type="secondary">Your site boundaries watched from space: land disturbed and rehabilitated, flooding, fires nearby, daily images.</Text>
+      </div>
+      <Space wrap style={{ marginBottom: 12 }}>
+        {[['sentinel', 'Sentinel-2 / Sentinel-1'], ['firms', 'NASA fires'], ['planet', 'Planet daily images']].map(([k, l]) => (
+          <Tag key={k} color={cfg[k] ? 'green' : 'default'}>{l}: {cfg[k] ? 'connected' : 'not set'}</Tag>))}
+        <Text type="secondary" style={{ fontSize: 12 }}>Processing used this month: {fmt(home.usage.processing_units_this_month, 0)} units</Text>
+      </Space>
+      {!cfg.sentinel && !cfg.firms && <Alert style={{ marginBottom: 12 }} type="info" showIcon message="Satellite keys are not set on the server yet. You can draw your sites now; analysis starts once the keys are added." />}
+
+      {openAlerts.length > 0 && (
+        <Card size="small" style={card} title={<span><Badge count={openAlerts.length} style={{ marginRight: 8 }} />Alerts to review</span>}>
+          <List size="small" dataSource={openAlerts.slice(0, 12)} renderItem={(a) => (
+            <List.Item data-testid="sat-alert" actions={[
+              <Button key="r" size="small" onClick={() => review(a, 'reviewed', '')}>Reviewed</Button>,
+              <Button key="d" size="small" onClick={() => { aform.resetFields(); setAct({ alert: a, kind: 'dismiss' }); }}>Dismiss</Button>,
+              a.capa_id ? <Tag key="c" color="blue">Action raised</Tag> : <Button key="a" size="small" type="primary" onClick={() => { aform.resetFields(); aform.setFieldsValue({ title: `Investigate: ${a.title}`, due_date: dayjs().add(7, 'day') }); setAct({ alert: a, kind: 'action' }); }}>Raise action</Button>,
+            ]}>
+              <List.Item.Meta avatar={a.kind === 'fire' ? <FireOutlined style={{ color: a.level === 'red' ? '#cf1322' : '#d46b08', fontSize: 18 }} /> : a.kind === 'flood' ? <CloudOutlined style={{ color: '#0072B2', fontSize: 18 }} /> : <AimOutlined style={{ color: '#D55E00', fontSize: 18 }} />}
+                title={<Space wrap><Tag color={LV[a.level]}>{a.level === 'red' ? 'Urgent' : 'Check'}</Tag>{a.title}</Space>}
+                description={<span style={{ fontSize: 12 }}>{a.kind_text} · {a.observed_at ? dayjs(a.observed_at).format('D MMM YYYY HH:mm') : dayjs(a.detected_at).format('D MMM YYYY')} UTC{a.detail?.check ? ` · ${a.detail.check}` : ''}</span>} />
+            </List.Item>)} />
+        </Card>
+      )}
+
+      <Row gutter={12}>
+        <Col xs={24} lg={16}>
+          <Card style={card} bodyStyle={{ padding: 8 }}
+            title={<Select style={{ minWidth: 200 }} value={sel} onChange={setSel} placeholder="Choose a site" options={home.sites.map((x) => ({ value: x.id, label: `${x.name}${x.open_alerts ? ` (${x.open_alerts})` : ''}` }))} />}
+            extra={<Space wrap>
+              {!drawing && <Button icon={<PlusOutlined />} type="primary" onClick={() => { setPts([]); setDrawing(true); }}>Draw a site</Button>}
+              {!drawing && <Upload accept=".geojson,.json,.kml" showUploadList={false} beforeUpload={readFile}><Button icon={<UploadOutlined />}>Upload boundary</Button></Upload>}
+            </Space>}>
+            <div style={{ overflowX: 'auto', marginBottom: 8 }}><Segmented size="small" value={layer} onChange={setLayer} options={[{ value: 'truecolor', label: 'Satellite image' }, { value: 'change', label: 'Change in a year' }, { value: 'water', label: 'New water' }, { value: 'none', label: 'Map only' }]} /></div>
+            {drawing && <Alert style={{ marginBottom: 8 }} type="warning" showIcon message={`Click the map to add the corners of the boundary (${pts.length} so far).`}
+              action={<Space><Button size="small" onClick={() => setPts((p) => p.slice(0, -1))} disabled={!pts.length}>Undo</Button>
+                <Button size="small" type="primary" onClick={finishDraw}>Finish</Button><Button size="small" onClick={() => { setDrawing(false); setPts([]); if (pending) { setModal(pending); setPending(null); } }}>Cancel</Button></Space>} />}
+            <div style={{ height: 520, borderRadius: 10, overflow: 'hidden' }} data-testid="sat-map">
+              <MapContainer center={s ? s.centroid : [5.6, -0.19]} zoom={s ? 13 : 6} style={{ height: '100%', width: '100%' }} scrollWheelZoom>
+                <TileLayer attribution="&copy; OpenStreetMap contributors" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+                {s && <FitTo bb={s.watch_bbox} />}
+                {overlayUrl && img && layer !== 'none' && <ImageOverlay url={overlayUrl} bounds={bounds(img.bbox)} opacity={layer === 'truecolor' ? 1 : 0.85} />}
+                {home.sites.map((x) => (
+                  <React.Fragment key={x.id}>
+                    <Polygon positions={toLL(x.geometry)} eventHandlers={{ click: () => !drawing && setSel(x.id) }}
+                      pathOptions={{ color: x.id === sel ? '#FFD400' : '#56B4E9', weight: x.id === sel ? 3 : 2, fillOpacity: 0.05 }}><MapTip>{x.name}</MapTip></Polygon>
+                    {x.id === sel && <Rectangle bounds={bounds(x.watch_bbox)} pathOptions={{ color: '#FFD400', weight: 1, dashArray: '6 6', fill: false }} />}
+                  </React.Fragment>
+                ))}
+                {fires.map((a) => <CircleMarker key={a.id} center={[a.lat, a.lon]} radius={8} pathOptions={{ color: '#fff', weight: 2, fillColor: a.level === 'red' ? '#cf1322' : '#E69F00', fillOpacity: 1 }}><MapTip>{a.title}</MapTip></CircleMarker>)}
+                <DrawLayer drawing={drawing} pts={pts} setPts={setPts} />
+              </MapContainer>
+            </div>
+            <Space wrap size={12} style={{ marginTop: 6, fontSize: 12 }}>
+              {layer === 'change' && <><Text style={{ fontSize: 12 }}><span style={{ display: 'inline-block', width: 12, height: 12, background: C.bare, marginRight: 4, verticalAlign: -2 }} />newly disturbed</Text>
+                <Text style={{ fontSize: 12 }}><span style={{ display: 'inline-block', width: 12, height: 12, background: C.dense, marginRight: 4, verticalAlign: -2 }} />rehabilitated / regrown</Text>
+                <Text style={{ fontSize: 12 }}><span style={{ display: 'inline-block', width: 12, height: 12, background: C.water, marginRight: 4, verticalAlign: -2 }} />new water</Text></>}
+              {img && layer !== 'none' && <Text type="secondary" style={{ fontSize: 12 }}>{layer === 'change' ? `Same season, a year apart (to ${img.to})` : `${img.from} to ${img.to}`}</Text>}
+              {s && !img && layer !== 'none' && <Text type="secondary" style={{ fontSize: 12 }}>No image yet for this layer.</Text>}
+              <Text type="secondary" style={{ fontSize: 12 }}>{home.attribution.sentinel}</Text>
+            </Space>
+          </Card>
+        </Col>
+        <Col xs={24} lg={8}>
+          {!home.sites.length ? (
+            <Card style={card}><Empty description="No sites yet. Draw the boundary of a mine, quarry or construction site on the map, or upload a GeoJSON / KML file." /></Card>
+          ) : !site ? <Card style={card}><Skeleton active /></Card> : (
+            <Card style={card} title={<Space wrap>{s.name}<Tag>{s.kind_text}</Tag>{s.running && <Tag color="processing">analysing…</Tag>}</Space>}
+              extra={<Space>
+                <AntTip title="Run the analysis now"><Button size="small" icon={<ReloadOutlined />} loading={s.running} onClick={() => refresh('all')} aria-label="Refresh" /></AntTip>
+                <AntTip title="Edit"><Button size="small" icon={<EditOutlined />} aria-label="Edit site" onClick={() => { form.setFieldsValue(s); setModal({ mode: 'edit', id: s.id }); }} /></AntTip>
+                <Popconfirm title="Delete this site and its satellite results?" onConfirm={delSite}><Button size="small" danger icon={<DeleteOutlined />} aria-label="Delete site" /></Popconfirm>
+              </Space>}>
+              {s.last_error && <Alert style={{ marginBottom: 8 }} type="error" showIcon message="The last analysis had a problem" description={s.last_error} />}
+              <Row gutter={[8, 8]}>
+                <Col span={12}><Statistic title="Site area" value={s.area_ha} precision={1} suffix="ha" /></Col>
+                <Col span={12}><Statistic title="Bare / disturbed now" value={lastLand ? lastLand.inside.bare : '-'} precision={1} suffix={lastLand ? 'ha' : ''}
+                  valueStyle={{ color: s.permitted_ha && lastLand && lastLand.inside.bare > s.permitted_ha ? '#cf1322' : undefined }} /></Col>
+                <Col span={12}><Statistic title="Vegetation" value={lastLand ? lastLand.inside.sparse + lastLand.inside.dense : '-'} precision={1} suffix={lastLand ? 'ha' : ''} /></Col>
+                <Col span={12}><Statistic title="Clear view" value={lastLand ? lastLand.inside.clear_pct : '-'} suffix={lastLand ? '%' : ''} /></Col>
+              </Row>
+              {s.permitted_ha != null && lastLand && <Paragraph style={{ fontSize: 12, marginTop: 6 }}>Permitted {fmt(s.permitted_ha)} ha · bare ground inside the boundary {fmt(lastLand.inside.bare)} ha
+                {lastLand.inside.bare > s.permitted_ha ? <Text type="danger"> (more than permitted: check)</Text> : null}.</Paragraph>}
+              {ch && (
+                <div style={{ marginTop: 8 }}>
+                  <Text strong>Change in a year</Text> <Text type="secondary" style={{ fontSize: 12 }}>({ch.before[0].slice(0, 7)} to {ch.after[1].slice(0, 7)}, same season)</Text>
+                  <Table size="small" pagination={false} style={{ marginTop: 4 }} rowKey="k"
+                    dataSource={[{ k: 'Newly disturbed', i: ch.inside.new_disturbed, o: ch.outside.new_disturbed }, { k: 'Rehabilitated / regrown', i: ch.inside.rehabilitated, o: ch.outside.rehabilitated },
+                      { k: 'New water', i: ch.inside.new_water, o: ch.outside.new_water }]}
+                    columns={[{ title: '', dataIndex: 'k' }, { title: 'Inside (ha)', dataIndex: 'i', render: (v) => fmt(v) }, { title: `Within ${s.buffer_m} m outside`, dataIndex: 'o', render: (v) => fmt(v) }]} />
+                </div>)}
+              {water && <Paragraph style={{ fontSize: 12, marginTop: 8 }}><CloudOutlined /> Radar water now {fmt(water.now.inside.water + water.now.outside.water)} ha · a year ago {fmt(water.baseline.inside.water + water.baseline.outside.water)} ha.</Paragraph>}
+              <Paragraph type="secondary" style={{ fontSize: 12, margin: 0 }}>Last land check {s.last_land_at ? dayjs(s.last_land_at).format('D MMM') : 'not yet'} · water {s.last_water_at ? dayjs(s.last_water_at).format('D MMM') : 'not yet'} · fires {s.last_fire_at ? dayjs(s.last_fire_at).format('D MMM HH:mm') : 'not yet'}. Checked automatically: fires every 3 hours, water weekly, land monthly.</Paragraph>
+              {site.esg && (
+                <Card size="small" style={{ marginTop: 10, borderRadius: 10, background: '#f6ffed' }}>
+                  <Text strong>Send to ESG data ({site.esg.year})</Text>
+                  <div style={{ fontSize: 12 }}>{site.esg.items.length ? site.esg.items.map((i) => <div key={i.metric_key}>{i.label}: <b>{fmt(i.value)} ha</b> ({i.period})</div>)
+                    : <Text type="secondary">No satellite figures for {site.esg.year}.</Text>}</div>
+                  <Text type="secondary" style={{ fontSize: 11 }}>{site.esg.note}</Text>
+                  <Space style={{ marginTop: 6 }}>
+                    <Select size="small" value={esgYear} onChange={setEsgYear} options={[0, 1, 2].map((k) => new Date().getFullYear() - k).map((y) => ({ value: y, label: y }))} />
+                    <Popconfirm title="Add these satellite figures to the ESG data register? Check them on the ground first." onConfirm={toEsg} disabled={!site.esg.items.length}><Button size="small" icon={<SendOutlined />} disabled={!site.esg.items.length}>Send</Button></Popconfirm>
+                    <Button size="small" type="link" onClick={() => history.push('/esg?tab=data')}>ESG data</Button>
+                  </Space>
+                </Card>)}
+            </Card>
+          )}
+        </Col>
+      </Row>
+
+      {site && land.length > 0 && (
+        <Card style={card} title="Land inside the boundary, by month (ha)">
+          <div style={{ width: '100%', height: 260 }}>
+            <ResponsiveContainer><BarChart data={land} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
+              <CartesianGrid stroke="#eef2f6" vertical={false} /><XAxis dataKey="m" tick={axis} /><YAxis tick={axis} width={50} />
+              <Tooltip formatter={(v) => `${fmt(v)} ha`} labelFormatter={(l, p) => `${l} · clear view ${p?.[0]?.payload?.clear ?? '-'}%`} /><Legend wrapperStyle={{ fontSize: 12 }} />
+              <Bar isAnimationActive={false} dataKey="bare" name="Bare / disturbed" stackId="l" fill={C.bare} />
+              <Bar isAnimationActive={false} dataKey="sparse" name="Sparse vegetation" stackId="l" fill={C.sparse} />
+              <Bar isAnimationActive={false} dataKey="dense" name="Dense vegetation" stackId="l" fill={C.dense} />
+              <Bar isAnimationActive={false} dataKey="water" name="Water" stackId="l" fill={C.water} />
+              <Bar isAnimationActive={false} dataKey="nodata" name="No clear view (cloud)" stackId="l" fill="#d9d9d9" radius={[4, 4, 0, 0]} />
+            </BarChart></ResponsiveContainer>
+          </div>
+          <Text type="secondary" style={{ fontSize: 12 }}>Each month is the median of cloud-free passes in the 3 months to its end. Months with a low clear view (rainy season) are less reliable: see the tooltip. {home.method}</Text>
+        </Card>
+      )}
+
+      {site && (
+        <Row gutter={12}>
+          <Col xs={24} lg={12}>
+            <Card style={card} title="Planet daily images (last 30 days)" extra={cfg.planet && <Button size="small" onClick={findScenes}>Find images</Button>}>
+              {!cfg.planet ? <Text type="secondary">Planet is not connected.</Text> : !planet ? <Text type="secondary">Find the daily PlanetScope (3 m) images taken over this site.</Text> : (
+                <>
+                  <List size="small" dataSource={planet.scenes.slice(0, 12)} locale={{ emptyText: 'No clear images in the last 30 days' }} renderItem={(x) => (
+                    <List.Item>
+                      <Space>{planet.previews && <PlanetThumb sid={sel} id={x.id} />}
+                        <div><Text strong>{dayjs(x.acquired).format('D MMM YYYY HH:mm')}</Text>
+                          <div style={{ fontSize: 12 }}>cloud {x.cloud_pct}% · clear {x.clear_pct ?? '-'}% · {fmt(x.gsd_m)} m</div></div></Space>
+                    </List.Item>)} />
+                  <Paragraph type="secondary" style={{ fontSize: 12 }}>{planet.note} {planet.attribution}</Paragraph>
+                </>)}
+            </Card>
+          </Col>
+          <Col xs={24} lg={12}>
+            <Card style={card} title="All alerts for this site">
+              <Table size="small" rowKey="id" dataSource={site.alerts} pagination={{ pageSize: 8, hideOnSinglePage: true }} locale={{ emptyText: 'No alerts' }}
+                columns={[
+                  { title: 'When', dataIndex: 'detected_at', width: 110, render: (v) => dayjs(v).format('D MMM YY') },
+                  { title: 'Alert', dataIndex: 'title', render: (t, a) => <span><Tag color={LV[a.level]}>{a.kind_text}</Tag>{t}{a.note ? <div style={{ fontSize: 12 }}><Text type="secondary">{a.note}</Text></div> : null}</span> },
+                  { title: 'Status', dataIndex: 'status', width: 100, render: (v, a) => <Tag color={v === 'open' ? 'gold' : v === 'dismissed' ? 'default' : 'green'}>{a.capa_id ? 'action raised' : v}</Tag> },
+                ]} />
+            </Card>
+          </Col>
+        </Row>
+      )}
+
+      <Modal open={!!modal} title={modal?.mode === 'edit' ? 'Edit site' : 'New site'} onCancel={() => { setModal(null); setPts([]); }} onOk={saveSite} okText="Save" destroyOnClose>
+        <SiteForm form={form} kinds={home.kinds} />
+        <Space wrap>
+          {modal?.geometry ? <Tag color="green">Boundary ready{typeof modal.geometry === 'string' ? ' (KML)' : ''}</Tag> : modal?.mode === 'edit' ? <Tag>Boundary unchanged</Tag> : <Tag color="red">No boundary yet</Tag>}
+          <Button size="small" onClick={() => { setPending(modal); setModal(null); setPts([]); setDrawing(true); }}>Draw on the map</Button>
+          <Upload accept=".geojson,.json,.kml" showUploadList={false} beforeUpload={readFile}><Button size="small" icon={<UploadOutlined />}>Upload GeoJSON / KML</Button></Upload>
+        </Space>
+        <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 8 }}>Up to {home.limits.sites} sites, each up to {home.limits.max_ha.toLocaleString()} ha. The first analysis (12 months of land figures, change map, radar water, fires) takes about 2 minutes.</Paragraph>
+      </Modal>
+
+      <Modal open={!!act} title={act?.kind === 'dismiss' ? 'Dismiss the alert' : 'Raise a corrective action'} onCancel={() => setAct(null)} okText={act?.kind === 'dismiss' ? 'Dismiss' : 'Raise action'}
+        onOk={async () => { if (act.kind === 'dismiss') { const v = await aform.validateFields(); review(act.alert, 'dismissed', v.note); } else raise(); }} destroyOnClose>
+        {act && <Paragraph>{act.alert.title}</Paragraph>}
+        <Form form={aform} layout="vertical">
+          {act?.kind === 'dismiss' ? (
+            <Form.Item name="note" label="Why is it not a problem?" rules={[{ required: true, min: 5 }]}><Input.TextArea rows={3} maxLength={1000} placeholder="e.g. planned burn by the farm next door, our own permitted clearing" /></Form.Item>
+          ) : (<>
+            <Form.Item name="title" label="Action" rules={[{ required: true, min: 5 }]}><Input maxLength={255} /></Form.Item>
+            <Row gutter={12}>
+              <Col span={14}><Form.Item name="owner_id" label="Owner" rules={[{ required: true }]}><Select showSearch optionFilterProp="label" options={people.map((p) => ({ value: p.id, label: p.name }))} /></Form.Item></Col>
+              <Col span={10}><Form.Item name="due_date" label="Due" rules={[{ required: true }]}><DatePicker style={{ width: '100%' }} /></Form.Item></Col>
+            </Row>
+          </>)}
+        </Form>
+      </Modal>
+    </div>
+  );
+}
+
+const PlanetThumb = ({ sid, id }) => {
+  const url = useBlobUrl(`/satellite/sites/${sid}/planet/${id}/thumb`);
+  return url ? <img src={url} alt="Planet preview" width={72} height={72} style={{ objectFit: 'cover', borderRadius: 6 }} /> : <div style={{ width: 72, height: 72, background: '#f0f0f0', borderRadius: 6 }} />;
+};
