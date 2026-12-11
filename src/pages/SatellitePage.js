@@ -6,7 +6,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useHistory } from 'react-router-dom';
 import {
   Alert, Badge, Button, Card, Col, DatePicker, Empty, Form, Input, InputNumber, List, Modal, Popconfirm, Row, Segmented, Select, Skeleton,
-  Space, Statistic, Table, Tag, Tooltip as AntTip, Typography, Upload, message,
+  Space, Statistic, Switch, Table, Tag, Tooltip as AntTip, Typography, Upload, message,
 } from 'antd';
 import {
   AimOutlined, CloudOutlined, DeleteOutlined, EditOutlined, FireOutlined, GlobalOutlined, PlusOutlined, ReloadOutlined, SendOutlined, UploadOutlined,
@@ -192,7 +192,7 @@ export default function SatellitePage() {
               <Button key="d" size="small" onClick={() => { aform.resetFields(); setAct({ alert: a, kind: 'dismiss' }); }}>Dismiss</Button>,
               a.capa_id ? <Tag key="c" color="blue">Action raised</Tag> : <Button key="a" size="small" type="primary" onClick={() => { aform.resetFields(); aform.setFieldsValue({ title: `Investigate: ${a.title}`, due_date: dayjs().add(7, 'day') }); setAct({ alert: a, kind: 'action' }); }}>Raise action</Button>,
             ]}>
-              <List.Item.Meta avatar={a.kind === 'fire' ? <FireOutlined style={{ color: a.level === 'red' ? '#cf1322' : '#d46b08', fontSize: 18 }} /> : ['flood', 'tsf_pond'].includes(a.kind) ? <CloudOutlined style={{ color: '#0072B2', fontSize: 18 }} /> : <AimOutlined style={{ color: '#D55E00', fontSize: 18 }} />}
+              <List.Item.Meta avatar={a.kind === 'fire' ? <FireOutlined style={{ color: a.level === 'red' ? '#cf1322' : '#d46b08', fontSize: 18 }} /> : a.kind === 'ground_movement' ? <AimOutlined style={{ color: a.level === 'red' ? '#cf1322' : '#d46b08', fontSize: 18 }} /> : ['flood', 'tsf_pond'].includes(a.kind) ? <CloudOutlined style={{ color: '#0072B2', fontSize: 18 }} /> : <AimOutlined style={{ color: '#D55E00', fontSize: 18 }} />}
                 title={<Space wrap><Tag color={LV[a.level]}>{a.level === 'red' ? 'Urgent' : 'Check'}</Tag>{a.title}</Space>}
                 description={<span style={{ fontSize: 12 }}>{a.kind_text} · {a.observed_at ? dayjs(a.observed_at).format('D MMM YYYY HH:mm') : dayjs(a.detected_at).format('D MMM YYYY')} UTC{a.detail?.check ? ` · ${a.detail.check}` : ''}</span>} />
             </List.Item>)} />
@@ -207,7 +207,8 @@ export default function SatellitePage() {
               {!drawing && <Button icon={<PlusOutlined />} type="primary" onClick={() => { setPts([]); setDrawing(true); }}>Draw a site</Button>}
               {!drawing && <Upload accept=".geojson,.json,.kml" showUploadList={false} beforeUpload={readFile}><Button icon={<UploadOutlined />}>Upload boundary</Button></Upload>}
             </Space>}>
-            <div style={{ overflowX: 'auto', marginBottom: 8 }}><Segmented size="small" value={layer} onChange={setLayer} options={[{ value: 'truecolor', label: 'Satellite image' }, { value: 'change', label: 'Change in a year' }, { value: 'water', label: 'New water' }, { value: 'none', label: 'Map only' }]} /></div>
+            <div style={{ overflowX: 'auto', marginBottom: 8 }}><Segmented size="small" value={layer} onChange={setLayer} options={[{ value: 'truecolor', label: 'Satellite image' }, { value: 'change', label: 'Change in a year' }, { value: 'water', label: 'New water' },
+              ...(site?.images?.insar ? [{ value: 'insar', label: 'Ground movement' }] : []), { value: 'none', label: 'Map only' }]} /></div>
             {drawing && <Alert style={{ marginBottom: 8 }} type="warning" showIcon message={`Click the map to add the corners of the boundary (${pts.length} so far).`}
               action={<Space><Button size="small" onClick={() => setPts((p) => p.slice(0, -1))} disabled={!pts.length}>Undo</Button>
                 <Button size="small" type="primary" onClick={finishDraw}>Finish</Button><Button size="small" onClick={() => { setDrawing(false); setPts([]); if (pending) { setModal(pending); setPending(null); } }}>Cancel</Button></Space>} />}
@@ -231,6 +232,8 @@ export default function SatellitePage() {
               {layer === 'change' && <><Text style={{ fontSize: 12 }}><span style={{ display: 'inline-block', width: 12, height: 12, background: C.bare, marginRight: 4, verticalAlign: -2 }} />newly disturbed</Text>
                 <Text style={{ fontSize: 12 }}><span style={{ display: 'inline-block', width: 12, height: 12, background: C.dense, marginRight: 4, verticalAlign: -2 }} />rehabilitated / regrown</Text>
                 <Text style={{ fontSize: 12 }}><span style={{ display: 'inline-block', width: 12, height: 12, background: C.water, marginRight: 4, verticalAlign: -2 }} />new water</Text></>}
+              {layer === 'insar' && <><Text style={{ fontSize: 12 }}><span style={{ display: 'inline-block', width: 12, height: 12, background: '#B2182B', marginRight: 4, verticalAlign: -2 }} />towards the satellite</Text>
+                <Text style={{ fontSize: 12 }}><span style={{ display: 'inline-block', width: 12, height: 12, background: '#2166AC', marginRight: 4, verticalAlign: -2 }} />away from the satellite (e.g. settling)</Text></>}
               {img && layer !== 'none' && <Text type="secondary" style={{ fontSize: 12 }}>{layer === 'change' ? `Same season, a year apart (to ${img.to})` : `${img.from} to ${img.to}`}</Text>}
               {s && !img && layer !== 'none' && <Text type="secondary" style={{ fontSize: 12 }}>No image yet for this layer.</Text>}
               <Text type="secondary" style={{ fontSize: 12 }}>{home.attribution.sentinel}</Text>
@@ -284,7 +287,7 @@ export default function SatellitePage() {
         </Col>
       </Row>
 
-      {site && s?.kind === 'tailings' && <TsfCard site={site} sid={sel} onSaved={() => loadSite(sel, esgYear)} />}
+      {site && s?.kind === 'tailings' && <TsfCard site={site} sid={sel} insarOn={cfg.insar} onSaved={() => loadSite(sel, esgYear)} />}
 
       {site && land.length > 0 && (
         <Card style={card} title="Land inside the boundary, by month (ha)">
@@ -366,7 +369,7 @@ const PlanetThumb = ({ sid, id }) => {
   return url ? <img src={url} alt="Planet preview" width={72} height={72} style={{ objectFit: 'cover', borderRadius: 6 }} /> : <div style={{ width: 72, height: 72, background: '#f0f0f0', borderRadius: 6 }} />;
 };
 
-const TsfCard = ({ site, sid, onSaved }) => {
+const TsfCard = ({ site, sid, insarOn, onSaved }) => {
   const [edit, setEdit] = useState(false);
   const [f] = Form.useForm();
   const t = site.tsf;
@@ -380,7 +383,7 @@ const TsfCard = ({ site, sid, onSaved }) => {
   const st = t?.dsr_state;
   return (
     <Card style={card} title="Tailings storage facility" data-testid="tsf-card"
-      extra={<Button size="small" icon={<EditOutlined />} onClick={() => { f.setFieldsValue({ ...(t || { pond_alert_pct: 20, status: 'active' }), last_dsr: t?.last_dsr ? dayjs(t.last_dsr) : null, next_dsr_due: t?.next_dsr_due ? dayjs(t.next_dsr_due) : null }); setEdit(true); }}>{t ? 'Edit' : 'Add details'}</Button>}>
+      extra={<Button size="small" icon={<EditOutlined />} onClick={() => { f.setFieldsValue({ ...(t || { pond_alert_pct: 20, status: 'active', insar: true }), last_dsr: t?.last_dsr ? dayjs(t.last_dsr) : null, next_dsr_due: t?.next_dsr_due ? dayjs(t.next_dsr_due) : null }); setEdit(true); }}>{t ? 'Edit' : 'Add details'}</Button>}>
       <Row gutter={16}>
         <Col xs={24} md={10}>
           {!t ? <Empty description="Add the consequence class, raise method and review dates (GISTM register)." image={Empty.PRESENTED_IMAGE_SIMPLE} /> : (
@@ -400,9 +403,30 @@ const TsfCard = ({ site, sid, onSaved }) => {
               <CartesianGrid stroke="#eef2f6" vertical={false} /><XAxis dataKey="d" tick={axis} /><YAxis tick={axis} width={40} /><Tooltip formatter={(v) => `${fmt(v)} ha`} />
               <Bar isAnimationActive={false} dataKey="ha" name="Pond" fill={C.water} radius={[4, 4, 0, 0]} />
             </BarChart></ResponsiveContainer></div>)}
-          <Text type="secondary" style={{ fontSize: 12 }}>Ground movement of the embankment (InSAR) needs a NASA Earthdata account: ask your SafeTrackPro admin to connect it.</Text>
         </Col>
       </Row>
+      <div style={{ marginTop: 12 }} data-testid="insar">
+        <Text strong>Ground movement of the facility, mm (radar interferometry)</Text>
+        {!insarOn ? <div><Text type="secondary" style={{ fontSize: 12 }}>Not connected: needs a NASA Earthdata account on the server (EARTHDATA_USERNAME / EARTHDATA_PASSWORD).</Text></div>
+          : t && t.insar === false ? <div><Text type="secondary" style={{ fontSize: 12 }}>Switched off for this facility.</Text></div>
+          : !(site.insar || []).length ? <div><Text type="secondary" style={{ fontSize: 12 }}>Waiting for the first pair of radar passes to be processed (about a day). Jobs: {(site.insar_jobs || []).map((j) => `${j.from} to ${j.to}: ${j.status.toLowerCase()}`).join('; ') || 'none yet'}.</Text></div>
+          : (() => {
+            let cum = 0;
+            const rows = site.insar.map((o) => { cum += o.data.median_mm || 0; return { d: dayjs(o.to).format('D MMM'), med: o.data.median_mm, p95: Math.max(Math.abs(o.data.p05_mm), Math.abs(o.data.p95_mm)), cum: Math.round(cum * 10) / 10 }; });
+            const last = site.insar[site.insar.length - 1].data;
+            return (<Row gutter={16}>
+              <Col xs={24} md={9}><div style={{ fontSize: 13, marginTop: 6 }}>
+                <div>Latest pair ({last.days} days): median <b>{fmt(last.median_mm)} mm</b>, 5% of the facility moved up to <b>{fmt(Math.max(Math.abs(last.p05_mm), Math.abs(last.p95_mm)))} mm</b>.</div>
+                <div>Area moving 10 mm or more: <b>{fmt(last.moving_ha)} ha</b> · reliable pixels {fmt(last.reliable_pct, 0)}%.</div>
+                <div><Text type="secondary" style={{ fontSize: 12 }}>{site.insar_rule}</Text></div></div></Col>
+              <Col xs={24} md={15}><div style={{ width: '100%', height: 200 }}><ResponsiveContainer><BarChart data={rows} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
+                <CartesianGrid stroke="#eef2f6" vertical={false} /><XAxis dataKey="d" tick={axis} /><YAxis tick={axis} width={40} /><Tooltip formatter={(v) => `${fmt(v)} mm`} /><Legend wrapperStyle={{ fontSize: 12 }} />
+                <Bar isAnimationActive={false} dataKey="med" name="Median movement per pair" fill={C.water} radius={[4, 4, 0, 0]} />
+                <Bar isAnimationActive={false} dataKey="p95" name="Largest 5% of the facility" fill={C.bare} radius={[4, 4, 0, 0]} />
+              </BarChart></ResponsiveContainer></div></Col>
+            </Row>);
+          })()}
+      </div>
       <Modal open={edit} title="Tailings facility details" onCancel={() => setEdit(false)} onOk={save} okText="Save" destroyOnClose>
         <Form form={f} layout="vertical">
           <Row gutter={12}>
@@ -411,6 +435,7 @@ const TsfCard = ({ site, sid, onSaved }) => {
             <Col span={8}><Form.Item name="height_m" label="Height (m)"><InputNumber min={0} max={400} style={{ width: '100%' }} /></Form.Item></Col>
             <Col span={8}><Form.Item name="status" label="Status"><Select options={o.status.map((k) => ({ value: k, label: k.replace('_', ' ') }))} /></Form.Item></Col>
             <Col span={8}><Form.Item name="pond_alert_pct" label="Pond alert (%)"><InputNumber min={5} max={200} style={{ width: '100%' }} /></Form.Item></Col>
+            <Col span={24}><Form.Item name="insar" label="Measure ground movement by radar (InSAR)" valuePropName="checked"><Switch /></Form.Item></Col>
             <Col span={24}><Form.Item name="eor_name" label="Engineer of Record"><Input maxLength={160} /></Form.Item></Col>
             <Col span={12}><Form.Item name="last_dsr" label="Last dam safety review"><DatePicker style={{ width: '100%' }} /></Form.Item></Col>
             <Col span={12}><Form.Item name="next_dsr_due" label="Next review due"><DatePicker style={{ width: '100%' }} /></Form.Item></Col>
