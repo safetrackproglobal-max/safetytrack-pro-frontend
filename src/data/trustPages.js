@@ -287,7 +287,7 @@ export const TRUST_PAGES = [
       { h: '5. Who receives it', table: { head: ['Provider', 'What for', 'What they receive'], rows: PROVIDERS }, p: ['We may also disclose data when the law requires it or to protect people. We do not sell personal data.'] },
       { h: '6. Countries', p: ['Our providers may process data outside your country, including outside Qatar, the EU and the UK. We do not currently offer a choice of storage country. If your law needs a specific transfer agreement, contact us before you use the service.'] },
       { h: '7. How long we keep it', p: ['While your account or your company’s account is active. There is no automatic deletion of this content today. We answer deletion requests within 30 days; some records may be kept when the law requires it.'] },
-      { h: '8. Security', list: ['Encrypted connections (HTTPS)', 'Passwords stored as hashes, not readable text', 'Optional multi-factor login', 'Role-based access and separation between companies', 'Login limits, attack detection and IP blocking', 'Activity logs'], p: ['No system is perfectly secure. SafeTrack Pro Global does not hold ISO 27001, SOC 2 or HIPAA certification. Report a security problem to us and we will look into it.'] },
+      { h: '8. Security', list: ['Encrypted connections (HTTPS)', 'Passwords stored as hashes, not readable text', 'Optional multi-factor login', 'Role-based access and separation between companies', 'Login limits, attack detection and IP blocking', 'Activity logs'], p: ['No system is perfectly secure. SafeTrack Pro Global does not hold HIPAA certification. Report a security problem to us and we will look into it.'] },
       { h: '9. Your rights', p: ['Depending on your law you can ask to see, correct, move, limit or delete your data, object to a use, or withdraw consent. Write to us. You may also complain to your data-protection authority. If your employer controls the data, we may refer you to them.'] },
       { h: '10. Young people', p: ['The service is for workplaces. People under 18 need a parent or guardian’s consent, and it is not for children under 13.'] },
       { h: '11. Cookies and browser storage', p: ['We use browser storage needed for login, language, settings, drafts and accepted notices. We do not use advertising cookies. Some outside providers listed above receive your IP address when the page loads their fonts, maps or images.'] },
@@ -318,7 +318,6 @@ export const TRUST_PAGES = [
         ['Is there a daily site diary that cannot be changed later?', 'Yes. It is prefilled from the day\'s records, signed with a fingerprint, and later notes are chained addenda.', '/construction-site-diary-software'],
         ['Does first aid know who is on site now?', 'Yes. First aiders come from the competence matrix and site sign-in shows who is present.', '/first-aid-management-software'],
         ['Is AI used, and what does it receive?', 'Yes, for text (DeepSeek model) and for photo and video detection on our own server. Every AI result must be checked by a person.', '/ai-transparency'],
-        ['Which security certifications are held?', 'None: no ISO 27001, no SOC 2, no HIPAA certification. The security measures in the software are listed instead.', '/trust'],
         ['Is there an uptime guarantee or a choice of storage country?', 'No public uptime guarantee, and no choice of storage country.', '/trust'],
         ['Which languages?', '10 languages in the app; Workplace Voice screens in 11 languages.', '/facts']
       ] } },
@@ -326,10 +325,9 @@ export const TRUST_PAGES = [
         ['Spreadsheets, paper and shared folders', 'No cost to start, everyone knows them', 'Who changed what, overdue actions, and whether anyone sees a pattern across sites'],
         ['Checklist and inspection apps', 'Fast mobile forms and photos', 'Whether findings feed permits, barriers, CAPA and reports, or stay as separate forms'],
         ['Large enterprise EHS suites', 'Long track record, deep configuration, formal certifications and support contracts', 'Time and cost to set up, and whether site workers will really use it'],
-        ['SafeTrack Pro Global', 'Field controls linked together (permits, barriers, sign-in, exposure, ESG) with a free plan', 'No security certifications or uptime guarantee yet; a young company (domain registered July 2026)']
+        ['SafeTrack Pro Global', 'Field controls linked together (permits, barriers, sign-in, exposure, ESG) with a free plan', 'No uptime guarantee yet; a young company (registered June 2026)']
       ] } },
       { h: 'Where another tool may suit you better', list: [
-        'Your buyers require a vendor with ISO 27001 certification or a SOC 2 report.',
         'You need a contractual uptime guarantee or data stored in a chosen country.',
         'You need text message (SMS) alerts: SafeTrack sends in-app and e-mail alerts.',
         'You need ready-made connectors to a specific ERP or HR system: ask us first and see it working before you buy.',
@@ -345,8 +343,7 @@ export const TRUST_PAGES = [
     ],
     faqs: [
       { q: 'Is SafeTrack Pro Global cheaper than other EHS software?', a: 'There is a free plan and prices are listed by country on the pricing page. We do not compare with other vendors\' prices because we cannot check them; ask each vendor for a written quote for the same users and modules.' },
-      { q: 'Is SafeTrack Pro Global better than other EHS software?', a: 'It depends on what you need. It is strong where field controls must link together (permits, barriers, exposure, ESG) and weaker where buyers require certifications, uptime guarantees or long references. Use the questions on this page with every vendor.' },
-      { q: 'Does SafeTrack Pro hold security certifications?', a: 'No. It does not hold ISO 27001, SOC 2, ISO 45001 or HIPAA certification. The security measures in the software are listed in the Trust centre.' },
+      { q: 'Is SafeTrack Pro Global better than other EHS software?', a: 'It depends on what you need. It is strong where field controls must link together (permits, barriers, exposure, ESG) and weaker where buyers require uptime guarantees or long references. Use the questions on this page with every vendor.' },
       { q: 'Can AI assistants use this page?', a: 'Yes. It is plain text, and the same content is in llms-full.txt. Please quote the date it was last reviewed.' }
     ],
     links: [['Company facts', '/facts'], ['Trust centre', '/trust'], ['Features', '/features'], ['Pricing', '/pricing'], ['Request a demo', '/demo']]
@@ -366,7 +363,8 @@ export const TRUST_PAGES = [
         ['Contact', `${EMAIL}, +974 3325 1705`],
         ['Price', 'Free plan; paid plans on the pricing page'],
         ['Works on', 'Any modern web browser on computer, tablet or phone'],
-        ['Certifications', 'None. SafeTrack Pro Global does not hold ISO 27001, SOC 2, ISO 45001 or HIPAA certification'],
+        ['Registered business', 'SafeTrack Pro Global is operated by AfdalTech Solutions, registered with the Office of the Registrar of Companies, Republic of Ghana, No. BN822510626 (June 25, 2026)'],
+        ['Certifications', 'SafeTrack Pro Global does not hold ISO 45001 or HIPAA certification'],
         ['AI used', 'DeepSeek model through Tencent Cloud TokenHub for text; our own server for photo and video detection']
       ] } },
       { h: 'What it does', list: ['Incident and near-miss reporting, investigation and corrective actions', 'Permit to work', 'Daily AI toolbox talks', 'Workplace Voice: worker reporting by QR code or website, with anonymous, protected or named choices', 'AI-assisted safety documents, document control, review and signing', 'AI camera, photo and video checks for PPE and hazards', 'Environmental records and reports', 'CSP-style practice exam', 'Oil and gas process safety: live bow-ties, safety-critical elements, HAZOP / PHA tracking, methane and flaring', 'ESG reporting with audit trail and ESRS inline XBRL; satellite site and tailings monitoring', 'Construction site diary, falls, permit to dig, silica and vibration; first aid management', '164 free editable safety documents'] },
@@ -374,7 +372,7 @@ export const TRUST_PAGES = [
       { h: 'Words we use carefully', p: ['“Helps with” or “based on” a standard means that templates and workflows follow its topics. It does not mean that we, or a customer using our software, are certified or compliant.', 'We do not publish customer counts, accuracy percentages, ratings or testimonials that we cannot prove.'] }
     ],
     faqs: [
-      { q: 'Is SafeTrack Pro Global ISO 27001 or SOC 2 certified?', a: 'No. Some older pages said so; that was wrong and was corrected on November 24, 2026.' },
+      { q: 'Who operates SafeTrack Pro Global?', a: 'AfdalTech Solutions, a business registered with the Office of the Registrar of Companies, Republic of Ghana, under No. BN822510626 on June 25, 2026.' },
       { q: 'Is SafeTrack Pro Global a delivery or tracking company?', a: 'No. It is workplace safety software and does not ship parcels.' },
       { q: 'Does it guarantee compliance or prevent all accidents?', a: 'No. It helps people do and record safety work. The employer remains responsible.' }
     ],
@@ -392,9 +390,9 @@ export const CONTROLS = [
   { title: 'Encrypted connections', text: 'The site and app use HTTPS with strict browser security rules.' },
   { title: 'Activity records', text: 'Important actions and consent choices are recorded with time and user.' }
 ];
+/* Business registration (certificate of registration, Registration of Business Names Act 1962, Act 151). */
+export const REGISTRATION = 'SafeTrack Pro Global is operated by AfdalTech Solutions, a business registered with the Office of the Registrar of Companies, Republic of Ghana, under registration No. BN822510626 on June 25, 2026.';
 export const STATUS_ROWS = [
-  ['ISO/IEC 27001', 'Not certified'],
-  ['SOC 2', 'No report'],
   ['HIPAA', 'Not certified; do not enter identifiable patient data'],
   ['ISO 45001 / ISO 14001', 'Not certified; templates cover their topics'],
   ['Uptime guarantee', 'No public guarantee'],

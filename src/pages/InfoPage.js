@@ -138,8 +138,7 @@ const SECTIONS = {
     bullets: [
       'HTTPS connections and hashed passwords',
       'Role-based access and company separation',
-      'Attack detection and activity records',
-      'No ISO 27001, SOC 2 or HIPAA certification is held'
+      'Attack detection and activity records'
     ],
     status: 'available',
     ctaText: 'Contact Security Team',

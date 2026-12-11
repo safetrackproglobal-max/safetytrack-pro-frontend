@@ -1,7 +1,7 @@
 import React from 'react';
 import Seo from '../../components/SEO';
 import { SITE_URL, CONTACT } from '../../data/marketingPages';
-import { TRUST_PAGES, CONTROLS, STATUS_ROWS, AI_WARNING, TRUST_META } from '../../data/trustPages';
+import { TRUST_PAGES, CONTROLS, STATUS_ROWS, AI_WARNING, TRUST_META, REGISTRATION } from '../../data/trustPages';
 import { PageHero, Section, CardGrid, CtaBand, buildPageJsonLd } from './shared';
 import { DataTable } from './TrustContentPage';
 
@@ -29,6 +29,7 @@ export default function TrustPage() {
       <Section title="Data, AI and company facts"><CardGrid items={cards.filter((c) => c.group === 'Trust')} /></Section>
       <Section title="How each tool works" alt><CardGrid items={cards.filter((c) => c.group !== 'Trust')} /></Section>
       <Section title="Security measures in the software"><CardGrid items={CONTROLS} /></Section>
+      <Section title="Registered business"><p className="mk-prose">{REGISTRATION}</p></Section>
       <Section title="What we do not claim" alt intro="We would rather tell you now than have you find out later.">
         <DataTable table={{ head: ['Standard or promise', 'Status'], rows: STATUS_ROWS }} />
       </Section>

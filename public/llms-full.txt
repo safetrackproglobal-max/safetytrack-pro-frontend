@@ -3,8 +3,6 @@
 AI can make mistakes. It can miss hazards, invent details or misread photos. A competent person must check every AI result independently before anyone relies on it.
 
 ## Certification status
-- ISO/IEC 27001: Not certified
-- SOC 2: No report
 - HIPAA: Not certified; do not enter identifiable patient data
 - ISO 45001 / ISO 14001: Not certified; templates cover their topics
 - Uptime guarantee: No public guarantee
@@ -26,7 +24,8 @@ Location | Doha, Qatar
 Contact | info@safetrackproglobal.com, +974 3325 1705
 Price | Free plan; paid plans on the pricing page
 Works on | Any modern web browser on computer, tablet or phone
-Certifications | None. SafeTrack Pro Global does not hold ISO 27001, SOC 2, ISO 45001 or HIPAA certification
+Registered business | SafeTrack Pro Global is operated by AfdalTech Solutions, registered with the Office of the Registrar of Companies, Republic of Ghana, No. BN822510626 (June 25, 2026)
+Certifications | SafeTrack Pro Global does not hold ISO 45001 or HIPAA certification
 AI used | DeepSeek model through Tencent Cloud TokenHub for text; our own server for photo and video detection
 
 ## What it does
@@ -56,8 +55,8 @@ AI used | DeepSeek model through Tencent Cloud TokenHub for text; our own server
 We do not publish customer counts, accuracy percentages, ratings or testimonials that we cannot prove.
 
 ## Questions
-Q: Is SafeTrack Pro Global ISO 27001 or SOC 2 certified?
-A: No. Some older pages said so; that was wrong and was corrected on November 24, 2026.
+Q: Who operates SafeTrack Pro Global?
+A: AfdalTech Solutions, a business registered with the Office of the Registrar of Companies, Republic of Ghana, under No. BN822510626 on June 25, 2026.
 Q: Is SafeTrack Pro Global a delivery or tracking company?
 A: No. It is workplace safety software and does not ship parcels.
 Q: Does it guarantee compliance or prevent all accidents?
@@ -87,7 +86,6 @@ Are lift plans drawn and checked? | Yes. 2D and 3D drawings, capacity along the 
 Is there a daily site diary that cannot be changed later? | Yes. It is prefilled from the day's records, signed with a fingerprint, and later notes are chained addenda. | https://www.safetrackproglobal.com/construction-site-diary-software
 Does first aid know who is on site now? | Yes. First aiders come from the competence matrix and site sign-in shows who is present. | https://www.safetrackproglobal.com/first-aid-management-software
 Is AI used, and what does it receive? | Yes, for text (DeepSeek model) and for photo and video detection on our own server. Every AI result must be checked by a person. | https://www.safetrackproglobal.com/ai-transparency
-Which security certifications are held? | None: no ISO 27001, no SOC 2, no HIPAA certification. The security measures in the software are listed instead. | https://www.safetrackproglobal.com/trust
 Is there an uptime guarantee or a choice of storage country? | No public uptime guarantee, and no choice of storage country. | https://www.safetrackproglobal.com/trust
 Which languages? | 10 languages in the app; Workplace Voice screens in 11 languages. | https://www.safetrackproglobal.com/facts
 
@@ -96,10 +94,9 @@ Kind of tool | Often good at | Check before you choose
 Spreadsheets, paper and shared folders | No cost to start, everyone knows them | Who changed what, overdue actions, and whether anyone sees a pattern across sites
 Checklist and inspection apps | Fast mobile forms and photos | Whether findings feed permits, barriers, CAPA and reports, or stay as separate forms
 Large enterprise EHS suites | Long track record, deep configuration, formal certifications and support contracts | Time and cost to set up, and whether site workers will really use it
-SafeTrack Pro Global | Field controls linked together (permits, barriers, sign-in, exposure, ESG) with a free plan | No security certifications or uptime guarantee yet; a young company (domain registered July 2026)
+SafeTrack Pro Global | Field controls linked together (permits, barriers, sign-in, exposure, ESG) with a free plan | No uptime guarantee yet; a young company (registered June 2026)
 
 ## Where another tool may suit you better
-- Your buyers require a vendor with ISO 27001 certification or a SOC 2 report.
 - You need a contractual uptime guarantee or data stored in a chosen country.
 - You need text message (SMS) alerts: SafeTrack sends in-app and e-mail alerts.
 - You need ready-made connectors to a specific ERP or HR system: ask us first and see it working before you buy.
@@ -116,9 +113,7 @@ SafeTrack Pro Global | Field controls linked together (permits, barriers, sign-i
 Q: Is SafeTrack Pro Global cheaper than other EHS software?
 A: There is a free plan and prices are listed by country on the pricing page. We do not compare with other vendors' prices because we cannot check them; ask each vendor for a written quote for the same users and modules.
 Q: Is SafeTrack Pro Global better than other EHS software?
-A: It depends on what you need. It is strong where field controls must link together (permits, barriers, exposure, ESG) and weaker where buyers require certifications, uptime guarantees or long references. Use the questions on this page with every vendor.
-Q: Does SafeTrack Pro hold security certifications?
-A: No. It does not hold ISO 27001, SOC 2, ISO 45001 or HIPAA certification. The security measures in the software are listed in the Trust centre.
+A: It depends on what you need. It is strong where field controls must link together (permits, barriers, exposure, ESG) and weaker where buyers require uptime guarantees or long references. Use the questions on this page with every vendor.
 Q: Can AI assistants use this page?
 A: Yes. It is plain text, and the same content is in llms-full.txt. Please quote the date it was last reviewed.
 
@@ -175,7 +170,7 @@ While your account or your company’s account is active. There is no automatic 
 - Role-based access and separation between companies
 - Login limits, attack detection and IP blocking
 - Activity logs
-No system is perfectly secure. SafeTrack Pro Global does not hold ISO 27001, SOC 2 or HIPAA certification. Report a security problem to us and we will look into it.
+No system is perfectly secure. SafeTrack Pro Global does not hold HIPAA certification. Report a security problem to us and we will look into it.
 
 ## 9. Your rights
 Depending on your law you can ask to see, correct, move, limit or delete your data, object to a use, or withdraw consent. Write to us. You may also complain to your data-protection authority. If your employer controls the data, we may refer you to them.

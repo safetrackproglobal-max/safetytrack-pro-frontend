@@ -21,7 +21,7 @@ const load = async (rel) => {
 };
 const { SITE_URL, SOLUTIONS, INDUSTRIES, COMPLIANCE_PAGES } = await load('../src/data/marketingPages.js');
 const { FREE_TEST } = await load('../src/data/freePracticeTest.js');
-const { TRUST_PAGES, TRUST_META, CONTROLS, STATUS_ROWS, AI_WARNING } = await load('../src/data/trustPages.js');
+const { TRUST_PAGES, TRUST_META, CONTROLS, STATUS_ROWS, AI_WARNING, REGISTRATION } = await load('../src/data/trustPages.js');
 const H = await load('../src/data/homeContent.js');
 const FT = await load('../src/data/freeTools.js');
 const INDEX = JSON.parse(fs.readFileSync(path.join(here, '../src/data/docLibraryIndex.json'), 'utf8'));
@@ -97,7 +97,7 @@ const links = (a) => list(a.map(([n2, u]) => `<a href="${u}">${esc(n2)}</a>`));
 TRUST_PAGES.forEach((p) => page({ url: p.path, title: p.title, description: p.description, faqs: p.faqs, crumbs: [['Home', '/'], p.parent, [p.nav, p.path]],
   body: `<h1>${esc(p.h1)}</h1><p>${esc(p.lead)}</p>${p.warning ? `<p>${esc(p.warning)}</p>` : ''}${p.sections.map((s) => `<h2>${esc(s.h)}</h2>${s.table ? table(s.table) : ''}${list((s.list || []).map(esc))}${list((s.steps || []).map(esc))}${(s.p || []).map((x) => `<p>${esc(x)}</p>`).join('')}`).join('')}${faq(p.faqs)}${links([...p.links, ['Home', '/']])}` }));
 page({ url: '/trust', title: TRUST_META.title, description: TRUST_META.description, crumbs: [['Home', '/'], ['Trust centre', '/trust']],
-  body: `<h1>Clear answers about your data, AI and security</h1><p>${esc(AI_WARNING)}</p>${links(TRUST_PAGES.map((p) => [p.nav, p.path]))}<h2>Security measures in the software</h2>${list(CONTROLS.map((c) => `<strong>${esc(c.title)}</strong> - ${esc(c.text)}`))}<h2>What we do not claim</h2>${table({ head: ['Standard or promise', 'Status'], rows: STATUS_ROWS })}` });
+  body: `<h1>Clear answers about your data, AI and security</h1><p>${esc(AI_WARNING)}</p>${links(TRUST_PAGES.map((p) => [p.nav, p.path]))}<h2>Security measures in the software</h2>${list(CONTROLS.map((c) => `<strong>${esc(c.title)}</strong> - ${esc(c.text)}`))}<h2>Registered business</h2><p>${esc(REGISTRATION)}</p><h2>What we do not claim</h2>${table({ head: ['Standard or promise', 'Status'], rows: STATUS_ROWS })}` });
 
 // ---- Pages whose text lives in React components: own title, description and canonical, short text
 const simple = (url, title, description, h1, text, more = [], index = true) => page({ url, title, description, index, crumbs: [['Home', '/'], [h1, url]],

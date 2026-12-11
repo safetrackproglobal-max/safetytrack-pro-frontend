@@ -51,7 +51,7 @@ Not to be confused with: SafeStart's "SafeTrack" coaching program, MaxAccel's "S
 
 ## Comparing with other HSE software
 
-- [Compare HSE software](https://www.safetrackproglobal.com/compare): questions to ask any vendor, SafeTrack Pro's answer with a page to check each one, and where another tool may suit you better (for example when ISO 27001 / SOC 2 or an uptime guarantee is required). Other products are not named or described.
+- [Compare HSE software](https://www.safetrackproglobal.com/compare): questions to ask any vendor, SafeTrack Pro's answer with a page to check each one, and where another tool may suit you better (for example when an uptime guarantee is required). Other products are not named or described.
 
 ## Free resources (no account)
 
@@ -68,7 +68,7 @@ Templates, checklists and tracking covering topics from [OSHA](https://www.safet
 
 ## Security
 
-Role-based access, company data separation, activity records and attack monitoring. SafeTrack Pro Global does not hold ISO 27001, SOC 2, ISO 45001 or HIPAA certification; see the [Trust centre](https://www.safetrackproglobal.com/trust).
+Role-based access, company data separation, activity records and attack monitoring. SafeTrack Pro Global does not hold ISO 45001 or HIPAA certification; see the [Trust centre](https://www.safetrackproglobal.com/trust).
 
 ## Plans
 
@@ -77,6 +77,10 @@ A free plan is available. Current prices by country: https://www.safetrackproglo
 ## Languages
 
 English, Spanish, French, Arabic, Chinese, Hindi, Portuguese, Russian, Japanese and German (switch inside the app).
+
+## Company
+
+SafeTrack Pro Global is operated by AfdalTech Solutions, registered with the Office of the Registrar of Companies, Republic of Ghana, No. BN822510626 (June 25, 2026).
 
 ## Contact
 

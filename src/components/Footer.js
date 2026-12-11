@@ -202,6 +202,7 @@ function Footer() {
         <div className="footer-bottom">
           <p className="footer-copyright">
             © {currentYear} <strong>SafeTrack Pro Global</strong>. All rights reserved.
+            {' '}Operated by AfdalTech Solutions, Ghana business registration No. BN822510626.
             <span className="footer-separator">•</span>
             Doha, Qatar
           </p>

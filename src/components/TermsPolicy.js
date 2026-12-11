@@ -200,7 +200,7 @@ export default function TermsPolicy() {
               <strong>Encryption:</strong> Connections to the Service use HTTPS
             </li>
             <li>
-              <strong>Certifications:</strong> We do not hold ISO 27001, SOC 2 or HIPAA
+              <strong>Certifications:</strong> We do not hold HIPAA
               certification. See the <Link to="/trust">Trust centre</Link>
             </li>
             <li>
@@ -341,7 +341,7 @@ export default function TermsPolicy() {
             <div className="privacy-highlight">
               <div className="privacy-icon"><SafetyCertificateOutlined /></div>
               <h3>Honest Status</h3>
-              <p>No security certification is held today. The Trust centre lists what protects your data</p>
+              <p>The Trust centre lists what protects your data</p>
             </div>
             <div className="privacy-highlight">
               <div className="privacy-icon"><CheckCircleOutlined /></div>

@@ -59,7 +59,7 @@ export const HOME_FAQS = [
   { q: 'Can workers report without an account?', a: 'Yes. Workplace Voice works from a QR code or the website by voice, photo, video or text. The worker chooses anonymous, protected or named.' },
   { q: 'What happens to my photos and videos?', a: 'They are analysed on our own server, not by a chatbot. Live camera frames are not saved as images by live analysis, uploaded analysis videos are deleted after analysis, and evidence photos are kept with the record.' },
   { q: 'Which AI do you use, and can it be wrong?', a: 'Text features use a DeepSeek model through Tencent Cloud. Photo and video detection runs on our own server. AI can make mistakes, so a competent person must check every result independently.' },
-  { q: 'Are you ISO 27001, SOC 2 or HIPAA certified?', a: 'No. The trust centre lists the security measures that exist and the certifications we do not hold.' },
+  { q: 'Are you HIPAA certified?', a: 'No. Do not enter identifiable patient data. The trust centre lists the security measures that exist.' },
   { q: 'Is the practice exam the official CSP exam?', a: 'No. It is an independent practice exam. It is not affiliated with BCSP and does not award the CSP credential or CEUs.' },
   { q: 'Can I plan crane lifts?', a: 'Yes. Lift plans cover 20 machine types with 2D CAD and 3D rigging drawings, your own crane load charts, capacity along the slew, clash and ground checks, lifting permits, revisions with a QR code and a phone screen for the lift day.' },
   { q: 'Is there a free plan?', a: 'Yes. You can start free and see current paid plans on the pricing page. The free documents and free practice test need no account.' },
