@@ -9,6 +9,8 @@ import { BuildOutlined, CheckCircleOutlined, CloudOutlined, PlusOutlined, Warnin
 import dayjs from 'dayjs';
 import { apiGet, apiPost, apiPut } from '../../../../services/api';
 import { TempWorks } from './TempWorks';
+import { SiteDiary } from './SiteDiary';
+import { DigPermits, Falls, Health, ProjectKpis, Subcontractors, Traffic } from './CnControls';
 
 const { Text, Paragraph } = Typography;
 const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
@@ -189,6 +191,13 @@ export const Excavations = () => {
 };
 
 export const useConstructionTabs = (enabled) => (enabled ? [
+  { key: 'diary', label: <span><BuildOutlined /> Site diary</span>, children: <SiteDiary /> },
+  { key: 'falls', label: <span><WarningOutlined /> Falls</span>, children: <Falls /> },
+  { key: 'dig', label: <span><WarningOutlined /> Permit to dig</span>, children: <DigPermits /> },
+  { key: 'traffic', label: <span><WarningOutlined /> Traffic</span>, children: <Traffic /> },
+  { key: 'health', label: <span><CloudOutlined /> Silica & vibration</span>, children: <Health /> },
+  { key: 'subcontractors', label: <span><CheckCircleOutlined /> Subcontractors</span>, children: <Subcontractors /> },
+  { key: 'projects', label: <span><CheckCircleOutlined /> Projects</span>, children: <ProjectKpis /> },
   { key: 'scaffolds', label: <span><BuildOutlined /> Scaffold tags</span>, children: <Scaffolds /> },
   { key: 'excavations', label: <span><WarningOutlined /> Excavations</span>, children: <Excavations /> },
   { key: 'tempworks', label: <span><BuildOutlined /> Temporary works</span>, children: <TempWorks /> },

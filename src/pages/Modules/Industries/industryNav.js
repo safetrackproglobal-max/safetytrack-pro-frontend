@@ -66,6 +66,19 @@ const BY_INDUSTRY = {
     ] },
   ],
   construction: [
+    { key: 'g-daily', label: 'Daily site', icon: <BuildOutlined />, items: [
+      i('diary', 'Site diary', 'Signed daily record of the site', <BuildOutlined />),
+      i('traffic', 'Traffic', 'Plant and people, daily route check', <WarningOutlined />),
+      i('projects', 'Project KPIs', 'Safety performance per project', <ApartmentOutlined />),
+    ] },
+    { key: 'g-fatal', label: 'Fatal risks', icon: <WarningOutlined />, items: [
+      i('falls', 'Falls', 'Openings, edges and rescue plans', <WarningOutlined />),
+      i('dig', 'Permit to dig', 'Buried services and overhead lines', <WarningOutlined />),
+    ] },
+    { key: 'g-people', label: 'People and health', icon: <ApartmentOutlined />, items: [
+      i('health', 'Silica and vibration', 'OSHA Table 1 and daily vibration exposure', <WarningOutlined />),
+      i('subcontractors', 'Subcontractor scorecard', 'Safety score per firm', <ApartmentOutlined />),
+    ] },
     { key: 'g-site', label: 'Site work', icon: <BuildOutlined />, items: [
       i('scaffolds', 'Scaffold tags', 'Inspections and tag status', <BuildOutlined />),
       i('excavations', 'Excavations', 'Daily checks and protection', <WarningOutlined />),
