@@ -2,11 +2,12 @@
 // source of each figure, "not measured" where records are missing, data completeness and what to collect next,
 // year-on-year change, PDF report with GRI content index and Excel export. Data: /api/esg.
 import React, { useEffect, useMemo, useState } from 'react';
-import { useHistory } from 'react-router-dom';
-import { Alert, Button, Card, Col, Empty, Progress, Row, Segmented, Select, Skeleton, Space, Table, Tag, Typography, message } from 'antd';
-import { FileExcelOutlined, FilePdfOutlined } from '@ant-design/icons';
+import { useHistory, useLocation } from 'react-router-dom';
+import { Alert, Button, Card, Empty, Segmented, Select, Skeleton, Space, Table, Tabs, Tag, Tooltip, Typography, message } from 'antd';
+import { FileExcelOutlined, FilePdfOutlined, LockOutlined, SettingOutlined } from '@ant-design/icons';
 import { apiDownload, apiGet } from '../services/api';
 import { EsgCharts, EsgChecks, EsgClimate, EsgNarrative, EsgReadiness } from './EsgCharts';
+import { EsgClimateOutlook, EsgData, EsgFrameworks, EsgMateriality, EsgPlan, EsgSettings, EsgTraceDrawer, EsgVersions } from './EsgAdvanced';
 
 const { Title, Text, Paragraph } = Typography;
 const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
@@ -18,16 +19,25 @@ const LINK = { 'Environmental > GHG emissions': '/environmental-management?tab=g
   'EHS tools > Legal register': '/legal-register', CAPA: '/capa', 'Environmental > Incidents': '/environmental-management' };
 
 const fmt = (v) => (typeof v === 'number' ? v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : v);
+const TABS = [['report', 'Report'], ['versions', 'Versions & audit'], ['frameworks', 'Frameworks'], ['data', 'ESG data'], ['materiality', 'Materiality'],
+  ['climate', 'Climate outlook'], ['plan', 'Decarbonisation']];
+const FWC = { GRI: 'green', 'IFRS S2': 'blue', ESRS: 'purple', TCFD: 'cyan', SASB: 'orange' };
 
 export default function EsgPage() {
   const history = useHistory();
+  const loc = useLocation();
+  const tab = new URLSearchParams(loc.search).get('tab') || 'report';
+  const setTab = (t) => history.replace({ search: t === 'report' ? '' : `?tab=${t}` });
+  const [trace, setTrace] = useState(null);
+  const [settings, setSettings] = useState(false);
+  const [rev, setRev] = useState(0);
   const [year, setYear] = useState(new Date().getFullYear());
   const [d, setD] = useState(null);
   const [e, setE] = useState('');
   const [pillar, setPillar] = useState('all');
   const [location, setLocationRaw] = useState(() => { try { return localStorage.getItem('esg:location') || ''; } catch (x) { return ''; } });
   const setLocation = (v) => { setLocationRaw(v); try { localStorage.setItem('esg:location', v); } catch (x) { /* optional */ } };
-  useEffect(() => { setD(null); setE(''); apiGet(`/esg?year=${year}`).then((r) => setD(r.data)).catch((x) => setE(err(x))); }, [year]);
+  useEffect(() => { setD(null); setE(''); apiGet(`/esg?year=${year}`).then((r) => setD(r.data)).catch((x) => setE(err(x))); }, [year, rev]);
   const rows = useMemo(() => (d?.metrics || []).filter((m) => pillar === 'all' || m.pillar === pillar).map((m, i) => ({ ...m, key: i })), [d, pillar]);
   const dl = async (fmt_) => { try { await apiDownload(`/esg/export?year=${year}${fmt_ === 'xlsx' ? '&format=xlsx' : ''}`, `esg-${year}.${fmt_}`); } catch (x) { message.error(err(x)); } };
   if (e) return <div style={{ padding: 16 }}><Alert type="warning" showIcon message={e} /></div>;
@@ -41,9 +51,21 @@ export default function EsgPage() {
       </div>
       <Space wrap style={{ marginBottom: 12 }}>
         <Select value={year} onChange={setYear} style={{ width: 110 }} options={d.years.slice().reverse().map((y) => ({ value: y, label: y }))} />
+        {d.locked && <Tag icon={<LockOutlined />} color="green">{year} published and locked</Tag>}
         <Button type="primary" icon={<FilePdfOutlined />} onClick={() => dl('pdf')}>ESG report (PDF with GRI index)</Button>
         <Button icon={<FileExcelOutlined />} onClick={() => dl('xlsx')}>Excel</Button>
+        <Button icon={<SettingOutlined />} onClick={() => setSettings(true)}>ESG settings</Button>
       </Space>
+      <Tabs activeKey={tab} onChange={setTab} destroyInactiveTabPane items={TABS.map(([k, l]) => ({ key: k, label: l }))} />
+      <EsgSettings open={settings} onClose={(saved) => { setSettings(false); if (saved) setRev((r) => r + 1); }} />
+      <EsgTraceDrawer year={year} label={trace} onClose={() => setTrace(null)} />
+      {tab === 'versions' && <EsgVersions year={year} onChanged={() => setRev((r) => r + 1)} />}
+      {tab === 'frameworks' && <EsgFrameworks key={rev} year={year} onTrace={setTrace} />}
+      {tab === 'data' && <EsgData year={year} onChanged={() => setRev((r) => r + 1)} />}
+      {tab === 'materiality' && <EsgMateriality year={year} />}
+      {tab === 'climate' && <EsgClimateOutlook key={rev} onSettings={() => setSettings(true)} />}
+      {tab === 'plan' && <EsgPlan key={rev} onSettings={() => setSettings(true)} />}
+      {tab === 'report' && <>
       <EsgReadiness year={year} d={d} />
       <EsgChecks year={year} onGo={(to) => history.push(to)} />
       <EsgCharts year={year} />
@@ -55,6 +77,7 @@ export default function EsgPage() {
             <div key={g.label} style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '4px 0' }}>
               <Tag>{g.code}</Tag><Text style={{ flex: 1 }}>{g.label}{g.note ? <Text type="secondary"> - {g.note}</Text> : null}</Text>
               {LINK[g.source] && <Button size="small" onClick={() => history.push(LINK[g.source])}>Add data</Button>}
+              {g.source === 'ESG data entry' && <Button size="small" onClick={() => setTab('data')}>Add data</Button>}
             </div>
           ))}
         </Card>
@@ -66,13 +89,17 @@ export default function EsgPage() {
           columns={[
             { title: '', dataIndex: 'pillar', width: 40, render: (p) => <Tag color={PILLAR[p][1]}>{p}</Tag> },
             { title: 'Disclosure', dataIndex: 'code', width: 130 },
-            { title: 'Figure', dataIndex: 'label' },
+            { title: 'Figure', dataIndex: 'label', render: (l, m) => (
+              <div><Tooltip title="Show the source records"><Button type="link" size="small" style={{ padding: 0, whiteSpace: 'normal', textAlign: 'left', height: 'auto' }} onClick={() => setTrace(l)}>{l}</Button></Tooltip>
+                {m.frameworks?.length > 0 && <div><Space size={[2, 2]} wrap>{m.frameworks.map((c) => (
+                  <Tooltip key={c.framework + c.code} title={c.note || `${c.framework}: reported in full`}><Tag color={FWC[c.framework]} style={{ fontSize: 10, lineHeight: '16px', marginInlineEnd: 0, borderStyle: c.level === 'full' ? 'solid' : 'dashed' }}>{c.code}</Tag></Tooltip>))}</Space></div>}</div>) },
             { title: String(year), render: (_, m) => (m.measured ? <Text strong>{fmt(m.value)} <Text type="secondary">{m.unit}</Text></Text> : <Tag color="gold">not measured</Tag>) },
             { title: String(year - 1), render: (_, m) => { const p = d.previous?.[m.label]; return p === null || p === undefined ? <Text type="secondary">-</Text> : <Text type="secondary">{fmt(p)}</Text>; } },
             { title: 'Where it comes from', render: (_, m) => <div><Text style={{ fontSize: 12 }}>{m.source}</Text>{m.note && <div><Text type="secondary" style={{ fontSize: 12 }}>{m.note}</Text></div>}</div> },
           ]} />
-        <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 8 }}>{d.basis}</Paragraph>
+        <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 8 }}>{d.basis} Click a figure to see the records behind it.</Paragraph>
       </Card>
+      </>}
     </div>
   );
 }
