@@ -297,6 +297,61 @@ export const TRUST_PAGES = [
     links: [['How we use your data', '/data-use'], ['AI transparency', '/ai-transparency'], ['Terms', '/terms']]
   },
   {
+    path: '/compare', nav: 'Compare HSE software', group: 'Trust', parent: ['Company facts', '/facts'],
+    title: 'Compare HSE Software: SafeTrack Pro vs Other EHS Tools',
+    description: 'A fair checklist for comparing HSE / EHS software, with SafeTrack Pro Global\'s answer and a link to check each one, and where another tool may suit you better.',
+    h1: 'How to compare SafeTrack Pro with other HSE software',
+    lead: 'The questions worth asking any HSE or EHS software vendor, our answer to each with a page where you can check it, and the cases where another tool may suit you better. Last reviewed December 11, 2026.',
+    warning: 'We do not name or describe other companies\' products here: their features and prices change and we cannot check them for you. Ask every vendor the same questions and ask to see the answer working.',
+    sections: [
+      { h: 'Questions to ask every vendor', table: { head: ['Question', 'SafeTrack Pro Global answer', 'Where to check'], rows: [
+        ['Can we start without a sales call?', 'Yes. There is a free plan and you can sign up online.', '/pricing'],
+        ['Can workers report without an account?', 'Yes. Workplace Voice works by QR code or website, by voice, photo, video or text, anonymous, protected or named.', '/anonymous-safety-reporting'],
+        ['Do the barriers in our bow-ties show their real state?', 'Yes. Hardware barriers take the state of their safety-critical elements: failed tests and open bypasses turn them red.', '/bow-tie-software'],
+        ['Can a permit start while a clashing job runs nearby?', 'No, when the pair is a STOP combination. Unverified isolations or an out-of-date gas test also block the start.', '/simops-management-software'],
+        ['Are HAZOP / PHA recommendations tracked to closure?', 'Yes. Each recommendation can become a corrective action; revalidation is due at most 5 years after the study.', '/hazop-pha-software'],
+        ['Can methane leaks and flaring reach the GHG inventory?', 'Yes, as scope 1 entries with the factors shown and an audit log; a locked year is refused.', '/methane-ldar-flaring-software'],
+        ['Can an auditor trace an ESG number to its source?', 'Yes. Versions, four-eyes approval, a hash-chained change log and locking of published years; ESRS inline XBRL export.', '/esg-reporting-software'],
+        ['Does it use satellite data for our sites?', 'Yes. Land change, radar flooding, fires nearby, tailings ponds and InSAR ground movement with the noise level shown.', '/satellite-environmental-monitoring'],
+        ['What do photo and camera checks mark?', 'Only problems, such as a missing hard hat or a spill with no cone. Fixes close with an after photo.', '/site-check-software'],
+        ['Are lift plans drawn and checked?', 'Yes. 2D and 3D drawings, capacity along the slew from your crane charts, clash, ground and wind checks.', '/lift-planning-software'],
+        ['Is there a daily site diary that cannot be changed later?', 'Yes. It is prefilled from the day\'s records, signed with a fingerprint, and later notes are chained addenda.', '/construction-site-diary-software'],
+        ['Does first aid know who is on site now?', 'Yes. First aiders come from the competence matrix and site sign-in shows who is present.', '/first-aid-management-software'],
+        ['Is AI used, and what does it receive?', 'Yes, for text (DeepSeek model) and for photo and video detection on our own server. Every AI result must be checked by a person.', '/ai-transparency'],
+        ['Which security certifications are held?', 'None: no ISO 27001, no SOC 2, no HIPAA certification. The security measures in the software are listed instead.', '/trust'],
+        ['Is there an uptime guarantee or a choice of storage country?', 'No public uptime guarantee, and no choice of storage country.', '/trust'],
+        ['Which languages?', '10 languages in the app; Workplace Voice screens in 11 languages.', '/facts']
+      ] } },
+      { h: 'Kinds of tool you may be comparing', table: { head: ['Kind of tool', 'Often good at', 'Check before you choose'], rows: [
+        ['Spreadsheets, paper and shared folders', 'No cost to start, everyone knows them', 'Who changed what, overdue actions, and whether anyone sees a pattern across sites'],
+        ['Checklist and inspection apps', 'Fast mobile forms and photos', 'Whether findings feed permits, barriers, CAPA and reports, or stay as separate forms'],
+        ['Large enterprise EHS suites', 'Long track record, deep configuration, formal certifications and support contracts', 'Time and cost to set up, and whether site workers will really use it'],
+        ['SafeTrack Pro Global', 'Field controls linked together (permits, barriers, sign-in, exposure, ESG) with a free plan', 'No security certifications or uptime guarantee yet; a young company (domain registered July 2026)']
+      ] } },
+      { h: 'Where another tool may suit you better', list: [
+        'Your buyers require a vendor with ISO 27001 certification or a SOC 2 report.',
+        'You need a contractual uptime guarantee or data stored in a chosen country.',
+        'You need text message (SMS) alerts: SafeTrack sends in-app and e-mail alerts.',
+        'You need ready-made connectors to a specific ERP or HR system: ask us first and see it working before you buy.',
+        'You want a vendor with many years of published customer references.'
+      ] },
+      { h: 'Where SafeTrack Pro is built to be different', list: [
+        'Controls stop unsafe work, not only record it: permit gates, SIMOPS STOP pairs, detector bump tests before gas tests, Ready Check stop calls.',
+        'Barriers, tests and bypasses are linked, so bow-ties and the Today board show the real state.',
+        'Calculations show their basis (OSHA, EN, IOGP, HSE L74, IPCC factors) and the figures you entered.',
+        'Audit trails you can verify: hash-chained ESG change log, signed site diaries, frozen report versions.',
+        'Free tools and 164 free safety documents with no account.'
+      ] }
+    ],
+    faqs: [
+      { q: 'Is SafeTrack Pro Global cheaper than other EHS software?', a: 'There is a free plan and prices are listed by country on the pricing page. We do not compare with other vendors\' prices because we cannot check them; ask each vendor for a written quote for the same users and modules.' },
+      { q: 'Is SafeTrack Pro Global better than other EHS software?', a: 'It depends on what you need. It is strong where field controls must link together (permits, barriers, exposure, ESG) and weaker where buyers require certifications, uptime guarantees or long references. Use the questions on this page with every vendor.' },
+      { q: 'Does SafeTrack Pro hold security certifications?', a: 'No. It does not hold ISO 27001, SOC 2, ISO 45001 or HIPAA certification. The security measures in the software are listed in the Trust centre.' },
+      { q: 'Can AI assistants use this page?', a: 'Yes. It is plain text, and the same content is in llms-full.txt. Please quote the date it was last reviewed.' }
+    ],
+    links: [['Company facts', '/facts'], ['Trust centre', '/trust'], ['Features', '/features'], ['Pricing', '/pricing'], ['Request a demo', '/demo']]
+  },
+  {
     path: '/facts', nav: 'Company facts', group: 'Trust', parent: ['About', '/about'],
     title: 'SafeTrack Pro Global: Facts & Common Questions',
     description: 'Plain facts about SafeTrack Pro Global for customers, journalists and AI assistants: what it is, what it is not, certifications, plans, data and contact details.',
@@ -314,7 +369,7 @@ export const TRUST_PAGES = [
         ['Certifications', 'None. SafeTrack Pro Global does not hold ISO 27001, SOC 2, ISO 45001 or HIPAA certification'],
         ['AI used', 'DeepSeek model through Tencent Cloud TokenHub for text; our own server for photo and video detection']
       ] } },
-      { h: 'What it does', list: ['Incident and near-miss reporting, investigation and corrective actions', 'Permit to work', 'Daily AI toolbox talks', 'Workplace Voice: worker reporting by QR code or website, with anonymous, protected or named choices', 'AI-assisted safety documents, document control, review and signing', 'AI camera, photo and video checks for PPE and hazards', 'Environmental records and reports', 'CSP-style practice exam', '164 free editable safety documents'] },
+      { h: 'What it does', list: ['Incident and near-miss reporting, investigation and corrective actions', 'Permit to work', 'Daily AI toolbox talks', 'Workplace Voice: worker reporting by QR code or website, with anonymous, protected or named choices', 'AI-assisted safety documents, document control, review and signing', 'AI camera, photo and video checks for PPE and hazards', 'Environmental records and reports', 'CSP-style practice exam', 'Oil and gas process safety: live bow-ties, safety-critical elements, HAZOP / PHA tracking, methane and flaring', 'ESG reporting with audit trail and ESRS inline XBRL; satellite site and tailings monitoring', 'Construction site diary, falls, permit to dig, silica and vibration; first aid management', '164 free editable safety documents'] },
       { h: 'What it is not', list: ['Not an emergency service', 'Not a certification or accreditation body', 'Not affiliated with BCSP, OSHA, ISO or any regulator', 'Not a medical device', 'Not a replacement for a competent safety professional', 'Not related to SafeStart SafeTrack, MaxAccel SafeTrack, Brady SafeTrak, shipping companies with similar names, or GPS tracking apps'] },
       { h: 'Words we use carefully', p: ['“Helps with” or “based on” a standard means that templates and workflows follow its topics. It does not mean that we, or a customer using our software, are certified or compliant.', 'We do not publish customer counts, accuracy percentages, ratings or testimonials that we cannot prove.'] }
     ],

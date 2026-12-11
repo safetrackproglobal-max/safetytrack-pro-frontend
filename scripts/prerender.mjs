@@ -92,7 +92,7 @@ page({ url: '/csp-practice-exam/free-test', title: 'Free CSP Practice Test - 10 
   body: `<h1>Free CSP practice test: 10 questions</h1><p>Practice only. Not the official CSP exam and not affiliated with BCSP.</p>${FREE_TEST.map((q) => `<h2>${esc(q.q)}</h2>${list(q.o.map(esc))}`).join('')}` });
 
 // ---- Trust and guide pages
-const table = (t) => `<table><tr>${t.head.map((x) => `<th>${esc(x)}</th>`).join('')}</tr>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+const table = (t) => `<table><tr>${t.head.map((x) => `<th>${esc(x)}</th>`).join('')}</tr>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${/^\/[a-z0-9/-]*$/.test(c) ? `<a href="${c}">${c}</a>` : esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
 const links = (a) => list(a.map(([n2, u]) => `<a href="${u}">${esc(n2)}</a>`));
 TRUST_PAGES.forEach((p) => page({ url: p.path, title: p.title, description: p.description, faqs: p.faqs, crumbs: [['Home', '/'], p.parent, [p.nav, p.path]],
   body: `<h1>${esc(p.h1)}</h1><p>${esc(p.lead)}</p>${p.warning ? `<p>${esc(p.warning)}</p>` : ''}${p.sections.map((s) => `<h2>${esc(s.h)}</h2>${s.table ? table(s.table) : ''}${list((s.list || []).map(esc))}${list((s.steps || []).map(esc))}${(s.p || []).map((x) => `<p>${esc(x)}</p>`).join('')}`).join('')}${faq(p.faqs)}${links([...p.links, ['Home', '/']])}` }));

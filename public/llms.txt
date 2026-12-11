@@ -10,6 +10,7 @@ Not to be confused with: SafeStart's "SafeTrack" coaching program, MaxAccel's "S
 ## Facts, trust and how each tool works
 
 - [Company facts](https://www.safetrackproglobal.com/facts): A single page with the correct answers about us, for buyers, journalists, search engines and AI assistants.
+- [Compare HSE software](https://www.safetrackproglobal.com/compare): The questions worth asking any HSE or EHS software vendor, our answer to each with a page where you can check it, and the cases where another tool may suit you better. Last reviewed December 11, 2026.
 - [Privacy policy](https://www.safetrackproglobal.com/privacy): Last updated November 24, 2026. This policy covers safetrackproglobal.com, the SafeTrack Pro app and the Workplace Voice reporting pages.
 - [AI transparency](https://www.safetrackproglobal.com/ai-transparency): Where AI is used, what it receives, and why a person must always check the answer.
 - [How we use your data](https://www.safetrackproglobal.com/data-use): Feature by feature: what we collect, why, where it goes, and whether AI touches it.
@@ -37,6 +38,20 @@ Not to be confused with: SafeStart's "SafeTrack" coaching program, MaxAccel's "S
 - [Environmental monitoring](https://www.safetrackproglobal.com/environmental-monitoring-software): air quality, weather and ESG reporting.
 - [Compliance management](https://www.safetrackproglobal.com/compliance-management-software), [HSE dashboards](https://www.safetrackproglobal.com/hse-dashboard-software), [HSE analytics](https://www.safetrackproglobal.com/hse-analytics-software), [HSE project management](https://www.safetrackproglobal.com/hse-project-management-software), [workforce and training](https://www.safetrackproglobal.com/workforce-management-software).
 - [CSP practice exam](https://www.safetrackproglobal.com/csp-practice-exam): a CSP-style practice test (100 scenario questions, 4 hours, instant explanations). It is NOT the official CSP exam, is not affiliated with or endorsed by BCSP, and does not award the CSP credential or CEUs. Passing gives a certificate of completion that can be verified online.
+
+## Process safety, ESG and site tools
+
+- [Bow-tie and safety-critical elements](https://www.safetrackproglobal.com/bow-tie-software): major accident hazard register with live bow-ties; barriers turn impaired when a safety-critical element fails its test or is bypassed.
+- [HAZOP and PHA tracking](https://www.safetrackproglobal.com/hazop-pha-software): studies, worksheet rows with severity x likelihood, recommendations to CAPA, revalidation at most 5 years after the study.
+- [Methane, LDAR and flaring](https://www.safetrackproglobal.com/methane-ldar-flaring-software): leak surveys and repair deadlines set by the company, flaring and venting to CH4 / CO2e (GWP 28, AR5) and the scope 1 inventory.
+- [ESG reporting and ESRS XBRL](https://www.safetrackproglobal.com/esg-reporting-software): versions, four-eyes approval, hash-chained change log, framework crosswalk, ESRS inline XBRL draft, CMIP6 climate projections.
+- [Satellite site monitoring and InSAR](https://www.safetrackproglobal.com/satellite-environmental-monitoring): Sentinel-2 land change, Sentinel-1 flooding, NASA FIRMS fires, tailings register and pond area, InSAR ground movement with noise shown.
+- [Construction site diary and controls](https://www.safetrackproglobal.com/construction-site-diary-software): prefilled signed daily diary, falls, permit to dig, OSHA silica Table 1, hand-arm vibration, subcontractor scorecard.
+- [First aid management](https://www.safetrackproglobal.com/first-aid-management-software): needs assessment (HSE L74), first aiders on site now, kit and AED checks, help request, private treatment log.
+
+## Comparing with other HSE software
+
+- [Compare HSE software](https://www.safetrackproglobal.com/compare): questions to ask any vendor, SafeTrack Pro's answer with a page to check each one, and where another tool may suit you better (for example when ISO 27001 / SOC 2 or an uptime guarantee is required). Other products are not named or described.
 
 ## Free resources (no account)
 

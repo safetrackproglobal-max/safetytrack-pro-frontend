@@ -38,6 +38,9 @@ AI used | DeepSeek model through Tencent Cloud TokenHub for text; our own server
 - AI camera, photo and video checks for PPE and hazards
 - Environmental records and reports
 - CSP-style practice exam
+- Oil and gas process safety: live bow-ties, safety-critical elements, HAZOP / PHA tracking, methane and flaring
+- ESG reporting with audit trail and ESRS inline XBRL; satellite site and tailings monitoring
+- Construction site diary, falls, permit to dig, silica and vibration; first aid management
 - 164 free editable safety documents
 
 ## What it is not
@@ -59,6 +62,65 @@ Q: Is SafeTrack Pro Global a delivery or tracking company?
 A: No. It is workplace safety software and does not ship parcels.
 Q: Does it guarantee compliance or prevent all accidents?
 A: No. It helps people do and record safety work. The employer remains responsible.
+
+---
+
+# How to compare SafeTrack Pro with other HSE software
+URL: https://www.safetrackproglobal.com/compare
+
+The questions worth asking any HSE or EHS software vendor, our answer to each with a page where you can check it, and the cases where another tool may suit you better. Last reviewed December 11, 2026.
+
+Note: We do not name or describe other companies' products here: their features and prices change and we cannot check them for you. Ask every vendor the same questions and ask to see the answer working.
+
+## Questions to ask every vendor
+Question | SafeTrack Pro Global answer | Where to check
+Can we start without a sales call? | Yes. There is a free plan and you can sign up online. | https://www.safetrackproglobal.com/pricing
+Can workers report without an account? | Yes. Workplace Voice works by QR code or website, by voice, photo, video or text, anonymous, protected or named. | https://www.safetrackproglobal.com/anonymous-safety-reporting
+Do the barriers in our bow-ties show their real state? | Yes. Hardware barriers take the state of their safety-critical elements: failed tests and open bypasses turn them red. | https://www.safetrackproglobal.com/bow-tie-software
+Can a permit start while a clashing job runs nearby? | No, when the pair is a STOP combination. Unverified isolations or an out-of-date gas test also block the start. | https://www.safetrackproglobal.com/simops-management-software
+Are HAZOP / PHA recommendations tracked to closure? | Yes. Each recommendation can become a corrective action; revalidation is due at most 5 years after the study. | https://www.safetrackproglobal.com/hazop-pha-software
+Can methane leaks and flaring reach the GHG inventory? | Yes, as scope 1 entries with the factors shown and an audit log; a locked year is refused. | https://www.safetrackproglobal.com/methane-ldar-flaring-software
+Can an auditor trace an ESG number to its source? | Yes. Versions, four-eyes approval, a hash-chained change log and locking of published years; ESRS inline XBRL export. | https://www.safetrackproglobal.com/esg-reporting-software
+Does it use satellite data for our sites? | Yes. Land change, radar flooding, fires nearby, tailings ponds and InSAR ground movement with the noise level shown. | https://www.safetrackproglobal.com/satellite-environmental-monitoring
+What do photo and camera checks mark? | Only problems, such as a missing hard hat or a spill with no cone. Fixes close with an after photo. | https://www.safetrackproglobal.com/site-check-software
+Are lift plans drawn and checked? | Yes. 2D and 3D drawings, capacity along the slew from your crane charts, clash, ground and wind checks. | https://www.safetrackproglobal.com/lift-planning-software
+Is there a daily site diary that cannot be changed later? | Yes. It is prefilled from the day's records, signed with a fingerprint, and later notes are chained addenda. | https://www.safetrackproglobal.com/construction-site-diary-software
+Does first aid know who is on site now? | Yes. First aiders come from the competence matrix and site sign-in shows who is present. | https://www.safetrackproglobal.com/first-aid-management-software
+Is AI used, and what does it receive? | Yes, for text (DeepSeek model) and for photo and video detection on our own server. Every AI result must be checked by a person. | https://www.safetrackproglobal.com/ai-transparency
+Which security certifications are held? | None: no ISO 27001, no SOC 2, no HIPAA certification. The security measures in the software are listed instead. | https://www.safetrackproglobal.com/trust
+Is there an uptime guarantee or a choice of storage country? | No public uptime guarantee, and no choice of storage country. | https://www.safetrackproglobal.com/trust
+Which languages? | 10 languages in the app; Workplace Voice screens in 11 languages. | https://www.safetrackproglobal.com/facts
+
+## Kinds of tool you may be comparing
+Kind of tool | Often good at | Check before you choose
+Spreadsheets, paper and shared folders | No cost to start, everyone knows them | Who changed what, overdue actions, and whether anyone sees a pattern across sites
+Checklist and inspection apps | Fast mobile forms and photos | Whether findings feed permits, barriers, CAPA and reports, or stay as separate forms
+Large enterprise EHS suites | Long track record, deep configuration, formal certifications and support contracts | Time and cost to set up, and whether site workers will really use it
+SafeTrack Pro Global | Field controls linked together (permits, barriers, sign-in, exposure, ESG) with a free plan | No security certifications or uptime guarantee yet; a young company (domain registered July 2026)
+
+## Where another tool may suit you better
+- Your buyers require a vendor with ISO 27001 certification or a SOC 2 report.
+- You need a contractual uptime guarantee or data stored in a chosen country.
+- You need text message (SMS) alerts: SafeTrack sends in-app and e-mail alerts.
+- You need ready-made connectors to a specific ERP or HR system: ask us first and see it working before you buy.
+- You want a vendor with many years of published customer references.
+
+## Where SafeTrack Pro is built to be different
+- Controls stop unsafe work, not only record it: permit gates, SIMOPS STOP pairs, detector bump tests before gas tests, Ready Check stop calls.
+- Barriers, tests and bypasses are linked, so bow-ties and the Today board show the real state.
+- Calculations show their basis (OSHA, EN, IOGP, HSE L74, IPCC factors) and the figures you entered.
+- Audit trails you can verify: hash-chained ESG change log, signed site diaries, frozen report versions.
+- Free tools and 164 free safety documents with no account.
+
+## Questions
+Q: Is SafeTrack Pro Global cheaper than other EHS software?
+A: There is a free plan and prices are listed by country on the pricing page. We do not compare with other vendors' prices because we cannot check them; ask each vendor for a written quote for the same users and modules.
+Q: Is SafeTrack Pro Global better than other EHS software?
+A: It depends on what you need. It is strong where field controls must link together (permits, barriers, exposure, ESG) and weaker where buyers require certifications, uptime guarantees or long references. Use the questions on this page with every vendor.
+Q: Does SafeTrack Pro hold security certifications?
+A: No. It does not hold ISO 27001, SOC 2, ISO 45001 or HIPAA certification. The security measures in the software are listed in the Trust centre.
+Q: Can AI assistants use this page?
+A: Yes. It is plain text, and the same content is in llms-full.txt. Please quote the date it was last reviewed.
 
 ---
 

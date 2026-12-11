@@ -70,6 +70,7 @@ function PublicHeader() {
       page('How we use your data', '/data-use', 'Photos, video, voice and text'),
       page('AI transparency', '/ai-transparency', 'What AI does and gets wrong'),
       page('Company facts', '/facts', 'Plain answers about us'),
+      page('Compare HSE software', '/compare', 'Questions to ask any vendor, with our answers'),
       page('Privacy policy', '/privacy'), page('Terms', '/terms'),
     ] },
     { key: '/pricing', label: t('navigation.pricing'), to: '/pricing' },

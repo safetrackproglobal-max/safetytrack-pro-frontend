@@ -1653,6 +1653,254 @@ export const SOLUTIONS = [
     ],
     keywords: ['crane load chart software', 'crane capacity calculator', 'load chart reader', 'crane slew zone capacity', 'over the rear capacity', 'crane chart digital']
   }
+  ,
+  {
+    slug: 'bow-tie-software',
+    name: 'Major Accident Hazards & Bow-Tie',
+    summary: 'Live bow-ties whose barriers turn red when a safety-critical element fails its test or is bypassed.',
+    title: 'Bow-Tie & Safety-Critical Element Software (Live) | SafeTrack',
+    description:
+      'Major accident hazard register with live bow-ties: threats, barriers, top event and consequences, linked to safety-critical element tests and open bypasses.',
+    h1: 'Bow-tie software where the barriers show their real state',
+    lead:
+      'A bow-tie drawn once in a workshop and filed away cannot tell you that the relief valve failed its last test or that a gas detector is bypassed tonight. Here every hardware barrier is linked to the safety-critical elements behind it, so the bow-tie changes colour as tests and bypasses change.',
+    benefits: [
+      { title: 'Barriers from real data', text: 'A hardware barrier takes the worst state of its safety-critical elements: impaired when one is bypassed or failed its last test, degraded when a test is overdue.' },
+      { title: 'Performance standards you can test', text: 'Each safety-critical element has its performance standard and test interval. Pass and fail results build its history.' },
+      { title: 'Seen where work is planned', text: 'A major hazard with an impaired barrier goes red on the Today board, next to the permits for the same day.' }
+    ],
+    capabilities: [
+      'Major accident hazard register by site and area',
+      'Bow-tie per hazard: threats, prevention barriers, top event, mitigation barriers and consequences',
+      'Safety-critical element register with tag, group (ESD, relief valves, fire and gas, deluge and more), performance standard and test interval',
+      'Test records with pass or fail; a failed or overdue test changes the barrier state',
+      'Open bypasses on the same tag mark the element, and every barrier that uses it, as impaired',
+      'People and procedure barriers need a review at least once a year',
+      'Today board alerts for impaired major hazards and overdue tests'
+    ],
+    steps: [
+      { title: 'List', text: 'Major accident hazards and their safety-critical elements' },
+      { title: 'Draw', text: 'Threats, barriers and consequences around the top event' },
+      { title: 'Test', text: 'Record tests against each performance standard' },
+      { title: 'Watch', text: 'Failed tests and bypasses turn the bow-tie red' }
+    ],
+    industries: ['oil-and-gas', 'chemical', 'mining'],
+    related: ['hazop-pha-software', 'management-of-change-software', 'simops-management-software'],
+    note:
+      'The bow-tie shows the state of the records entered: tests, bypasses and reviews. It does not replace your safety case, your process safety engineers or a competent person\'s judgement about whether a barrier will work.',
+    faqs: [
+      { q: 'What makes a barrier impaired?', a: 'A hardware barrier is impaired when one of its safety-critical elements is bypassed or failed its last test. It is degraded when a test is overdue or the element has never been tested. A people or procedure barrier is degraded when its yearly review is missing.' },
+      { q: 'Where do bypasses come from?', a: 'From the oil and gas bypass register in the same workspace. An open bypass with the same equipment tag as a safety-critical element marks that element as impaired until the bypass is removed.' },
+      { q: 'Can we enter our existing bow-ties?', a: 'Yes. Type in the threats, barriers and consequences from your existing studies and link each hardware barrier to its safety-critical elements.' }
+    ],
+    keywords: ['bow-tie software', 'bowtie risk assessment software', 'major accident hazard register', 'safety critical elements', 'performance standards SCE', 'barrier management software', 'process safety barrier health', 'MAH register']
+  },
+  {
+    slug: 'hazop-pha-software',
+    name: 'HAZOP & PHA Tracking',
+    summary: 'HAZOP and process hazard analysis studies with risk ranking, actions to CAPA and revalidation dates.',
+    title: 'HAZOP & PHA Tracking Software with Revalidation | SafeTrack',
+    description:
+      'Track HAZOP and PHA studies: nodes, deviations, causes, safeguards, risk ranking, recommendations sent to CAPA, and revalidation within 5 years.',
+    h1: 'HAZOP and PHA studies that do not end in a forgotten spreadsheet',
+    lead:
+      'The study is only as good as the recommendations that get closed. Record each study and its worksheet rows, rank the risk, send recommendations to the corrective action tracker and see when the study is due for revalidation.',
+    benefits: [
+      { title: 'Recommendations closed, not filed', text: 'Each worksheet recommendation becomes a tracked corrective action with an owner and a due date.' },
+      { title: 'Revalidation never missed', text: 'Revalidation is due at most 5 years after the study. Overdue studies show on the Today board.' },
+      { title: 'Risk you can sort', text: 'Severity times likelihood on every row, so the high-risk deviations are reviewed first.' }
+    ],
+    capabilities: [
+      'Studies by method (HAZOP, HAZID, What-if, LOPA, checklist), unit and date',
+      'Worksheet rows: node, deviation, causes, consequences, safeguards, recommendation',
+      'Risk ranking: severity x likelihood (15 and above high, 8 and above medium)',
+      'Recommendations sent to CAPA with the study and row as the source',
+      'Revalidation date, at most 5 years after the study (OSHA PSM 1910.119(e)(6) requires at least every 5 years)',
+      'Open recommendations and overdue revalidations on the Today board'
+    ],
+    industries: ['oil-and-gas', 'chemical', 'manufacturing'],
+    related: ['bow-tie-software', 'capa-software', 'management-of-change-software'],
+    note:
+      'SafeTrack records and tracks the study. The study itself must still be led by a competent facilitator with the right team.',
+    faqs: [
+      { q: 'How often must a PHA be revalidated?', a: 'Under OSHA Process Safety Management (29 CFR 1910.119(e)(6)) at least every 5 years. SafeTrack sets the due date to 5 years after the study by default and does not allow a longer period; you can set a shorter one.' },
+      { q: 'Can we import an existing study?', a: 'You can enter the study and its rows. Each recommendation you add can be sent to CAPA so it is tracked to closure.' }
+    ],
+    keywords: ['HAZOP software', 'PHA software', 'process hazard analysis tracking', 'HAZOP recommendations tracking', 'PHA revalidation', 'HAZOP worksheet', 'process safety management software', 'PSM software']
+  },
+  {
+    slug: 'methane-ldar-flaring-software',
+    name: 'Methane, LDAR & Flaring',
+    summary: 'Leak surveys and repairs with company deadlines, and flaring and venting volumes turned into CO2e for the GHG inventory.',
+    title: 'Methane LDAR & Flaring Emissions Software | SafeTrack Pro',
+    description:
+      'LDAR surveys, leak repair deadlines and delay of repair, flaring and venting logs converted to methane and CO2e and sent to your scope 1 GHG inventory.',
+    h1: 'Methane leaks, flaring and venting in one place, feeding your GHG inventory',
+    lead:
+      'Record leak detection surveys and every leak found, track the repair against the deadline your company follows, and log flared and vented gas. Volumes are turned into methane, CO2 and CO2e with the factors shown, and one click sends them to the scope 1 inventory.',
+    benefits: [
+      { title: 'Every leak tracked to repair', text: 'Each leak has its tag, method and size, a repair deadline from your company settings and a late alert on the Today board.' },
+      { title: 'Delay of repair, controlled', text: 'Only a supervisor can delay a repair, with a written reason and a new date.' },
+      { title: 'Flaring you can explain', text: 'Calculations show the factors used: methane density, CO2 from combustion, the flare efficiency you set and the global warming potential.' }
+    ],
+    capabilities: [
+      'LDAR surveys with method (for example OGI camera or Method 21), area and components checked',
+      'Leak register with first attempt and final repair deadlines from your company settings, with their source',
+      'Delay of repair by a supervisor only, with a reason of at least 10 characters and a date',
+      'Flaring and venting log by month and source',
+      'CH4 and CO2 from volumes: 0.6785 kg CH4 per Sm3, 1.861 kg CO2 per Sm3 of CH4 burnt, GWP 28 (IPCC AR5); flare efficiency 98 % by default and editable',
+      'OGMP 2.0 reporting level (1 to 5) recorded per source',
+      'Send to the GHG inventory as scope 1 entries with an audit log; refused if already sent or the year is locked'
+    ],
+    industries: ['oil-and-gas', 'chemical', 'mining'],
+    related: ['esg-reporting-software', 'environmental-monitoring-software', 'bow-tie-software'],
+    note:
+      'Repair deadlines are not assumed: you enter the deadlines your regulator or company standard sets, with the source. Factors are defaults you can change when your own measurements or rules differ.',
+    faqs: [
+      { q: 'Which repair deadlines does it use?', a: 'The ones you set in company settings, with their source (for example your national rule or company standard). SafeTrack does not assume a deadline, because they differ between countries and permits.' },
+      { q: 'Why is flare efficiency editable?', a: 'Real flare efficiency depends on design, wind and gas. 98 % is a common default; if you have measured or regulator-set values, use them.' },
+      { q: 'Does it double count when we send to the inventory?', a: 'No. Each flaring record can be sent once. A second attempt is refused, and so is sending into a year that has been locked after reporting.' }
+    ],
+    keywords: ['LDAR software', 'leak detection and repair software', 'methane emissions software', 'flaring emissions calculation', 'venting emissions', 'OGMP 2.0', 'methane reporting oil and gas', 'GHG scope 1 flaring']
+  },
+  {
+    slug: 'esg-reporting-software',
+    name: 'ESG Reporting & ESRS XBRL',
+    summary: 'ESG reports with versions, four-eyes approval and a tamper-evident log, framework crosswalk and an ESRS inline XBRL file.',
+    title: 'ESG Reporting Software with ESRS iXBRL & Audit Trail | SafeTrack',
+    description:
+      'ESG reporting with approval, frozen versions, hash-chained change log, GRI / IFRS S2 / ESRS / TCFD / SASB crosswalk, ESRS inline XBRL, climate projections and decarbonisation planning.',
+    h1: 'ESG reporting an auditor can follow from number to source',
+    lead:
+      'Every number in the report can be traced: who entered it, who changed it, which version was approved and by whom. The approved version is frozen with a fingerprint, the year is locked, and the same figures can be exported as an ESRS inline XBRL file.',
+    benefits: [
+      { title: 'Traceable', text: 'A change log for ESG data, GHG entries and safety figures, chained with SHA-256 so a removed or edited entry shows.' },
+      { title: 'Approved and frozen', text: 'Draft, review, approval and publication. The person who submits cannot approve when another approver exists; publishing locks that year.' },
+      { title: 'One data set, many frameworks', text: 'Each metric shows where it fits in GRI, IFRS S2, ESRS, TCFD and SASB, marked full or partial.' }
+    ],
+    capabilities: [
+      'Report versions with snapshot and SHA-256 fingerprint; restatements are new versions with a reason',
+      'Four-eyes approval; data checks must pass or be explained in a note',
+      'Change log protected in the database against edits and deletion',
+      'Framework crosswalk: GRI, IFRS S2, ESRS, TCFD and SASB by industry',
+      'ESRS inline XBRL file using EFRAG taxonomy concepts, tested with an open-source XBRL validator',
+      'Climate projections from CMIP6 models (via Open-Meteo) for your sites: 1995-2014 against the 2030s and 2040s',
+      'Double materiality assessment and a decarbonisation planner with abatement cost, NPV and payback',
+      'Safety data (incidents, outcomes, hours) changes logged in the same audit trail'
+    ],
+    industries: ['mining', 'construction', 'manufacturing', 'oil-and-gas', 'chemical'],
+    related: ['environmental-monitoring-software', 'satellite-environmental-monitoring', 'methane-ldar-flaring-software'],
+    note:
+      'The XBRL file is a draft for your reporting and assurance process: tag completeness and filing rules must be checked by your auditor or filing agent. Carbon prices used in the planner are the ones you enter, with their source.',
+    faqs: [
+      { q: 'Is the XBRL file ready to file?', a: 'It is an inline XBRL draft tagged with ESRS taxonomy concepts and checked with an open-source validator. Your auditor or filing agent must review completeness and the filing rules that apply to you.' },
+      { q: 'What stops someone editing a published number?', a: 'Publishing locks the year\'s GHG entries and ESG data. Changes need a restatement, which is a new version with a reason. The change log cannot be edited or deleted, and each entry is chained to the previous one.' },
+      { q: 'Where do the climate projections come from?', a: 'From CMIP6 climate models through the Open-Meteo climate service, compared for 1995-2014 against the 2030s and 2040s. The source and licence are shown on the page.' }
+    ],
+    keywords: ['ESG reporting software', 'ESRS XBRL', 'CSRD reporting software', 'iXBRL ESG', 'ESG audit trail', 'double materiality assessment tool', 'IFRS S2 reporting', 'GRI reporting software', 'decarbonisation planning', 'climate risk projection']
+  },
+  {
+    slug: 'satellite-environmental-monitoring',
+    name: 'Satellite Site Monitoring & InSAR',
+    summary: 'Satellite checks of your sites: land change, flooding, fires nearby, tailings ponds and ground movement by InSAR.',
+    title: 'Satellite Site Monitoring, Tailings & InSAR | SafeTrack Pro',
+    description:
+      'Monitor sites from space: Sentinel-2 land change, Sentinel-1 radar flooding, NASA FIRMS fires nearby, tailings pond size and InSAR ground movement, with alerts to CAPA.',
+    h1: 'Satellite monitoring for sites, tailings and ground movement',
+    lead:
+      'Draw your site boundary once. Satellites then check it for land disturbance outside the permitted area, flooding, active fires nearby, tailings pond growth and ground movement, and anything worth acting on becomes an alert you can turn into a corrective action.',
+    benefits: [
+      { title: 'See beyond the fence', text: 'Land disturbance outside your boundary, flooding seen by radar through clouds and fires detected nearby are reported with the date and the image.' },
+      { title: 'Tailings in view', text: 'A tailings register with consequence class, engineer of record and dam safety review dates, plus pond area from radar compared with previous checks.' },
+      { title: 'Ground movement with its noise shown', text: 'InSAR from Sentinel-1 shows movement in millimetres with the noise level, and alerts only above both a fixed limit and twice the noise.' }
+    ],
+    capabilities: [
+      'Land cover change from Sentinel-2 (cloud-masked median of clear images), with disturbance outside the boundary from 1 ha',
+      'Flooding from Sentinel-1 radar, compared with the same days last year',
+      'Active fires from NASA FIRMS, closest fires flagged red within 1 km',
+      'Tailings register: consequence class, raise method, engineer of record, dam safety review dates; pond area alerts',
+      'InSAR ground movement through ASF HyP3 processing of Sentinel-1 pairs, with ramp removal and a noise estimate',
+      'Commercial scene search for higher-resolution images when you need a closer look',
+      'Alerts to the Today board and to CAPA'
+    ],
+    industries: ['mining', 'oil-and-gas', 'construction', 'chemical'],
+    related: ['esg-reporting-software', 'environmental-monitoring-software', 'mining-critical-controls'],
+    note:
+      'Satellites see a site every few days, not all the time, and clouds block optical images. InSAR measures movement along the satellite\'s line of sight and can miss fast or local movement. It supports, and never replaces, your instruments, inspections and the engineer of record.',
+    faqs: [
+      { q: 'Which satellites are used?', a: 'Copernicus Sentinel-2 for land, Sentinel-1 radar for water and ground movement, and NASA FIRMS for active fires. Higher-resolution commercial scenes can be searched when needed.' },
+      { q: 'How accurate is the ground movement?', a: 'Each result shows how much of the area gave a reliable signal and the noise in millimetres. Movement is shown only above 5 mm or twice the noise, and alerts only above 15 mm or twice the noise, whichever is larger.' },
+      { q: 'Does it replace tailings monitoring instruments?', a: 'No. It adds a wide-area view between inspections. Piezometers, survey prisms, inspections and the engineer of record remain the main controls.' }
+    ],
+    keywords: ['satellite site monitoring', 'InSAR monitoring', 'tailings dam monitoring', 'Sentinel-2 land change', 'flood detection satellite', 'FIRMS fire alerts', 'mine site satellite monitoring', 'ground deformation monitoring', 'GISTM tailings register']
+  },
+  {
+    slug: 'construction-site-diary-software',
+    name: 'Construction Site Diary & Site Controls',
+    summary: 'Signed daily site diary filled from the day\'s records, plus falls, permit to dig, traffic, silica, vibration and subcontractor scores.',
+    title: 'Construction Site Diary App & Safety Controls | SafeTrack Pro',
+    description:
+      'Daily site diary prefilled from sign-ins, permits, toolbox talks and weather, signed with a fingerprint; falls, permit to dig, silica Table 1, hand-arm vibration and subcontractor scorecards.',
+    h1: 'A site diary that fills itself and cannot be changed afterwards',
+    lead:
+      'The diary for each site and day starts from what already happened: who signed in, which permits ran, the toolbox talk, incidents, excavation checks and the weather. You add notes and photos, sign it, and any later addition is chained to the signed version.',
+    benefits: [
+      { title: 'Diary from real records', text: 'Workforce by company, visitors, permits, talks, incidents and weather come in automatically, so the diary matches the rest of the system.' },
+      { title: 'Signed and provable', text: 'Signing fingerprints the content and the photos. Later additions are chained addenda, and a printed PDF can be checked.' },
+      { title: 'The controls that kill on sites', text: 'Openings and edge protection checks, rescue plans, permit to dig with power line clearances, traffic plans, silica and vibration exposure.' }
+    ],
+    capabilities: [
+      'Daily site diary per site, prefilled, signed with SHA-256 over text and photos, chained addenda and PDF',
+      'Falls: openings register with 12-hour checks, rescue plans with drills; red alert when work at height runs without an active rescue plan',
+      'Permit to dig with power line clearances (OSHA 1926.1408 Table A); cannot be issued while problems remain',
+      'Silica: OSHA 1926.1153 Table 1 tasks, controls and respirator days per worker, with medical surveillance prompts',
+      'Hand-arm vibration: daily A(8) against 2.5 and 5 m/s2 action and limit values, from the tool vibration values on your equipment',
+      'Subcontractor scorecard: inductions, documents, sign-out, approval and events',
+      'Project KPIs from incidents, hours, training, observations and signed diaries'
+    ],
+    industries: ['construction'],
+    related: ['permit-to-work-software', 'lift-planning-software', 'site-check-software'],
+    note:
+      'Exposure figures use the task times and tool vibration values you record. They support, and do not replace, measurement by a competent person and your local exposure rules.',
+    faqs: [
+      { q: 'Can a signed diary be edited?', a: 'No. After signing, changes are added as addenda, each chained to the one before. The fingerprint shows if the content or a photo was changed.' },
+      { q: 'Where does the vibration magnitude come from?', a: 'From the tool\'s entry in the equipment register, with its source (for example the maker\'s declared value or a measurement). Each use copies the value, so later edits do not change past results.' }
+    ],
+    keywords: ['construction site diary app', 'daily site report software', 'site diary software', 'silica exposure control plan', 'hand arm vibration calculator', 'permit to dig', 'fall protection management', 'subcontractor safety scorecard', 'construction safety KPIs']
+  },
+  {
+    slug: 'first-aid-management-software',
+    name: 'First Aid Management',
+    summary: 'How many first aiders you need, who is on site now, kits and AED checks, a help button and a private treatment log.',
+    title: 'First Aid Management Software & Treatment Log | SafeTrack Pro',
+    description:
+      'First aid needs assessment, first aiders on site now, kit and AED checks, a help request that alerts first aiders, a private treatment log with recordable checks, and first aid guides.',
+    h1: 'First aid that knows who is on site and where the kit is',
+    lead:
+      'Work out how many first aiders each site needs, see which trained first aiders are signed in right now, keep kits and defibrillators checked, call for help from a phone and record every treatment privately, with a prompt when a case may need to become an incident.',
+    benefits: [
+      { title: 'Cover you can see', text: 'First aiders come from the competence matrix, with in-date certificates, and site sign-in shows who is on site now.' },
+      { title: 'Help in seconds', text: 'A help request alerts first aiders and supervisors at once with the location.' },
+      { title: 'Treatment kept private', text: 'The log is visible to staff and in-date first aiders only, and flags cases beyond first aid so the incident is raised.' }
+    ],
+    capabilities: [
+      'Needs assessment using the HSE (UK) L74 suggested numbers, with a note when the hospital is more than 4 minutes away (OSHA 1910.151)',
+      'First aiders from the competence matrix, including contractor workers; on site now from site sign-in',
+      'First aid kits and AEDs as equipment with checklists and due dates',
+      'Help request from a phone that alerts first aiders and staff',
+      'Private treatment log; treatments outside the OSHA 1904.7 first aid list, or a doctor or ambulance, prompt "raise incident"',
+      'Short first aid guides based on IFRC 2020 and ERC 2021 guidance'
+    ],
+    industries: ['construction', 'manufacturing', 'mining', 'oil-and-gas', 'education', 'healthcare'],
+    related: ['incident-reporting-software', 'workforce-management-software', 'safety-inspection-software'],
+    note:
+      'SafeTrack Pro is not an emergency service. In an emergency call your local emergency number first. The guides are reminders for trained first aiders, not a replacement for training.',
+    faqs: [
+      { q: 'How is the number of first aiders worked out?', a: 'From the HSE (UK) L74 suggested numbers for your risk level and headcount. Your own assessment and local law can require more.' },
+      { q: 'Who can see the treatment log?', a: 'Supervisors and managers, and first aiders whose certificate is in date. It is health information and is not shared outside your company.' }
+    ],
+    keywords: ['first aid management software', 'first aid log app', 'first aid needs assessment', 'first aider register', 'AED check app', 'first aid kit inspection', 'workplace first aid', 'first aid treatment record']
+  }
 ];
 
 /* ============================================================

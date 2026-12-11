@@ -12,7 +12,7 @@ export function DataTable({ table }) {
         <thead><tr>{table.head.map((h, i) => <th key={`${h}${i}`} scope="col">{h}</th>)}</tr></thead>
         <tbody>
           {table.rows.map((r) => (
-            <tr key={r[0]}>{r.map((c, i) => (i === 0 ? <th key={i} scope="row">{c}</th> : <td key={i}>{c}</td>))}</tr>
+            <tr key={r[0]}>{r.map((c, i) => (i === 0 ? <th key={i} scope="row">{c}</th> : <td key={i}>{/^\/[a-z0-9/-]*$/.test(c) ? <Link to={c}>{c}</Link> : c}</td>))}</tr>
           ))}
         </tbody>
       </table>

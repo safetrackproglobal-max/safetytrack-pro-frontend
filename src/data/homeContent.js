@@ -26,12 +26,14 @@ export const MODULE_GROUPS = [
   ['Involve people', ['anonymous-safety-reporting', 'toolbox-talk-generator', 'workforce-management-software', 'csp-practice-exam']],
   ['Control and prove', ['capa-software', 'safety-inspection-software', 'document-control-software', 'ai-hse-document-generator', 'compliance-management-software', 'hse-dashboard-software', 'hse-analytics-software']],
   ['Stop unsafe work', ['ready-check-software', 'scan-before-use-equipment-verification', 'simops-management-software', 'management-of-change-software', 'mining-critical-controls', 'ground-tarp-software', 'fit-for-shift-assessment']],
+  ['Process safety & environment', ['bow-tie-software', 'hazop-pha-software', 'methane-ldar-flaring-software', 'esg-reporting-software', 'satellite-environmental-monitoring']],
+  ['Sites & people', ['construction-site-diary-software', 'first-aid-management-software', 'site-check-software']],
   ['High-risk work', ['lift-planning-software', 'crane-load-chart-software', 'lockout-tagout-software', 'chemical-safety-software', 'laboratory-safety-software', 'enclosed-space-entry-software', 'hse-project-management-software']]
 ];
 
 // Tools built for each high-risk industry (home page section and prerendered text)
 export const INDUSTRY_TOOLS = [
-  { slug: 'oil-and-gas', name: 'Oil & Gas', points: ['Isolations verified by a second person', 'No gas test with a detector that missed its bump test', 'Shift handover and barrier health', 'SIMOPS, MOC and dropped objects'] },
+  { slug: 'oil-and-gas', name: 'Oil & Gas', points: ['Isolations verified by a second person', 'No gas test with a detector that missed its bump test', 'Shift handover and barrier health', 'SIMOPS, MOC and dropped objects', 'Live bow-ties, HAZOP tracking, methane and flaring'] },
   { slug: 'mining', name: 'Mining', points: ['Critical control checks in the field', 'Underground tag board and emergency roll call', 'Dust and silica exposure', 'Slope and tailings monitoring'] },
   { slug: 'chemical', name: 'Chemical', points: ['Register with storage compatibility', 'New-chemical approval before purchase', 'Exposure monitoring and mixtures', 'Seveso III and OSHA PSM thresholds'] },
   { slug: 'construction', name: 'Construction', points: ['Scaffold tags checked before each shift', 'Excavations closed until safe to enter', 'Lift plans with 3D rigging and clash checks', 'AI camera PPE checks'] },

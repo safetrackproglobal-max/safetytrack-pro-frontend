@@ -93,7 +93,7 @@ console.log(`Wrote ${aiMap.pages.length} pages to public/sitemap-ai.json`);
 // llms-full.txt: the guide and trust pages as plain text for AI assistants. llms.txt gets the same links.
 const md = (p) => [`# ${p.h1}`, `URL: ${SITE_URL}${p.path}`, '', p.lead, p.warning ? `\nNote: ${p.warning}` : '',
   ...p.sections.flatMap((s) => ['', `## ${s.h}`, ...(s.list || []).map((x) => `- ${x}`), ...(s.steps || []).map((x, i) => `${i + 1}. ${x}`),
-    ...(s.table ? [s.table.head.join(' | '), ...s.table.rows.map((r) => r.join(' | '))] : []), ...(s.p || [])]),
+    ...(s.table ? [s.table.head.join(' | '), ...s.table.rows.map((r) => r.map((c) => (/^\/[a-z0-9/-]*$/.test(c) ? `${SITE_URL}${c}` : c)).join(' | '))] : []), ...(s.p || [])]),
   ...(p.faqs.length ? ['', '## Questions', ...p.faqs.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`])] : [])].join('\n');
 fs.writeFileSync(path.join(here, '../public/llms-full.txt'), [
   '# SafeTrack Pro Global: facts, guides, data use and AI', '', AI_WARNING, '', '## Certification status', ...STATUS_ROWS.map(([a, b]) => `- ${a}: ${b}`), '',
