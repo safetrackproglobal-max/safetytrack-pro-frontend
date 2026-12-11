@@ -23,6 +23,9 @@ const BY_INDUSTRY = {
       i('bypass', 'Bypassed devices', 'Authorised, with an end time', <WarningOutlined />),
     ] },
     { key: 'g-process', label: 'Process safety', icon: <FireOutlined />, items: [
+      i('mah', 'Major hazards (bow-tie)', 'Live barrier state per major accident', <FireOutlined />),
+      i('sce', 'Safety-critical elements', 'Performance standards and tests', <SafetyOutlined />),
+      i('hazop', 'HAZOP / PHA', 'Deviations, recommendations, revalidation', <ApartmentOutlined />),
       i('barriers', 'Barrier health', 'Weak barriers by area', <DashboardOutlined />),
       i('pse', 'Process safety events', 'Tier 1, 2, 3 leaks and releases', <FireOutlined />),
       i('moc', 'Change (MOC)', 'Management of change and PSSR', <ApartmentOutlined />),
@@ -31,6 +34,9 @@ const BY_INDUSTRY = {
     ] },
     { key: 'g-plant', label: 'Plant integrity', icon: <ApartmentOutlined />, items: [
       i('integrity', 'Asset integrity', 'Equipment, thickness, remaining life, deferrals', <ApartmentOutlined />),
+    ] },
+    { key: 'g-emissions', label: 'Emissions', icon: <ExperimentOutlined />, items: [
+      i('methane', 'Methane and flaring', 'Leak repair, flaring and venting to the GHG inventory', <ExperimentOutlined />),
     ] },
     { key: 'g-site', label: 'Shift and site', icon: <TeamOutlined />, items: [
       i('handover', 'Shift handover', 'Built from what is live now', <TeamOutlined />),

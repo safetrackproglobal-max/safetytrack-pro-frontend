@@ -11,6 +11,7 @@ import { apiGet, apiPost, apiPut, apiDelete } from '../../../../services/api';
 import { Barriers, Detectors, Drops, Handover } from './OilGas2';
 import { Benchmark, LifeSavingRules, ProcessSafety } from './OilGas3';
 import { AssetIntegrity } from './OilGas4';
+import { Hazop, MajorHazards, Methane, SafetyCritical } from './OilGas5';
 
 const { Text, Paragraph } = Typography;
 const err = (e) => e?.response?.data?.error || e?.data?.error || e?.message || 'Something went wrong';
@@ -436,5 +437,9 @@ export const useOilGasTabs = (enabled) => {
     { key: 'pse', label: <span><FireOutlined /> Process safety events</span>, children: <ProcessSafety /> },
     { key: 'benchmark', label: <span><BarChartOutlined /> IOGP benchmark</span>, children: <Benchmark /> },
     { key: 'integrity', label: <span><ApartmentOutlined /> Asset integrity</span>, children: <AssetIntegrity /> },
+    { key: 'mah', label: <span><FireOutlined /> Major hazards</span>, children: <MajorHazards /> },
+    { key: 'sce', label: <span><SafetyOutlined /> Safety-critical elements</span>, children: <SafetyCritical /> },
+    { key: 'hazop', label: <span><ApartmentOutlined /> HAZOP / PHA</span>, children: <Hazop /> },
+    { key: 'methane', label: <span><ExperimentOutlined /> Methane and flaring</span>, children: <Methane /> },
   ];
 };
