@@ -104,6 +104,7 @@ export const EsgVersions = ({ year, onChanged }) => {
         {d.versions.length === 0 ? <Empty description={`No ${year} report version yet. Start one when the data is complete.`} /> : (
           <List dataSource={d.versions} renderItem={(v) => (
             <List.Item actions={[
+              v.snapshot_hash && <Button key="x" onClick={() => apiDownload(`/esg/esrs-xbrl?version=${v.id}&download=1`, `esrs-${year}-v${v.version}.xhtml`).catch((x) => message.error(err(x)))}>ESRS XBRL</Button>,
               v.snapshot_hash && <Button key="pdf" icon={<FilePdfOutlined />} onClick={() => apiDownload(`/esg/export?version=${v.id}`, `esg-report-${year}-v${v.version}.pdf`).catch((x) => message.error(err(x)))}>PDF</Button>,
               v.status === 'draft' && <Button key="s" type="primary" loading={busy} onClick={() => act(v.id, 'submit')}>Send for review</Button>,
               v.status === 'in_review' && d.can_approve && <Button key="a" type="primary" loading={busy} onClick={() => setAsk({ id: v.id, action: 'approve', title: 'Approve the report', need: 'Approval note (what you checked). Required if the data checks found errors or you are the only approver.' })}>Approve</Button>,
@@ -186,6 +187,7 @@ export const EsgFrameworks = ({ year, onTrace }) => {
           </Col>
         </Row>
       </Card>
+      <EsgXbrl year={year} />
       <Card style={card} title={`Content index: ${cur.name}`} extra={<Select value={fw in d.index ? fw : fws[0]} onChange={setFw} style={{ width: 150 }} options={fws.map((k) => ({ value: k, label: `${k} (${d.index[k].pct}%)` }))} />}>
         <Table size="small" rowKey={(r, i) => r.code + i} pagination={false} scroll={{ x: 900 }} dataSource={cur.rows}
           columns={[
@@ -198,6 +200,37 @@ export const EsgFrameworks = ({ year, onTrace }) => {
         <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 8 }}>{d.note}</Paragraph>
       </Card>
     </>
+  );
+};
+
+// ------------------------------------------------------------------ ESRS Inline XBRL
+export const EsgXbrl = ({ year }) => {
+  const [tax, setTax] = useState(null);
+  const [d, setD] = useState(null);
+  useEffect(() => { setD(null); apiGet(`/esg/esrs-xbrl?year=${year}${tax ? `&taxonomy=${tax}` : ''}`).then((r) => { setD(r.data); if (!tax) setTax(r.data.taxonomy); }).catch((x) => setD({ error: err(x) })); }, [year, tax]);
+  if (!d) return <Skeleton active />;
+  if (d.error) return <Alert type="warning" showIcon message={d.error} />;
+  const t = d.taxonomies.find((x) => x.key === d.taxonomy);
+  return (
+    <Card style={card} title="ESRS digital report (Inline XBRL)" data-testid="esrs-xbrl"
+      extra={<Space wrap><Select value={d.taxonomy} onChange={setTax} style={{ width: 280 }} options={d.taxonomies.map((x) => ({ value: x.key, label: `${x.name}${x.status === 'draft' ? ' - draft' : ''}` }))} />
+        <Button type="primary" onClick={() => apiDownload(`/esg/esrs-xbrl?year=${year}&taxonomy=${d.taxonomy}&download=1`, `esrs-${year}-draft.xhtml`).catch((x) => message.error(err(x)))}>Download draft (live figures)</Button></Space>}>
+      {!d.lei_valid && <Alert style={{ marginBottom: 8 }} type="warning" showIcon message="No valid LEI in ESG settings" description="The file names your company by a SafeTrackPro reference until you add your Legal Entity Identifier (LEI)." />}
+      {t?.status === 'draft' && <Alert style={{ marginBottom: 8 }} type="info" showIcon message="This is EFRAG's draft taxonomy for the revised ESRS. Use Set 1 2024 for filings until it is final." />}
+      <Row gutter={16}>
+        <Col xs={24} lg={14}>
+          <Text strong>{d.tagged.length} figures tagged</Text>
+          <Table size="small" rowKey="concept" pagination={{ pageSize: 8, hideOnSinglePage: true }} scroll={{ x: 600 }} dataSource={d.tagged}
+            columns={[{ title: 'ESRS', dataIndex: 'esrs', width: 70 }, { title: 'Figure', dataIndex: 'figure' }, { title: 'Value', dataIndex: 'value', render: (v, r) => `${fmt(v)}${r.kind === 'pct' ? ' %' : ''}` },
+              { title: 'XBRL element', dataIndex: 'concept', render: (c) => <Text style={{ fontSize: 11, wordBreak: 'break-all' }}>{c}</Text> }]} />
+        </Col>
+        <Col xs={24} lg={10}>
+          <Text strong>Not tagged ({d.untagged.length})</Text>
+          <List size="small" dataSource={d.untagged} renderItem={(u) => <List.Item><div><Text>{u.figure}</Text><div><Text type="secondary" style={{ fontSize: 12 }}>{u.reason}</Text></div></div></List.Item>} />
+        </Col>
+      </Row>
+      <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 8 }}>{d.note} For an approved version, use the ESRS XBRL button on the Versions &amp; audit tab.</Paragraph>
+    </Card>
   );
 };
 
@@ -571,6 +604,10 @@ export const EsgSettings = ({ open, onClose }) => {
               <Select options={[{ value: '', label: 'Detect from company industry' }, { value: 'mining', label: 'Metals & Mining' }, { value: 'construction', label: 'Engineering & Construction' },
                 { value: 'oil_gas', label: 'Oil & Gas E&P' }, { value: 'none', label: 'None' }]} /></Form.Item></Col>
             <Col span={12}><Form.Item name="materiality_threshold" label="Materiality threshold (1-5)"><InputNumber min={1} max={5} step={0.5} style={{ width: '100%' }} /></Form.Item></Col>
+          </Row>
+          <Row gutter={12}>
+            <Col span={12}><Form.Item name="lei" label="Legal Entity Identifier (LEI)" tooltip="20 characters, from gleif.org. Used to identify the company in the XBRL file." rules={[{ pattern: /^[A-Za-z0-9]{20}$/, message: '20 letters and digits' }]}><Input maxLength={20} /></Form.Item></Col>
+            <Col span={12}><Form.Item name="esrs_taxonomy" label="ESRS XBRL taxonomy"><Select options={[{ value: 'set1_2024', label: 'ESRS Set 1 (2024, final)' }, { value: 'revised_2026_draft', label: 'Revised ESRS (2026 draft)' }]} /></Form.Item></Col>
           </Row>
           <Title level={5}>Sites for climate projections</Title>
           <Form.List name="climate_sites">{(fields, { add, remove }) => (<>

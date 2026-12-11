@@ -21,6 +21,7 @@ const { Title, Text, Paragraph } = Typography;
 const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
 const C = { bare: '#D55E00', sparse: '#E69F00', dense: '#009E73', water: '#0072B2' };
 const LV = { red: 'red', amber: 'orange' };
+const CONSEQ = { low: 'Low', significant: 'Significant', high: 'High', very_high: 'Very high', extreme: 'Extreme' };
 const fmt = (v, d = 1) => (typeof v === 'number' ? v.toLocaleString(undefined, { maximumFractionDigits: d }) : '-');
 const axis = { fontSize: 12, fill: '#55697f' };
 const card = { borderRadius: 12, marginBottom: 12 };
@@ -191,7 +192,7 @@ export default function SatellitePage() {
               <Button key="d" size="small" onClick={() => { aform.resetFields(); setAct({ alert: a, kind: 'dismiss' }); }}>Dismiss</Button>,
               a.capa_id ? <Tag key="c" color="blue">Action raised</Tag> : <Button key="a" size="small" type="primary" onClick={() => { aform.resetFields(); aform.setFieldsValue({ title: `Investigate: ${a.title}`, due_date: dayjs().add(7, 'day') }); setAct({ alert: a, kind: 'action' }); }}>Raise action</Button>,
             ]}>
-              <List.Item.Meta avatar={a.kind === 'fire' ? <FireOutlined style={{ color: a.level === 'red' ? '#cf1322' : '#d46b08', fontSize: 18 }} /> : a.kind === 'flood' ? <CloudOutlined style={{ color: '#0072B2', fontSize: 18 }} /> : <AimOutlined style={{ color: '#D55E00', fontSize: 18 }} />}
+              <List.Item.Meta avatar={a.kind === 'fire' ? <FireOutlined style={{ color: a.level === 'red' ? '#cf1322' : '#d46b08', fontSize: 18 }} /> : ['flood', 'tsf_pond'].includes(a.kind) ? <CloudOutlined style={{ color: '#0072B2', fontSize: 18 }} /> : <AimOutlined style={{ color: '#D55E00', fontSize: 18 }} />}
                 title={<Space wrap><Tag color={LV[a.level]}>{a.level === 'red' ? 'Urgent' : 'Check'}</Tag>{a.title}</Space>}
                 description={<span style={{ fontSize: 12 }}>{a.kind_text} · {a.observed_at ? dayjs(a.observed_at).format('D MMM YYYY HH:mm') : dayjs(a.detected_at).format('D MMM YYYY')} UTC{a.detail?.check ? ` · ${a.detail.check}` : ''}</span>} />
             </List.Item>)} />
@@ -283,6 +284,8 @@ export default function SatellitePage() {
         </Col>
       </Row>
 
+      {site && s?.kind === 'tailings' && <TsfCard site={site} sid={sel} onSaved={() => loadSite(sel, esgYear)} />}
+
       {site && land.length > 0 && (
         <Card style={card} title="Land inside the boundary, by month (ha)">
           <div style={{ width: '100%', height: 260 }}>
@@ -361,4 +364,60 @@ export default function SatellitePage() {
 const PlanetThumb = ({ sid, id }) => {
   const url = useBlobUrl(`/satellite/sites/${sid}/planet/${id}/thumb`);
   return url ? <img src={url} alt="Planet preview" width={72} height={72} style={{ objectFit: 'cover', borderRadius: 6 }} /> : <div style={{ width: 72, height: 72, background: '#f0f0f0', borderRadius: 6 }} />;
+};
+
+const TsfCard = ({ site, sid, onSaved }) => {
+  const [edit, setEdit] = useState(false);
+  const [f] = Form.useForm();
+  const t = site.tsf;
+  const o = site.tsf_options;
+  const save = async () => {
+    const v = await f.validateFields();
+    const body = { ...v, last_dsr: v.last_dsr ? v.last_dsr.format('YYYY-MM-DD') : null, next_dsr_due: v.next_dsr_due ? v.next_dsr_due.format('YYYY-MM-DD') : null };
+    try { await apiPut(`/satellite/sites/${sid}/tsf`, body); message.success('Saved'); setEdit(false); onSaved(); } catch (x) { message.error(err(x)); }
+  };
+  const pond = (site.pond || []).filter((p) => p.pond_ha != null).map((p) => ({ d: dayjs(p.to).format('D MMM'), ha: p.pond_ha }));
+  const st = t?.dsr_state;
+  return (
+    <Card style={card} title="Tailings storage facility" data-testid="tsf-card"
+      extra={<Button size="small" icon={<EditOutlined />} onClick={() => { f.setFieldsValue({ ...(t || { pond_alert_pct: 20, status: 'active' }), last_dsr: t?.last_dsr ? dayjs(t.last_dsr) : null, next_dsr_due: t?.next_dsr_due ? dayjs(t.next_dsr_due) : null }); setEdit(true); }}>{t ? 'Edit' : 'Add details'}</Button>}>
+      <Row gutter={16}>
+        <Col xs={24} md={10}>
+          {!t ? <Empty description="Add the consequence class, raise method and review dates (GISTM register)." image={Empty.PRESENTED_IMAGE_SIMPLE} /> : (
+            <div style={{ fontSize: 13 }}>
+              <div>Consequence class: <Tag color={['very_high', 'extreme'].includes(t.consequence) ? 'red' : t.consequence === 'high' ? 'orange' : 'default'}>{CONSEQ[t.consequence] || 'not set'}</Tag></div>
+              <div>Raised: <b>{t.raise_text || 'not set'}</b>{t.raise_method === 'upstream' && <Text type="warning"> (upstream raises need extra care)</Text>} · height {t.height_m != null ? `${t.height_m} m` : '-'} · {t.status}</div>
+              <div>Engineer of Record: <b>{t.eor_name || 'not set'}</b></div>
+              <div>Dam safety review: last {t.last_dsr || '-'} · next {t.next_dsr_due || '-'}{' '}
+                {st && <Tag color={st === 'overdue' ? 'red' : st === 'due_soon' ? 'gold' : 'green'}>{st === 'overdue' ? `overdue ${-t.dsr_days} days` : st === 'due_soon' ? `due in ${t.dsr_days} days` : 'on time'}</Tag>}</div>
+              <div style={{ marginTop: 4 }}><Text type="secondary" style={{ fontSize: 12 }}>Pond alert when the radar pond area is {t.pond_alert_pct}% above its recent median.</Text></div>
+            </div>)}
+        </Col>
+        <Col xs={24} md={14}>
+          <Text strong>Pond area seen by radar (ha)</Text>
+          {pond.length < 2 ? <div><Text type="secondary">The pond series builds up with each weekly radar check.</Text></div> : (
+            <div style={{ width: '100%', height: 180 }}><ResponsiveContainer><BarChart data={pond} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
+              <CartesianGrid stroke="#eef2f6" vertical={false} /><XAxis dataKey="d" tick={axis} /><YAxis tick={axis} width={40} /><Tooltip formatter={(v) => `${fmt(v)} ha`} />
+              <Bar isAnimationActive={false} dataKey="ha" name="Pond" fill={C.water} radius={[4, 4, 0, 0]} />
+            </BarChart></ResponsiveContainer></div>)}
+          <Text type="secondary" style={{ fontSize: 12 }}>Ground movement of the embankment (InSAR) needs a NASA Earthdata account: ask your SafeTrackPro admin to connect it.</Text>
+        </Col>
+      </Row>
+      <Modal open={edit} title="Tailings facility details" onCancel={() => setEdit(false)} onOk={save} okText="Save" destroyOnClose>
+        <Form form={f} layout="vertical">
+          <Row gutter={12}>
+            <Col span={12}><Form.Item name="consequence" label="Consequence class (GISTM)"><Select allowClear options={o.consequence.map((k) => ({ value: k, label: CONSEQ[k] }))} /></Form.Item></Col>
+            <Col span={12}><Form.Item name="raise_method" label="How it is raised"><Select allowClear options={Object.entries(o.raise).map(([k, v]) => ({ value: k, label: v }))} /></Form.Item></Col>
+            <Col span={8}><Form.Item name="height_m" label="Height (m)"><InputNumber min={0} max={400} style={{ width: '100%' }} /></Form.Item></Col>
+            <Col span={8}><Form.Item name="status" label="Status"><Select options={o.status.map((k) => ({ value: k, label: k.replace('_', ' ') }))} /></Form.Item></Col>
+            <Col span={8}><Form.Item name="pond_alert_pct" label="Pond alert (%)"><InputNumber min={5} max={200} style={{ width: '100%' }} /></Form.Item></Col>
+            <Col span={24}><Form.Item name="eor_name" label="Engineer of Record"><Input maxLength={160} /></Form.Item></Col>
+            <Col span={12}><Form.Item name="last_dsr" label="Last dam safety review"><DatePicker style={{ width: '100%' }} /></Form.Item></Col>
+            <Col span={12}><Form.Item name="next_dsr_due" label="Next review due"><DatePicker style={{ width: '100%' }} /></Form.Item></Col>
+            <Col span={24}><Form.Item name="notes" label="Notes"><Input.TextArea rows={2} maxLength={1000} /></Form.Item></Col>
+          </Row>
+        </Form>
+      </Modal>
+    </Card>
+  );
 };
