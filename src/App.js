@@ -212,6 +212,7 @@ const EsgPage = lazyPage(() => import('./pages/EsgPage'));
 const RollCallPage = lazyPage(() => import('./pages/RollCallPage'));
 const TodayOnSitePage = lazyPage(() => import('./pages/TodayOnSitePage'));
 const CompetencePage = lazyPage(() => import('./pages/CompetencePage'));
+const SifPage = lazyPage(() => import('./pages/SifPage'));
 const QrOpenPage = lazyPage(() => import('./pages/QrOpenPage'));
 const ContractorsPage = lazyPage(() => import('./pages/ContractorsPage'));
 const InspectionsPage = lazyPage(() => import('./pages/InspectionsPage'));
@@ -1401,6 +1402,12 @@ const AppContent = () => {
           <ProtectedRoute path="/competence">
             <DashboardLayoutWrapper>
               <CompetencePage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/sif">
+            <DashboardLayoutWrapper>
+              <SifPage />
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 
