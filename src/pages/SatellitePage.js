@@ -66,6 +66,9 @@ const SiteForm = ({ form, kinds }) => (
       <Col span={8}><Form.Item name="buffer_m" label="Watch around it (m)" tooltip="Land and water just outside the boundary are watched too."><InputNumber min={0} max={10000} step={250} style={{ width: '100%' }} /></Form.Item></Col>
       <Col span={8}><Form.Item name="fire_km" label="Fire alert distance (km)"><InputNumber min={0.5} max={50} step={0.5} style={{ width: '100%' }} /></Form.Item></Col>
       <Col span={8}><Form.Item name="permitted_ha" label="Permitted area (ha)" tooltip="From the mining lease / permit, if you know it."><InputNumber min={0} style={{ width: '100%' }} /></Form.Item></Col>
+      <Form.Item noStyle shouldUpdate={(a, b) => a.kind !== b.kind}>{({ getFieldValue }) => (['mine', 'tailings'].includes(getFieldValue('kind')) ? (
+        <Col span={24}><Form.Item name="insar" label="Measure ground movement by radar (InSAR)" valuePropName="checked"
+          tooltip="Pit walls and dams: Sentinel-1 interferometry every 6-12 days. Uses ASF processing credits."><Switch /></Form.Item></Col>) : null)}</Form.Item>
     </Row>
   </Form>
 );
@@ -103,7 +106,7 @@ export default function SatellitePage() {
   const img = site?.images?.[layer];
   const overlayUrl = useBlobUrl(img ? `/satellite/images/${img.id}` : null);
 
-  const openNew = (geometry) => { form.resetFields(); form.setFieldsValue({ kind: 'mine', buffer_m: 1000, fire_km: 5 }); setModal({ mode: 'new', geometry }); };
+  const openNew = (geometry) => { form.resetFields(); form.setFieldsValue({ kind: 'mine', buffer_m: 1000, fire_km: 5, insar: false }); setModal({ mode: 'new', geometry }); };
   const finishDraw = () => {
     if (pts.length < 3) { message.warning('Click at least 3 corners on the map.'); return; }
     const ring = [...pts.map(([la, lo]) => [lo, la]), [pts[0][1], pts[0][0]]];
@@ -288,6 +291,7 @@ export default function SatellitePage() {
       </Row>
 
       {site && s?.kind === 'tailings' && <TsfCard site={site} sid={sel} insarOn={cfg.insar} onSaved={() => loadSite(sel, esgYear)} />}
+      {site && s?.kind === 'mine' && s.insar && <Card style={card} title="Pit and wall stability from space"><InsarSection site={site} insarOn={cfg.insar} /></Card>}
 
       {site && land.length > 0 && (
         <Card style={card} title="Land inside the boundary, by month (ha)">
@@ -383,7 +387,7 @@ const TsfCard = ({ site, sid, insarOn, onSaved }) => {
   const st = t?.dsr_state;
   return (
     <Card style={card} title="Tailings storage facility" data-testid="tsf-card"
-      extra={<Button size="small" icon={<EditOutlined />} onClick={() => { f.setFieldsValue({ ...(t || { pond_alert_pct: 20, status: 'active', insar: true }), last_dsr: t?.last_dsr ? dayjs(t.last_dsr) : null, next_dsr_due: t?.next_dsr_due ? dayjs(t.next_dsr_due) : null }); setEdit(true); }}>{t ? 'Edit' : 'Add details'}</Button>}>
+      extra={<Button size="small" icon={<EditOutlined />} onClick={() => { f.setFieldsValue({ ...(t || { pond_alert_pct: 20, status: 'active' }), last_dsr: t?.last_dsr ? dayjs(t.last_dsr) : null, next_dsr_due: t?.next_dsr_due ? dayjs(t.next_dsr_due) : null }); setEdit(true); }}>{t ? 'Edit' : 'Add details'}</Button>}>
       <Row gutter={16}>
         <Col xs={24} md={10}>
           {!t ? <Empty description="Add the consequence class, raise method and review dates (GISTM register)." image={Empty.PRESENTED_IMAGE_SIMPLE} /> : (
@@ -405,10 +409,31 @@ const TsfCard = ({ site, sid, insarOn, onSaved }) => {
             </BarChart></ResponsiveContainer></div>)}
         </Col>
       </Row>
-      <div style={{ marginTop: 12 }} data-testid="insar">
-        <Text strong>Ground movement of the facility, mm (radar interferometry)</Text>
+      <InsarSection site={site} insarOn={insarOn} />
+      <Modal open={edit} title="Tailings facility details" onCancel={() => setEdit(false)} onOk={save} okText="Save" destroyOnClose>
+        <Form form={f} layout="vertical">
+          <Row gutter={12}>
+            <Col span={12}><Form.Item name="consequence" label="Consequence class (GISTM)"><Select allowClear options={o.consequence.map((k) => ({ value: k, label: CONSEQ[k] }))} /></Form.Item></Col>
+            <Col span={12}><Form.Item name="raise_method" label="How it is raised"><Select allowClear options={Object.entries(o.raise).map(([k, v]) => ({ value: k, label: v }))} /></Form.Item></Col>
+            <Col span={8}><Form.Item name="height_m" label="Height (m)"><InputNumber min={0} max={400} style={{ width: '100%' }} /></Form.Item></Col>
+            <Col span={8}><Form.Item name="status" label="Status"><Select options={o.status.map((k) => ({ value: k, label: k.replace('_', ' ') }))} /></Form.Item></Col>
+            <Col span={8}><Form.Item name="pond_alert_pct" label="Pond alert (%)"><InputNumber min={5} max={200} style={{ width: '100%' }} /></Form.Item></Col>
+            <Col span={24}><Form.Item name="eor_name" label="Engineer of Record"><Input maxLength={160} /></Form.Item></Col>
+            <Col span={12}><Form.Item name="last_dsr" label="Last dam safety review"><DatePicker style={{ width: '100%' }} /></Form.Item></Col>
+            <Col span={12}><Form.Item name="next_dsr_due" label="Next review due"><DatePicker style={{ width: '100%' }} /></Form.Item></Col>
+            <Col span={24}><Form.Item name="notes" label="Notes"><Input.TextArea rows={2} maxLength={1000} /></Form.Item></Col>
+          </Row>
+        </Form>
+      </Modal>
+    </Card>
+  );
+};
+
+const InsarSection = ({ site, insarOn }) => (
+  <div style={{ marginTop: 12 }} data-testid="insar">
+        <Text strong>{site.site.kind === 'tailings' ? 'Ground movement of the facility' : 'Ground movement of the pit and walls'}, mm (radar interferometry)</Text>
         {!insarOn ? <div><Text type="secondary" style={{ fontSize: 12 }}>Not connected: needs a NASA Earthdata account on the server (EARTHDATA_USERNAME / EARTHDATA_PASSWORD).</Text></div>
-          : t && t.insar === false ? <div><Text type="secondary" style={{ fontSize: 12 }}>Switched off for this facility.</Text></div>
+          : !site.site.insar ? <div><Text type="secondary" style={{ fontSize: 12 }}>Switched off for this site (edit the site to switch it on).</Text></div>
           : !(site.insar || []).length ? <div><Text type="secondary" style={{ fontSize: 12 }}>Waiting for the first pair of radar passes to be processed (about a day). Jobs: {(site.insar_jobs || []).map((j) => `${j.from} to ${j.to}: ${j.status.toLowerCase()}`).join('; ') || 'none yet'}.</Text></div>
           : (() => {
             let cum = 0;
@@ -427,22 +452,4 @@ const TsfCard = ({ site, sid, insarOn, onSaved }) => {
             </Row>);
           })()}
       </div>
-      <Modal open={edit} title="Tailings facility details" onCancel={() => setEdit(false)} onOk={save} okText="Save" destroyOnClose>
-        <Form form={f} layout="vertical">
-          <Row gutter={12}>
-            <Col span={12}><Form.Item name="consequence" label="Consequence class (GISTM)"><Select allowClear options={o.consequence.map((k) => ({ value: k, label: CONSEQ[k] }))} /></Form.Item></Col>
-            <Col span={12}><Form.Item name="raise_method" label="How it is raised"><Select allowClear options={Object.entries(o.raise).map(([k, v]) => ({ value: k, label: v }))} /></Form.Item></Col>
-            <Col span={8}><Form.Item name="height_m" label="Height (m)"><InputNumber min={0} max={400} style={{ width: '100%' }} /></Form.Item></Col>
-            <Col span={8}><Form.Item name="status" label="Status"><Select options={o.status.map((k) => ({ value: k, label: k.replace('_', ' ') }))} /></Form.Item></Col>
-            <Col span={8}><Form.Item name="pond_alert_pct" label="Pond alert (%)"><InputNumber min={5} max={200} style={{ width: '100%' }} /></Form.Item></Col>
-            <Col span={24}><Form.Item name="insar" label="Measure ground movement by radar (InSAR)" valuePropName="checked"><Switch /></Form.Item></Col>
-            <Col span={24}><Form.Item name="eor_name" label="Engineer of Record"><Input maxLength={160} /></Form.Item></Col>
-            <Col span={12}><Form.Item name="last_dsr" label="Last dam safety review"><DatePicker style={{ width: '100%' }} /></Form.Item></Col>
-            <Col span={12}><Form.Item name="next_dsr_due" label="Next review due"><DatePicker style={{ width: '100%' }} /></Form.Item></Col>
-            <Col span={24}><Form.Item name="notes" label="Notes"><Input.TextArea rows={2} maxLength={1000} /></Form.Item></Col>
-          </Row>
-        </Form>
-      </Modal>
-    </Card>
-  );
-};
+);
