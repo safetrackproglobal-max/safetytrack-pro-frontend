@@ -1,0 +1,25 @@
+.sv-page { padding: 20px 24px 40px; max-width: 1280px; margin: 0 auto; }
+.sv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.sv-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.sv-kpi { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; }
+.sv-kpi b { font-size: 24px; line-height: 1.1; color: #111827; }
+.sv-kpi span { color: #4b5563; font-size: 13px; }
+.sv-k-red { border-left: 4px solid #b91c1c; }
+.sv-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; min-width: 0; }
+.sv-gate { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid #f1f5f9; }
+.sv-gate-tx { min-width: 0; flex: 1 1 280px; }
+.sv-url { font-size: 12px; word-break: break-all; }
+@media (max-width: 700px) { .sv-page { padding: 14px 12px 30px; } }
+
+/* public gate page */
+.svp { max-width: 520px; margin: 0 auto; padding: 22px 16px 40px; }
+.svp-head { margin-bottom: 14px; }
+.svp-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 16px; }
+.svp-l { display: block; font-weight: 600; margin: 12px 0 4px; }
+.svp-kinds { display: flex !important; flex-wrap: wrap; gap: 6px; }
+.svp-kinds .ant-radio-button-wrapper { border-radius: 8px !important; border-inline-start-width: 1px !important; }
+.svp-kinds .ant-radio-button-wrapper::before { display: none !important; }
+.svp-rules { background: #f8fafc; border-radius: 10px; padding: 10px 12px; margin-top: 14px; }
+.svp-rules ul { margin: 6px 0 8px; padding-left: 18px; }
+.svp-in { font-size: 18px; font-weight: 600; color: #166534; margin-bottom: 10px; display: flex; gap: 8px; align-items: center; }
+.svp-note { font-size: 12px; margin-top: 12px; margin-bottom: 0; }

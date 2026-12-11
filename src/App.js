@@ -213,6 +213,8 @@ const RollCallPage = lazyPage(() => import('./pages/RollCallPage'));
 const TodayOnSitePage = lazyPage(() => import('./pages/TodayOnSitePage'));
 const CompetencePage = lazyPage(() => import('./pages/CompetencePage'));
 const SifPage = lazyPage(() => import('./pages/SifPage'));
+const SiteSignInPage = lazyPage(() => import('./pages/SiteSignInPage'));
+const SiteSignInPublic = lazyPage(() => import('./pages/SiteSignInPublic'));
 const QrOpenPage = lazyPage(() => import('./pages/QrOpenPage'));
 const ContractorsPage = lazyPage(() => import('./pages/ContractorsPage'));
 const InspectionsPage = lazyPage(() => import('./pages/InspectionsPage'));
@@ -538,6 +540,7 @@ const AppContent = () => {
 
           {/* Equipment QR safety tag (status for the company, or public when the company allows it) */}
           <Route path="/tag/:token"><EquipmentTagPage /></Route>
+          <Route path="/signin/:token"><SiteSignInPublic /></Route>
           <Route path="/verify/:id"><VerifyCertificatePage /></Route>
           <Route path="/shared/:token"><SharedRecordPage /></Route>
           <Route path="/survey/:token"><SurveyPublicPage /></Route>
@@ -1408,6 +1411,12 @@ const AppContent = () => {
           <ProtectedRoute path="/sif">
             <DashboardLayoutWrapper>
               <SifPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/site-sign-in">
+            <DashboardLayoutWrapper>
+              <SiteSignInPage />
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 

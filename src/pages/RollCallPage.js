@@ -73,15 +73,15 @@ const Warden = ({ event, reload }) => {
         </Space.Compact>
       </div>
       {people.length === 0 ? <Empty description={filter === 'open' ? 'Everyone is accounted for' : 'Nobody in this company'} /> : people.map((p) => (
-        <Card key={p.user_id || `v${p.mark_id}`} size="small" style={{ marginBottom: 8, borderRadius: 12, borderLeft: `5px solid ${{ safe: '#52c41a', help: '#ff4d4f', missing: '#fa8c16', away: '#bfbfbf' }[p.status]}` }}>
+        <Card key={p.user_id || (p.mark_id ? `v${p.mark_id}` : `s${p.name}`)} size="small" style={{ marginBottom: 8, borderRadius: 12, borderLeft: `5px solid ${{ safe: '#52c41a', help: '#ff4d4f', missing: '#fa8c16', away: '#bfbfbf' }[p.status]}` }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ minWidth: 0, flex: '1 1 200px' }}>
-              <Text strong>{p.name}</Text> <Tag color={COLOR[p.status]}>{LABEL[p.status]}</Tag>{p.visitor && <Tag>Visitor</Tag>}
+              <Text strong>{p.name}</Text> <Tag color={COLOR[p.status]}>{LABEL[p.status]}</Tag>{p.visitor && <Tag>Visitor</Tag>}{p.on_site && <Tag color="blue">Signed in on site</Tag>}
               {p.note && <div><Text type="secondary">{p.note}</Text></div>}
               {p.marked_at && <div><Text type="secondary">{p.self_marked ? 'Marked by themself' : 'Marked by a warden'} at {new Date(p.marked_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</Text></div>}
             </div>
             <Space wrap>
-              {p.status !== 'safe' && <Button size="small" onClick={() => mark({ ...(p.user_id ? { user_id: p.user_id } : { mark_id: p.mark_id }), status: 'safe' })}>Seen safe</Button>}
+              {p.status !== 'safe' && <Button size="small" onClick={() => mark({ ...(p.user_id ? { user_id: p.user_id } : p.mark_id ? { mark_id: p.mark_id } : { name: p.name }), status: 'safe' })}>Seen safe</Button>}
               {p.user_id && p.status !== 'away' && <Button size="small" onClick={() => mark({ user_id: p.user_id, status: 'away' })}>Off site</Button>}
               {p.status !== 'missing' && <Button size="small" type="text" onClick={() => mark({ ...(p.user_id ? { user_id: p.user_id } : { mark_id: p.mark_id }), status: 'missing' })}>Undo</Button>}
             </Space>
