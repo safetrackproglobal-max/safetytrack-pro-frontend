@@ -2,6 +2,7 @@
 
 console.log('🔴 App component is rendering');
 
+import FirstAidPage from './pages/FirstAidPage';
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Route, Switch, Redirect, Link, useLocation } from 'react-router-dom';
 import { I18nextProvider, useTranslation } from 'react-i18next';
@@ -215,7 +216,7 @@ const CompetencePage = lazyPage(() => import('./pages/CompetencePage'));
 const SifPage = lazyPage(() => import('./pages/SifPage'));
 const SiteSignInPage = lazyPage(() => import('./pages/SiteSignInPage'));
 const SatellitePage = lazyPage(() => import('./pages/SatellitePage'));
-const FirstAidPage = lazyPage(() => import('./pages/FirstAidPage'));
+// First aid is in the main bundle (not lazy): the service worker pre-stores main, so the guides and emergency numbers open without signal.
 const SiteSignInPublic = lazyPage(() => import('./pages/SiteSignInPublic'));
 const QrOpenPage = lazyPage(() => import('./pages/QrOpenPage'));
 const ContractorsPage = lazyPage(() => import('./pages/ContractorsPage'));

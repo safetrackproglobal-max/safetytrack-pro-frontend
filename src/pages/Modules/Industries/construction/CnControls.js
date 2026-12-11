@@ -7,6 +7,7 @@ import {
   Typography, message,
 } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
+import { useHistory } from 'react-router-dom';
 import dayjs from 'dayjs';
 import { Bar, BarChart, CartesianGrid, Legend, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { apiGet, apiPost, apiPut } from '../../../../services/api';
@@ -246,12 +247,27 @@ export const Traffic = () => {
 };
 
 // ------------------------------------------------------------------ health: silica + vibration
+const PersonSelect = ({ people, value, onChange }) => {
+  const [typed, setTyped] = useState('');
+  const opts = people.map((p) => ({ value: p.key, label: `${p.name}${p.kind === 'contractor' ? ' (contractor)' : ''}` }));
+  if (typed && !people.some((p) => p.name.toLowerCase() === typed.toLowerCase())) opts.unshift({ value: `typed:${typed}`, label: `Not in the lists: "${typed}"` });
+  return <Select showSearch value={value} onChange={onChange} onSearch={setTyped} filterOption={(i, o) => o.value.startsWith('typed:') || o.label.toLowerCase().includes(i.toLowerCase())}
+    placeholder="Pick the worker" options={opts} style={{ width: '100%' }} />;
+};
+const personBody = (v) => (String(v || '').startsWith('typed:') ? { worker: v.slice(6) } : { person: v });
+const SIL_TAG = { ok: ['green', 'OK'], respirator: ['red', 'Respirator'], not_table1: ['red', 'Not Table 1'], assessed: ['blue', 'Assessed'] };
+
 export const Health = () => {
+  const history = useHistory();
   const [d, load] = useLoad('/cn/health');
   const [sf] = Form.useForm();
   const [vf] = Form.useForm();
   const [tf] = Form.useForm();
   const [tool, setTool] = useState(false);
+  const [assess, setAssess] = useState(null);
+  const [ref, setRef] = useState('');
+  const vPerson = Form.useWatch('person', vf);
+  const vTool = Form.useWatch('equipment_id', vf);
   if (!d) return <Skeleton active />;
   if (d.error) return <Alert type="warning" showIcon message={d.error} />;
   const S = d.silica;
@@ -259,80 +275,110 @@ export const Health = () => {
   const addSil = async () => {
     const v = await sf.validateFields();
     try {
-      const r = await apiPost('/cn/silica', { ...v, day: v.day ? v.day.format('YYYY-MM-DD') : undefined });
-      if (r.data.compliant) message.success(`OK: ${r.data.required_apf ? `respirator APF ${r.data.required_apf} required` : 'no respirator required'}`); else message.warning(r.data.issue);
-      load();
+      const r = await apiPost('/cn/silica', { ...v, ...personBody(v.person), person: personBody(v.person).person });
+      if (r.data.compliant && r.data.fit_test !== 'missing') message.success(r.data.required_apf ? `OK: respirator APF ${r.data.required_apf} required` : 'OK: no respirator required');
+      else message.warning(r.data.issue);
+      sf.resetFields(['task', 'control', 'hours']); load();
     } catch (x) { message.error(err(x)); }
   };
   const addUse = async () => {
     const v = await vf.validateFields();
     try {
-      const r = await apiPost('/cn/vibration/uses', { ...v, day: v.day ? v.day.format('YYYY-MM-DD') : undefined });
-      (r.data.state === 'ok' ? message.success : r.data.state === 'above_eav' ? message.warning : message.error)(`A(8) ${r.data.a8} m/s² · ${r.data.points} points`);
-      load();
+      const r = await apiPost('/cn/vibration/uses', { equipment_id: v.equipment_id, minutes: v.minutes, ...personBody(v.person) });
+      (r.data.state === 'ok' ? message.success : r.data.state === 'above_eav' ? message.warning : message.error)(`A(8) ${r.data.a8} m/s² · ${r.data.points} points · ${r.data.minutes_left_elv} min left on this tool before the limit`);
+      vf.resetFields(['minutes']); load();
     } catch (x) { message.error(err(x)); }
   };
-  const addTool = async () => { const v = await tf.validateFields(); try { await apiPost('/cn/vibration/tools', v); setTool(false); load(); } catch (x) { message.error(err(x)); } };
+  const setVal = async () => { const v = await tf.validateFields(); try { await apiPost('/cn/vibration/tools', v); setTool(false); load(); } catch (x) { message.error(err(x)); } };
+  const saveAssess = async () => { try { await apiPut(`/cn/silica/${assess.id}`, { assessment_ref: ref }); setAssess(null); setRef(''); load(); } catch (x) { message.error(err(x)); } };
   const hav = V.workers.map((w) => ({ worker: w.worker, a8: w.a8 }));
+  // time left today for the picked person on the picked tool
+  const tl = V.tools.find((t) => t.id === vTool);
+  const wToday = V.workers.find((w) => w.person === vPerson);
+  const sum = wToday ? wToday.sum : 0;
+  const left = (lim) => (tl ? Math.max(0, Math.round(((lim * lim * 8 - sum) / (tl.magnitude * tl.magnitude)) * 60)) : null);
   return (
     <>
-      <Card style={card} title="Silica: OSHA Table 1 task log" data-testid="silica">
+      <Card style={card} title="Silica: OSHA Table 1 task log" data-testid="silica"
+        extra={<Button size="small" onClick={() => history.push('/hse-management/industry/mining?tab=exposure')}>Exposure sampling</Button>}>
         <Form form={sf} layout="vertical" initialValues={{ environment: 'outdoors', respirator_apf: 0 }}>
           <Row gutter={8}>
-            <Col xs={24} md={5}><Form.Item name="worker" label="Worker" rules={[{ required: true, min: 2 }]}><Input /></Form.Item></Col>
-            <Col xs={24} md={6}><Form.Item name="task" label="Table 1 task" rules={[{ required: true }]}><Select showSearch optionFilterProp="label" options={S.tasks.map((t) => ({ value: t.key, label: t.name }))} /></Form.Item></Col>
-            <Col xs={12} md={3}><Form.Item name="environment" label="Where"><Select options={[{ value: 'outdoors', label: 'Outdoors' }, { value: 'indoors', label: 'Indoors / enclosed' }]} /></Form.Item></Col>
-            <Col xs={24} md={6}><Form.Item noStyle shouldUpdate={(a, b) => a.task !== b.task}>{({ getFieldValue }) => {
-              const t = S.tasks.find((x) => x.key === getFieldValue('task'));
-              return <Form.Item name="control" label="Control used"><Select allowClear placeholder="Not a Table 1 control" options={(t?.controls || []).map((c) => ({ value: c.key, label: c.text }))} /></Form.Item>;
-            }}</Form.Item></Col>
-            <Col xs={6} md={2}><Form.Item name="hours" label="Hours" rules={[{ required: true }]}><InputNumber min={0.1} max={16} style={{ width: '100%' }} /></Form.Item></Col>
-            <Col xs={6} md={2}><Form.Item name="respirator_apf" label="APF worn"><Select options={[0, 10, 25, 50, 1000].map((v) => ({ value: v, label: v ? String(v) : 'none' }))} /></Form.Item></Col>
+            <Col xs={24} md={8}><Form.Item name="person" label="Worker" rules={[{ required: true }]}><PersonSelect people={d.people} /></Form.Item></Col>
+            <Col xs={24} md={10}><Form.Item name="task" label="Table 1 task" rules={[{ required: true }]}><Select showSearch optionFilterProp="label" options={S.tasks.map((t) => ({ value: t.key, label: t.name }))} /></Form.Item></Col>
+            <Col xs={24} md={6}><Form.Item name="environment" label="Where"><Select options={[{ value: 'outdoors', label: 'Outdoors' }, { value: 'indoors', label: 'Indoors / enclosed' }]} /></Form.Item></Col>
           </Row>
-          <Button type="primary" onClick={addSil}>Log task</Button>
+          <Row gutter={8}>
+            <Col xs={24} md={12}><Form.Item noStyle shouldUpdate={(a, b) => a.task !== b.task}>{({ getFieldValue }) => {
+              const t = S.tasks.find((x) => x.key === getFieldValue('task'));
+              return <Form.Item name="control" label="Control used"><Select allowClear placeholder="Not a Table 1 control" optionLabelProp="short"
+                options={(t?.controls || []).map((c) => ({ value: c.key, short: c.text.length > 60 ? `${c.text.slice(0, 60)}…` : c.text, label: <div style={{ whiteSpace: 'normal' }}>{c.text}</div> }))} /></Form.Item>;
+            }}</Form.Item></Col>
+            <Col xs={8} md={4}><Form.Item name="hours" label="Hours" rules={[{ required: true }]}><InputNumber min={0.1} max={16} style={{ width: '100%' }} /></Form.Item></Col>
+            <Col xs={16} md={5}><Form.Item name="respirator_apf" label="Respirator worn (APF)"><Select options={[0, 10, 25, 50, 1000].map((v) => ({ value: v, label: v ? `APF ${v}` : 'None' }))} /></Form.Item></Col>
+            <Col xs={24} md={3}><Form.Item label=" "><Button type="primary" block onClick={addSil}>Log task</Button></Form.Item></Col>
+          </Row>
         </Form>
-        {S.medical_surveillance.length > 0 && <Alert style={{ marginTop: 10 }} type="warning" showIcon message="Medical surveillance required"
-          description={S.medical_surveillance.map((m) => `${m.worker} (${m.days} respirator days this year)`).join(', ')} />}
-        <Table style={{ marginTop: 10 }} size="small" rowKey="id" dataSource={S.log} pagination={{ pageSize: 10, hideOnSinglePage: true }} scroll={{ x: 800 }}
+        <Space wrap>
+          {S.medical_surveillance.length > 0 && <Alert type="warning" showIcon message={`Medical surveillance required: ${S.medical_surveillance.map((m) => `${m.worker} (${m.days} respirator days)`).join(', ')}`} />}
+          {S.fit_missing > 0 && <Alert type="warning" showIcon message={`${S.fit_missing} task(s) by people with no in-date respirator fit test: add "Respirator fit test" in Competence.`} />}
+        </Space>
+        <Table style={{ marginTop: 10 }} size="small" rowKey="id" dataSource={S.log} pagination={{ pageSize: 10, hideOnSinglePage: true }} scroll={{ x: 900 }}
           columns={[
-            { title: 'Day', dataIndex: 'day', width: 100 }, { title: 'Worker', dataIndex: 'worker' }, { title: 'Task', dataIndex: 'task_text' },
-            { title: 'Hours (day total)', render: (_, r) => `${r.hours} (${r.day_total_hours})` },
-            { title: 'Respirator', render: (_, r) => (r.required_apf == null ? '-' : `needs ${r.required_apf || 'none'} · worn ${r.respirator_apf || 'none'}`) },
-            { title: '', render: (_, r) => (r.compliant ? <Tag color="green">OK</Tag> : <Tag color="red" title={r.issue}>{r.follows_table1 ? 'respirator' : 'not Table 1'}</Tag>) },
+            { title: 'Day', dataIndex: 'day', width: 96 }, { title: 'Worker', dataIndex: 'worker', width: 130 }, { title: 'Task', dataIndex: 'task_text' },
+            { title: 'Hours (day)', width: 90, render: (_, r) => `${r.hours} (${r.day_total_hours})` },
+            { title: 'Respirator', width: 130, render: (_, r) => (r.required_apf == null ? '-' : `needs ${r.required_apf ? `APF ${r.required_apf}` : 'none'} · worn ${r.respirator_apf ? `APF ${r.respirator_apf}` : 'none'}`) },
+            { title: 'Result', render: (_, r) => <div><Tag color={SIL_TAG[r.state][0]}>{SIL_TAG[r.state][1]}</Tag>{r.fit_test === 'missing' && <Tag color="orange">no fit test</Tag>}
+              {r.issue && <div style={{ fontSize: 12, marginTop: 2 }}><Text type={r.compliant ? 'secondary' : 'danger'}>{r.issue}</Text></div>}
+              {r.state === 'not_table1' && <Button size="small" style={{ marginTop: 4 }} onClick={() => { setRef(''); setAssess(r); }}>Record assessment</Button>}</div> },
           ]} />
         <Paragraph type="secondary" style={{ fontSize: 12 }}>{S.rule}</Paragraph>
+        <Modal open={!!assess} title="Exposure assessment for a task outside Table 1" onCancel={() => setAssess(null)} onOk={saveAssess} okText="Save" destroyOnClose>
+          {assess && <Paragraph>{assess.worker}: {assess.task_text}, {assess.day}</Paragraph>}
+          <Input value={ref} onChange={(e) => setRef(e.target.value)} placeholder="Sample number / report / objective data reference and result" />
+        </Modal>
       </Card>
-      <Card style={card} title="Hand-arm vibration" data-testid="vibration" extra={<Button size="small" icon={<PlusOutlined />} onClick={() => { tf.resetFields(); setTool(true); }}>Add tool</Button>}>
+      <Card style={card} title="Hand-arm vibration" data-testid="vibration" extra={<Space><Button size="small" onClick={() => history.push('/inspections?tab=equipment')}>Equipment register</Button>
+        <Button size="small" icon={<PlusOutlined />} onClick={() => { tf.resetFields(); setTool(true); }}>Set a tool's vibration</Button></Space>}>
         <Row gutter={16}>
           <Col xs={24} lg={12}>
-            <Table size="small" rowKey="id" dataSource={V.tools} pagination={false} locale={{ emptyText: 'Add your vibrating tools with their vibration value' }}
+            <Table size="small" rowKey="id" dataSource={V.tools} pagination={false} locale={{ emptyText: 'Set the vibration value of your breakers, grinders and drills (from the equipment register).' }}
               columns={[{ title: 'Tool', dataIndex: 'name' }, { title: 'm/s²', dataIndex: 'magnitude' },
-                { title: 'Time to action value', dataIndex: 'minutes_to_eav', render: (m) => `${Math.floor(m / 60)} h ${m % 60} min` },
-                { title: 'Time to limit', dataIndex: 'minutes_to_elv', render: (m) => `${Math.floor(m / 60)} h ${m % 60} min` }]} />
-            <Form form={vf} layout="inline" style={{ marginTop: 10, rowGap: 8 }}>
-              <Form.Item name="worker" rules={[{ required: true, min: 2 }]}><Input placeholder="Worker" /></Form.Item>
-              <Form.Item name="tool_id" rules={[{ required: true }]}><Select style={{ width: 160 }} placeholder="Tool" options={V.tools.map((t) => ({ value: t.id, label: t.name }))} /></Form.Item>
-              <Form.Item name="minutes" rules={[{ required: true }]}><InputNumber min={1} max={960} placeholder="Trigger min" /></Form.Item>
+                { title: 'To action value', dataIndex: 'minutes_to_eav', render: (m) => `${Math.floor(m / 60)} h ${m % 60} min` },
+                { title: 'To limit', dataIndex: 'minutes_to_elv', render: (m) => `${Math.floor(m / 60)} h ${m % 60} min` }]} />
+            <Form form={vf} layout="vertical" style={{ marginTop: 10 }}>
+              <Row gutter={8}>
+                <Col xs={24} md={10}><Form.Item name="person" label="Worker" rules={[{ required: true }]}><PersonSelect people={d.people} /></Form.Item></Col>
+                <Col xs={24} md={8}><Form.Item name="equipment_id" label="Tool" rules={[{ required: true }]}><Select options={V.tools.map((t) => ({ value: t.id, label: t.name }))} /></Form.Item></Col>
+                <Col xs={12} md={6}><Form.Item name="minutes" label="Trigger min" rules={[{ required: true }]}><InputNumber min={1} max={960} style={{ width: '100%' }} /></Form.Item></Col>
+              </Row>
+              {tl && vPerson && <Alert style={{ marginBottom: 8 }} type={left(5) === 0 ? 'error' : left(2.5) === 0 ? 'warning' : 'info'} showIcon data-testid="time-left"
+                message={`Today on ${tl.name}: ${left(2.5)} min left before the action value, ${left(5)} min before the limit`} />}
               <Button type="primary" onClick={addUse}>Log use</Button>
             </Form>
           </Col>
           <Col xs={24} lg={12}>
-            <Text strong>Today's exposure A(8), m/s²</Text>
-            {hav.length === 0 ? <Empty description="No use logged today" image={Empty.PRESENTED_IMAGE_SIMPLE} /> : (
-              <div style={{ width: '100%', height: 220 }}><ResponsiveContainer><BarChart data={hav} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
-                <CartesianGrid stroke="#eef2f6" vertical={false} /><XAxis dataKey="worker" tick={axis} /><YAxis tick={axis} width={36} /><Tooltip formatter={(v) => `${v} m/s²`} /><Legend wrapperStyle={{ fontSize: 12 }} />
+            <Text strong>Exposure A(8) on {V.day}, m/s²</Text>
+            {hav.length === 0 ? <Empty description="No use logged on this day" image={Empty.PRESENTED_IMAGE_SIMPLE} /> : (
+              <div style={{ width: '100%', height: 220 }} data-testid="hav-chart"><ResponsiveContainer><BarChart data={hav} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
+                <CartesianGrid stroke="#eef2f6" vertical={false} /><XAxis dataKey="worker" tick={axis} /><YAxis tick={axis} width={36} domain={[0, (max) => Math.max(6, Math.ceil(max))]} /><Tooltip formatter={(v) => `${v} m/s²`} /><Legend wrapperStyle={{ fontSize: 12 }} />
                 <ReferenceLine y={2.5} stroke="#E69F00" strokeDasharray="4 4" label={{ value: 'action 2.5', fontSize: 11, fill: '#8c6d00', position: 'insideTopRight' }} />
                 <ReferenceLine y={5} stroke="#D55E00" strokeDasharray="4 4" label={{ value: 'limit 5', fontSize: 11, fill: '#a33', position: 'insideTopRight' }} />
                 <Bar isAnimationActive={false} dataKey="a8" name="A(8)" fill="#0072B2" radius={[4, 4, 0, 0]} />
               </BarChart></ResponsiveContainer></div>)}
-            {V.workers.filter((w) => w.state !== 'ok').map((w) => <Alert key={w.worker} style={{ marginTop: 6 }} type={w.state === 'above_elv' ? 'error' : 'warning'} showIcon
+            {V.workers.filter((w) => w.state !== 'ok').map((w) => <Alert key={w.person} style={{ marginTop: 6 }} type={w.state === 'above_elv' ? 'error' : 'warning'} showIcon
               message={`${w.worker}: A(8) ${w.a8} m/s² (${w.points} points) ${w.state === 'above_elv' ? 'above the limit: stop vibrating work today' : 'above the action value: reduce and manage exposure'}`} />)}
           </Col>
         </Row>
+        <Text strong style={{ display: 'block', marginTop: 12 }}>Last 90 days</Text>
+        <Table size="small" rowKey="person" dataSource={V.history} pagination={{ pageSize: 8, hideOnSinglePage: true }} locale={{ emptyText: 'No vibration use logged yet' }}
+          columns={[{ title: 'Worker', dataIndex: 'worker' }, { title: 'Days logged', dataIndex: 'days' }, { title: 'Days above action value', dataIndex: 'above_eav', render: (v) => (v ? <Tag color="gold">{v}</Tag> : 0) },
+            { title: 'Days above limit', dataIndex: 'above_elv', render: (v) => (v ? <Tag color="red">{v}</Tag> : 0) }, { title: 'Highest A(8)', dataIndex: 'max_a8' }, { title: 'Last day', dataIndex: 'last_day' },
+            { title: '', render: (_, h) => (h.above_eav ? <Tag color="purple">health surveillance</Tag> : null) }]} />
         <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 8 }}>{V.rule}</Paragraph>
-        <Modal open={tool} title="Vibrating tool" onCancel={() => setTool(false)} onOk={addTool} okText="Save" destroyOnClose>
+        <Modal open={tool} title="Vibration value of a tool" onCancel={() => setTool(false)} onOk={setVal} okText="Save" destroyOnClose>
           <Form form={tf} layout="vertical">
-            <Form.Item name="name" label="Tool" rules={[{ required: true, min: 2 }]}><Input placeholder="e.g. Breaker HB-30" /></Form.Item>
+            <Form.Item name="equipment_id" label="Tool (equipment register)" rules={[{ required: true }]} extra="Not in the list? Add it in the equipment register first.">
+              <Select showSearch optionFilterProp="label" options={V.equipment.map((e) => ({ value: e.id, label: `${e.name}${e.has_value ? ' (value set)' : ''}` }))} /></Form.Item>
             <Form.Item name="magnitude" label="Vibration magnitude (m/s²)" rules={[{ required: true }]}><InputNumber min={0.1} max={50} step={0.1} style={{ width: '100%' }} /></Form.Item>
             <Form.Item name="source" label="Where the value comes from" rules={[{ required: true, min: 3 }]}><Input placeholder="Manufacturer declared + uncertainty, or measured in use" /></Form.Item>
           </Form>

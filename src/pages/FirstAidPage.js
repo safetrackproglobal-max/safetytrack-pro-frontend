@@ -267,10 +267,32 @@ export default function FirstAidPage() {
   const loc = useLocation();
   const tab = new URLSearchParams(loc.search).get('tab') || 'help';
   const [d, setD] = useState(null);
-  const load = useCallback(() => apiGet('/first-aid').then((r) => setD(r.data)).catch((x) => setD({ error: err(x) })), []);
+  const [offline, setOffline] = useState(false);
+  const load = useCallback(() => apiGet('/first-aid').then((r) => {
+    setD(r.data); setOffline(false);
+    // keep the emergency information on this phone for use without signal (no treatment data is stored)
+    try { localStorage.setItem('fa:last', JSON.stringify({ at: new Date().toISOString(), sites: r.data.sites, first_aiders: r.data.first_aiders.filter((a) => a.state !== 'expired').map((a) => ({ name: a.name, phone: a.phone, kind: a.kind, state: a.state })), on_site_now: [] })); } catch (x) { /* storage full */ }
+  }).catch((x) => {
+    let cached = null;
+    try { cached = JSON.parse(localStorage.getItem('fa:last') || 'null'); } catch (y) { cached = null; }
+    if (cached) { setOffline(cached.at); setD({ ...cached, stats: { valid: 0, expiring: 0, expired: 0, on_site_now: 0, needed_total: 0 }, kits: [], open_requests: [], can_manage: false, can_log: false, hazards: {}, cachedOnly: true }); } else setD({ error: err(x) });
+  }), []);
   useEffect(() => { load(); }, [load]);
   if (!d) return <div style={{ padding: 16 }}><Skeleton active /></div>;
-  if (d.error) return <div style={{ padding: 16 }}><Alert type="warning" showIcon message={d.error} /></div>;
+  if (d.error) return <div style={{ padding: 16 }}><Alert type="warning" showIcon message={`${d.error} The first aid guides below still work without signal.`} /><Guides /></div>;
+  if (d.cachedOnly) {
+    return (
+      <div style={{ padding: 16, maxWidth: 1300, margin: '0 auto' }} data-testid="fa-offline">
+        <Alert style={{ marginBottom: 12 }} type="warning" showIcon message={`No connection: showing the information saved on this phone on ${dayjs(offline).format('D MMM HH:mm')}.`} description="Call the emergency number directly if needed." />
+        <Card style={card} title="Emergency numbers and hospitals">
+          {d.sites.map((s) => <div key={s.id} style={{ marginBottom: 8 }}><Text strong>{s.name}</Text>: {s.emergency_number && <Button danger icon={<PhoneOutlined />} href={tel(s.emergency_number)}>Emergency {s.emergency_number}</Button>}
+            {s.hospital_name && <span> · {s.hospital_name} {s.hospital_phone && <a href={tel(s.hospital_phone)}>{s.hospital_phone}</a>}</span>}</div>)}
+          <div><Text strong>First aiders: </Text>{d.first_aiders.map((a) => <Tag key={a.name}>{a.name}{a.phone && <a href={tel(a.phone)} style={{ marginLeft: 6 }}>{a.phone}</a>}</Tag>)}</div>
+        </Card>
+        <Guides />
+      </div>
+    );
+  }
   const items = [
     { key: 'help', label: <span><AlertOutlined /> Get help</span>, children: <><HelpNow d={d} onDone={load} /><Guides /></> },
     { key: 'cover', label: <span><HeartOutlined /> Cover and sites</span>, children: <Cover d={d} reload={load} /> },

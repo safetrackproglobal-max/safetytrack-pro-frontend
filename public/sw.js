@@ -1,7 +1,7 @@
 /* SafeTrack Pro service worker: lets the installed app open without signal.
    Only the app's own files are stored. API answers (your data) are never stored here.
    To switch it off everywhere: replace this file with one that calls self.registration.unregister(). */
-const VERSION = 'st-shell-v1';
+const VERSION = 'st-shell-v2';
 const SHELL = '/app.html';
 
 self.addEventListener('install', (event) => {
