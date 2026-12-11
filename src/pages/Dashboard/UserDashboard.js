@@ -50,7 +50,8 @@ import DashboardOverview from '../../components/dashboard/DashboardOverview';
 import ToolboxTalkWidget from '../../components/toolbox/ToolboxTalkWidget';
 import ReadyCheckBanner from '../../components/readycheck/ReadyCheckBanner';
 import MyTraining from '../../components/dashboard/MyTraining';
-import { useHistory } from 'react-router-dom';
+import { useHistory, Link } from 'react-router-dom';
+import { hasCompany } from '../../constants/companyAccess';
 import './UserDashboard.css';
 
 const { Title, Text } = Typography;
@@ -206,7 +207,16 @@ function UserDashboard() {
 
       <DashboardOverview title="My safety status" />
 
-      <ReadyCheckBanner />
+      {hasCompany(user) ? <ReadyCheckBanner /> : (
+        <Alert
+          type="info"
+          showIcon
+          data-testid="company-upsell"
+          style={{ marginBottom: 16 }}
+          message="Personal account"
+          description={<span>You can report incidents, run toolbox talks, write AI documents, risk assessments and site checks. Company tools (permits, inspections, CAPA, site sign-in, first aid, oil and gas, ESG, satellite) need a company account: <Link to="/signup?type=admin">register as a company</Link> or email <a href="mailto:info@safetrackproglobal.com">info@safetrackproglobal.com</a>. <Link to="/help">How it works</Link></span>}
+        />
+      )}
 
       <ToolboxTalkWidget />
 

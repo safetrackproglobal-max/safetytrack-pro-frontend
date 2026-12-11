@@ -91,13 +91,13 @@ function PricingPage(props) {
         'All Free features',
         'PDF/Word/Excel generation',
         'Basic analytics & reports',
-        '100 document uploads/month',
+        '150 document uploads/month',
         '1000 API calls/month',
-        '100 AI requests/month',
+        '150 AI requests/month',
         'Up to 10 team members',
         'Up to 5 monitoring stations',
         'Up to 3 camera feeds',
-        '2 hours video analysis',
+        '3 hours video analysis',
         'Fishbone root cause analysis',
         'Compliance automation (ISO 14001, OSHA)',
         'Environmental intelligence dashboard',
@@ -106,12 +106,12 @@ function PricingPage(props) {
         'Email support (24h response)'
       ],
       limits: {
-        uploads: 100,
+        uploads: 150,
         apiCalls: 1000,
         teamMembers: 10,
         cameras: 3,
-        videoMinutes: 120,
-        aiRequests: 100
+        videoMinutes: 180,
+        aiRequests: 150
       },
       requiresPayment: true
     },
@@ -142,13 +142,13 @@ function PricingPage(props) {
         'ML-powered image analysis',
         'Video analysis & monitoring',
         'Advanced analytics & team management',
-        '500 document uploads/month',
+        '750 document uploads/month',
         '5000 API calls/month',
-        '500 AI requests/month',
+        '750 AI requests/month',
         'Up to 50 team members',
         'Up to 20 monitoring stations',
         'Up to 10 camera feeds',
-        '10 hours video analysis',
+        '15 hours video analysis',
         'AI camera monitoring (PPE + hazards)',
         'Weather intelligence',
         'Advanced predictive analytics',
@@ -160,12 +160,12 @@ function PricingPage(props) {
         'Priority email support (4h response)'
       ],
       limits: {
-        uploads: isAdmin ? 'Unlimited' : 500,
+        uploads: isAdmin ? 'Unlimited' : 750,
         apiCalls: isAdmin ? 'Custom' : 5000,
         teamMembers: isAdmin ? 'Unlimited' : 50,
         cameras: isAdmin ? 'Unlimited' : 10,
-        videoMinutes: isAdmin ? 'Custom' : 600,
-        aiRequests: isAdmin ? 'Custom' : 500
+        videoMinutes: isAdmin ? 'Custom' : 900,
+        aiRequests: isAdmin ? 'Custom' : 750
       },
       requiresPayment: true
     },
@@ -176,6 +176,9 @@ function PricingPage(props) {
       color: '#fa8c16',
       features: [
         'All Pro features',
+        'Every company tool: permits, inspections, CAPA, site sign-in, roll call, first aid, competence',
+        'Process safety: live bow-ties, safety-critical elements, HAZOP / PHA, methane and flaring',
+        'ESG reporting with audit trail and ESRS XBRL, satellite site and tailings monitoring',
         'Unlimited document uploads',
         'Custom API limits',
         'Unlimited team members',
@@ -1063,14 +1066,15 @@ function PricingPage(props) {
                 <Select
                   value={selectedDuration}
                   onChange={setSelectedDuration}
-                  style={{ width: 140, marginLeft: 8 }}
+                  style={{ width: 190, marginLeft: 8 }}
                   disabled={loading}
                 >
                   <Option value="1_month">Monthly</Option>
-                  <Option value="6_month">6 Months</Option>
-                  <Option value="1_year">Annual</Option>
+                  <Option value="6_month">6 Months (save 10%)</Option>
+                  <Option value="1_year">Annual (save 20%)</Option>
                 </Select>
               </div>
+              <Text type="secondary" style={{ fontSize: 13 }}>Have a promo code? Enter it at checkout.</Text>
             </Space>
           </div>
         )}

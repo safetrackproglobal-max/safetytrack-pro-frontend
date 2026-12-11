@@ -3,6 +3,7 @@
 import React from 'react';
 import { Menu, Divider, Typography, Button } from 'antd';
 import { AlertOutlined,
+  LockOutlined,
   HeartOutlined,
   GlobalOutlined,
   LoginOutlined,
@@ -36,6 +37,9 @@ import { useAuth } from '../context/AuthContext';
 import './Sidebar.css';
 
 const { Text } = Typography;
+
+import { hasCompany, needsCompany } from '../constants/companyAccess';
+import { showCompanyRequired } from '../components/CompanyRequired';
 
 function Sidebar({ collapsed, userType, userModule, currentPath, onNavigate, onClose, mobileOpen = false }) {
   const history = useHistory();
@@ -75,6 +79,10 @@ function Sidebar({ collapsed, userType, userModule, currentPath, onNavigate, onC
     }
 
     const targetPath = key.startsWith('/') ? key : `/${key}`;
+    if (needsCompany(targetPath) && !hasCompany(user)) {
+      showCompanyRequired(history);
+      return;
+    }
     history.push(targetPath);
 
     if (onNavigate) {
@@ -247,7 +255,10 @@ function Sidebar({ collapsed, userType, userModule, currentPath, onNavigate, onC
     ];
   };
 
-  const menuItems = getMenuItems();
+  // People without a company see company tools with a lock; clicking explains how to get a company account
+  const menuItems = hasCompany(user) ? getMenuItems() : getMenuItems().map((it) => (it && it.key && needsCompany(it.key)
+    ? { ...it, label: <span title="Company account required">{it.label} <LockOutlined style={{ fontSize: 11, opacity: 0.6 }} aria-label="company account required" /></span> }
+    : it));
 
   // ✅ FIXED: Proper header title based on role
   const getHeaderTitle = () => {

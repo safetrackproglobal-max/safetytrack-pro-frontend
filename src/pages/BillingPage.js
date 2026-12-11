@@ -39,6 +39,9 @@ function BillingPage() {
   const [manual, setManual] = useState(null);
   const [asking, setAsking] = useState(false);
   const [companyPlan, setCompanyPlan] = useState(query.get('plan') === 'custom' ? 'custom' : 'enterprise');
+  const [promoText, setPromoText] = useState(query.get('promo') || '');
+  const [promo, setPromo] = useState(null);           // { code, percent_off, amount, list_amount, currency, plan, duration }
+  const [promoBusy, setPromoBusy] = useState(false);
 
   const load = useCallback(async () => {
     setError('');
@@ -70,6 +73,21 @@ function BillingPage() {
   else if (company && companyPlan === 'enterprise' && typeof data.enterprise?.[cycle] === 'number') {
     order = { plan: 'enterprise', duration: cycle, amount: data.enterprise[cycle], currency: data.enterprise.currency };
   }
+  // a checked promo code only counts for the plan and period it was checked for
+  const promoOn = !!(promo && order && !quote && promo.plan === order.plan && promo.duration === order.duration);
+  const shown = promoOn ? { ...order, amount: promo.amount } : order;
+  const checkPromo = async () => {
+    if (!order || !promoText.trim()) return;
+    setPromoBusy(true);
+    try {
+      const res = await api.post('/billing/promo/check', { code: promoText.trim(), plan: order.plan, duration: order.duration });
+      setPromo({ ...res.data.data, plan: order.plan, duration: order.duration });
+      message.success(`Promo code applied: ${res.data.data.percent_off}% off`);
+    } catch (e) {
+      setPromo(null);
+      message.error(errText(e, 'This promo code is not valid.'));
+    } finally { setPromoBusy(false); }
+  };
   const status = STATUS[data.status] || ['default', data.status || 'Not active'];
   const active = data.stage === 'complete' && data.plan !== 'free';
 
@@ -77,7 +95,7 @@ function BillingPage() {
     if (id === 'bank_transfer' || id === 'mobile_money') { setManual(id); return; }
     setBusy(id);
     try {
-      const body = { ...order, country: data.country, payment_method: id, callback_url: `${window.location.origin}/payment-callback` };
+      const body = { ...shown, country: data.country, payment_method: id, callback_url: `${window.location.origin}/payment-callback`, ...(promoOn ? { promo_code: promo.code } : {}) };
       const res = id === 'paystack' ? await PaymentService.initializePaystackPayment(body) : await PaymentService.initializePayPalPayment(body);
       const url = res?.authorization_url || res?.approval_url;
       if (!url) throw new Error(res?.error || 'Could not start the payment. Please try again.');
@@ -171,7 +189,17 @@ function BillingPage() {
               {quote && <h2>{active ? 'Renew your plan' : 'Your agreed price'}</h2>}
               {order && (
                 <>
-                  <div className="bl-price">{formatPrice(order.amount, order.currency)} <small>per {durationPer(order.duration)}, {PLAN_LABEL[order.plan]}</small></div>
+                  <div className="bl-price">
+                    {promoOn && <s style={{ color: '#94a3b8', fontWeight: 500, marginRight: 8 }}>{formatPrice(order.amount, order.currency)}</s>}
+                    {formatPrice(shown.amount, shown.currency)} <small>per {durationPer(order.duration)}, {PLAN_LABEL[order.plan]}</small>
+                  </div>
+                  {promoOn && <p className="bl-note" style={{ margin: '0 0 8px', color: '#15803d' }} data-testid="promo-applied">Promo code {promo.code}: {promo.percent_off}% off this payment.</p>}
+                  {!quote && (
+                    <div style={{ display: 'flex', gap: 8, margin: '0 0 12px', maxWidth: 420 }}>
+                      <Input value={promoText} onChange={(e) => setPromoText(e.target.value.toUpperCase())} onPressEnter={checkPromo} maxLength={32} placeholder="Promo code" aria-label="Promo code" />
+                      <Button onClick={checkPromo} loading={promoBusy} disabled={!promoText.trim()}>Apply</Button>
+                    </div>
+                  )}
                   {quote?.note && <p className="bl-note" style={{ margin: '0 0 8px', whiteSpace: 'pre-line' }}>{quote.note}</p>}
                   {active && company && data.ends_at && <p className="bl-note" style={{ margin: '0 0 8px' }}>If you renew early, the new period starts after {day(data.ends_at)}.</p>}
                   {METHODS.filter((m) => data.methods?.[m.id]).map((m) => (
@@ -214,8 +242,9 @@ function BillingPage() {
           plan={order.plan}
           planLabel={PLAN_LABEL[order.plan]}
           duration={order.duration}
-          amount={order.amount}
+          amount={shown.amount}
           currency={order.currency}
+          promoCode={promoOn ? promo.code : ''}
           email=""
           onClose={() => setManual(null)}
           onRecorded={() => { setManual(null); load(); }}

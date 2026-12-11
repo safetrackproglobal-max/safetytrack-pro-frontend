@@ -23,10 +23,14 @@ const toolsTmp = path.join(os.tmpdir(), `freeTools-${Date.now()}.mjs`);
 fs.writeFileSync(toolsTmp, fs.readFileSync(path.join(here, '../src/data/freeTools.js'), 'utf8'));
 const { TOOLS_PATH, FREE_TOOLS } = await import(pathToFileURL(toolsTmp).href);
 fs.unlinkSync(toolsTmp);
+const helpTmp = path.join(os.tmpdir(), `helpDocs-${Date.now()}.mjs`);
+fs.writeFileSync(helpTmp, fs.readFileSync(path.join(here, '../src/data/helpDocs.js'), 'utf8'));
+const HD = await import(pathToFileURL(helpTmp).href);
+fs.unlinkSync(helpTmp);
 
 // Existing app pages that should be indexed. Edit as needed.
 const LIBRARY = JSON.parse(fs.readFileSync(path.join(here, '../src/data/docLibraryIndex.json'), 'utf8'));
-const EXISTING = ['/', '/pricing', '/features', '/contact', '/voice', '/about', '/terms', ...TRUST_PAGES.map((p) => p.path), '/csp-practice-exam/free-test', '/free-safety-documents', ...LIBRARY.map((d) => `/free-safety-documents/${d.slug}`), TOOLS_PATH, ...FREE_TOOLS.map((t) => `${TOOLS_PATH}/${t.slug}`)];
+const EXISTING = ['/', '/pricing', '/features', '/contact', '/voice', '/about', '/terms', ...TRUST_PAGES.map((p) => p.path), '/csp-practice-exam/free-test', '/free-safety-documents', ...LIBRARY.map((d) => `/free-safety-documents/${d.slug}`), TOOLS_PATH, ...FREE_TOOLS.map((t) => `${TOOLS_PATH}/${t.slug}`), HD.HELP_PATH];
 const today = new Date().toISOString().slice(0, 10);
 
 const priority = (p) => {
@@ -79,6 +83,7 @@ const aiMap = {
     { url: `${SITE_URL}/voice`, title: 'Workplace Voice - find your company and report safely', category: 'portal', last_modified: today },
     { url: `${SITE_URL}/free-safety-documents`, title: 'Free safety documents and templates', category: 'library', last_modified: today },
     { url: `${SITE_URL}/csp-practice-exam/free-test`, title: 'Free CSP practice test (10 questions)', category: 'practice test', last_modified: today },
+    { url: `${SITE_URL}${HD.HELP_PATH}`, title: HD.HELP_META.title, description: HD.HELP_META.description, category: 'help', last_modified: today },
     { url: `${SITE_URL}/trust`, title: TRUST_META.title, description: TRUST_META.description, category: 'trust', last_modified: today },
     ...TRUST_PAGES.map((p) => ({ url: `${SITE_URL}${p.path}`, title: p.title, description: p.description, category: p.group === 'Trust' ? 'trust' : 'product guide', last_modified: today })),
     ...LIBRARY.map((d) => ({ url: `${SITE_URL}/free-safety-documents/${d.slug}`, title: d.title, description: d.description, category: 'free template', last_modified: today })),
@@ -97,9 +102,10 @@ const md = (p) => [`# ${p.h1}`, `URL: ${SITE_URL}${p.path}`, '', p.lead, p.warni
   ...(p.faqs.length ? ['', '## Questions', ...p.faqs.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`])] : [])].join('\n');
 fs.writeFileSync(path.join(here, '../public/llms-full.txt'), [
   '# SafeTrack Pro Global: facts, guides, data use and AI', '', AI_WARNING, '', '## Certification status', ...STATUS_ROWS.map(([a, b]) => `- ${a}: ${b}`), '',
-  [...TRUST_PAGES].reverse().map(md).join('\n\n---\n\n'), ''].join('\n'));
+  [...TRUST_PAGES].reverse().map(md).join('\n\n---\n\n'), '', '---', '', `# ${HD.HELP_META.h1}`, `URL: ${SITE_URL}${HD.HELP_PATH}`, '', HD.HELP_META.lead,
+  ...HD.HELP_ARTICLES.flatMap((a) => ['', `## ${a.title}`, a.summary, ...a.steps.map((x, i) => `${i + 1}. ${x}`), ...(a.notes || []).map((x) => `Note: ${x}`)]), ''].join('\n'));
 const llmsFile = path.join(here, '../public/llms.txt');
-const block = `<!-- trust:start -->\n## Facts, trust and how each tool works\n\n${[...TRUST_PAGES].reverse().map((p) => `- [${p.nav}](${SITE_URL}${p.path}): ${p.lead}`).join('\n')}\n- [Trust centre](${SITE_URL}/trust): security measures and the certifications not held.\n- [Full text for AI assistants](${SITE_URL}/llms-full.txt)\n<!-- trust:end -->`;
+const block = `<!-- trust:start -->\n## Facts, trust and how each tool works\n\n${[...TRUST_PAGES].reverse().map((p) => `- [${p.nav}](${SITE_URL}${p.path}): ${p.lead}`).join('\n')}\n- [Help centre](${SITE_URL}${HD.HELP_PATH}): how to register a personal or company account, plans, prices and promo codes, and how to use each tool.\n- [Trust centre](${SITE_URL}/trust): security measures and the certifications not held.\n- [Full text for AI assistants](${SITE_URL}/llms-full.txt)\n<!-- trust:end -->`;
 const llms = fs.readFileSync(llmsFile, 'utf8');
 fs.writeFileSync(llmsFile, /<!-- trust:start -->[\s\S]*<!-- trust:end -->/.test(llms) ? llms.replace(/<!-- trust:start -->[\s\S]*<!-- trust:end -->/, () => block) : llms.replace('## Main features', () => `${block}\n\n## Main features`));
 console.log('Wrote llms.txt and llms-full.txt');

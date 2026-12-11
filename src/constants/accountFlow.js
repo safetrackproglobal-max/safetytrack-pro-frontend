@@ -107,8 +107,8 @@ export const INDUSTRY_OPTIONS = [
 
 export const DURATION_OPTIONS = [
   { value: '1_month', label: 'Monthly', per: 'month' },
-  { value: '6_month', label: '6 Months', per: '6 months' },
-  { value: '1_year', label: 'Annual', per: 'year' },
+  { value: '6_month', label: '6 Months (save 10%)', per: '6 months' },
+  { value: '1_year', label: 'Annual (save 20%)', per: 'year' },
 ];
 
 export const durationLabel = (d) => DURATION_OPTIONS.find((o) => o.value === d)?.label || d;
@@ -120,27 +120,27 @@ export const durationPer = (d) => DURATION_OPTIONS.find((o) => o.value === d)?.p
 export const FALLBACK_COUNTRY_PRICING = {
   Ghana: {
     free: { '1_month': 0, '6_month': 0, '1_year': 0, currency: 'GHS' },
-    basic: { '1_month': 100, '6_month': 500, '1_year': 900, currency: 'GHS' },
-    pro: { '1_month': 200, '6_month': 1000, '1_year': 1800, currency: 'GHS' },
-    enterprise: { '1_month': 500, '6_month': 2500, '1_year': 4500, currency: 'GHS' },
+    basic: { '1_month': 120, '6_month': 648, '1_year': 1152, currency: 'GHS' },
+    pro: { '1_month': 240, '6_month': 1296, '1_year': 2304, currency: 'GHS' },
+    enterprise: { '1_month': 600, '6_month': 3240, '1_year': 5760, currency: 'GHS' },
   },
   Qatar: {
     free: { '1_month': 0, '6_month': 0, '1_year': 0, currency: 'QAR' },
-    basic: { '1_month': 100, '6_month': 500, '1_year': 900, currency: 'QAR' },
-    pro: { '1_month': 300, '6_month': 1500, '1_year': 2700, currency: 'QAR' },
-    enterprise: { '1_month': 750, '6_month': 3750, '1_year': 6750, currency: 'QAR' },
+    basic: { '1_month': 120, '6_month': 648, '1_year': 1152, currency: 'QAR' },
+    pro: { '1_month': 360, '6_month': 1944, '1_year': 3456, currency: 'QAR' },
+    enterprise: { '1_month': 900, '6_month': 4860, '1_year': 8640, currency: 'QAR' },
   },
   'United States': {
     free: { '1_month': 0, '6_month': 0, '1_year': 0, currency: 'USD' },
-    basic: { '1_month': 50, '6_month': 250, '1_year': 370, currency: 'USD' },
-    pro: { '1_month': 100, '6_month': 500, '1_year': 950, currency: 'USD' },
-    enterprise: { '1_month': 250, '6_month': 1250, '1_year': 2250, currency: 'USD' },
+    basic: { '1_month': 59, '6_month': 319, '1_year': 566, currency: 'USD' },
+    pro: { '1_month': 119, '6_month': 643, '1_year': 1142, currency: 'USD' },
+    enterprise: { '1_month': 299, '6_month': 1615, '1_year': 2870, currency: 'USD' },
   },
   default: {
     free: { '1_month': 0, '6_month': 0, '1_year': 0, currency: 'USD' },
-    basic: { '1_month': 50, '6_month': 250, '1_year': 370, currency: 'USD' },
-    pro: { '1_month': 100, '6_month': 250, '1_year': 450, currency: 'USD' },
-    enterprise: { '1_month': 250, '6_month': 1250, '1_year': 2250, currency: 'USD' },
+    basic: { '1_month': 59, '6_month': 319, '1_year': 566, currency: 'USD' },
+    pro: { '1_month': 119, '6_month': 643, '1_year': 1142, currency: 'USD' },
+    enterprise: { '1_month': 299, '6_month': 1615, '1_year': 2870, currency: 'USD' },
   },
 };
 

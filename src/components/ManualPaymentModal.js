@@ -13,7 +13,7 @@ const { Text } = Typography;
 const makeReference = () =>
   `MANUAL-${Date.now()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
 
-function ManualPaymentModal({ open, method, plan, planLabel, duration, amount, currency, email, onClose, onRecorded }) {
+function ManualPaymentModal({ open, method, plan, planLabel, duration, amount, currency, email, promoCode = "", onClose, onRecorded }) {
   const [reference] = useState(makeReference);
   const [transactionId, setTransactionId] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -34,6 +34,7 @@ function ManualPaymentModal({ open, method, plan, planLabel, duration, amount, c
           currency,
           plan,
           duration, // 1_month / 6_month / 1_year — sets how long the plan runs after verification
+          ...(promoCode ? { promo_code: promoCode } : {}),
           user_notes: `Billing: ${durationLabel(duration)}`,
         },
         { validateStatus: () => true }

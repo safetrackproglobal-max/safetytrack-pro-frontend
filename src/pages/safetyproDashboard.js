@@ -45,6 +45,7 @@ import StatsOverview from './StatsOverview';
 import './safetyproDashboard.css';
 import PaymentVerification from '../components/PaymentVerification';
 import CompanyQuotes from '../components/CompanyQuotes';
+import PromoCodes from '../components/PromoCodes';
 
 import {
   PLAN_OPTIONS,
@@ -898,6 +899,10 @@ const SafetyProDashboard = () => {
 
           <TabPane tab={<span><DollarOutlined /> Company Prices</span>} key="company-prices">
             <CompanyQuotes />
+          </TabPane>
+
+          <TabPane tab={<span><DollarOutlined /> Promo Codes</span>} key="promo-codes">
+            <PromoCodes />
           </TabPane>
 
           {/* User Management Tab */}

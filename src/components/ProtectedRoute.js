@@ -3,6 +3,8 @@ import React, { useEffect, useState } from 'react';
 import { Route, Redirect } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Spin, Alert } from 'antd';
+import { hasCompany, needsCompany } from '../constants/companyAccess';
+import CompanyRequired from './CompanyRequired';
 
 const ProtectedRoute = ({ 
   component: Component, 
@@ -176,6 +178,11 @@ const ProtectedRoute = ({
             const dashboardPath = getDashboardPath(role);
             return <Redirect to={dashboardPath} />;
           }
+        }
+
+        // Company tools need a company account (the server enforces the same rule)
+        if (needsCompany(props.location.pathname) && !hasCompany(user)) {
+          return <CompanyRequired />;
         }
 
         // Render either the component or children

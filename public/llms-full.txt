@@ -649,3 +649,171 @@ Q: Who approves a lift plan?
 A: A supervisor or manager in your company. A critical lift must be approved by someone other than the person who planned it, and each approval is kept as a revision.
 Q: Can the plan be printed?
 A: Yes: the full plan PDF and a drawing set (side view, plan view and capacity around the slew) in A4 or A3, each with the revision and a QR code to the live plan.
+
+---
+
+# SafeTrack Pro help centre
+URL: https://www.safetrackproglobal.com/help-center
+
+Short, step-by-step answers: how to register, what a company account unlocks, how to pay, and how to use each tool.
+
+## Create a personal (free) account
+A personal account is free and lets you use the personal tools straight away.
+1. Open the sign-up page and choose "Just me (Free)".
+2. Enter your name, email, a password, your country and your date of birth. Under 18 you also give a parent or guardian email; they approve the account first.
+3. Tick the box to accept the Terms, Privacy Policy and electronic notices, then press Create account.
+4. Open the email we send you and enter the code or press the link to verify your email.
+5. Log in. You land on your dashboard.
+Note: Personal accounts can use incidents, toolbox talks, AI documents, risk assessment, site check, lifting plans and documents. Company tools need a company account.
+
+## Register your company
+A company account gives your whole organisation the company tools, with your people, sites and records together.
+1. Open the sign-up page and choose "My company (Enterprise)".
+2. Enter your own details plus the company name, phone and industry, and accept the terms and the data processing agreement.
+3. Verify your email with the code or link we send.
+4. Our team checks and approves new company accounts. You get an email when it is approved.
+5. Log in and pay the Enterprise plan on the billing page (card, mobile money, PayPal, bank transfer or MTN Mobile Money transfer), or ask for a Custom price.
+6. When the payment is confirmed, the company tools open for your company. Add your people from the admin dashboard.
+Note: Use your work email. One email can only belong to one account.
+Note: Questions before you register? Email info@safetrackproglobal.com.
+
+## Why does a tool say "Company account required"?
+Company tools work with a company's sites, people, permits and records together, so they need a company account.
+1. Tools with a padlock in the menu are company tools. Opening one shows "Company account required".
+2. To use them, register your company (see "Register your company"), or ask your employer to add you to their company account.
+3. Already have a personal account and want it moved into a company? Email info@safetrackproglobal.com from the account email.
+Note: Company tools: Today on site, Ready Check, roll call, site sign-in, inspections, CAPA and audit, injury cases, SIF review, satellite monitoring, first aid, EHS tools, contractors, competence, Workplace Voice, analytics, HSE management (oil and gas, construction, mining and other industries), ESG, chemicals, emissions, legal register and emergency plans.
+Note: Personal tools: dashboard, incidents, risk assessment, site check, lifting, toolbox talks, AI documents, camera monitoring, reports, documents, profile, billing and help.
+
+## Add your employees
+Company administrators add employees from the admin dashboard.
+1. Log in as the company administrator and open the dashboard.
+2. Open the Employees tab and add each person with their name, email and employee ID.
+3. Employees sign in on the employee login page and see the tools for their role.
+Note: Contractor workers are added in Contractors, and workers who only report concerns can use Workplace Voice by QR code without an account.
+
+## Plans, prices and savings
+Start free. Basic and Pro are for individuals; companies use Enterprise or a Custom price.
+1. Open Pricing to see the price in your country's currency.
+2. Choose monthly, 6 months (save 10%) or 1 year (save 20%).
+3. Companies pay the Enterprise price, or ask for a Custom plan for many sites, volume or special terms.
+Note: The price is always set by our server for your country, not by the browser.
+
+## Use a promo code
+Promo codes take a percentage off the listed price.
+1. Open Billing (Subscriptions in the menu).
+2. Choose the plan and billing period.
+3. Type the code in the Promo code box and press Apply. The new price shows with the old price crossed out.
+4. Pay with any method. The discount is checked again by the server when you pay.
+Note: Each code can be used once per person and once per company.
+Note: Codes do not apply on top of a price agreed with your company.
+Note: A code can be limited to some plans, billing periods or dates.
+
+## How to pay
+Card and mobile money (Paystack) and PayPal start your plan as soon as the payment is confirmed. Transfers are checked by our team.
+1. Open Billing and choose the plan and period.
+2. Press "Card or mobile money" or "PayPal" and finish the payment on the provider's secure page.
+3. Or choose Bank transfer or MTN Mobile Money transfer, send the money to the details shown, and enter the transaction ID.
+4. Transfers are checked by our team, usually within 24 to 48 hours. You get an email when your plan starts.
+Note: We do not store card details.
+
+## Report an incident or near miss
+Record what happened, then investigate and track actions.
+1. Open Incidents and press to add a new report.
+2. Describe what happened, where and when, who was involved, and add photos.
+3. Save. Supervisors can investigate with fishbone and 5-Whys and add corrective actions.
+Note: In danger now? Call your local emergency number first.
+
+## Get today's toolbox talk
+A new talk each day from your own records and local weather, or on any topic you type.
+1. Open Toolbox Talks.
+2. Generate today's talk or type a topic.
+3. Deliver it and record who attended.
+Note: AI drafts must be checked by a competent person before use.
+
+## Write a safety document with AI
+Drafts of SOPs, JHAs, risk assessments, checklists and reports with your company branding.
+1. Open AI Documents.
+2. Choose the document type and industry, and describe the job.
+3. Review the draft, edit it and download it.
+Note: The text you type is sent to our AI text provider after you accept the notice. A competent person must check every draft.
+
+## Check a site from a photo or video
+Only problems are marked, such as a missing hard hat or a spill with no cone.
+1. Open Site Check.
+2. Take a photo or upload a short video.
+3. Review the problems found, assign the fixes and close each one with an after photo.
+Note: A camera only sees what is in the picture. It supports, and does not replace, an inspection by a competent person.
+
+## Ready Check and stop work
+A short check of the critical controls before a task, with a stop-work button and a lone-worker timer.
+1. Open Ready Check and choose the task.
+2. Answer each control: yes, no or not needed.
+3. Any "no" means stop and fix it first. Anyone can press Stop work.
+
+## Permits, oil and gas and process safety
+Industry workspaces hold the tools for each industry. Oil and gas includes permits with gates, isolations, gas tests, SIMOPS, MOC, bypasses, bow-ties, safety-critical elements, HAZOP / PHA and methane.
+1. Open HSE Management and choose your industry.
+2. For oil and gas, use the tabs: permits and isolations first; Major hazards for bow-ties; Safety-critical elements for tests; HAZOP / PHA; Methane for leaks and flaring.
+3. A failed test or an open bypass turns the barrier red on the bow-tie and on Today on site.
+
+## Inspections, CAPA and audits
+Run checklists on a phone, turn findings into actions and track them to closure.
+1. Open Inspections and pick a checklist from the library or your own.
+2. Run it on site; failed items become actions.
+3. Track every action in CAPA & Audit until it is closed and verified.
+
+## Site sign-in and roll call
+People sign in at the gate with a QR code; roll call uses the same list in an emergency.
+1. Open Site Sign-in and create a gate for each site.
+2. Print the QR code and put it at the entrance.
+3. In an emergency open Roll Call: everyone signed in is listed to be accounted for.
+
+## First aid
+First aid needs, who is on site now, kit and AED checks, a help button and a private treatment log.
+1. Open First Aid.
+2. Check how many first aiders each site needs and who is on site now.
+3. In an emergency press the help button: first aiders and supervisors are alerted.
+4. Record treatments in the private log.
+Note: SafeTrack Pro is not an emergency service. Call your local emergency number first.
+
+## ESG reports and satellite monitoring
+ESG data with approval and an audit trail, ESRS XBRL export, and satellite checks of your sites.
+1. Open ESG to enter data, review and approve the report, then publish it.
+2. Export ESRS inline XBRL when you need it.
+3. Open Satellite Monitoring, draw your site boundary and switch on the checks you need.
+
+## Construction site diary and controls
+A signed daily diary filled from the day's records, plus falls, permit to dig, traffic, silica and vibration.
+1. Open HSE Management, choose Construction, then Site diary.
+2. Check the prefilled day, add notes and photos, and sign it.
+3. Use the other tabs for openings, rescue plans, permits to dig, silica and vibration.
+
+## Workplace Voice: workers report by QR code
+Workers report a concern by voice, photo, video or text without an account; you choose who receives it.
+1. Open Workplace Voice and set up your company page and routing.
+2. Print the QR code for each site.
+3. Reports arrive in Workplace Voice; reply, assign actions and close them.
+
+## Plan a crane lift
+Lift plans with drawings, capacity, clash and ground checks, approval and a lift-day phone screen.
+1. Open Lifting Operations and start a plan with five questions or a template.
+2. Add the crane with its load chart, the load and the rigging.
+3. Fix every stop shown, send for approval and run the lift day from a phone.
+
+## Cannot log in
+Reset your password, check your email is verified, or sign in with Google, Microsoft or LinkedIn.
+1. On the login page press "Forgot password" and follow the email.
+2. Check you verified your email after signing up.
+3. Company accounts must be approved by our team and paid before the company tools open.
+4. Still stuck? Email info@safetrackproglobal.com from your account email.
+
+## Your data and AI
+Your company controls its records. Text used in AI features is sent to our AI text provider after you accept a notice; photos and video are analysed on our own server.
+1. Read How we use your data for each feature.
+2. Ask for a copy or deletion any time by email.
+
+## Contact the SafeTrack Pro team
+Email info@safetrackproglobal.com or call +974 3325 1705.
+1. Email info@safetrackproglobal.com with your account email and what you need.
+2. Or use the contact form.

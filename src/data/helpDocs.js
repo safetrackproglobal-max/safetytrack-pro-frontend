@@ -1,0 +1,267 @@
+/**
+ * Help centre articles: the single source for the in-app Help page (/help), the public help centre (/help-center,
+ * prerendered for search engines and AI assistants), llms-full.txt and the help assistant (answers only from these
+ * articles, in the browser, nothing is sent to an AI provider).
+ * RULE: every step must match the real screens. Change the code and this file together.
+ */
+export const HELP_PATH = '/help-center';
+export const HELP_META = {
+  title: 'Help Centre: Sign Up, Company Accounts & How to Use | SafeTrack Pro',
+  description: 'Step-by-step help for SafeTrack Pro Global: create a personal or company account, plans, prices and promo codes, and how to use incidents, permits, inspections, first aid, ESG and more.',
+  h1: 'SafeTrack Pro help centre',
+  lead: 'Short, step-by-step answers: how to register, what a company account unlocks, how to pay, and how to use each tool.',
+};
+
+export const HELP_CATEGORIES = [
+  ['start', 'Getting started'],
+  ['company', 'Company accounts'],
+  ['billing', 'Plans and payment'],
+  ['personal', 'Everyday tools'],
+  ['company-tools', 'Company tools'],
+  ['support', 'Data, AI and support'],
+];
+
+export const HELP_ARTICLES = [
+  {
+    id: 'create-personal-account', cat: 'start', title: 'Create a personal (free) account',
+    keywords: 'register sign up signup create account join free personal individual new user email password verify',
+    summary: 'A personal account is free and lets you use the personal tools straight away.',
+    steps: [
+      'Open the sign-up page and choose "Just me (Free)".',
+      'Enter your name, email, a password, your country and your date of birth. Under 18 you also give a parent or guardian email; they approve the account first.',
+      'Tick the box to accept the Terms, Privacy Policy and electronic notices, then press Create account.',
+      'Open the email we send you and enter the code or press the link to verify your email.',
+      'Log in. You land on your dashboard.',
+    ],
+    notes: ['Personal accounts can use incidents, toolbox talks, AI documents, risk assessment, site check, lifting plans and documents. Company tools need a company account.'],
+    links: [['Create an account', '/signup'], ['Log in', '/login']],
+  },
+  {
+    id: 'create-company-account', cat: 'start', title: 'Register your company',
+    keywords: 'company register organisation organization business enterprise admin sign up signup create company account approval',
+    summary: 'A company account gives your whole organisation the company tools, with your people, sites and records together.',
+    steps: [
+      'Open the sign-up page and choose "My company (Enterprise)".',
+      'Enter your own details plus the company name, phone and industry, and accept the terms and the data processing agreement.',
+      'Verify your email with the code or link we send.',
+      'Our team checks and approves new company accounts. You get an email when it is approved.',
+      'Log in and pay the Enterprise plan on the billing page (card, mobile money, PayPal, bank transfer or MTN Mobile Money transfer), or ask for a Custom price.',
+      'When the payment is confirmed, the company tools open for your company. Add your people from the admin dashboard.',
+    ],
+    notes: ['Use your work email. One email can only belong to one account.', 'Questions before you register? Email info@safetrackproglobal.com.'],
+    links: [['Register a company', '/signup?type=admin'], ['Prices', '/pricing']],
+  },
+  {
+    id: 'company-account', cat: 'company', title: 'Why does a tool say "Company account required"?',
+    keywords: 'company required locked lock padlock cannot open access denied personal individual upgrade convert move account',
+    summary: 'Company tools work with a company\'s sites, people, permits and records together, so they need a company account.',
+    steps: [
+      'Tools with a padlock in the menu are company tools. Opening one shows "Company account required".',
+      'To use them, register your company (see "Register your company"), or ask your employer to add you to their company account.',
+      'Already have a personal account and want it moved into a company? Email info@safetrackproglobal.com from the account email.',
+    ],
+    notes: [
+      'Company tools: Today on site, Ready Check, roll call, site sign-in, inspections, CAPA and audit, injury cases, SIF review, satellite monitoring, first aid, EHS tools, contractors, competence, Workplace Voice, analytics, HSE management (oil and gas, construction, mining and other industries), ESG, chemicals, emissions, legal register and emergency plans.',
+      'Personal tools: dashboard, incidents, risk assessment, site check, lifting, toolbox talks, AI documents, camera monitoring, reports, documents, profile, billing and help.',
+    ],
+    links: [['Register a company', '/signup?type=admin'], ['Contact us', '/contact']],
+  },
+  {
+    id: 'add-people', cat: 'company', title: 'Add your employees',
+    keywords: 'add employee staff worker invite team member people user create employee id',
+    summary: 'Company administrators add employees from the admin dashboard.',
+    steps: [
+      'Log in as the company administrator and open the dashboard.',
+      'Open the Employees tab and add each person with their name, email and employee ID.',
+      'Employees sign in on the employee login page and see the tools for their role.',
+    ],
+    notes: ['Contractor workers are added in Contractors, and workers who only report concerns can use Workplace Voice by QR code without an account.'],
+    links: [['Employee login', '/employee-login']],
+  },
+  {
+    id: 'plans-prices', cat: 'billing', title: 'Plans, prices and savings',
+    keywords: 'price prices pricing plan plans cost how much basic pro enterprise custom monthly annual year discount save saving',
+    summary: 'Start free. Basic and Pro are for individuals; companies use Enterprise or a Custom price.',
+    steps: [
+      'Open Pricing to see the price in your country\'s currency.',
+      'Choose monthly, 6 months (save 10%) or 1 year (save 20%).',
+      'Companies pay the Enterprise price, or ask for a Custom plan for many sites, volume or special terms.',
+    ],
+    notes: ['The price is always set by our server for your country, not by the browser.'],
+    links: [['Pricing', '/pricing'], ['Billing', '/payment']],
+  },
+  {
+    id: 'promo-code', cat: 'billing', title: 'Use a promo code',
+    keywords: 'promo code coupon voucher discount code offer launch apply',
+    summary: 'Promo codes take a percentage off the listed price.',
+    steps: [
+      'Open Billing (Subscriptions in the menu).',
+      'Choose the plan and billing period.',
+      'Type the code in the Promo code box and press Apply. The new price shows with the old price crossed out.',
+      'Pay with any method. The discount is checked again by the server when you pay.',
+    ],
+    notes: ['Each code can be used once per person and once per company.', 'Codes do not apply on top of a price agreed with your company.', 'A code can be limited to some plans, billing periods or dates.'],
+    links: [['Billing', '/payment']],
+  },
+  {
+    id: 'pay', cat: 'billing', title: 'How to pay',
+    keywords: 'pay payment card mobile money momo paystack paypal bank transfer invoice receipt failed pending verification',
+    summary: 'Card and mobile money (Paystack) and PayPal start your plan as soon as the payment is confirmed. Transfers are checked by our team.',
+    steps: [
+      'Open Billing and choose the plan and period.',
+      'Press "Card or mobile money" or "PayPal" and finish the payment on the provider\'s secure page.',
+      'Or choose Bank transfer or MTN Mobile Money transfer, send the money to the details shown, and enter the transaction ID.',
+      'Transfers are checked by our team, usually within 24 to 48 hours. You get an email when your plan starts.',
+    ],
+    notes: ['We do not store card details.'],
+    links: [['Billing', '/payment']],
+  },
+  {
+    id: 'report-incident', cat: 'personal', title: 'Report an incident or near miss',
+    keywords: 'incident report near miss accident injury hazard report event investigation fishbone 5 whys',
+    summary: 'Record what happened, then investigate and track actions.',
+    steps: [
+      'Open Incidents and press to add a new report.',
+      'Describe what happened, where and when, who was involved, and add photos.',
+      'Save. Supervisors can investigate with fishbone and 5-Whys and add corrective actions.',
+    ],
+    notes: ['In danger now? Call your local emergency number first.'],
+    links: [['Incidents', '/incidents']],
+  },
+  {
+    id: 'toolbox-talks', cat: 'personal', title: 'Get today\'s toolbox talk',
+    keywords: 'toolbox talk tbt briefing safety talk daily talk meeting',
+    summary: 'A new talk each day from your own records and local weather, or on any topic you type.',
+    steps: ['Open Toolbox Talks.', 'Generate today\'s talk or type a topic.', 'Deliver it and record who attended.'],
+    notes: ['AI drafts must be checked by a competent person before use.'],
+    links: [['Toolbox talks', '/toolbox-talks']],
+  },
+  {
+    id: 'ai-documents', cat: 'personal', title: 'Write a safety document with AI',
+    keywords: 'ai document generator sop jha jsa method statement risk assessment template write draft',
+    summary: 'Drafts of SOPs, JHAs, risk assessments, checklists and reports with your company branding.',
+    steps: ['Open AI Documents.', 'Choose the document type and industry, and describe the job.', 'Review the draft, edit it and download it.'],
+    notes: ['The text you type is sent to our AI text provider after you accept the notice. A competent person must check every draft.'],
+    links: [['AI documents', '/ai-documents'], ['AI transparency', '/ai-transparency']],
+  },
+  {
+    id: 'site-check', cat: 'personal', title: 'Check a site from a photo or video',
+    keywords: 'site check photo video camera ppe hard hat detection inspection readiness ai camera',
+    summary: 'Only problems are marked, such as a missing hard hat or a spill with no cone.',
+    steps: ['Open Site Check.', 'Take a photo or upload a short video.', 'Review the problems found, assign the fixes and close each one with an after photo.'],
+    notes: ['A camera only sees what is in the picture. It supports, and does not replace, an inspection by a competent person.'],
+    links: [['Site check', '/site-check']],
+  },
+  {
+    id: 'ready-check', cat: 'company-tools', title: 'Ready Check and stop work',
+    keywords: 'ready check pre task pretask stop work lone worker timer last minute risk assessment',
+    summary: 'A short check of the critical controls before a task, with a stop-work button and a lone-worker timer.',
+    steps: ['Open Ready Check and choose the task.', 'Answer each control: yes, no or not needed.', 'Any "no" means stop and fix it first. Anyone can press Stop work.'],
+    links: [['Ready Check', '/ready-check']],
+  },
+  {
+    id: 'permits-oil-gas', cat: 'company-tools', title: 'Permits, oil and gas and process safety',
+    keywords: 'permit to work ptw isolation lockout gas test simops moc bypass bow tie bowtie sce safety critical hazop pha methane ldar flaring oil gas',
+    summary: 'Industry workspaces hold the tools for each industry. Oil and gas includes permits with gates, isolations, gas tests, SIMOPS, MOC, bypasses, bow-ties, safety-critical elements, HAZOP / PHA and methane.',
+    steps: [
+      'Open HSE Management and choose your industry.',
+      'For oil and gas, use the tabs: permits and isolations first; Major hazards for bow-ties; Safety-critical elements for tests; HAZOP / PHA; Methane for leaks and flaring.',
+      'A failed test or an open bypass turns the barrier red on the bow-tie and on Today on site.',
+    ],
+    links: [['Oil and gas workspace', '/hse-management/industry/oil_gas'], ['Bow-tie guide', '/bow-tie-software']],
+  },
+  {
+    id: 'inspections-capa', cat: 'company-tools', title: 'Inspections, CAPA and audits',
+    keywords: 'inspection checklist audit capa corrective action preventive action finding schedule',
+    summary: 'Run checklists on a phone, turn findings into actions and track them to closure.',
+    steps: ['Open Inspections and pick a checklist from the library or your own.', 'Run it on site; failed items become actions.', 'Track every action in CAPA & Audit until it is closed and verified.'],
+    links: [['Inspections', '/inspections'], ['CAPA', '/capa']],
+  },
+  {
+    id: 'site-sign-in', cat: 'company-tools', title: 'Site sign-in and roll call',
+    keywords: 'site sign in signin qr gate visitor contractor roll call muster evacuation headcount',
+    summary: 'People sign in at the gate with a QR code; roll call uses the same list in an emergency.',
+    steps: ['Open Site Sign-in and create a gate for each site.', 'Print the QR code and put it at the entrance.', 'In an emergency open Roll Call: everyone signed in is listed to be accounted for.'],
+    links: [['Site sign-in', '/site-sign-in'], ['Roll call', '/roll-call']],
+  },
+  {
+    id: 'first-aid', cat: 'company-tools', title: 'First aid',
+    keywords: 'first aid first aider kit aed defibrillator treatment log help request injury',
+    summary: 'First aid needs, who is on site now, kit and AED checks, a help button and a private treatment log.',
+    steps: ['Open First Aid.', 'Check how many first aiders each site needs and who is on site now.', 'In an emergency press the help button: first aiders and supervisors are alerted.', 'Record treatments in the private log.'],
+    notes: ['SafeTrack Pro is not an emergency service. Call your local emergency number first.'],
+    links: [['First aid', '/first-aid']],
+  },
+  {
+    id: 'esg-satellite', cat: 'company-tools', title: 'ESG reports and satellite monitoring',
+    keywords: 'esg report ghg carbon emissions esrs xbrl csrd materiality climate satellite insar tailings flood fire',
+    summary: 'ESG data with approval and an audit trail, ESRS XBRL export, and satellite checks of your sites.',
+    steps: ['Open ESG to enter data, review and approve the report, then publish it.', 'Export ESRS inline XBRL when you need it.', 'Open Satellite Monitoring, draw your site boundary and switch on the checks you need.'],
+    links: [['ESG', '/esg'], ['Satellite', '/satellite']],
+  },
+  {
+    id: 'construction', cat: 'company-tools', title: 'Construction site diary and controls',
+    keywords: 'construction site diary daily report falls opening edge protection permit to dig excavation silica vibration hav subcontractor',
+    summary: 'A signed daily diary filled from the day\'s records, plus falls, permit to dig, traffic, silica and vibration.',
+    steps: ['Open HSE Management, choose Construction, then Site diary.', 'Check the prefilled day, add notes and photos, and sign it.', 'Use the other tabs for openings, rescue plans, permits to dig, silica and vibration.'],
+    links: [['Construction workspace', '/hse-management/industry/construction']],
+  },
+  {
+    id: 'workplace-voice', cat: 'company-tools', title: 'Workplace Voice: workers report by QR code',
+    keywords: 'workplace voice anonymous report worker concern qr code whistle speak up',
+    summary: 'Workers report a concern by voice, photo, video or text without an account; you choose who receives it.',
+    steps: ['Open Workplace Voice and set up your company page and routing.', 'Print the QR code for each site.', 'Reports arrive in Workplace Voice; reply, assign actions and close them.'],
+    links: [['Workplace Voice', '/workplace-voice'], ['How it works', '/anonymous-safety-reporting/how-it-works']],
+  },
+  {
+    id: 'lifting', cat: 'personal', title: 'Plan a crane lift',
+    keywords: 'lift plan crane lifting rigging load chart 3d',
+    summary: 'Lift plans with drawings, capacity, clash and ground checks, approval and a lift-day phone screen.',
+    steps: ['Open Lifting Operations and start a plan with five questions or a template.', 'Add the crane with its load chart, the load and the rigging.', 'Fix every stop shown, send for approval and run the lift day from a phone.'],
+    links: [['Lifting', '/lifting'], ['Lift planning guide', '/lift-planning-software/how-it-works']],
+  },
+  {
+    id: 'login-help', cat: 'support', title: 'Cannot log in',
+    keywords: 'login log in cannot sign in forgot password reset locked mfa two factor code google microsoft linkedin',
+    summary: 'Reset your password, check your email is verified, or sign in with Google, Microsoft or LinkedIn.',
+    steps: ['On the login page press "Forgot password" and follow the email.', 'Check you verified your email after signing up.', 'Company accounts must be approved by our team and paid before the company tools open.', 'Still stuck? Email info@safetrackproglobal.com from your account email.'],
+    links: [['Log in', '/login'], ['Reset password', '/reset-password']],
+  },
+  {
+    id: 'data-ai', cat: 'support', title: 'Your data and AI',
+    keywords: 'data privacy ai gdpr delete export who sees my data deepseek photos videos',
+    summary: 'Your company controls its records. Text used in AI features is sent to our AI text provider after you accept a notice; photos and video are analysed on our own server.',
+    steps: ['Read How we use your data for each feature.', 'Ask for a copy or deletion any time by email.'],
+    links: [['How we use your data', '/data-use'], ['AI transparency', '/ai-transparency'], ['Privacy policy', '/privacy']],
+  },
+  {
+    id: 'contact-support', cat: 'support', title: 'Contact the SafeTrack Pro team',
+    keywords: 'contact support help email phone whatsapp team human talk sales',
+    summary: 'Email info@safetrackproglobal.com or call +974 3325 1705.',
+    steps: ['Email info@safetrackproglobal.com with your account email and what you need.', 'Or use the contact form.'],
+    links: [['Contact form', '/contact'], ['Request a demo', '/demo']],
+  },
+];
+
+export const HELP_BY_ID = Object.fromEntries(HELP_ARTICLES.map((a) => [a.id, a]));
+
+const STOP = new Set('a an and are can do does for from how i in is it me my of on or the to what when where which who why with you your'.split(' '));
+const words = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w));
+
+/** Best matching articles for a question (plain keyword scoring; runs in the browser). */
+export function searchHelp(question, limit = 3) {
+  const q = words(question);
+  if (!q.length) return [];
+  return HELP_ARTICLES.map((a) => {
+    const title = words(a.title); const kw = words(a.keywords); const body = words(`${a.summary} ${a.steps.join(' ')}`);
+    let score = 0;
+    q.forEach((w) => {
+      const stem = w.replace(/(ing|ed|es|s)$/, '');
+      const hit = (list) => list.some((x) => x === w || (stem.length > 3 && x.startsWith(stem)));
+      if (hit(title)) score += 3;
+      if (hit(kw)) score += 2;
+      if (hit(body)) score += 1;
+    });
+    return { a, score };
+  }).filter((x) => x.score >= 2).sort((x, y) => y.score - x.score).slice(0, limit).map((x) => x.a);
+}

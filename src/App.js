@@ -149,6 +149,8 @@ const RouteLoading = () => (
 );
 
 const PaymentCallbackPage = lazyPage(() => import('./pages/PaymentCallbackPage'));
+const HelpCenterPage = lazyPage(() => import('./pages/HelpCenterPage'));
+const HelpAssistant = lazyPage(() => import('./components/HelpAssistant'));
 const SafetyProDashboard = lazyPage(() => import('./pages/safetyproDashboard'));
 const CompanySetup = lazyPage(() => import('./pages/CompanySetup'));
 const ResumeRegistration = lazyPage(() => import('./pages/ResumeRegistration'));
@@ -315,6 +317,17 @@ const FULL_PAGE_ROUTES = [
 // ============================================================
 // Wrapper components for different layouts
 // ============================================================
+// Floating help assistant: signed-in screens and the sign-up / payment pages, not on full-screen or emergency tools
+const HELP_BUBBLE_PUBLIC = ['/signup', '/login', '/pricing', '/payment', '/contact-team', '/employee-login', '/admin-signup'];
+const HELP_BUBBLE_HIDE = ['/help', '/first-aid', '/ready-check', '/roll-call', '/voice', '/signin/', '/tag/', '/verify/', '/shared/', '/survey/', '/emergency/', '/d/', '/editor', '/documents/', '/reviews'];
+const HelpBubble = () => {
+  const { pathname } = useLocation();
+  const { isAuthenticated } = useAuth();
+  if (HELP_BUBBLE_HIDE.some((p) => pathname.startsWith(p)) || /^\/lifting\/[^/]+\/day/.test(pathname) || FULL_PAGE_ROUTES.some((r) => pathname.startsWith(r))) return null;
+  if (!HELP_BUBBLE_PUBLIC.includes(pathname) && !(isAuthenticated && !['/', '/home'].includes(pathname))) return null;
+  return <React.Suspense fallback={null}><HelpAssistant /></React.Suspense>;
+};
+
 const MainLayoutWrapper = ({ children }) => (
   <MainLayout>
     <PageArea>{children}</PageArea>
@@ -478,6 +491,7 @@ const SmartDashboardRedirect = () => {
 // ============================================================
 const AppContent = () => {
   const { i18n } = useTranslation();
+  const { isAuthenticated } = useAuth();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -640,6 +654,16 @@ const AppContent = () => {
               <ContactTeamPage />
             </MainLayoutWrapper>
           </Route>
+
+          <Route path="/help-center">
+            <MainLayoutWrapper>
+              <HelpCenterPage />
+            </MainLayoutWrapper>
+          </Route>
+
+          <Route path="/help" render={() => (isAuthenticated
+            ? <DashboardLayoutWrapper><HelpCenterPage embedded /></DashboardLayoutWrapper>
+            : <MainLayoutWrapper><HelpCenterPage /></MainLayoutWrapper>)} />
                                                                                                                  
                                                                                                           
 
@@ -1652,6 +1676,7 @@ const AppContent = () => {
           </Route>
         </Switch>
         </React.Suspense>
+        <HelpBubble />
       </ConsentGate>
       </NotificationProvider>
     </Router>
