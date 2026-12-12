@@ -2,7 +2,7 @@
 // the QR at the entrance. No sign-in.
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Alert, Button, Collapse, Empty, Input, Result, Space, Spin, Tag, Typography } from 'antd';
+import { Alert, Button, Collapse, Empty, Input, Result, Segmented, Space, Spin, Tag, Typography } from 'antd';
 import { FilePdfOutlined, PhoneOutlined } from '@ant-design/icons';
 import api from '../services/api';
 import sdsService, { sdsErr } from '../services/sdsService';
@@ -14,9 +14,10 @@ export default function PublicSdsSitePage() {
   const [d, setD] = useState(null);
   const [err, setErr] = useState('');
   const [q, setQ] = useState('');
+  const [lang, setLang] = useState(/^fr/i.test(navigator.language || '') ? 'fr' : 'en');
   useEffect(() => {
-    sdsService.publicSite(token).then((r) => setD(r.data)).catch((e) => setErr(sdsErr(e, 'This location link is not active.')));
-  }, [token]);
+    sdsService.publicSite(token, lang).then((r) => setD(r.data)).catch((e) => setErr(sdsErr(e, 'This location link is not active.')));
+  }, [token, lang]);
   const base = String(api.defaults.baseURL || '').replace(/\/$/, '');
 
   if (err) return <Result status="warning" title="Safety data sheets not available" subTitle={`${err} In an emergency, follow your site emergency procedure.`} />;
@@ -24,14 +25,15 @@ export default function PublicSdsSitePage() {
   const list = d.sheets.filter((s) => `${s.product_name} ${s.supplier} ${s.un_number}`.toLowerCase().includes(q.toLowerCase()));
   return (
     <div style={{ maxWidth: 760, margin: '0 auto', padding: 16 }}>
-      <Text type="secondary">{d.company}</Text>
+      <Space style={{ justifyContent: 'space-between', width: '100%' }}><Text type="secondary">{d.company}</Text>
+        <Segmented size="small" value={lang} onChange={setLang} options={[{ value: 'en', label: 'EN' }, { value: 'fr', label: 'FR' }]} /></Space>
       <Title level={3} style={{ margin: '4px 0 4px' }}>Safety data sheets: {d.location}</Title>
       <Paragraph type="secondary">{d.sheets.length} chemical(s) with a current SDS kept here. Tap a product for its hazards and first aid.</Paragraph>
       {d.sheets.length > 6 && <Input.Search allowClear placeholder="Search product" value={q} onChange={(e) => setQ(e.target.value)} style={{ marginBottom: 12 }} />}
       {!list.length ? <Empty description="No current safety data sheets for this location." /> : (
         <Collapse items={list.map((s) => ({
           key: s.id,
-          label: <Space wrap><b>{s.product_name}</b>{s.signal_word && <Tag color={s.signal_word === 'Danger' ? 'red' : 'orange'}>{s.signal_word.toUpperCase()}</Tag>}{s.un_number && <Tag>{s.un_number}</Tag>}</Space>,
+          label: <Space wrap><b>{s.product_name}</b>{s.signal_word && <Tag color={s.signal_word === 'Danger' ? 'red' : 'orange'}>{(s.signal_word_local || s.signal_word).toUpperCase()}</Tag>}{s.un_number && <Tag>{s.un_number}</Tag>}</Space>,
           children: (
             <div>
               <Space wrap style={{ marginBottom: 8 }}>{Object.entries(s.pictogram_names || {}).map(([k, v]) => <img key={k} src={`/ghs/${k}.svg`} alt={`${k} ${v}`} title={v} width={64} height={64} />)}</Space>

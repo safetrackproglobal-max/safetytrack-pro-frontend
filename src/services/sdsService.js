@@ -35,12 +35,17 @@ const sdsService = {
     }
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   },
-  publicGet: (token) => apiGet(`/public/sds/${encodeURIComponent(token)}`),
+  publicGet: (token, lang = 'en') => apiGet(`/public/sds/${encodeURIComponent(token)}`, { params: { lang } }),
   locations: () => apiGet('/sds/locations'),
+  myReading: () => apiGet('/sds/my-reading'),
+  markRead: (id) => apiPost(`/sds/register/${Number(id)}/read`, {}),
+  readRequests: (id) => apiGet(`/sds/register/${Number(id)}/read-requests`),
+  askToRead: (id, body) => apiPost(`/sds/register/${Number(id)}/read-requests`, body),
+  team: () => apiGet('/team/members'),
   statements: (codes) => apiGet('/sds/statements', { params: { codes: codes.join(',') } }),
   locationQr: (location, off = false) => apiPost('/sds/locations', { location, off }),
   emailRequest: (id, email) => apiPost(`/sds/register/${Number(id)}/email-request`, { email }),
-  publicSite: (token) => apiGet(`/public/sds-site/${encodeURIComponent(token)}`),
+  publicSite: (token, lang = 'en') => apiGet(`/public/sds-site/${encodeURIComponent(token)}`, { params: { lang } }),
   download: async (path, name) => {
     const blob = (await api.get(path, { responseType: 'blob', timeout: 180000 })).data;
     const url = URL.createObjectURL(blob);

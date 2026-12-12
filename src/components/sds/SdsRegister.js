@@ -55,7 +55,27 @@ function IdentityFields({ disabled }) {
         <Col xs={24} md={8}><Form.Item name="ppe" label="PPE (section 8)"><Input.TextArea autoSize maxLength={2000} disabled={disabled} /></Form.Item></Col>
         <Col xs={24} md={8}><Form.Item name="first_aid" label="First aid (section 4)"><Input.TextArea autoSize maxLength={2000} disabled={disabled} /></Form.Item></Col>
         <Col xs={24} md={8}><Form.Item name="storage" label="Storage (section 7)"><Input.TextArea autoSize maxLength={2000} disabled={disabled} /></Form.Item></Col>
+        <Col xs={24} md={10}><Form.Item name="shipping_name" label="UN proper shipping name (section 14)"><Input maxLength={200} disabled={disabled} /></Form.Item></Col>
+        <Col xs={8} md={4}><Form.Item name="transport_class" label="Transport class"><Input maxLength={20} placeholder="3" disabled={disabled} /></Form.Item></Col>
+        <Col xs={8} md={4}><Form.Item name="packing_group" label="Packing group"><Select allowClear disabled={disabled} options={['I', 'II', 'III'].map((x) => ({ value: x, label: x }))} /></Form.Item></Col>
+        <Col xs={8} md={6}><Form.Item name="marine_pollutant" label="Marine pollutant"><Select allowClear disabled={disabled} options={[{ value: true, label: 'Yes' }, { value: false, label: 'No' }]} /></Form.Item></Col>
       </Row>
+      <Text strong>Ingredients (section 3)</Text>
+      <Form.List name="ingredients">
+        {(fields, { add, remove }) => (
+          <div style={{ marginTop: 6 }}>
+            {fields.map((f) => (
+              <Space key={f.key} align="baseline" wrap style={{ display: 'flex' }}>
+                <Form.Item name={[f.name, 'name']} style={{ marginBottom: 6 }}><Input placeholder="Substance" style={{ width: 240 }} maxLength={160} disabled={disabled} /></Form.Item>
+                <Form.Item name={[f.name, 'cas']} style={{ marginBottom: 6 }}><Input placeholder="CAS" style={{ width: 120 }} maxLength={15} disabled={disabled} /></Form.Item>
+                <Form.Item name={[f.name, 'percent']} style={{ marginBottom: 6 }}><Input placeholder="10-25 %" style={{ width: 110 }} maxLength={20} disabled={disabled} /></Form.Item>
+                {!disabled && <Button type="text" danger onClick={() => remove(f.name)}>Remove</Button>}
+              </Space>
+            ))}
+            {!disabled && <Button type="dashed" size="small" onClick={() => add({})} style={{ marginBottom: 12 }}>Add ingredient</Button>}
+          </div>
+        )}
+      </Form.List>
     </>
   );
 }
@@ -66,6 +86,8 @@ const toBody = (v) => ({
   precautionary: csv(v.precautionary).map((x) => x.toUpperCase()), pictograms: v.pictograms || [],
   revision_date: v.revision_date ? dayjs(v.revision_date).format('YYYY-MM-DD') : '',
   signal_word: v.signal_word || '',
+  ingredients: (v.ingredients || []).filter((x) => x && (x.name || x.cas)),
+  marine_pollutant: v.marine_pollutant === undefined ? '' : v.marine_pollutant,
 });
 const toForm = (d) => ({ ...d, revision_date: d.revision_date ? dayjs(d.revision_date) : null });
 
@@ -88,7 +110,15 @@ function SdsRegister({ embedded = true, compact = false }) {
   const [labelOpen, setLabelOpen] = useState(false);
   const [labelSize, setLabelSize] = useState('a6');
   const [labelCopies, setLabelCopies] = useState(4);
+  const [labelLang, setLabelLang] = useState('en');
   const [wording, setWording] = useState({});
+  const [myReading, setMyReading] = useState([]);
+  const [readers, setReaders] = useState(null);
+  const [askOpen, setAskOpen] = useState(false);
+  const [team, setTeam] = useState([]);
+  const [askIds, setAskIds] = useState([]);
+  const [askEveryone, setAskEveryone] = useState(false);
+  const [askDays, setAskDays] = useState(14);
   const [addForm] = Form.useForm();
   const [editForm] = Form.useForm();
   const canManage = !!data?.can_manage;
@@ -102,6 +132,21 @@ function SdsRegister({ embedded = true, compact = false }) {
   useEffect(() => { load(); }, [load]);
   const loadLocs = useCallback(() => { sdsService.locations().then((r) => setLocs(r?.data || [])).catch(() => setLocs([])); }, []);
   useEffect(() => { loadLocs(); }, [loadLocs]);
+  const loadMine = useCallback(() => { sdsService.myReading().then((r) => setMyReading(r?.data || [])).catch(() => setMyReading([])); }, []);
+  useEffect(() => { loadMine(); }, [loadMine]);
+  const confirmRead = async (id) => {
+    try { await sdsService.markRead(id); message.success('Thank you. Your reading is recorded.'); loadMine(); if (detail?.id === id) openDetail(id); } catch (e) { message.error(sdsErr(e)); }
+  };
+  const openAsk = () => {
+    setAskIds([]); setAskEveryone(false); setAskDays(14); setAskOpen(true);
+    sdsService.team().then((r) => setTeam(r?.data || [])).catch(() => setTeam([]));
+  };
+  const sendAsk = async () => {
+    try {
+      const r = await sdsService.askToRead(detail.id, askEveryone ? { everyone: true, due_days: askDays } : { user_ids: askIds, due_days: askDays });
+      message.success(`${r.added} people asked to read it.`); setAskOpen(false); openDetail(detail.id);
+    } catch (e) { message.error(sdsErr(e)); }
+  };
   const download = (path, name) => {
     const hide = message.loading('Preparing the file...', 0);
     sdsService.download(path, name).catch((e) => message.error(sdsErr(e, 'Could not prepare the file.'))).finally(hide);
@@ -129,6 +174,8 @@ function SdsRegister({ embedded = true, compact = false }) {
       const r = await sdsService.get(id);
       setDetail(r.data);
       editForm.setFieldsValue(toForm(r.data));
+      setReaders(null);
+      if (r.data.status === 'current') sdsService.readRequests(id).then((x) => setReaders(x)).catch(() => setReaders(null));
       const codes = [...(r.data.hazard_statements || []), ...(r.data.precautionary || [])];
       if (codes.length) sdsService.statements(codes).then((w) => setWording(w.data || {})).catch(() => setWording({}));
       else setWording({});
@@ -167,6 +214,9 @@ function SdsRegister({ embedded = true, compact = false }) {
         pictograms: (cur.pictograms && cur.pictograms.length ? cur.pictograms : s.pictograms) || undefined,
         emergency_phone: cur.emergency_phone || s.emergency_phone || undefined, version_label: cur.version_label || s.version_label || undefined,
         revision_date: cur.revision_date || (s.revision_date_iso ? dayjs(s.revision_date_iso) : undefined),
+        ingredients: (cur.ingredients && cur.ingredients.length ? cur.ingredients : s.ingredients) || undefined,
+        shipping_name: cur.shipping_name || s.shipping_name || undefined, transport_class: cur.transport_class || s.transport_class || undefined,
+        packing_group: cur.packing_group || s.packing_group || undefined, marine_pollutant: cur.marine_pollutant ?? (s.marine_pollutant ?? undefined),
       });
       setReadNote(r.note || `Read ${r.pages || ''} page(s). Check every field against the sheet.`);
     } catch (e) { setReadNote(sdsErr(e, 'The PDF could not be read. Fill in the fields from the sheet.')); } finally { setReading(false); }
@@ -216,7 +266,7 @@ function SdsRegister({ embedded = true, compact = false }) {
   const s = data?.summary || {};
   const columns = [
     { title: 'Product', dataIndex: 'product_name', render: (v, r) => <Space direction="vertical" size={0}><a onClick={() => openDetail(r.id)}>{v}</a><Text type="secondary" style={{ fontSize: 12 }}>{[r.supplier, r.cas_numbers.join(', ')].filter(Boolean).join(' · ')}</Text></Space> },
-    { title: 'Hazard', key: 'hz', render: (_, r) => <Space size={2} wrap>{r.signal_word && <Tag color={r.signal_word === 'Danger' ? 'red' : 'orange'}>{r.signal_word}</Tag>}{r.pictograms.map((p) => <Pictogram key={p} code={p} size={26} />)}{r.un_number && <Tag>{r.un_number}</Tag>}</Space> },
+    { title: 'Hazard', key: 'hz', render: (_, r) => <Space size={2} wrap>{r.signal_word && <Tag color={r.signal_word === 'Danger' ? 'red' : 'orange'}>{r.signal_word}</Tag>}{r.pictograms.map((p) => <Pictogram key={p} code={p} size={26} />)}{r.un_number && <Tag>{r.un_number}</Tag>}{(r.regulatory || []).filter((x) => ['carcinogen', 'mutagen', 'reprotoxic', 'fatal', 'resp_sensitiser'].includes(x.key)).map((x) => <Tag key={x.key} color="red">{x.label.split(' (')[0]}</Tag>)}</Space> },
     { title: 'Revision', dataIndex: 'revision_date', render: (v, r) => <span>{day(v)}{r.version_label ? ` (v${r.version_label})` : ''}</span> },
     { title: 'Review due', dataIndex: 'review_due', render: day },
     { title: 'Status', dataIndex: 'status', render: (v) => <Tag color={STATUS[v]?.color}>{STATUS[v]?.label || v}</Tag> },
@@ -246,6 +296,16 @@ function SdsRegister({ embedded = true, compact = false }) {
         </Space>
       </Space>
       {error && <Alert type="error" showIcon message={error} style={{ marginBottom: 12 }} />}
+      {!!myReading.length && (
+        <Alert type="info" showIcon style={{ marginBottom: 12 }} message={`Safety data sheets for you to read (${myReading.length})`} data-testid="sds-my-reading"
+          description={<Space direction="vertical" size={4}>{myReading.map((m) => (
+            <Space key={m.sds_id} wrap>
+              <a onClick={() => openDetail(m.sds_id)}>{m.product_name}</a>
+              {m.due_on && <Tag color={m.overdue ? 'red' : 'blue'}>{m.overdue ? 'overdue' : 'due'} {day(m.due_on)}</Tag>}
+              {m.has_file && <Button size="small" onClick={() => sdsService.openFile(m.sds_id, m.product_name).catch((e) => message.error(sdsErr(e)))}>Open the PDF</Button>}
+              <Button size="small" type="primary" onClick={() => confirmRead(m.sds_id)}>I have read it</Button>
+            </Space>))}</Space>} />
+      )}
 
       <Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
         {[['Current', s.current, 'green'], ['Waiting for review', s.review], ['Requested', s.requested], ['Review overdue', s.review_overdue, 'red'],
@@ -339,13 +399,26 @@ function SdsRegister({ embedded = true, compact = false }) {
         </Form>
       </Modal>
 
+      <Modal open={askOpen} title={detail ? `Ask people to read: ${detail.product_name}` : ''} okText="Ask them" onCancel={() => setAskOpen(false)} onOk={sendAsk}>
+        <Space direction="vertical" style={{ width: '100%' }}>
+          <Segmented value={askEveryone ? 'all' : 'pick'} onChange={(v) => setAskEveryone(v === 'all')} options={[{ value: 'pick', label: 'Choose people' }, { value: 'all', label: 'Everyone in the company' }]} />
+          {!askEveryone && <Select mode="multiple" style={{ width: '100%' }} placeholder="Choose people" optionFilterProp="label" value={askIds} onChange={setAskIds}
+            options={team.map((t) => ({ value: t.id, label: `${t.name}${t.job_title ? ` (${t.job_title})` : ''}` }))} />}
+          <Space>Read within <Input type="number" min={1} max={90} value={askDays} onChange={(e) => setAskDays(Number(e.target.value) || 14)} style={{ width: 80 }} /> days</Space>
+          <Text type="secondary" style={{ fontSize: 12 }}>They get a notification. When a new revision is approved they are asked again.</Text>
+        </Space>
+      </Modal>
+
       <Modal open={labelOpen} title="Print GHS labels for secondary containers" okText="Download labels (PDF)" onCancel={() => setLabelOpen(false)}
-        onOk={() => { download(`/sds/register/${detail.id}/labels.pdf?size=${labelSize}&copies=${labelCopies}`, `GHS_labels_${detail.product_name}.pdf`); setLabelOpen(false); }}>
+        onOk={() => { download(`/sds/register/${detail.id}/labels.pdf?size=${labelSize}&copies=${labelCopies}&lang=${labelLang}`, `GHS_labels_${detail.product_name}.pdf`); setLabelOpen(false); }}>
         <Paragraph type="secondary">For bottles, sprays and tanks the product is decanted into. The label shows the product name, signal word, GHS pictograms, hazard and precautionary statements in full, the supplier and emergency phone{detail?.has_qr ? ', and a QR code to this SDS' : ''}.</Paragraph>
         <Form layout="vertical">
           <Form.Item label="Label size">
             <Segmented block value={labelSize} onChange={(v) => { setLabelSize(v); setLabelCopies({ a4: 1, a5: 2, a6: 4, small: 8 }[v]); }}
               options={[{ value: 'a4', label: 'A4 (1 per page)' }, { value: 'a5', label: 'A5 (2)' }, { value: 'a6', label: 'A6 (4)' }, { value: 'small', label: 'Small (8)' }]} />
+          </Form.Item>
+          <Form.Item label="Language" extra="French uses the official UN GHS text. More languages will follow as official texts are added.">
+            <Segmented value={labelLang} onChange={setLabelLang} options={[{ value: 'en', label: 'English' }, { value: 'fr', label: 'Français' }]} />
           </Form.Item>
           <Form.Item label="How many labels"><Input type="number" min={1} max={200} value={labelCopies} onChange={(e) => setLabelCopies(Math.max(1, Math.min(200, Number(e.target.value) || 1)))} style={{ width: 120 }} /></Form.Item>
         </Form>
@@ -401,6 +474,27 @@ function SdsRegister({ embedded = true, compact = false }) {
                   {detail.signal_word && <Text strong style={{ fontSize: 20, marginLeft: 8 }}>{detail.signal_word.toUpperCase()}</Text>}</Space>
                 {detail.hazard_statements.map((c) => <div key={c}><Text strong>{c}</Text> {wording[c] || <Text type="secondary">(not in the GHS list - check the code)</Text>}</div>)}
                 {!!detail.precautionary.length && <div style={{ marginTop: 6 }}>{detail.precautionary.map((c) => <div key={c} style={{ fontSize: 12 }}><Text strong>{c}</Text> {wording[c] || ''}</div>)}</div>}
+              </Card>
+            )}
+
+            {!!detail.regulatory?.length && (
+              <Card size="small" style={{ marginBottom: 12 }} title="What this means for your company (from the hazard statements)">
+                {detail.regulatory.map((r) => <div key={r.key} style={{ marginBottom: 6 }}><Tag color="red">{r.label}</Tag> <Text>{r.means}</Text></div>)}
+                {(detail.major_hazard || []).map((m) => <div key={m.item} style={{ marginTop: 6 }}><Tag color="purple">Major hazard</Tag> {m.item}{m.location ? ` (${m.location})` : ''}: {[m.seveso_categories?.length && `Seveso ${m.seveso_categories.join(', ')}`, m.seveso_named && `Seveso named ${m.seveso_named}`, m.psm && `PSM ${m.psm}`].filter(Boolean).join(' · ')}</div>)}
+                <Text type="secondary" style={{ fontSize: 12 }}>Worked out from the H statements on this sheet. Check your national lists (for example carcinogen or restricted-substance lists) as well.</Text>
+              </Card>
+            )}
+            {detail.status === 'current' && (
+              <Card size="small" style={{ marginBottom: 12 }} title="Read and acknowledge">
+                <Space wrap>
+                  {detail.my_read_at ? <Tag color="green">You confirmed reading it on {day(detail.my_read_at)}</Tag>
+                    : <Button type="primary" onClick={() => confirmRead(detail.id)}>I have read this SDS</Button>}
+                  {detail.reading && <Text>{detail.reading.read} of {detail.reading.asked} asked have confirmed</Text>}
+                  {canManage && <Button onClick={openAsk}>Ask people to read it</Button>}
+                </Space>
+                {canManage && readers?.data?.length > 0 && (
+                  <div style={{ marginTop: 8 }}>{readers.data.map((x) => <Tag key={x.user_id} color={x.read_at ? 'green' : x.overdue ? 'red' : 'default'}>{x.name}{x.read_at ? ' ✓' : x.due_on ? ` · due ${day(x.due_on)}` : ''}</Tag>)}</div>
+                )}
               </Card>
             )}
 
