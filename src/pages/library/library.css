@@ -30,3 +30,7 @@
 .lib-opt.right { border-color: #16a34a; background: #f0fdf4; }
 .lib-opt.wrong { border-color: #dc2626; background: #fef2f2; }
 @media (max-width: 600px) { .lib-paper { padding: 14px; } }
+
+.lib-reg { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 12px; padding: 14px 16px; margin: 0 0 18px; font-size: 14px; line-height: 1.6; color: #1e293b; }
+.lib-reg > div:first-child { flex: 1 1 420px; }
+.lib-reg-cta { display: flex; flex-direction: column; gap: 8px; flex: 0 0 200px; }

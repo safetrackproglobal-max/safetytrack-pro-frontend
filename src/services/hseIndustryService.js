@@ -124,7 +124,7 @@ const mockIndustries = [
       free: ['View basic information'],
       basic: ['Access to all features', 'Basic reports', 'Safety tools'],
       pro: ['Advanced analytics', 'Custom dashboards', 'Predictive risk assessment'],
-      enterprise: ['API integration', 'Custom workflows', 'White-label reports']
+      enterprise: ['Every company tool', 'Company checklists and forms', 'Your logo on reports']
     }
   },
   {
@@ -226,7 +226,7 @@ const mockIndustries = [
       free: ['Full access to all features', 'Basic reports', 'Safety tools'],
       basic: ['Enhanced features', 'Advanced reports', 'Analytics'],
       pro: ['Custom dashboards', 'Predictive analytics', 'API access'],
-      enterprise: ['Full customization', 'White-label solutions', 'Enterprise integration']
+      enterprise: ['Every company tool', 'Company checklists and forms', 'Your logo on reports']
     }
   }
 ];
@@ -772,11 +772,10 @@ class HSEIndustryService {
       ],
       enterprise: [
         'All Pro features plus',
-        'Unlimited custom workflows',
-        'White-label solutions',
-        'Dedicated account manager',
-        'Custom integration support',
-        'SLA guarantees'
+        'Every company tool',
+        'Company checklists and forms you build yourself',
+        'Your company name and logo on reports',
+        'Onboarding help from the SafeTrackPro team'
       ]
     };
     

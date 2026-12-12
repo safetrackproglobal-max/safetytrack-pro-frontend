@@ -2077,5 +2077,109 @@
 "Competence And Records",
 "Review Of Plan"
 ]
+},
+{
+"slug": "oil-gas-gas-test-record",
+"title": "Gas Test Record",
+"industry": "Oil & Gas",
+"type": "Form",
+"description": "Free gas test record template for oil and gas: oxygen, flammables (% LEL), H2S, CO and other toxics, with retest times, detector bump test and signatures. Edit online, download PDF.",
+"topics": [
+"Detector Check",
+"Test Readings",
+"Acceptance Limits",
+"Continuous Monitoring"
+]
+},
+{
+"slug": "oil-gas-isolation-certificate",
+"title": "Isolation Certificate",
+"industry": "Oil & Gas",
+"type": "Permit to Work",
+"description": "Free isolation certificate template for oil and gas process plant: isolation points, method (valve, spade, double block and bleed, electrical), locks and tags, proving dead, and reinstatement.",
+"topics": [
+"Isolation Points",
+"Proving The Isolation",
+"Reinstatement"
+]
+},
+{
+"slug": "oil-gas-management-of-change-form",
+"title": "Management of Change (MOC) Form",
+"industry": "Oil & Gas",
+"type": "Form",
+"description": "Free management of change form for oil and gas and process plants: description, type of change, hazard review, affected documents, approvals, pre-start-up review and close-out.",
+"topics": [
+"Change Description",
+"Hazard Review",
+"Documents To Update",
+"Close-Out"
+]
+},
+{
+"slug": "oil-gas-pre-startup-safety-review-checklist",
+"title": "Pre-Startup Safety Review (PSSR) Checklist",
+"industry": "Oil & Gas",
+"type": "Checklist",
+"description": "Free pre-startup safety review (PSSR) checklist for oil and gas: construction to design, procedures, training, hazard review actions, safety systems, and start-up authorisation.",
+"topics": [
+"Construction And Equipment",
+"Procedures And People",
+"Safety Systems",
+"Start-Up Authorisation"
+]
+},
+{
+"slug": "oil-gas-job-safety-analysis",
+"title": "Job Safety Analysis (JSA) - Oil & Gas",
+"industry": "Oil & Gas",
+"type": "Job Safety Analysis",
+"description": "Free oil and gas job safety analysis (JSA) template: job steps, hazards, controls, permits and isolations needed, stop-work triggers and crew sign-on.",
+"topics": [
+"Job Steps And Hazards",
+"Permits And Isolations",
+"Stop-Work Triggers",
+"Crew Sign-On"
+]
+},
+{
+"slug": "oil-gas-h2s-contingency-plan",
+"title": "H2S Contingency Plan",
+"industry": "Oil & Gas",
+"type": "Emergency Plan",
+"description": "Free H2S contingency plan template for oil and gas sites: sources, detection and alarm levels, muster and wind direction, rescue with breathing apparatus, roles, drills and contacts.",
+"topics": [
+"H2S Sources",
+"Detection And Alarms",
+"Response Actions",
+"Rescue",
+"Drills"
+]
+},
+{
+"slug": "oil-gas-journey-management-plan",
+"title": "Journey Management Plan",
+"industry": "Oil & Gas",
+"type": "Safety Plan",
+"description": "Free journey management plan template for oil and gas road transport: route, risks, vehicle and driver checks, rest stops, call-in times, and what to do if a driver is overdue.",
+"topics": [
+"Route And Risks",
+"Vehicle And Driver",
+"Call-In Schedule",
+"Overdue Driver"
+]
+},
+{
+"slug": "oil-gas-contractor-bridging-document",
+"title": "Contractor HSE Bridging Document",
+"industry": "Oil & Gas",
+"type": "Form",
+"description": "Free HSE bridging document template for oil and gas: links the operator and contractor management systems - whose permit system, isolations, emergency response, incident reporting and contacts apply.",
+"topics": [
+"Which System Applies",
+"Emergency Response",
+"Incident Reporting",
+"Contacts"
+]
 }
 ]

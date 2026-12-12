@@ -72,7 +72,8 @@ const AIClassification = ({
   onApply,
   onClose,
   documentId = null,
-  embedded = false
+  embedded = false,
+  documents = []
 }) => {
   // ============================================================
   // STATE
@@ -88,24 +89,27 @@ const AIClassification = ({
   const [alternatives, setAlternatives] = useState([]);
   const [showAllTags, setShowAllTags] = useState(false);
   const [autoApply, setAutoApply] = useState(false);
-  const [trainingMode, setTrainingMode] = useState(false);
-  const [trainingData, setTrainingData] = useState([]);
+  const [pickedId, setPickedId] = useState(documentId);
+  const [pasted, setPasted] = useState('');
+  const picked = (documents || []).find((d) => String(d.id) === String(pickedId));
   
   // ============================================================
   // CLASSIFICATION
   // ============================================================
   
   const classifyDocument = async () => {
-    if (!content && !title) {
-      message.warning('Please provide content or title to classify');
+    const useTitle = title || picked?.title || '';
+    const useContent = content || pasted || [picked?.description, (picked?.tags || []).join?.(' '), picked?.document_type, picked?.category].filter(Boolean).join('\n');
+    if (!useContent && !useTitle) {
+      message.warning('Pick a document or paste some text to classify');
       return;
     }
     
     setLoading(true);
     try {
       const result = await documentService.classifyDocument({
-        content: content || '',
-        title: title || ''
+        content: useContent || '',
+        title: useTitle
       });
       
       if (result.success) {
@@ -134,7 +138,16 @@ const AIClassification = ({
     }
   };
   
-  const applyClassification = (type, tags) => {
+  const applyClassification = async (type, tags) => {
+    const targetId = documentId || pickedId;
+    if (targetId) {
+      try {
+        await documentService.updateDocument(targetId, { document_type: type, tags: tags || selectedTags });
+      } catch (e) {
+        message.error(e?.response?.data?.error || 'Could not save the classification to this document');
+        return;
+      }
+    }
     if (onApply) {
       onApply({
         document_type: type,
@@ -175,10 +188,10 @@ const AIClassification = ({
       <Row gutter={[16, 16]}>
         <Col span={24}>
           <Alert
-            message="AI Classification Complete"
+            message="Classification suggestion"
             description={
               <div>
-                <p>Based on the document content, the AI has analyzed and classified your document.</p>
+                <p>Suggested from keywords in the title and text{picked ? ` of "${picked.title}"` : ''}.</p>
                 <div style={{ marginTop: 8 }}>
                   <Space>
                     <Tag color="blue">Confidence: {confidence}%</Tag>
@@ -353,53 +366,6 @@ const AIClassification = ({
   );
   
   // Render Training Mode
-  const renderTrainingMode = () => (
-    <Card className="training-mode">
-      <Alert
-        message="Training Mode"
-        description="Add training data to improve the AI classification accuracy."
-        type="warning"
-        showIcon
-        style={{ marginBottom: 16 }}
-      />
-      
-      <Row gutter={[16, 16]}>
-        <Col span={12}>
-          <Form.Item label="Document Content">
-            <TextArea rows={4} placeholder="Paste document content..." />
-          </Form.Item>
-        </Col>
-        <Col span={12}>
-          <Form.Item label="Correct Classification">
-            <Select placeholder="Select type">
-              {DOCUMENT_TYPES.map(type => (
-                <Option key={type.value} value={type.value}>
-                  {type.icon} {type.label}
-                </Option>
-              ))}
-            </Select>
-          </Form.Item>
-          <Form.Item label="Tags">
-            <Input placeholder="Enter tags (comma separated)" />
-          </Form.Item>
-          <Button type="primary" icon={<PlusOutlined />} block>
-            Add Training Data
-          </Button>
-        </Col>
-      </Row>
-      
-      <Divider />
-      
-      <div style={{ textAlign: 'center', padding: '20px 0' }}>
-        <Button type="primary" size="large" icon={<CloudUploadOutlined />}>
-          Train Model
-        </Button>
-        <Text type="secondary" style={{ display: 'block', marginTop: 8 }}>
-          Training with 25 documents will improve accuracy by ~15%
-        </Text>
-      </div>
-    </Card>
-  );
   
   // ============================================================
   // MAIN RENDER
@@ -422,23 +388,33 @@ const AIClassification = ({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
         <Space>
           <RobotOutlined style={{ fontSize: 24, color: '#4fc3f7' }} />
-          <Title level={4} style={{ margin: 0 }}>AI Document Classification</Title>
-          <Badge status="processing" text="Live" />
-        </Space>
-        <Space>
-          <Switch
-            checked={trainingMode}
-            onChange={setTrainingMode}
-            checkedChildren="Training"
-            unCheckedChildren="Auto"
-          />
-          <Button icon={<BarChartOutlined />} onClick={() => message.info('Analytics coming soon')}>
-            Analytics
-          </Button>
+          <Title level={4} style={{ margin: 0 }}>Document classification</Title>
+          
         </Space>
       </div>
-      
-      {trainingMode ? renderTrainingMode() : renderClassificationResult()}
+
+      <Card size="small" style={{ marginBottom: 16 }}>
+        <Text type="secondary">Suggests a document type and tags from keyword rules over the title and text. Check the suggestion before you apply it.</Text>
+        <Row gutter={[12, 12]} style={{ marginTop: 12 }}>
+          <Col xs={24} md={10}>
+            <Select showSearch allowClear style={{ width: '100%' }} placeholder="Pick a document" value={pickedId || undefined}
+              optionFilterProp="label" onChange={(v) => { setPickedId(v || null); setClassification(null); }}
+              options={(documents || []).map((d) => ({ value: d.id, label: d.title || `Document ${d.id}` }))} />
+          </Col>
+          <Col xs={24} md={10}>
+            <TextArea rows={1} autoSize={{ minRows: 1, maxRows: 6 }} value={pasted} onChange={(e) => setPasted(e.target.value)}
+              placeholder="...or paste text to classify" maxLength={20000} />
+          </Col>
+          <Col xs={24} md={4}>
+            <Button type="primary" block icon={<ThunderboltOutlined />} loading={loading} onClick={classifyDocument}
+              disabled={!pickedId && !pasted.trim() && !content && !title}>Classify</Button>
+          </Col>
+        </Row>
+      </Card>
+
+      {classification ? renderClassificationResult() : (
+        <Empty description="Pick a document or paste text, then click Classify." />
+      )}
     </div>
   );
 };

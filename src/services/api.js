@@ -2181,17 +2181,14 @@ export const PLANS = {
     },
     "features": [
       "All Pro features",
-      "Custom workflows & forms",
-      "API Integration",
-      "Advanced analytics & custom dashboards",
-      "Dedicated infrastructure (SLA)",
-      "On-premise deployment options",
-      "Dedicated account manager & support",
-      "Custom training & onboarding",
-      "White-labeling options",
-      "Advanced AI models",
-      "Predictive analytics",
-      "Custom integrations"
+      "Every company tool: permits, inspections, CAPA, site sign-in, roll call, first aid, competence",
+      "Oil & gas process safety: isolations, gas tests, SIMOPS, MOC, bow-ties, HAZOP",
+      "ESG reporting with audit trail, satellite site monitoring",
+      "Company checklists and forms you build yourself",
+      "Your company name and logo on generated documents",
+      "Unlimited document uploads and team members",
+      "Onboarding help from the SafeTrackPro team",
+      "Priority email support"
     ]
   }
 };

@@ -686,10 +686,11 @@ Note: Company tools: Today on site, Ready Check, roll call, site sign-in, inspec
 Note: Personal tools: dashboard, incidents, risk assessment, site check, lifting, toolbox talks, AI documents, camera monitoring, reports, documents, profile, billing and help.
 
 ## Add your employees
-Company administrators add employees from the admin dashboard.
-1. Log in as the company administrator and open the dashboard.
-2. Open the Employees tab and add each person with their name, email and employee ID.
-3. Employees sign in on the employee login page and see the tools for their role.
+Company administrators add people from the Team page or the admin dashboard.
+1. Log in as the company administrator and open Team (or Admin dashboard, Employees tab).
+2. Click "Add team member" and enter their name, work e-mail, job title and department.
+3. They get a welcome e-mail with their employee ID and a temporary password, and sign in on the employee login page.
+4. Everyone in the company can open Team to see who is on it. To change details, switch someone off or remove them, use Admin dashboard, Employees.
 Note: Contractor workers are added in Contractors, and workers who only report concerns can use Workplace Voice by QR code without an account.
 
 ## Plans, prices and savings
@@ -733,10 +734,11 @@ Note: AI drafts must be checked by a competent person before use.
 
 ## Write a safety document with AI
 Drafts of SOPs, JHAs, risk assessments, checklists and reports with your company branding.
-1. Open AI Documents.
-2. Choose the document type and industry, and describe the job.
-3. Review the draft, edit it and download it.
-Note: The text you type is sent to our AI text provider after you accept the notice. A competent person must check every draft.
+1. Open AI Documents and choose the industry and document type.
+2. In Step 4, describe your job, site, equipment and special conditions. Keep "Use AI to tailor" ticked: the AI fits the template to what you wrote (1 AI request).
+3. Document not in the list? Type its name under "Document not in the list?", describe it in Step 4 and click "Write this document with AI".
+4. Review the result, edit it, sign it and download the PDF.
+Note: The text you type is sent to our AI text provider after you accept the notice. Names, dates and phone numbers are left blank unless you write them. A competent person must check every draft.
 
 ## Check a site from a photo or video
 Only problems are marked, such as a missing hard hat or a spill with no cone.
@@ -762,6 +764,33 @@ Run checklists on a phone, turn findings into actions and track them to closure.
 1. Open Inspections and pick a checklist from the library or your own.
 2. Run it on site; failed items become actions.
 3. Track every action in CAPA & Audit until it is closed and verified.
+
+## Safety data sheets (SDS / MSDS)
+One register of supplier safety data sheets, shared by Document Management and the Chemical workspace.
+1. Open HSE > Chemical > Safety data sheets (or Document Management > Safety > SDS). Both show the same register.
+2. Click "Add SDS" and drop the supplier PDF. We read the product, supplier, CAS and UN numbers, signal word, pictograms and H and P codes from it. Check every field against the sheet.
+3. No sheet yet? Click "Request from supplier". We remind supervisors if the supplier is late.
+4. A supervisor checks the sheet, enters the revision date printed on it and clicks Approve. It becomes the current sheet for the linked chemicals.
+5. When the supplier sends a newer version, open the sheet and click "New revision". Approving it replaces the old one and moves the chemicals across.
+6. Click "Point-of-use QR" to print a code for the store or container. Anyone who scans it sees the hazards, first aid and the PDF without signing in.
+7. Under "SDS by location", create one QR per store: it lists every current SDS kept there.
+8. "SDS binder (PDF)" puts every current sheet in one PDF with an index, for inspectors or an emergency. "Export" gives the register or your chemicals with their SDS status as a spreadsheet.
+9. For a request, "E-mail the supplier" sends the request from SafeTrack Pro with your e-mail as the reply address.
+Note: The register lists every chemical that has no current SDS. Review dates (every 36 months by default) are company practice: the legal duty is to hold the supplier's latest version and make it available to workers.
+
+## ISO 45001, 14001 and 9001 document coverage
+See which requirements your controlled documents cover, and where the gaps are.
+1. Open Document Management > Compliance > Frameworks.
+2. A supervisor switches on ISO 45001, ISO 14001 or ISO 9001, or creates the company's own list (for example a client's HSE requirements).
+3. Link your documents to each clause. A clause is met only when a linked document is approved or published and has not expired.
+4. The coverage figure shows met requirements out of all requirements.
+Note: The built-in lists name the clauses that ask for documented information, in our own words. Check them against your copy of the standard.
+
+## Edit a PDF (full screen)
+Edit text in a PDF, highlight, redact, stamp and sign. Pro plan and company accounts.
+1. Open Document Management, find the document and click the edit (pencil) button.
+2. Click the full-screen button next to the zoom controls to use the whole screen. Press Esc to leave full screen.
+3. Click a line of text to change it, or use Add text, Highlight, Redact and Sign from the toolbar. Save keeps the previous file as an older version.
 
 ## Site sign-in and roll call
 People sign in at the gate with a QR code; roll call uses the same list in an emergency.

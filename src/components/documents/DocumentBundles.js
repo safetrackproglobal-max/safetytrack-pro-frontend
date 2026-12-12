@@ -496,7 +496,7 @@ const DocumentBundles = ({
         <Card size="small" className="bundle-stat-card">
           <Statistic
             title="Total Storage"
-            value={formatFileSize(stats.total_size)}
+            value={stats.total_size ? formatFileSize(stats.total_size) : "0 B"}
             prefix={<CloudUploadOutlined />}
             valueStyle={{ color: '#13c2c2', fontSize: 16 }}
           />

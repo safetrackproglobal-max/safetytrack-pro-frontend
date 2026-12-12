@@ -279,7 +279,7 @@ const ComplianceReports = ({
         document_id: documentId
       };
       
-      const result = await documentService.generateComplianceReport(config);
+      const result = await documentService.generateComplianceReportData(config);
       
       message.success('Report generated successfully');
       setGenerateModalVisible(false);

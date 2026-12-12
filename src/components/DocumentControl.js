@@ -1557,9 +1557,9 @@ const DocumentControl = ({
       open={editorVisible}
       onCancel={() => { setEditorVisible(false); setEditingDocument(null); }}
       footer={null}
-      width="95%"
-      style={{ top: 20 }}
-      styles={{ body: { padding: '16px', maxHeight: 'calc(100vh - 120px)', overflow: 'auto' } }}
+      width="100vw"
+      style={{ top: 0, maxWidth: '100vw', padding: 0, margin: 0 }}
+      styles={{ content: { minHeight: '100vh', borderRadius: 0 }, body: { padding: '8px 12px', maxHeight: 'calc(100vh - 16px)', overflow: 'auto' } }}
       destroyOnClose
     >
       <DocumentEditor

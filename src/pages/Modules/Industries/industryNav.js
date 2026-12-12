@@ -110,6 +110,7 @@ const BY_INDUSTRY = {
   chemical: [
     { key: 'g-chem', label: 'Chemicals', icon: <SafetyOutlined />, items: [
       i('register', 'Chemical register', 'GHS hazards and SDS', <SafetyOutlined />),
+      i('sds', 'Safety data sheets', 'Supplier SDS: review, revisions, QR', <SafetyCertificateOutlined />),
       i('compatibility', 'Mixing and storage check', 'Incompatible pairs', <SwapOutlined />),
       i('alerts', 'Alerts', 'Missing SDS, expiry, limits', <AlertOutlined />),
       i('approval', 'New chemical approval', 'Check before it arrives', <CheckSquareOutlined />),

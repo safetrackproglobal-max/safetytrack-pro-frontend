@@ -262,10 +262,11 @@ const ItemDrawer = ({ item, groups, canManage, onClose, onChanged }) => {
               {canManage && (
                 <Upload accept="application/pdf" showUploadList={false} beforeUpload={(f) => {
                   if (f.size > 20 * 1024 * 1024) { message.error('The file is larger than 20 MB.'); return false; }
-                  chemicalService.uploadSds(item.id, f).then(() => { message.success('SDS uploaded'); onChanged(); }).catch((e) => message.error(chemErr(e)));
+                  chemicalService.uploadSds(item.id, f).then(() => { message.success('SDS uploaded. It is also in Safety data sheets, waiting for a supervisor to check and approve it.'); onChanged(); }).catch((e) => message.error(chemErr(e)));
                   return false;
                 }}><Button icon={<UploadOutlined />}>{item.has_sds ? 'Replace SDS' : 'Upload SDS (PDF)'}</Button></Upload>
               )}
+              <a href="/hse-management/industry/chemical?tab=sds">Revisions, review dates and QR codes: Safety data sheets</a>
             </Space>
           </Card>
           {item.peroxide_class && (

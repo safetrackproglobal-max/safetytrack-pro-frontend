@@ -126,7 +126,7 @@ export class GeneralAIService {
       // Enterprise plan document types
       { id: 'custom_workflow', name: 'Custom Workflow', plans: ['enterprise', 'super_admin'] },
       { id: 'api_integration_plan', name: 'API Integration Plan', plans: ['enterprise', 'super_admin'] },
-      { id: 'white_label_document', name: 'White Label Document', plans: ['enterprise', 'super_admin'] }
+      { id: 'white_label_document', name: 'Branded Document (your logo)', plans: ['enterprise', 'super_admin'] }
     ];
 
     // ==================== OUTPUT FORMATS ====================

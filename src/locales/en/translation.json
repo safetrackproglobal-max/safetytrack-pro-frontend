@@ -297,13 +297,13 @@
         "feature1": "Unlimited users",
         "feature2": "All Professional features",
         "feature3": "Multi-site management",
-        "feature4": "Custom integrations",
-        "feature5": "Dedicated account manager",
-        "feature6": "SLA guarantee",
-        "feature7": "On-premise deployment",
-        "feature8": "24/7 premium support",
-        "feature9": "White-labeling options",
-        "feature10": "Advanced security features",
+        "feature4": "Company checklists and forms",
+        "feature5": "Onboarding help from our team",
+        "feature6": "Oil & gas process safety tools",
+        "feature7": "ESG reporting with audit trail",
+        "feature8": "Priority email support",
+        "feature9": "Your logo on generated documents",
+        "feature10": "Every company tool included",
         "buttonText": "Contact Sales"
       }
     },
@@ -592,10 +592,10 @@
       "feature4": "Real-time Monitoring"
     },
     "upgradeEnterprise": {
-      "feature1": "Custom Workflows",
-      "feature2": "API Integration",
-      "feature3": "Advanced Automation",
-      "feature4": "White-label Solutions"
+      "feature1": "Every company tool",
+      "feature2": "Oil & gas process safety",
+      "feature3": "Company checklists and forms",
+      "feature4": "Your logo on documents"
     },
     "maybeLater": "Maybe Later",
     "managementModules": "Management Modules",

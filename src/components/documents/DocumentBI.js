@@ -174,8 +174,11 @@ const DocumentBI = ({
       ]);
       
       setKpis(kpiData.kpis || {});
-      setTrendData(trendResponse.data || []);
-      setDistributionData(distributionResponse.distributions || {});
+      // The API sends {date, count} and {by_status: {approved: 9}}; the charts read {date, created} and [{name, value}].
+      setTrendData((trendResponse.data || []).map((t) => ({ ...t, created: t.created ?? t.count ?? 0 })));
+      const asList = (m) => (Array.isArray(m) ? m : Object.entries(m || {}).map(([name, value]) => ({ name: String(name).replace(/_/g, ' '), value: Number(value) || 0 })));
+      const dist = distributionResponse.distributions || {};
+      setDistributionData({ ...dist, status: asList(dist.status || dist.by_status), module: asList(dist.module || dist.by_module), type: asList(dist.type || dist.by_type) });
       setUserMetrics(userResponse.metrics || []);
       setCostMetrics(costResponse.metrics || {});
       setBottlenecks(bottleneckResponse.bottlenecks || []);
@@ -455,14 +458,6 @@ const DocumentBI = ({
                   stroke="#1890ff" 
                   fill="url(#colorCount)" 
                   name="Created"
-                />
-                <Area 
-                  type="monotone" 
-                  dataKey="processed" 
-                  stroke="#52c41a" 
-                  fill="#52c41a" 
-                  fillOpacity={0.3}
-                  name="Processed"
                 />
               </AreaChart>
             </ResponsiveContainer>

@@ -1,712 +1,154 @@
-// src/components/documents/ComplianceFramework.jsx
-
-import React, { useState, useEffect, useCallback } from 'react';
+// Compliance frameworks (2026-12-16): switch on ISO 45001 / 14001 / 9001 or your own requirements, link controlled
+// documents to each requirement, and see real coverage. A requirement is met only by an approved or published document
+// that has not expired.
+import React, { useCallback, useEffect, useState } from 'react';
 import {
-  Card, Row, Col, Statistic, Button, Space, Input, Select,
-  Table, Tag, Modal, Form, message, Popconfirm, Drawer,
-  Descriptions, Tabs, Timeline, Avatar, List, Badge,
-  Tooltip, Progress, Switch, Empty, Spin, Alert, Divider,
-  Typography, Collapse, Checkbox, Radio, Upload, Steps, Result, DatePicker
+  Alert, Button, Card, Col, Empty, Form, Input, List, Modal, Popconfirm, Progress, Row, Select, Space, Table, Tag, Typography, message,
 } from 'antd';
-import {
-  SafetyCertificateOutlined,
-  CheckCircleOutlined,
-  CloseCircleOutlined,
-  ClockCircleOutlined,
-  FileTextOutlined,
-  PlusOutlined,
-  SearchOutlined,
-  ReloadOutlined,
-  DownloadOutlined,
-  EyeOutlined,
-  EditOutlined,
-  DeleteOutlined,
-  AuditOutlined,
-  WarningOutlined,
-  InfoCircleOutlined,
-  BarChartOutlined,
-  LineChartOutlined,
-  PieChartOutlined,
-  ExportOutlined,
-  UploadOutlined,
-  InboxOutlined,
-  StarOutlined,
-  StarFilled,
-  FilterOutlined,
-  SettingOutlined,
-  LinkOutlined,
-  UnlinkOutlined,
-  FilePdfOutlined,
-  FileExcelOutlined,
-  FileWordOutlined,
-  GlobalOutlined,
-  SafetyOutlined
-} from '@ant-design/icons';
-import documentService from '../../services/documentService';
-import './ComplianceFramework.css';
+import { DeleteOutlined, LinkOutlined, PlusOutlined, ReloadOutlined, SafetyCertificateOutlined } from '@ant-design/icons';
+import api from '../../services/api';
+import { errText } from '../../utils/billingStage';
 
 const { Title, Text, Paragraph } = Typography;
-const { Option } = Select;
-const { Panel } = Collapse;
-const { TextArea } = Input;
-const { Step } = Steps;
-const { TabPane } = Tabs;
-const { Dragger } = Upload;
+const STATE = { met: { color: 'green', label: 'Met' }, pending: { color: 'orange', label: 'Pending approval' }, gap: { color: 'red', label: 'Gap' } };
+const DOC_STATE = { ok: 'green', pending: 'orange', expired: 'red' };
 
-// ============================================================
-// CONSTANTS
-// ============================================================
-
-const COMPLIANCE_FRAMEWORKS = {
-  iso9001: { label: 'ISO 9001:2015', color: '#1890ff', icon: <SafetyCertificateOutlined /> },
-  iso14001: { label: 'ISO 14001:2015', color: '#52c41a', icon: <GlobalOutlined /> },
-  iso45001: { label: 'ISO 45001:2018', color: '#faad14', icon: <SafetyOutlined /> },
-  ohsas18001: { label: 'OHSAS 18001', color: '#f5222d', icon: <SafetyOutlined /> },
-  gdpr: { label: 'GDPR', color: '#722ed1', icon: <AuditOutlined /> },
-  hipaa: { label: 'HIPAA', color: '#13c2c2', icon: <SafetyCertificateOutlined /> },
-  osha: { label: 'OSHA', color: '#fa541c', icon: <SafetyOutlined /> },
-  epa: { label: 'EPA', color: '#52c41a', icon: <GlobalOutlined /> }
-};
-
-const COMPLIANCE_STATUS = {
-  compliant: { label: 'Compliant', color: 'success', icon: <CheckCircleOutlined /> },
-  non_compliant: { label: 'Non-Compliant', color: 'error', icon: <CloseCircleOutlined /> },
-  partial: { label: 'Partial', color: 'warning', icon: <WarningOutlined /> },
-  pending: { label: 'Pending Review', color: 'processing', icon: <ClockCircleOutlined /> },
-  not_applicable: { label: 'Not Applicable', color: 'default', icon: <InfoCircleOutlined /> }
-};
-
-// ============================================================
-// MAIN COMPONENT
-// ============================================================
-
-const ComplianceFramework = ({ 
-  documentId = null,
-  companyId = null,
-  onUpdate,
-  embedded = false
-}) => {
-  // ============================================================
-  // STATE
-  // ============================================================
-  
+function ComplianceFramework({ documents = [] }) {
+  const [list, setList] = useState(null);
+  const [active, setActive] = useState(null);
+  const [detail, setDetail] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [complianceData, setComplianceData] = useState({
-    overall_score: 0,
-    frameworks: [],
-    pending_items: 0,
-    compliant_items: 0,
-    non_compliant_items: 0
-  });
-  const [frameworks, setFrameworks] = useState([]);
-  const [selectedFramework, setSelectedFramework] = useState(null);
-  const [requirements, setRequirements] = useState([]);
-  const [auditTrail, setAuditTrail] = useState([]);
-  
-  // UI State
-  const [linkModalVisible, setLinkModalVisible] = useState(false);
-  const [detailDrawerVisible, setDetailDrawerVisible] = useState(false);
-  const [reportModalVisible, setReportModalVisible] = useState(false);
-  const [searchText, setSearchText] = useState('');
-  const [filters, setFilters] = useState({
-    status: 'all',
-    framework: 'all'
-  });
-  const [selectedRowKeys, setSelectedRowKeys] = useState([]);
-  const [reportFormat, setReportFormat] = useState('pdf');
-  
-  // Form
+  const [error, setError] = useState('');
+  const [customOpen, setCustomOpen] = useState(false);
+  const [docs, setDocs] = useState(documents);
   const [form] = Form.useForm();
+  const canManage = !!list?.can_manage;
 
-  // ============================================================
-  // DATA FETCHING
-  // ============================================================
-  
-  const loadComplianceData = useCallback(async () => {
-    setLoading(true);
+  const load = useCallback(async () => {
+    setLoading(true); setError('');
     try {
-      const params = {
-        company_id: companyId,
-        document_id: documentId
-      };
-      
-      // Get dashboard data
-      const dashboardData = await documentService.getComplianceDashboard(params);
-      setComplianceData(dashboardData);
-      
-      // Get frameworks
-      const frameworksData = await documentService.getComplianceFrameworks(params);
-      setFrameworks(frameworksData.frameworks || []);
-      
-      // If documentId provided, get requirements
-      if (documentId) {
-        const reqData = await documentService.getDocumentComplianceRequirements(documentId);
-        setRequirements(reqData.requirements || []);
-        
-        const auditData = await documentService.getComplianceAudit(documentId);
-        setAuditTrail(auditData.audits || []);
-      }
-      
-    } catch (error) {
-      console.error('Failed to load compliance data:', error);
-      message.error('Failed to load compliance data');
-    } finally {
-      setLoading(false);
-    }
-  }, [companyId, documentId]);
-
-  // ============================================================
-  // HANDLERS
-  // ============================================================
-  
-  const handleLinkFramework = async (values) => {
-    try {
-      await documentService.linkToComplianceFramework(
-        documentId,
-        values.framework_id,
-        {
-          notes: values.notes,
-          target_date: values.target_date,
-          requirements: values.requirements || []
-        }
-      );
-      
-      message.success('Framework linked successfully');
-      setLinkModalVisible(false);
-      form.resetFields();
-      loadComplianceData();
-      
-      if (onUpdate) onUpdate();
-      
-    } catch (error) {
-      console.error('Failed to link framework:', error);
-      message.error(error.message || 'Failed to link framework');
-    }
-  };
-
-  const handleCheckCompliance = async () => {
-    try {
-      const result = await documentService.checkComplianceStatus(documentId);
-      message.success(`Compliance check completed: ${result.score}% compliant`);
-      loadComplianceData();
-    } catch (error) {
-      console.error('Compliance check failed:', error);
-      message.error('Failed to check compliance');
-    }
-  };
-
-  const handleGenerateReport = async () => {
-    try {
-      const response = await documentService.generateComplianceReport(documentId, reportFormat);
-      
-      // Create download link
-      const url = window.URL.createObjectURL(new Blob([response.data]));
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', `compliance-report.${reportFormat}`);
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.URL.revokeObjectURL(url);
-      
-      message.success('Report downloaded successfully');
-      setReportModalVisible(false);
-      
-    } catch (error) {
-      console.error('Failed to generate report:', error);
-      message.error('Failed to generate report');
-    }
-  };
-
-  // ============================================================
-  // EFFECTS
-  // ============================================================
-  
+      const { data } = await api.get('/documents/compliance/frameworks');
+      setList(data);
+      setActive((cur) => cur || data.frameworks?.[0]?.id || null);
+    } catch (e) { setError(errText(e, 'Could not load the frameworks.')); } finally { setLoading(false); }
+  }, []);
+  const loadDetail = useCallback(async (id) => {
+    if (!id) { setDetail(null); return; }
+    try { const { data } = await api.get(`/documents/compliance/frameworks/${id}`); setDetail(data.data); } catch (e) { message.error(errText(e, 'Could not open the framework.')); }
+  }, []);
+  useEffect(() => { load(); }, [load]);
+  useEffect(() => { loadDetail(active); }, [active, loadDetail]);
   useEffect(() => {
-    loadComplianceData();
-  }, [loadComplianceData]);
+    if (documents.length) { setDocs(documents); return; }
+    api.get('/documents', { params: { limit: 200 } }).then(({ data }) => setDocs(data.documents || [])).catch(() => setDocs([]));
+  }, [documents]);
 
-  // ============================================================
-  // HELPERS
-  // ============================================================
-  
-  const getStatusTag = (status) => {
-    const config = COMPLIANCE_STATUS[status];
-    if (!config) return <Tag>{status}</Tag>;
-    return <Tag color={config.color} icon={config.icon}>{config.label}</Tag>;
+  const switchOn = async (code) => {
+    try { const { data } = await api.post('/documents/compliance/frameworks', { code }); message.success('Framework switched on.'); await load(); setActive(data.data.id); } catch (e) { message.error(errText(e, 'Could not switch it on.')); }
   };
-
-  const getFrameworkTag = (framework) => {
-    const config = COMPLIANCE_FRAMEWORKS[framework];
-    if (!config) return <Tag>{framework}</Tag>;
-    return <Tag color={config.color} icon={config.icon}>{config.label}</Tag>;
+  const remove = async (id) => {
+    try { await api.delete(`/documents/compliance/frameworks/${id}`); message.success('Framework removed.'); setActive(null); await load(); } catch (e) { message.error(errText(e, 'Could not remove it.')); }
   };
-
-  const formatDate = (date) => {
-    if (!date) return 'N/A';
+  const link = async (clause, documentId, del = false) => {
     try {
-      return new Date(date).toLocaleString();
-    } catch {
-      return 'Invalid date';
-    }
+      const { data } = await api.request({ method: del ? 'delete' : 'post', url: `/documents/compliance/frameworks/${active}/links`, data: { clause, document_id: documentId } });
+      setDetail(data.data); load();
+    } catch (e) { message.error(errText(e, 'Could not change the link.')); }
+  };
+  const saveCustom = async () => {
+    const v = await form.validateFields();
+    const requirements = v.reqs.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+      const m = l.match(/^([A-Za-z0-9.\-]{1,20})\s+[-:]\s*(.+)$/);
+      return m ? { clause: m[1], title: m[2] } : { title: l };
+    });
+    try {
+      const { data } = await api.post('/documents/compliance/frameworks', { name: v.name, requirements });
+      setCustomOpen(false); form.resetFields(); message.success('Framework created.'); await load(); setActive(data.data.id);
+    } catch (e) { message.error(errText(e, 'Could not create it.')); }
   };
 
-  // ============================================================
-  // RENDER FUNCTIONS
-  // ============================================================
+  const fws = list?.frameworks || [];
+  const total = fws.reduce((n, f) => n + f.total, 0);
+  const met = fws.reduce((n, f) => n + f.met, 0);
 
-  // Render Statistics
-  const renderStats = () => (
-    <Row gutter={[16, 16]} className="compliance-stats">
-      <Col xs={24} sm={12} md={6}>
-        <Card size="small" className="stat-card stat-total">
-          <Statistic
-            title="Overall Compliance"
-            value={complianceData.overall_score || 0}
-            suffix="%"
-            prefix={<SafetyCertificateOutlined />}
-            valueStyle={{ color: (complianceData.overall_score || 0) >= 80 ? '#52c41a' : '#faad14' }}
-          />
-          <Progress 
-            percent={complianceData.overall_score || 0} 
-            strokeColor={(complianceData.overall_score || 0) >= 80 ? '#52c41a' : '#faad14'}
-            showInfo={false}
-          />
-        </Card>
-      </Col>
-      <Col xs={24} sm={12} md={6}>
-        <Card size="small" className="stat-card stat-compliant">
-          <Statistic
-            title="Compliant"
-            value={complianceData.compliant_items || 0}
-            prefix={<CheckCircleOutlined />}
-            valueStyle={{ color: '#52c41a' }}
-          />
-        </Card>
-      </Col>
-      <Col xs={24} sm={12} md={6}>
-        <Card size="small" className="stat-card stat-non-compliant">
-          <Statistic
-            title="Non-Compliant"
-            value={complianceData.non_compliant_items || 0}
-            prefix={<CloseCircleOutlined />}
-            valueStyle={{ color: '#f5222d' }}
-          />
-        </Card>
-      </Col>
-      <Col xs={24} sm={12} md={6}>
-        <Card size="small" className="stat-card stat-pending">
-          <Statistic
-            title="Pending Review"
-            value={complianceData.pending_items || 0}
-            prefix={<ClockCircleOutlined />}
-            valueStyle={{ color: '#1890ff' }}
-          />
-        </Card>
-      </Col>
-    </Row>
-  );
-
-  // Render Frameworks List
-  const renderFrameworks = () => (
-    <Card 
-      title="Compliance Frameworks" 
-      size="small"
-      extra={
-        <Space>
-          {documentId && (
-            <Button 
-              type="primary" 
-              icon={<PlusOutlined />}
-              onClick={() => setLinkModalVisible(true)}
-            >
-              Link Framework
-            </Button>
-          )}
-          <Button 
-            icon={<ReloadOutlined />} 
-            onClick={loadComplianceData} 
-            loading={loading}
-          />
-        </Space>
-      }
-    >
-      {frameworks.length > 0 ? (
-        <List
-          dataSource={frameworks}
-          renderItem={(item) => (
-            <List.Item
-              actions={[
-                <Button 
-                  type="link" 
-                  size="small" 
-                  onClick={() => {
-                    setSelectedFramework(item);
-                    setDetailDrawerVisible(true);
-                  }}
-                >
-                  View Details
-                </Button>
-              ]}
-            >
-              <List.Item.Meta
-                avatar={
-                  <Avatar 
-                    icon={COMPLIANCE_FRAMEWORKS[item.framework_id]?.icon || <SafetyCertificateOutlined />}
-                    style={{ 
-                      backgroundColor: COMPLIANCE_FRAMEWORKS[item.framework_id]?.color || '#1890ff',
-                      color: 'white'
-                    }}
-                  />
-                }
-                title={
-                  <Space>
-                    <span>{COMPLIANCE_FRAMEWORKS[item.framework_id]?.label || item.framework_id}</span>
-                    {getStatusTag(item.status)}
-                    <Tag>{item.compliance_score || 0}%</Tag>
-                  </Space>
-                }
-                description={
-                  <div>
-                    <div>{item.description || 'No description'}</div>
-                    <div style={{ fontSize: 12, color: '#8c8c8c' }}>
-                      Last checked: {formatDate(item.last_checked)}
-                      {item.target_date && ` • Target: ${formatDate(item.target_date)}`}
-                    </div>
-                  </div>
-                }
-              />
-            </List.Item>
-          )}
-        />
-      ) : (
-        <Empty description="No compliance frameworks linked" />
-      )}
-    </Card>
-  );
-
-  // Render Requirements Table
-  const renderRequirements = () => {
-    const columns = [
-      {
-        title: 'Requirement',
-        dataIndex: 'requirement',
-        key: 'requirement'
-      },
-      {
-        title: 'Status',
-        dataIndex: 'status',
-        key: 'status',
-        render: (status) => getStatusTag(status)
-      },
-      {
-        title: 'Evidence',
-        dataIndex: 'evidence',
-        key: 'evidence',
-        render: (evidence) => (
-          <Tooltip title={evidence}>
-            <Button type="link" size="small">View</Button>
-          </Tooltip>
-        )
-      },
-      {
-        title: 'Verified',
-        dataIndex: 'verified_at',
-        key: 'verified_at',
-        render: (date) => formatDate(date)
-      }
-    ];
-
-    return (
-      <Card title="Compliance Requirements" size="small">
-        <Table
-          rowKey="id"
-          columns={columns}
-          dataSource={requirements}
-          pagination={false}
-          size="small"
-        />
-      </Card>
-    );
-  };
-
-  // Render Audit Trail
-  const renderAuditTrail = () => (
-    <Card title="Audit Trail" size="small">
-      {auditTrail.length > 0 ? (
-        <Timeline>
-          {auditTrail.map((audit, index) => (
-            <Timeline.Item 
-              key={index}
-              color={audit.status === 'compliant' ? 'green' : 'red'}
-            >
-              <div>
-                <div><strong>{audit.action}</strong></div>
-                <div style={{ fontSize: 13 }}>
-                  {audit.description}
-                  {audit.user && ` • By: ${audit.user}`}
-                </div>
-                <div style={{ fontSize: 12, color: '#8c8c8c' }}>
-                  {formatDate(audit.created_at)}
-                </div>
-              </div>
-            </Timeline.Item>
-          ))}
-        </Timeline>
-      ) : (
-        <Empty description="No audit trail available" />
-      )}
-    </Card>
-  );
-
-  // Render Link Modal
-  const renderLinkModal = () => (
-    <Modal
-      title={<Space><LinkOutlined /> Link Compliance Framework</Space>}
-      open={linkModalVisible}
-      onCancel={() => {
-        setLinkModalVisible(false);
-        form.resetFields();
-      }}
-      footer={null}
-      width={600}
-    >
-      <Form
-        form={form}
-        layout="vertical"
-        onFinish={handleLinkFramework}
-      >
-        <Form.Item
-          name="framework_id"
-          label="Framework"
-          rules={[{ required: true, message: 'Please select a framework' }]}
-        >
-          <Select placeholder="Select framework">
-            {Object.entries(COMPLIANCE_FRAMEWORKS).map(([key, value]) => (
-              <Option key={key} value={key}>
-                {value.icon} {value.label}
-              </Option>
-            ))}
-          </Select>
-        </Form.Item>
-
-        <Form.Item
-          name="target_date"
-          label="Target Date"
-        >
-          <DatePicker style={{ width: '100%' }} />
-        </Form.Item>
-
-        <Form.Item
-          name="notes"
-          label="Notes"
-        >
-          <TextArea rows={3} placeholder="Add notes..." />
-        </Form.Item>
-
-        <Form.Item
-          name="requirements"
-          label="Specific Requirements"
-          extra="Comma-separated list of specific requirements"
-        >
-          <Select mode="tags" placeholder="Add requirements" />
-        </Form.Item>
-
-        <Form.Item>
-          <Space style={{ width: '100%', justifyContent: 'flex-end' }}>
-            <Button onClick={() => setLinkModalVisible(false)}>Cancel</Button>
-            <Button type="primary" htmlType="submit">
-              Link Framework
-            </Button>
-          </Space>
-        </Form.Item>
-      </Form>
-    </Modal>
-  );
-
-  // Render Detail Drawer
-  const renderDetailDrawer = () => (
-    <Drawer
-      title={<Space><AuditOutlined /> Framework Details</Space>}
-      open={detailDrawerVisible}
-      onClose={() => setDetailDrawerVisible(false)}
-      width={600}
-    >
-      {selectedFramework && (
-        <div>
-          <Descriptions bordered column={1} size="small">
-            <Descriptions.Item label="Framework">
-              {getFrameworkTag(selectedFramework.framework_id)}
-            </Descriptions.Item>
-            <Descriptions.Item label="Status">
-              {getStatusTag(selectedFramework.status)}
-            </Descriptions.Item>
-            <Descriptions.Item label="Compliance Score">
-              <Progress 
-                percent={selectedFramework.compliance_score || 0} 
-                strokeColor={(selectedFramework.compliance_score || 0) >= 80 ? '#52c41a' : '#faad14'}
-              />
-            </Descriptions.Item>
-            <Descriptions.Item label="Target Date">
-              {formatDate(selectedFramework.target_date)}
-            </Descriptions.Item>
-            <Descriptions.Item label="Last Checked">
-              {formatDate(selectedFramework.last_checked)}
-            </Descriptions.Item>
-            <Descriptions.Item label="Notes">
-              {selectedFramework.notes || 'No notes'}
-            </Descriptions.Item>
-          </Descriptions>
-
-          <Divider />
-
-          <Title level={5}>Requirements</Title>
-          {selectedFramework.requirements?.length > 0 ? (
-            <List
-              size="small"
-              dataSource={selectedFramework.requirements}
-              renderItem={(req) => (
-                <List.Item>
-                  <List.Item.Meta
-                    avatar={req.status === 'compliant' ? 
-                      <CheckCircleOutlined style={{ color: '#52c41a' }} /> : 
-                      <CloseCircleOutlined style={{ color: '#f5222d' }} />
-                    }
-                    title={req.name}
-                    description={req.description}
-                  />
-                </List.Item>
-              )}
-            />
-          ) : (
-            <Empty description="No specific requirements" />
-          )}
-
-          <Divider />
-
-          <Button 
-            type="primary" 
-            icon={<DownloadOutlined />} 
-            block
-            onClick={() => {
-              setReportModalVisible(true);
-              setDetailDrawerVisible(false);
-            }}
-          >
-            Generate Report
-          </Button>
-        </div>
-      )}
-    </Drawer>
-  );
-
-  // Render Report Modal
-  const renderReportModal = () => (
-    <Modal
-      title={<Space><ExportOutlined /> Generate Compliance Report</Space>}
-      open={reportModalVisible}
-      onCancel={() => setReportModalVisible(false)}
-      footer={null}
-      width={500}
-    >
-      <Form layout="vertical" onFinish={handleGenerateReport}>
-        <Form.Item label="Format">
-          <Radio.Group 
-            value={reportFormat} 
-            onChange={(e) => setReportFormat(e.target.value)}
-          >
-            <Radio value="pdf"><FilePdfOutlined /> PDF</Radio>
-            <Radio value="csv"><FileExcelOutlined /> CSV</Radio>
-            <Radio value="word"><FileWordOutlined /> Word</Radio>
-          </Radio.Group>
-        </Form.Item>
-
-        <Form.Item label="Include">
-          <Checkbox.Group>
-            <Checkbox value="details">Detailed requirements</Checkbox>
-            <Checkbox value="audit">Audit trail</Checkbox>
-            <Checkbox value="evidence">Evidence links</Checkbox>
-          </Checkbox.Group>
-        </Form.Item>
-
-        <Form.Item>
-          <Space style={{ width: '100%', justifyContent: 'flex-end' }}>
-            <Button onClick={() => setReportModalVisible(false)}>Cancel</Button>
-            <Button type="primary" htmlType="submit">
-              Generate Report
-            </Button>
-          </Space>
-        </Form.Item>
-      </Form>
-    </Modal>
-  );
-
-  // ============================================================
-  // MAIN RENDER
-  // ============================================================
-  
   return (
-    <div className="compliance-framework">
-      {/* Header */}
-      <div className="compliance-header">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-          <Space>
-            <AuditOutlined style={{ fontSize: 24, color: '#4fc3f7' }} />
-            <Title level={4} style={{ margin: 0 }}>Compliance Framework</Title>
-            <Badge status="processing" text="Live" />
-          </Space>
-          <Space>
-            {documentId && (
-              <Button 
-                icon={<SafetyCertificateOutlined />} 
-                onClick={handleCheckCompliance}
-              >
-                Check Compliance
-              </Button>
-            )}
-            <Button 
-              icon={<ExportOutlined />} 
-              onClick={() => setReportModalVisible(true)}
-            >
-              Export Report
-            </Button>
-          </Space>
+    <div data-testid="frameworks">
+      <Space align="center" style={{ justifyContent: 'space-between', width: '100%', marginBottom: 12 }} wrap>
+        <div>
+          <Title level={4} style={{ margin: 0 }}><SafetyCertificateOutlined /> Compliance frameworks</Title>
+          <Text type="secondary">Link your controlled documents to each requirement. A requirement is met only by an approved or published document that has not expired.</Text>
         </div>
-      </div>
+        <Button icon={<ReloadOutlined />} onClick={() => { load(); loadDetail(active); }}>Refresh</Button>
+      </Space>
+      {error && <Alert type="error" showIcon message={error} style={{ marginBottom: 12 }} />}
 
-      {/* Stats */}
-      {renderStats()}
-
-      {/* Main Content */}
-      <Row gutter={[16, 16]}>
-        <Col xs={24} lg={12}>
-          {renderFrameworks()}
-        </Col>
-        <Col xs={24} lg={12}>
-          {documentId ? (
-            <div>
-              {renderRequirements()}
-              <div style={{ marginTop: 16 }}>
-                {renderAuditTrail()}
-              </div>
-            </div>
-          ) : (
-            <Card>
-              <Empty 
-                description="Select a document to view compliance details" 
-                image={Empty.PRESENTED_IMAGE_SIMPLE}
-              />
+      <Row gutter={[12, 12]}>
+        <Col xs={24} lg={8}>
+          <Card size="small" title="Overall coverage" loading={loading && !list}>
+            {total ? (
+              <>
+                <Progress type="dashboard" percent={Math.round((100 * met) / total)} />
+                <Paragraph style={{ marginTop: 8 }}>{met} of {total} requirements met across {fws.length} framework(s).</Paragraph>
+              </>
+            ) : <Paragraph type="secondary">No framework switched on yet.</Paragraph>}
+          </Card>
+          <Card size="small" title="Your frameworks" style={{ marginTop: 12 }}>
+            <List dataSource={fws} locale={{ emptyText: 'None yet' }} renderItem={(f) => (
+              <List.Item style={{ cursor: 'pointer', background: f.id === active ? '#e6f4ff' : undefined, paddingLeft: 8 }} onClick={() => setActive(f.id)}
+                actions={canManage ? [<Popconfirm key="d" title="Remove this framework and its links?" onConfirm={(e) => { e?.stopPropagation(); remove(f.id); }}><Button size="small" type="text" danger icon={<DeleteOutlined />} onClick={(e) => e.stopPropagation()} /></Popconfirm>] : []}>
+                <List.Item.Meta title={f.name} description={<Space size={4} wrap><Tag color="green">{f.met} met</Tag><Tag color="orange">{f.pending} pending</Tag><Tag color="red">{f.gaps} gaps</Tag></Space>} />
+              </List.Item>
+            )} />
+          </Card>
+          {canManage && (
+            <Card size="small" title="Add a framework" style={{ marginTop: 12 }}>
+              <Space direction="vertical" style={{ width: '100%' }}>
+                {(list?.catalogue || []).filter((c) => !c.active).map((c) => (
+                  <Button key={c.code} block icon={<PlusOutlined />} onClick={() => switchOn(c.code)} style={{ textAlign: 'left', whiteSpace: 'normal', height: 'auto' }}>{c.name} ({c.requirements})</Button>
+                ))}
+                <Button block type="dashed" icon={<PlusOutlined />} onClick={() => setCustomOpen(true)}>Your own (client, regulator or internal standard)</Button>
+              </Space>
+              <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 8, marginBottom: 0 }}>The built-in lists name the clauses that ask for documented information, in our own words. Check them against your copy of the standard.</Paragraph>
             </Card>
           )}
         </Col>
+        <Col xs={24} lg={16}>
+          <Card size="small" title={detail ? `${detail.name} - ${detail.coverage}% covered` : 'Requirements'}>
+            {!detail ? <Empty description={fws.length ? 'Choose a framework on the left.' : (canManage ? 'Switch on a framework on the left to start.' : 'Your supervisor has not set up a framework yet.')} /> : (
+              <Table rowKey="clause" size="small" pagination={false} dataSource={detail.requirements} scroll={{ x: 640 }} columns={[
+                { title: 'Clause', dataIndex: 'clause', width: 70 },
+                { title: 'Requirement', dataIndex: 'title' },
+                { title: 'Status', dataIndex: 'state', width: 120, render: (s) => <Tag color={STATE[s].color}>{STATE[s].label}</Tag> },
+                { title: 'Documents', key: 'docs', render: (_, r) => (
+                  <Space direction="vertical" size={4} style={{ width: '100%' }}>
+                    {r.documents.map((d) => (
+                      <Tag key={d.id} color={DOC_STATE[d.state]} closable={canManage} onClose={(e) => { e.preventDefault(); link(r.clause, d.id, true); }}>
+                        {d.title}{d.state === 'expired' ? ' (expired)' : d.state === 'pending' ? ` (${d.status})` : ''}
+                      </Tag>
+                    ))}
+                    {canManage && (
+                      <Select size="small" showSearch placeholder={<span><LinkOutlined /> Link a document</span>} value={null} style={{ minWidth: 220 }} optionFilterProp="label"
+                        onChange={(id) => id && link(r.clause, id)}
+                        options={docs.filter((d) => !r.documents.some((x) => x.id === d.id)).map((d) => ({ value: d.id, label: `${d.title} (${d.status})` }))} />
+                    )}
+                  </Space>
+                ) },
+              ]} />
+            )}
+          </Card>
+        </Col>
       </Row>
 
-      {/* Modals & Drawers */}
-      {renderLinkModal()}
-      {renderDetailDrawer()}
-      {renderReportModal()}
+      <Modal open={customOpen} title="Your own framework" onCancel={() => setCustomOpen(false)} onOk={saveCustom} okText="Create">
+        <Form form={form} layout="vertical">
+          <Form.Item name="name" label="Name" rules={[{ required: true, whitespace: true }]}><Input maxLength={200} placeholder="e.g. Client HSE requirements 2027" /></Form.Item>
+          <Form.Item name="reqs" label="Requirements, one per line" extra='Optional reference first: "C1 - Site induction for every visitor"' rules={[{ required: true, whitespace: true }]}>
+            <Input.TextArea rows={8} placeholder={'C1 - Site induction for every visitor\nC2 - Drug and alcohol policy\nC3 - Monthly HSE report to the client'} />
+          </Form.Item>
+        </Form>
+      </Modal>
     </div>
   );
-};
+}
 
 export default ComplianceFramework;

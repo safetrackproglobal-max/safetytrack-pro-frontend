@@ -17,6 +17,7 @@ import ChemicalLab from './chemical/ChemicalLab';
 import ChemicalWaste from './chemical/ChemicalWaste';
 import { Approval, ChemExposure, MajorHazard, Spill } from './chemical/ChemicalPart3';
 import ChemicalFolders from './chemical/ChemicalFolders';
+import SdsRegister from '../../../components/sds/SdsRegister';
 import { useOilGasTabs } from './oilgas/OilGas';
 import { useMiningTabs } from './mining/Mining';
 import { useGeneralTabs } from './general/General';
@@ -174,6 +175,7 @@ const IndustryWorkspace = ({ industryId }) => {
         const docs = cfg.chem ? { ...T.documents, label: <span><FolderOutlined /> Documents</span>, children: <ChemicalFolders /> } : T.documents;
         const items = cfg.chem ? [
           T.overview, ...chem.tabs,
+          { key: 'sds', label: <span><SafetyCertificateOutlined /> Safety data sheets</span>, children: <SdsRegister embedded compact /> },
           { key: 'lab', label: <span><ExperimentOutlined /> Chemical lab</span>, children: <ChemicalLab /> },
           { key: 'waste', label: <span><DeleteRowOutlined /> Waste</span>, children: <ChemicalWaste register={chem.ctx?.data?.items} groups={chem.ctx?.groups} /> },
           { key: 'approval', label: <span><CheckSquareOutlined /> New chemical approval</span>, children: <Approval groups={chem.ctx?.groups} onAdded={chem.ctx?.reload} /> },

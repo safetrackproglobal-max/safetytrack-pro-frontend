@@ -54,7 +54,7 @@ const UpgradeModal = () => {
     const features = {
       basic: ['100 document uploads/month', 'Basic analytics', 'Email support', 'Up to 10 team members'],
       pro: ['500 document uploads/month', 'Advanced analytics', 'Priority support', 'Up to 50 team members', 'Real-time monitoring', 'Video analysis', 'AI-powered insights'],
-      enterprise: ['Unlimited uploads', 'Custom analytics', 'Dedicated support', 'Unlimited team members', 'API access', 'White-labeling', 'Custom integrations']
+      enterprise: ['Unlimited uploads', 'Unlimited team members', 'Every company tool', 'Oil & gas process safety', 'Your logo on documents', 'Onboarding help', 'Priority email support']
     };
     return features[plan] || features.pro;
   };

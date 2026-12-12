@@ -459,6 +459,8 @@
 /* full-page route and the edit window */
 .pe-full .pe-root { height: calc(100vh - 56px); border: 0; border-radius: 0; }
 .pe-full-bar { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 14px; background: #fff; border-bottom: 1px solid #e5e7eb; font-weight: 600; }
-.dc-editor-modal .pe-root { height: calc(100vh - 270px); }
+.dc-editor-modal .pe-root { height: calc(100vh - 170px); }
+/* full screen: the browser Fullscreen API, or a fixed overlay where it is not available */
+.pe-root.pe-is-full, .pe-root:fullscreen { position: fixed; inset: 0; z-index: 2000; width: 100vw; height: 100vh !important; min-height: 0; border-radius: 0; background: #fff; }
 .dc-editor-modal .editor-card > .ant-card-body { padding: 4px; }
 @media (max-width: 700px) { .pe-root, .dc-editor-modal .pe-root { height: calc(100vh - 150px); } }

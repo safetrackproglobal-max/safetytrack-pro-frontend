@@ -55,7 +55,7 @@ import DocumentDashboard from '../components/documents/DocumentDashboard';
 import DocumentAnalytics from '../components/documents/DocumentAnalytics';
 import ComplianceFramework from '../components/documents/ComplianceFramework';
 import IncidentLinking from '../components/documents/IncidentLinking';
-import SDSManagement from '../components/documents/SDSManagement';
+import SdsRegister from '../components/sds/SdsRegister';
 import AIClassification from '../components/documents/AIClassification';
 import OCRProcessor from '../components/documents/OCRProcessor';
 import ExpirationDashboard from '../components/documents/ExpirationDashboard';
@@ -256,6 +256,16 @@ const NAV_GROUPS = [
 // ============================================================
 // MAIN COMPONENT
 // ============================================================
+
+const DOC_PICK_TABS = {
+  'access-control': 'Pick the document whose access you want to manage: who can view, edit or download it.',
+  retention: 'Pick the document to set how long it is kept, and when it is reviewed or archived.',
+  watermarking: 'Pick the document to watermark.',
+  'compliance-reports': 'Pick the document to check against its compliance requirements.',
+  incidents: 'Pick the document to link to incidents.',
+  collaborate: 'Pick the document to edit together with your team.',
+  share: 'Pick the document to share.',
+};
 
 const DocumentManagementPage = ({
   companyId = null,
@@ -599,6 +609,24 @@ const DocumentManagementPage = ({
     </Drawer>
   );
 
+  // Tabs that work on one document: show a picker instead of a dead-end "Select a document" screen.
+  const renderDocumentPicker = () => {
+    const what = DOC_PICK_TABS[activeTab];
+    return (
+      <div style={{ maxWidth: 640, margin: '40px auto', textAlign: 'center' }} data-testid="dm-doc-picker">
+        <FileTextOutlined style={{ fontSize: 40, color: '#1890ff' }} />
+        <Title level={4} style={{ marginTop: 12 }}>Choose a document</Title>
+        <Text type="secondary">{what}</Text>
+        <Select showSearch allowClear size="large" style={{ width: '100%', marginTop: 16, textAlign: 'left' }}
+          placeholder={documents.length ? 'Search your documents by title' : 'No documents yet - upload one first'}
+          disabled={!documents.length} optionFilterProp="label"
+          onChange={(id) => { if (id) { setSelectedDocumentId(id); history.replace(`/document-management?tab=${activeTab}&doc=${id}`); } }}
+          options={documents.map((d) => ({ value: d.id, label: `${d.title || `Document ${d.id}`}${d.document_number ? ` (${d.document_number})` : ''}` }))} />
+        {!documents.length && <Button type="primary" style={{ marginTop: 16 }} onClick={() => setUploadModalVisible(true)}>Upload a document</Button>}
+      </div>
+    );
+  };
+
   // ============================================================
   // RENDER: SELECTED DOCUMENT BANNER
   // ✅ STEP 5: includes 'editor-new' so the sidebar editor shows which doc is loaded
@@ -758,7 +786,7 @@ const DocumentManagementPage = ({
 
       // COMPLIANCE
       case 'compliance':
-        return <ComplianceFramework companyId={companyId} onUpdate={loadDashboardData} />;
+        return <ComplianceFramework documents={documents} />;
       case 'compliance-reports':
         return <ComplianceReports documentId={selectedDocumentId} companyId={companyId} embedded={true} onUpdate={loadDashboardData} />;
       case 'quality-management':
@@ -770,14 +798,14 @@ const DocumentManagementPage = ({
       case 'incidents':
         return <IncidentLinking documentId={selectedDocumentId} companyId={companyId} onUpdate={loadDashboardData} />;
       case 'sds':
-        return <SDSManagement companyId={companyId} onUpdate={loadDashboardData} />;
+        return <SdsRegister embedded />;
       case 'ptw':
         // Standard international permit types, risk assessments and approval cycle
         return <PermitCenter />;
 
       // AI
       case 'ai':
-        return <AIClassification embedded={true} onApply={() => { message.success('Classification applied'); loadDashboardData(); }} />;
+        return <AIClassification embedded={true} documents={documents} documentId={selectedDocumentId} onApply={() => { loadDashboardData(); }} />;
       case 'ocr':
         return <OCRProcessor embedded={true} onComplete={(r) => { message.success(`OCR: ${r?.word_count || 0} words`); loadDashboardData(); }} />;
       case 'assistant':
@@ -963,7 +991,7 @@ const DocumentManagementPage = ({
       {['documents', 'dashboard'].includes(activeTab) && renderStats()}
       {renderSelectedDocumentBanner()}
       <div className="dm-panel">
-        {renderTabContent(activeTab)}
+        {DOC_PICK_TABS[activeTab] && !selectedDocumentId ? renderDocumentPicker() : renderTabContent(activeTab)}
       </div>
       {renderUploadModal()}
     </main>

@@ -122,19 +122,15 @@ function PricingPage(props) {
       color: '#722ed1',
       features: isAdmin ? [
         'All Professional features',
+        'Every company tool: permits, inspections, CAPA, site sign-in, roll call, first aid, competence',
         'Unlimited document uploads',
-        'Custom API limits',
         'Unlimited team members',
         'Unlimited camera feeds',
-        'Custom AI model training',
-        'White-label solution',
-        'On-premise deployment',
-        'Dedicated infrastructure',
-        'Custom integrations (API)',
-        'Dedicated account manager',
-        'Priority support',
-        'Support terms agreed in your contract',
-        'Custom training sessions'
+        'Company checklists and forms you build yourself',
+        'Your company name and logo on generated documents',
+        'Onboarding help from the SafeTrackPro team',
+        'Priority email support',
+        'Support terms agreed in your contract'
       ] : [
         // Mirrors PLANS['pro'] in the backend — keep in sync
         // ("Custom workflows" and phone support are Enterprise-only, so they are not listed here)
@@ -180,18 +176,13 @@ function PricingPage(props) {
         'Process safety: live bow-ties, safety-critical elements, HAZOP / PHA, methane and flaring',
         'ESG reporting with audit trail and ESRS XBRL, satellite site and tailings monitoring',
         'Unlimited document uploads',
-        'Custom API limits',
         'Unlimited team members',
         'Unlimited camera feeds',
-        'Custom AI model training',
-        'White-label solution',
-        'On-premise deployment',
-        'Dedicated infrastructure',
-        'Custom integrations (API)',
-        'Dedicated account manager',
-        'Priority support',
-        'Support terms agreed in your contract',
-        'Custom training sessions'
+        'Company checklists and forms you build yourself',
+        'Your company name and logo on generated documents',
+        'Onboarding help from the SafeTrackPro team',
+        'Priority email support',
+        'Support terms agreed in your contract'
       ],
       limits: {
         uploads: 'Unlimited',
@@ -212,13 +203,12 @@ function PricingPage(props) {
     icon: <CrownOutlined />,
     color: '#722ed1',
     features: [
-      'Fully customized solution',
-      'Tailored workflows & forms',
-      'Complete API Integration',
-      'Custom dashboards & reports',
-      'Dedicated infrastructure',
-      'On-premise or cloud deployment',
-      'Premium support'
+      'Price agreed for your company size',
+      'Every company tool included',
+      'Company checklists and forms you build yourself',
+      'Your company name and logo on generated documents',
+      'Onboarding help from the SafeTrackPro team',
+      'Priority email support'
     ],
     requiresPayment: true
   };

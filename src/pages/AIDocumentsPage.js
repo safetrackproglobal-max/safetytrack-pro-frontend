@@ -1848,6 +1848,11 @@ function AIDocumentsPage() {
     }
   });
   const [prompt, setPrompt] = useState('');
+  // Step 4 context goes to DeepSeek: tailor the template, or write a document we have no template for
+  const [useAiTailor, setUseAiTailor] = useState(true);
+  const [customDocName, setCustomDocName] = useState('');
+  const [aiWriting, setAiWriting] = useState(false);
+  const aiErr = (e, f) => e?.originalError?.response?.data?.error || e?.response?.data?.error || e?.data?.error || e?.details?.error || e?.message || f;
   const [selectedIndustry, setSelectedIndustry] = useState('general');
   const [selectedDocumentType, setSelectedDocumentType] = useState('');
   const [loading, setLoading] = useState(false);
@@ -2432,6 +2437,21 @@ How can I assist you today?`,
         throw new Error('The server returned an empty document');
       }
 
+      // Step 4 context -> DeepSeek tailors the template (same sections, fitted to the job), shown in our layout
+      let aiTailored = null;
+      if (useAiTailor && prompt.trim().length >= 5) {
+        const hide = message.loading('AI is tailoring the template to your context...', 0);
+        try {
+          const t = await apiPost('/ai/documents/tailor', {
+            kind: 'tailor', title: documentType?.label || selectedDocumentType, industry: selectedIndustry, context: prompt.trim(),
+            mode: generationMode, base_html: generatedDocument, company: { name: companyInfo.companyName || '' },
+          }, { timeout: 200000 });
+          if (t?.success && t.html) { aiTailored = t; generatedDocument = t.html; }
+        } catch (e) {
+          message.warning(`${aiErr(e, 'AI tailoring is not available right now')}. The standard template is shown instead.`, 6);
+        } finally { hide(); }
+      }
+
       console.log(`✅ Generated document length: ${generatedDocument.length}`);
 
       setGeneratedContent(generatedDocument);
@@ -2447,7 +2467,7 @@ How can I assist you today?`,
           generatedDocument,
           documentType?.label || selectedDocumentType,
           selectedIndustry,
-          result.company_branding?.applied ? { ...companyInfo, logo: null, useCompanyInfo: false } : companyInfo,
+          (result.company_branding?.applied && !aiTailored) ? { ...companyInfo, logo: null, useCompanyInfo: false } : companyInfo,
           generationMode,
           industryOptions
         );
@@ -2459,7 +2479,7 @@ How can I assist you today?`,
         title: documentType?.label || 'Safety Document',
         subject: `Safety document for ${industry?.label} industry`,
         author: companyInfo.complianceOfficer || 'Safety Officer',
-        generated_by: 'knowledge_base',
+        generated_by: aiTailored ? 'knowledge_base+deepseek' : 'knowledge_base',
         generation_mode: generationMode,
         template_id: templateId
       }));
@@ -2486,7 +2506,7 @@ How can I assist you today?`,
           generationMode, 
           'pdf', 
           'new',
-          'knowledge_base'
+          aiTailored ? 'ai_tailored' : 'knowledge_base'
         ],
         generationMode: generationMode,
         outputFormat: 'pdf',
@@ -2511,7 +2531,10 @@ How can I assist you today?`,
         documentsGenerated: prev.documentsGenerated + 1
       }));
 
-      if (userPlan === 'super_admin') {
+      if (aiTailored) {
+        Modal.info({ title: 'Tailored by AI to your context', width: 560,
+          content: <div><ul style={{ paddingLeft: 18 }}>{(aiTailored.changes || []).map((c, i) => <li key={i}>{c}</li>)}</ul><p style={{ color: '#8c8c8c' }}>{aiTailored.notice}</p></div> });
+      } else if (userPlan === 'super_admin') {
         message.success(`👑 Super Admin: ${documentType?.label} generated successfully from knowledge base (Template: ${templateId})`);
       } else {
         message.success(`✅ ${documentType?.label} generated successfully from knowledge base`);
@@ -2531,6 +2554,46 @@ How can I assist you today?`,
     }
   };
 
+
+  // ============= DOCUMENT NOT IN THE LIST: DeepSeek writes it in our layout =============
+  const handleAiCustomDocument = async () => {
+    const name = customDocName.trim();
+    if (name.length < 3) { message.warning('Type the name of the document you need.'); return; }
+    if (prompt.trim().length < 15) { message.warning('Describe the job, site and what the document must cover in Step 4.'); return; }
+    setAiWriting(true);
+    const hide = message.loading('AI is writing your document...', 0);
+    try {
+      const t = await apiPost('/ai/documents/tailor', {
+        kind: 'custom', title: name, industry: selectedIndustry || 'general', context: prompt.trim(), mode: generationMode,
+        company: { name: companyInfo.companyName || '' },
+      }, { timeout: 200000 });
+      if (!t?.success || !t.html) throw new Error(t?.error || 'The AI answer could not be used');
+      const label = t.title || name;
+      const industryLabel = industryOptions.find((i) => i.value === selectedIndustry)?.label || 'General';
+      const htmlDocument = getProfessionalHtmlTemplate(t.html, label, selectedIndustry || 'general', companyInfo, generationMode, industryOptions);
+      setGeneratedContent(t.html);
+      setPdfContent(htmlDocument);
+      setPdfMetadata((prev) => ({ ...prev, title: label, subject: `Safety document for ${industryLabel}`, author: companyInfo.complianceOfficer || 'Safety Officer',
+        generated_by: 'deepseek', generation_mode: generationMode, template_id: 'ai_custom' }));
+      setPdfPreviewVisible(true);
+      setPdfEditMode(true);
+      setIsPDFEditorExpanded(false);
+      const newDoc = { id: `DOC-${Date.now()}`, title: label, type: label, industry: industryLabel, date: new Date().toISOString().split('T')[0],
+        status: generationMode === 'template' ? 'template' : 'completed', size: `${Math.round(htmlDocument.length / 1024)} KB`,
+        preview: label, htmlContent: htmlDocument, metadata: {}, tags: ['ai_custom', selectedIndustry, generationMode, 'pdf', 'new'],
+        generationMode, outputFormat: 'pdf', source: 'deepseek', templateId: 'ai_custom' };
+      setCurrentDocument(newDoc);
+      setDocumentHistory((prev) => [newDoc, ...prev]);
+      if (getAutoAdd('ai')) {
+        importGeneratedDocument({ title: label, html: htmlDocument, documentType: 'report', module: 'hse', meta: { industry: industryLabel, ai_document_id: newDoc.id } })
+          .then(() => message.info('Also saved to Document Management')).catch(() => {});
+      }
+      Modal.info({ title: `${label} - written by AI`, width: 560,
+        content: <div><ul style={{ paddingLeft: 18 }}>{(t.changes || []).map((c, i) => <li key={i}>{c}</li>)}</ul><p style={{ color: '#8c8c8c' }}>{t.notice}</p></div> });
+    } catch (e) {
+      message.error(aiErr(e, 'The AI could not write this document. Try again in a minute.'), 6);
+    } finally { hide(); setAiWriting(false); }
+  };
 
   // ============= DOWNLOAD FUNCTIONS =============
   const handleDownloadDocument = async (doc) => {
@@ -3769,8 +3832,16 @@ const deleteChatSession = async (sessionId) => {
               }
               rows={4}
               showCount
-              maxLength={1000}
+              maxLength={2000}
             />
+            <Checkbox checked={useAiTailor} onChange={(e) => setUseAiTailor(e.target.checked)} style={{ marginTop: 8 }} data-testid="ai-tailor-toggle">
+              <RobotOutlined /> Use AI (DeepSeek) to tailor the template to this context
+            </Checkbox>
+            <div style={{ fontSize: 12, color: '#8c8c8c', marginTop: 2 }}>
+              {prompt.trim().length >= 5 && useAiTailor
+                ? 'Your text is sent to our AI provider. Uses 1 AI request. A competent person must check the result.'
+                : 'Write your job, site, equipment and special conditions above, and the AI fits the template to them.'}
+            </div>
           </Form.Item>
 
           <Button
@@ -3790,6 +3861,18 @@ const deleteChatSession = async (sessionId) => {
               Choose an industry and a document type above to enable this button.
             </Text>
           )}
+
+          <Card size="small" style={{ background: '#f6f9ff', borderColor: '#d6e4ff' }} data-testid="ai-custom-doc">
+            <Space direction="vertical" style={{ width: '100%' }}>
+              <Text strong><RobotOutlined /> Document not in the list?</Text>
+              <Text type="secondary" style={{ fontSize: 13 }}>Type its name, describe the job in Step 4, and the AI writes it in our document layout. You can then edit, sign and download the PDF.</Text>
+              <Input value={customDocName} onChange={(e) => setCustomDocName(e.target.value)} maxLength={160}
+                placeholder="e.g. Solar panel cleaning procedure, Bee sting response plan, Night shift fatigue plan" />
+              <Button icon={<RobotOutlined />} onClick={handleAiCustomDocument} loading={aiWriting} disabled={loading} block>
+                Write this document with AI
+              </Button>
+            </Space>
+          </Card>
 
           <Alert
             message="Professional PDF Generation"

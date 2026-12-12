@@ -127,18 +127,15 @@ const SubscriptionPage = () => {
       label: "Enterprise",
       features: [
         "All Pro features",
-        "Custom workflows & forms",
-        "API Integration",
-        "Advanced analytics & custom dashboards",
-        "Support terms agreed in your contract",
-        "On-premise deployment options",
-        "Dedicated account manager & support",
-        "Custom training & onboarding",
-        "White-labeling options",
-        "Lab Result Analysis AI",
-        "Environmental AI",
-        "Custom AI model training",
-        "Unlimited API calls"
+        "Every company tool: permits, inspections, CAPA, site sign-in, roll call, first aid, competence",
+        "Oil & gas process safety: isolations, gas tests, SIMOPS, MOC, bow-ties, HAZOP",
+        "ESG reporting with audit trail, satellite site monitoring",
+        "Company checklists and forms you build yourself",
+        "Your company name and logo on generated documents",
+        "Unlimited document uploads and team members",
+        "Onboarding help from the SafeTrackPro team",
+        "Priority email support",
+        "Support terms agreed in your contract"
       ]
     }
   };
@@ -514,22 +511,22 @@ const SubscriptionPage = () => {
             <Col xs={24} md={10}>
               <div className="enterprise-features">
                 <div className="enterprise-feature">
-                  <CheckCircleOutlined /> Custom AI Models
+                  <CheckCircleOutlined /> Every company tool
                 </div>
                 <div className="enterprise-feature">
-                  <CheckCircleOutlined /> Dedicated Support Team
+                  <CheckCircleOutlined /> Oil &amp; gas process safety
                 </div>
                 <div className="enterprise-feature">
                   <CheckCircleOutlined /> Healthcare modules
                 </div>
                 <div className="enterprise-feature">
-                  <CheckCircleOutlined /> On-premise Deployment
+                  <CheckCircleOutlined /> Your logo on documents
                 </div>
                 <div className="enterprise-feature">
-                  <CheckCircleOutlined /> White-label Solutions
+                  <CheckCircleOutlined /> Onboarding help
                 </div>
                 <div className="enterprise-feature">
-                  <CheckCircleOutlined /> Unlimited API Access
+                  <CheckCircleOutlined /> Unlimited uploads and team
                 </div>
               </div>
             </Col>

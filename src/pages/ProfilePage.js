@@ -426,12 +426,12 @@ const ProfilePage = () => {
         ]
       },
       limits: {
-        uploads: 100,
-        apiCalls: 500,
-        teamMembers: 5,
+        uploads: 150,
+        apiCalls: 1000,
+        teamMembers: 10,
         cameras: 3,
-        storage: '10GB',
-        videoMinutes: 0
+        storage: '1GB',
+        videoMinutes: 180
       }
     },
     pro: {
@@ -463,12 +463,12 @@ const ProfilePage = () => {
         ]
       },
       limits: {
-        uploads: 500,
-        apiCalls: 2000,
-        teamMembers: 20,
+        uploads: 750,
+        apiCalls: 5000,
+        teamMembers: 50,
         cameras: 10,
-        storage: '50GB',
-        videoMinutes: 100
+        storage: '5GB',
+        videoMinutes: 900
       }
     },
     enterprise: {
@@ -477,23 +477,19 @@ const ProfilePage = () => {
       icon: <RocketOutlined />,
       features: {
         [t('profile.plans.enterprise.features.pro')]: [],
-        [t('profile.plans.enterprise.features.enterprise')]: [
-          t('profile.plans.enterprise.features.enterprise1'),
-          t('profile.plans.enterprise.features.enterprise2'),
-          t('profile.plans.enterprise.features.enterprise3'),
-          t('profile.plans.enterprise.features.enterprise4')
+        'Company tools': [
+          'Every company tool: permits, inspections, CAPA, site sign-in, roll call, first aid, competence',
+          'Oil & gas process safety: isolations, gas tests, SIMOPS, MOC, bow-ties, HAZOP',
+          'ESG reporting with audit trail, satellite site monitoring',
+          'Company checklists and forms you build yourself'
         ],
-        [t('profile.plans.enterprise.features.infrastructure')]: [
-          t('profile.plans.enterprise.features.infrastructure1'),
-          t('profile.plans.enterprise.features.infrastructure2'),
-          t('profile.plans.enterprise.features.infrastructure3'),
-          t('profile.plans.enterprise.features.infrastructure4')
+        'Documents': [
+          'Unlimited document uploads',
+          'Your company name and logo on generated documents'
         ],
-        [t('profile.plans.enterprise.features.support')]: [
-          t('profile.plans.enterprise.features.support1'),
-          t('profile.plans.enterprise.features.support2'),
-          t('profile.plans.enterprise.features.support3'),
-          t('profile.plans.enterprise.features.support4')
+        'Support': [
+          'Onboarding help from the SafeTrackPro team',
+          'Priority email support'
         ]
       },
       limits: {

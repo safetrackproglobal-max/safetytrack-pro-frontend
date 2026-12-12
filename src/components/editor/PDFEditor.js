@@ -23,10 +23,10 @@ import React, {
 } from 'react';
 import {
   Spin, Empty, message, Button, Space, Tooltip, Modal, Form, Input, Select, Alert,
-  Drawer, List, Tag, Typography, InputNumber, Dropdown, Divider,
+  Drawer, List, Tag, Typography, InputNumber, Dropdown, Divider, ConfigProvider,
 } from 'antd';
 import {
-  ZoomInOutlined, ZoomOutOutlined, ExpandOutlined, CompressOutlined, OneToOneOutlined,
+  ZoomInOutlined, ZoomOutOutlined, ExpandOutlined, CompressOutlined, OneToOneOutlined, FullscreenOutlined, FullscreenExitOutlined,
   SaveOutlined, SignatureOutlined, SafetyCertificateOutlined, HistoryOutlined,
   DragOutlined, SelectOutlined, EditOutlined, FontSizeOutlined, ClearOutlined,
   HighlightOutlined, BorderOutlined, LineOutlined, MessageOutlined, CheckSquareOutlined,
@@ -294,6 +294,20 @@ const PDFEditor = forwardRef(({
 
   // ---------------- refs ----------------
   const viewportRef = useRef(null);
+  const rootRef = useRef(null);
+  const [isFull, setIsFull] = useState(false);
+  useEffect(() => {
+    const onChange = () => setIsFull(document.fullscreenElement === rootRef.current);
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
+  const toggleFull = () => {
+    const el = rootRef.current;
+    if (!el) return;
+    if (document.fullscreenElement) { document.exitFullscreen?.(); return; }
+    if (el.requestFullscreen) el.requestFullscreen().catch(() => setIsFull((v) => !v));
+    else setIsFull((v) => !v);   // no Fullscreen API (some phones): fill the window with CSS instead
+  };
   const canvasRefs = useRef({});
   const overlayRefs = useRef({});
   const pageWrapperRefs = useRef({});
@@ -1115,7 +1129,9 @@ const PDFEditor = forwardRef(({
   const groups = [['view'], ['edit'], ['mark'], ['secure']];
 
   return (
-    <div className="pdf-editor pe-root">
+    // In browser full screen only the editor is shown, so its pop-ups (menus, dialogs) must open inside it.
+    <ConfigProvider getPopupContainer={isFull ? () => rootRef.current || document.body : undefined}>
+    <div ref={rootRef} className={`pdf-editor pe-root${isFull ? ' pe-is-full' : ''}`}>
       {/* ===================== TOOLBAR ===================== */}
       <div className="pe-toolbar">
         <div className="pe-tools">
@@ -1264,6 +1280,7 @@ const PDFEditor = forwardRef(({
               <Tooltip title="Actual size"><Button size="small" icon={<OneToOneOutlined />} onClick={actualSize} /></Tooltip>
               <Tooltip title="Fit width"><Button size="small" icon={<ExpandOutlined />} onClick={fitWidth} /></Tooltip>
               <Tooltip title="Fit page"><Button size="small" icon={<CompressOutlined />} onClick={fitPage} /></Tooltip>
+              <Tooltip title={isFull ? 'Exit full screen (Esc)' : 'Full screen'}><Button size="small" data-testid="pe-fullscreen" icon={isFull ? <FullscreenExitOutlined /> : <FullscreenOutlined />} onClick={toggleFull} aria-label="Full screen" /></Tooltip>
               <Tooltip title="Redaction history"><Button size="small" icon={<HistoryOutlined />} onClick={async () => {
                 try {
                   const data = await documentService.getRedactionLogs({ document_id: documentId });
@@ -1485,6 +1502,7 @@ const PDFEditor = forwardRef(({
         />
       </Drawer>
     </div>
+    </ConfigProvider>
   );
 });
 

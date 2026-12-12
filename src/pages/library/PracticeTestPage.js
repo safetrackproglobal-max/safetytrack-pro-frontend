@@ -29,6 +29,17 @@ export default function PracticeTestPage() {
       <PageHero breadcrumbs={crumbs} eyebrow="Free practice test" h1="Free CSP practice test: 10 questions" lead="Answer, see the explanation straight away, and find out which topics to study. Practice only - not the official exam."
         primary={{ label: 'Full 100-question exam', to: '/signup' }} secondary={{ label: 'Free safety documents', to: '/free-safety-documents' }} />
       <Section>
+        <div className="lib-reg" data-testid="test-register">
+          <div>
+            <b>This page:</b> 10 sample questions with answers, no sign-up.
+            <br /><b>With a free account:</b> the full 100-question practice exam (4-hour timer, one attempt per day) with your score for every domain.
+            <br /><b>With a paid plan:</b> a certificate of completion with a QR code anyone can check. It is a practice certificate, not a professional credential.
+          </div>
+          <div className="lib-reg-cta">
+            <Link className="lib-btn" to="/signup">Create free account</Link>
+            <Link className="lib-btn ghost" to="/login">Log in</Link>
+          </div>
+        </div>
         {!done ? (
           <div className="lib-q" data-testid="test-q">
             <p><span className="lib-tag">Question {i + 1} of {FREE_TEST.length}</span><span className="lib-tag">{q.domain}</span></p>

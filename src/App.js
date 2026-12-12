@@ -234,6 +234,8 @@ const SurveyPublicPage = lazyPage(() => import('./pages/ehs/SurveyPublicPage'));
 const EmergencyCardPage = lazyPage(() => import('./pages/ehs/EmergencyCardPage'));
 const WorkplaceVoicePage = lazyPage(() => import('./pages/WorkplaceVoicePage'));
 const EquipmentTagPage = lazyPage(() => import('./pages/EquipmentTagPage'));
+const PublicSdsPage = lazyPage(() => import('./pages/PublicSdsPage'));
+const PublicSdsSitePage = lazyPage(() => import('./pages/PublicSdsSitePage'));
 const VerifyCertificatePage = lazyPage(() => import('./pages/VerifyCertificatePage'));
 const FreeToolsPage = lazyPage(() => import('./pages/tools/FreeToolsPage'));
 const SharedRecordPage = lazyPage(() => import('./pages/SharedRecordPage'));
@@ -319,7 +321,7 @@ const FULL_PAGE_ROUTES = [
 // ============================================================
 // Floating help assistant: signed-in screens and the sign-up / payment pages, not on full-screen or emergency tools
 const HELP_BUBBLE_PUBLIC = ['/signup', '/login', '/pricing', '/payment', '/contact-team', '/employee-login', '/admin-signup'];
-const HELP_BUBBLE_HIDE = ['/help', '/first-aid', '/ready-check', '/roll-call', '/voice', '/signin/', '/tag/', '/verify/', '/shared/', '/survey/', '/emergency/', '/d/', '/editor', '/documents/', '/reviews'];
+const HELP_BUBBLE_HIDE = ['/help', '/sds/', '/sds-site/', '/first-aid', '/ready-check', '/roll-call', '/voice', '/signin/', '/tag/', '/verify/', '/shared/', '/survey/', '/emergency/', '/d/', '/editor', '/documents/', '/reviews'];
 const HelpBubble = () => {
   const { pathname } = useLocation();
   const { isAuthenticated } = useAuth();
@@ -557,6 +559,8 @@ const AppContent = () => {
 
           {/* Equipment QR safety tag (status for the company, or public when the company allows it) */}
           <Route path="/tag/:token"><EquipmentTagPage /></Route>
+          <Route path="/sds/:token"><PublicSdsPage /></Route>
+          <Route path="/sds-site/:token"><PublicSdsSitePage /></Route>
           <Route path="/signin/:token"><SiteSignInPublic /></Route>
           <Route path="/verify/:id"><VerifyCertificatePage /></Route>
           <Route path="/shared/:token"><SharedRecordPage /></Route>

@@ -98,7 +98,7 @@ export default function LibraryDocPage() {
     save(new Blob(['﻿', body], { type: 'application/msword' }), `${slug}.doc`);
   };
   const advanced = async () => {
-    if (!loggedIn) { setNote({ text: 'The advanced editor (comments, approval, signatures, version history) needs a free account. Your edits are saved on this device.', signup: true }); return; }
+    if (!loggedIn) { setNote({ text: 'The advanced editor (comments, approval, signatures, version history) is part of the Pro plan and company accounts. Create a free account first - your edits are saved on this device.', signup: true }); return; }
     setBusy('adv');
     try {
       await importGeneratedDocument({ title: doc.title, html: html(), documentType: 'template', module: 'hse' });
@@ -120,6 +120,20 @@ export default function LibraryDocPage() {
       <PageHero breadcrumbs={crumbs} eyebrow={`${meta.industry} · ${meta.type}`} h1={`${meta.title} template`} lead={meta.description}
         primary={{ label: 'All free documents', to: LIB_PATH }} secondary={{ label: 'Write one with AI', to: '/ai-hse-document-generator' }} />
       <Section>
+        {!loggedIn && (
+          <div className="lib-reg" data-testid="lib-register">
+            <div>
+              <b>Free here:</b> edit the text, tick boxes, add your company name and logo, download up to 5 PDFs a day.
+              <br /><b>With a free account:</b> Word downloads, more PDF downloads, and 10 AI requests a month to write a document for your exact job.
+              <br /><b>Pro plan and company accounts:</b> the advanced editor - edit any PDF, highlight, redact, sign and stamp - plus document control for
+              your team: numbering, review and approval, read and acknowledge, QR copies, version history and audit trail.
+            </div>
+            <div className="lib-reg-cta">
+              <Link className="lib-btn" to="/signup">Create free account</Link>
+              <Link className="lib-btn ghost" to="/signup?type=admin">Register a company</Link>
+            </div>
+          </div>
+        )}
         <div className="lib-layout">
           <div>
             <div className="lib-tools" role="toolbar" aria-label="Editor">
@@ -132,7 +146,7 @@ export default function LibraryDocPage() {
               <button type="button" title="Bullet list" onClick={() => cmd('insertUnorderedList')}>• List</button>
               <button type="button" title="Tick box" onClick={() => cmd('insertText', '☐ ')}>☐</button>
               <button type="button" title="Start again" onClick={() => { store.del(key); ed.current.innerHTML = sanitizeHtml(doc.html); }}>Reset</button>
-              <button type="button" onClick={advanced} disabled={!!busy || !doc}>⭐ Advanced editor</button>
+              <button type="button" onClick={advanced} disabled={!!busy || !doc}>{loggedIn ? '⭐ Open in advanced editor' : '⭐ Advanced editor (Pro)'}</button>
             </div>
             <div ref={ed} className="lib-paper" data-testid="lib-editor" contentEditable={!!doc} suppressContentEditableWarning onInput={changed} onPaste={onPaste} onClick={onClick}
               role="textbox" aria-multiline="true" aria-label={`${meta.title} editor`} tabIndex={0}>{doc ? null : 'Loading document...'}</div>
@@ -144,11 +158,12 @@ export default function LibraryDocPage() {
               <label htmlFor="lib-pr">Project or site</label><input id="lib-pr" value={project} maxLength={100} onChange={(e) => setProject(e.target.value)} />
               <label htmlFor="lib-lo">Logo (PNG or JPG)</label><input id="lib-lo" type="file" accept="image/png,image/jpeg" onChange={pickLogo} />
               <button type="button" className="lib-btn" data-testid="lib-pdf" disabled={!doc || !!busy} onClick={pdf}>{busy === 'pdf' ? 'Preparing...' : 'Download PDF (free)'}</button>
-              <button type="button" className="lib-btn ghost" disabled={!doc || !!busy} onClick={word}>Download Word</button>
+              <button type="button" className="lib-btn ghost" disabled={!doc || !!busy} onClick={word}>{loggedIn ? 'Download Word' : 'Download Word (free account)'}</button>
               {note && <div className="lib-msg" role="status" data-testid="lib-note">{note.text}{note.signup && <div style={{ marginTop: 8 }}><Link className="lib-btn" to="/signup">Create free account</Link><p style={{ margin: '8px 0 0' }}>Have one? <Link to="/login">Log in</Link></p></div>}</div>}
             </div>
             {!loggedIn && (
-              <div className="lib-box"><h3>Free account adds</h3><ul><li>Word downloads</li><li>Advanced editor, approval and signatures</li><li>AI that writes the document for your job</li><li>Daily toolbox talks from your own records</li></ul>
+              <div className="lib-box"><h3>Free account adds</h3><ul><li>Word downloads</li><li>More PDF downloads</li><li>10 AI requests a month</li><li>Daily toolbox talks</li></ul>
+                <h3 style={{ marginTop: 12 }}>Pro and company plans add</h3><ul><li>Advanced PDF editor: edit, redact, sign, stamp</li><li>Review, approval and version history</li><li>Read and acknowledge, QR copies</li></ul>
                 <p style={{ margin: '10px 0 0' }}><Link className="lib-btn ghost" to="/signup">Start free</Link></p></div>
             )}
             <div className="lib-box"><p style={{ margin: 0 }}>Templates are a starting point. Have a competent person review this document against your task, site and local law before use.</p></div>
