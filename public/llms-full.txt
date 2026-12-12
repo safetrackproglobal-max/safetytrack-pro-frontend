@@ -776,6 +776,7 @@ One register of supplier safety data sheets, shared by Document Management and t
 7. Under "SDS by location", create one QR per store: it lists every current SDS kept there.
 8. "SDS binder (PDF)" puts every current sheet in one PDF with an index, for inspectors or an emergency. "Export" gives the register or your chemicals with their SDS status as a spreadsheet.
 9. For a request, "E-mail the supplier" sends the request from SafeTrack Pro with your e-mail as the reply address.
+10. Decanting into a bottle, spray or tank? Open the approved sheet and click "Print GHS labels": product name, signal word, GHS pictograms, hazard and precautionary statements in full, supplier and emergency phone, in four sizes.
 Note: The register lists every chemical that has no current SDS. Review dates (every 36 months by default) are company practice: the legal duty is to hold the supplier's latest version and make it available to workers.
 
 ## ISO 45001, 14001 and 9001 document coverage

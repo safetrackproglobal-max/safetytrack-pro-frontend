@@ -181,7 +181,7 @@ export const HELP_ARTICLES = [
   },
   {
     id: 'sds-register', cat: 'company-tools', title: 'Safety data sheets (SDS / MSDS)',
-    keywords: 'sds msds safety data sheet supplier chemical revision review expiry qr point of use pictogram ghs h code p code approve request missing',
+    keywords: 'sds msds safety data sheet supplier chemical revision review expiry qr point of use pictogram ghs label secondary container decant h code p code approve request missing binder',
     summary: 'One register of supplier safety data sheets, shared by Document Management and the Chemical workspace.',
     steps: [
       'Open HSE > Chemical > Safety data sheets (or Document Management > Safety > SDS). Both show the same register.',
@@ -193,6 +193,7 @@ export const HELP_ARTICLES = [
       'Under "SDS by location", create one QR per store: it lists every current SDS kept there.',
       '"SDS binder (PDF)" puts every current sheet in one PDF with an index, for inspectors or an emergency. "Export" gives the register or your chemicals with their SDS status as a spreadsheet.',
       'For a request, "E-mail the supplier" sends the request from SafeTrack Pro with your e-mail as the reply address.',
+      'Decanting into a bottle, spray or tank? Open the approved sheet and click "Print GHS labels": product name, signal word, GHS pictograms, hazard and precautionary statements in full, supplier and emergency phone, in four sizes.',
     ],
     notes: ['The register lists every chemical that has no current SDS. Review dates (every 36 months by default) are company practice: the legal duty is to hold the supplier\'s latest version and make it available to workers.'],
     links: [['Safety data sheets', '/hse-management/industry/chemical?tab=sds']],

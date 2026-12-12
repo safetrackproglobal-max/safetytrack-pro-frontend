@@ -26,6 +26,9 @@ const GHS = {
   GHS01: 'Explosive', GHS02: 'Flammable', GHS03: 'Oxidising', GHS04: 'Gas under pressure', GHS05: 'Corrosive',
   GHS06: 'Acute toxicity (severe)', GHS07: 'Harmful / irritant', GHS08: 'Serious health hazard', GHS09: 'Hazardous to the environment',
 };
+export const Pictogram = ({ code, size = 28 }) => (GHS[code]
+  ? <Tooltip title={`${code} ${GHS[code]}`}><img src={`/ghs/${code}.svg`} alt={`${code} ${GHS[code]}`} width={size} height={size} style={{ verticalAlign: 'middle' }} /></Tooltip>
+  : null);
 const day = (iso) => (iso ? dayjs(iso).format('D MMM YYYY') : '');
 const csv = (v) => (Array.isArray(v) ? v : String(v || '').split(/[,;\n]+/)).map((x) => x.trim()).filter(Boolean);
 const PUBLIC = () => `${window.location.origin}/sds/`;
@@ -82,6 +85,10 @@ function SdsRegister({ embedded = true, compact = false }) {
   const [busy, setBusy] = useState('');
   const [locs, setLocs] = useState([]);
   const [qrLoc, setQrLoc] = useState(null);
+  const [labelOpen, setLabelOpen] = useState(false);
+  const [labelSize, setLabelSize] = useState('a6');
+  const [labelCopies, setLabelCopies] = useState(4);
+  const [wording, setWording] = useState({});
   const [addForm] = Form.useForm();
   const [editForm] = Form.useForm();
   const canManage = !!data?.can_manage;
@@ -122,6 +129,9 @@ function SdsRegister({ embedded = true, compact = false }) {
       const r = await sdsService.get(id);
       setDetail(r.data);
       editForm.setFieldsValue(toForm(r.data));
+      const codes = [...(r.data.hazard_statements || []), ...(r.data.precautionary || [])];
+      if (codes.length) sdsService.statements(codes).then((w) => setWording(w.data || {})).catch(() => setWording({}));
+      else setWording({});
     } catch (e) { message.error(sdsErr(e, 'Could not open this sheet.')); }
   };
   const refreshDetail = async (id) => { await load(); if (id) await openDetail(id); };
@@ -206,7 +216,7 @@ function SdsRegister({ embedded = true, compact = false }) {
   const s = data?.summary || {};
   const columns = [
     { title: 'Product', dataIndex: 'product_name', render: (v, r) => <Space direction="vertical" size={0}><a onClick={() => openDetail(r.id)}>{v}</a><Text type="secondary" style={{ fontSize: 12 }}>{[r.supplier, r.cas_numbers.join(', ')].filter(Boolean).join(' · ')}</Text></Space> },
-    { title: 'Hazard', key: 'hz', render: (_, r) => <Space size={2} wrap>{r.signal_word && <Tag color={r.signal_word === 'Danger' ? 'red' : 'orange'}>{r.signal_word}</Tag>}{r.pictograms.map((p) => <Tooltip key={p} title={GHS[p]}><Tag>{p}</Tag></Tooltip>)}{r.un_number && <Tag>{r.un_number}</Tag>}</Space> },
+    { title: 'Hazard', key: 'hz', render: (_, r) => <Space size={2} wrap>{r.signal_word && <Tag color={r.signal_word === 'Danger' ? 'red' : 'orange'}>{r.signal_word}</Tag>}{r.pictograms.map((p) => <Pictogram key={p} code={p} size={26} />)}{r.un_number && <Tag>{r.un_number}</Tag>}</Space> },
     { title: 'Revision', dataIndex: 'revision_date', render: (v, r) => <span>{day(v)}{r.version_label ? ` (v${r.version_label})` : ''}</span> },
     { title: 'Review due', dataIndex: 'review_due', render: day },
     { title: 'Status', dataIndex: 'status', render: (v) => <Tag color={STATUS[v]?.color}>{STATUS[v]?.label || v}</Tag> },
@@ -329,6 +339,19 @@ function SdsRegister({ embedded = true, compact = false }) {
         </Form>
       </Modal>
 
+      <Modal open={labelOpen} title="Print GHS labels for secondary containers" okText="Download labels (PDF)" onCancel={() => setLabelOpen(false)}
+        onOk={() => { download(`/sds/register/${detail.id}/labels.pdf?size=${labelSize}&copies=${labelCopies}`, `GHS_labels_${detail.product_name}.pdf`); setLabelOpen(false); }}>
+        <Paragraph type="secondary">For bottles, sprays and tanks the product is decanted into. The label shows the product name, signal word, GHS pictograms, hazard and precautionary statements in full, the supplier and emergency phone{detail?.has_qr ? ', and a QR code to this SDS' : ''}.</Paragraph>
+        <Form layout="vertical">
+          <Form.Item label="Label size">
+            <Segmented block value={labelSize} onChange={(v) => { setLabelSize(v); setLabelCopies({ a4: 1, a5: 2, a6: 4, small: 8 }[v]); }}
+              options={[{ value: 'a4', label: 'A4 (1 per page)' }, { value: 'a5', label: 'A5 (2)' }, { value: 'a6', label: 'A6 (4)' }, { value: 'small', label: 'Small (8)' }]} />
+          </Form.Item>
+          <Form.Item label="How many labels"><Input type="number" min={1} max={200} value={labelCopies} onChange={(e) => setLabelCopies(Math.max(1, Math.min(200, Number(e.target.value) || 1)))} style={{ width: 120 }} /></Form.Item>
+        </Form>
+        <Alert type="info" showIcon message='Some precautionary statements contain "..." where your company completes the detail (for example the extinguishing agent). Write it on the label from the SDS section 5 and 13.' />
+      </Modal>
+
       {/* ------------------------------------------------ detail */}
       <Drawer open={!!detail} width={Math.min(900, window.innerWidth)} onClose={() => setDetail(null)} destroyOnClose
         title={detail && <Space wrap>{detail.product_name}<Tag color={STATUS[detail.status]?.color}>{STATUS[detail.status]?.label}</Tag></Space>}
@@ -345,6 +368,7 @@ function SdsRegister({ embedded = true, compact = false }) {
                     <Button type="primary" icon={<CloudUploadOutlined />} loading={busy === 'file'}>Supplier sent it: attach the PDF</Button>
                   </Upload>
                 )}
+                {detail.status === 'current' && <Button type="primary" icon={<FilePdfOutlined />} onClick={() => setLabelOpen(true)}>Print GHS labels</Button>}
                 {detail.status === 'current' && <Button icon={<SyncOutlined />} onClick={() => startAdd('revision', { replaces: detail, itemIds: detail.linked_items.map((x) => x.id) })}>New revision</Button>}
                 {detail.status === 'current' && <Button icon={<ClockCircleOutlined />} loading={busy === 'reviewed'} onClick={() => askNote('Checked with the supplier and this is still the latest version?', 'reviewed')}>Still the latest version</Button>}
                 {detail.status === 'current' && (detail.has_qr
@@ -368,6 +392,15 @@ function SdsRegister({ embedded = true, compact = false }) {
                     <Text copyable style={{ fontSize: 12 }}>{`${PUBLIC()}${detail.public_token}`}</Text>
                   </div>
                 </Space>
+              </Card>
+            )}
+
+            {(detail.pictograms.length > 0 || Object.keys(wording).length > 0) && (
+              <Card size="small" style={{ marginBottom: 12 }} title="Hazard identification (from this sheet)">
+                <Space wrap style={{ marginBottom: 8 }}>{detail.pictograms.map((p) => <Pictogram key={p} code={p} size={56} />)}
+                  {detail.signal_word && <Text strong style={{ fontSize: 20, marginLeft: 8 }}>{detail.signal_word.toUpperCase()}</Text>}</Space>
+                {detail.hazard_statements.map((c) => <div key={c}><Text strong>{c}</Text> {wording[c] || <Text type="secondary">(not in the GHS list - check the code)</Text>}</div>)}
+                {!!detail.precautionary.length && <div style={{ marginTop: 6 }}>{detail.precautionary.map((c) => <div key={c} style={{ fontSize: 12 }}><Text strong>{c}</Text> {wording[c] || ''}</div>)}</div>}
               </Card>
             )}
 

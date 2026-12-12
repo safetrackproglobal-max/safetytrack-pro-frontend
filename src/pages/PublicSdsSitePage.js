@@ -34,12 +34,13 @@ export default function PublicSdsSitePage() {
           label: <Space wrap><b>{s.product_name}</b>{s.signal_word && <Tag color={s.signal_word === 'Danger' ? 'red' : 'orange'}>{s.signal_word.toUpperCase()}</Tag>}{s.un_number && <Tag>{s.un_number}</Tag>}</Space>,
           children: (
             <div>
-              <Space wrap style={{ marginBottom: 8 }}>{Object.entries(s.pictogram_names || {}).map(([k, v]) => <Tag key={k}>{k} {v}</Tag>)}</Space>
+              <Space wrap style={{ marginBottom: 8 }}>{Object.entries(s.pictogram_names || {}).map(([k, v]) => <img key={k} src={`/ghs/${k}.svg`} alt={`${k} ${v}`} title={v} width={64} height={64} />)}</Space>
               {s.emergency_phone && <Alert type="error" showIcon icon={<PhoneOutlined />} style={{ marginBottom: 8 }} message={<span>Supplier emergency phone: <a href={`tel:${s.emergency_phone.replace(/[^+\d]/g, '')}`}>{s.emergency_phone}</a></span>} />}
               {s.first_aid && <Paragraph style={{ whiteSpace: 'pre-wrap' }}><b>First aid:</b> {s.first_aid}</Paragraph>}
               {s.ppe && <Paragraph style={{ whiteSpace: 'pre-wrap' }}><b>PPE:</b> {s.ppe}</Paragraph>}
               {s.storage && <Paragraph style={{ whiteSpace: 'pre-wrap' }}><b>Storage:</b> {s.storage}</Paragraph>}
-              {!!s.hazard_statements?.length && <Paragraph><b>Hazards:</b> {s.hazard_statements.join(', ')}</Paragraph>}
+              {!!s.hazard_statements?.length && <Paragraph><b>Hazards:</b>{s.hazard_statements.map((c) => <div key={c}>{c} {s.statements?.[c] || ''}</div>)}</Paragraph>}
+              {!!s.precautionary?.length && <Paragraph style={{ fontSize: 13 }}><b>Precautions:</b>{s.precautionary.map((c) => <div key={c}>{c} {s.statements?.[c] || ''}</div>)}</Paragraph>}
               <Text type="secondary" style={{ fontSize: 12 }}>Supplier: {s.supplier || '-'} · Revision {s.revision_date || '-'}</Text>
               {s.has_file && <Button type="primary" block icon={<FilePdfOutlined />} style={{ marginTop: 10 }}
                 href={`${base}/public/sds-site/${encodeURIComponent(token)}/file/${s.id}`} target="_blank" rel="noopener noreferrer">Open the full supplier SDS (PDF)</Button>}

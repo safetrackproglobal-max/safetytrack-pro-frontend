@@ -26,7 +26,7 @@ export default function PublicSdsPage() {
         <Title level={3} style={{ margin: '4px 0 8px' }}>{d.product_name}</Title>
         <Space wrap style={{ marginBottom: 12 }}>
           {d.signal_word && <Tag color={d.signal_word === 'Danger' ? 'red' : 'orange'} style={{ fontSize: 16, padding: '4px 10px' }}>{d.signal_word.toUpperCase()}</Tag>}
-          {Object.entries(d.pictogram_names || {}).map(([k, v]) => <Tag key={k}>{k} {v}</Tag>)}
+          {Object.entries(d.pictogram_names || {}).map(([k, v]) => <img key={k} src={`/ghs/${k}.svg`} alt={`${k} ${v}`} title={v} width={64} height={64} />)}
           {d.un_number && <Tag>{d.un_number}</Tag>}
         </Space>
         {d.emergency_phone && (
@@ -39,8 +39,8 @@ export default function PublicSdsPage() {
         <Descriptions size="small" column={1} items={[
           { key: 's', label: 'Supplier', children: d.supplier || '-' },
           { key: 'c', label: 'CAS numbers', children: (d.cas_numbers || []).join(', ') || '-' },
-          { key: 'h', label: 'Hazard statements', children: (d.hazard_statements || []).join(', ') || '-' },
-          { key: 'p', label: 'Precautionary statements', children: (d.precautionary || []).join(', ') || '-' },
+          { key: 'h', label: 'Hazard statements', children: (d.hazard_statements || []).length ? d.hazard_statements.map((c) => <div key={c}>{c} {d.statements?.[c] || ''}</div>) : '-' },
+          { key: 'p', label: 'Precautionary statements', children: (d.precautionary || []).length ? d.precautionary.map((c) => <div key={c}>{c} {d.statements?.[c] || ''}</div>) : '-' },
           { key: 'r', label: 'Sheet revision', children: `${d.revision_date || '-'}${d.version_label ? ` (version ${d.version_label})` : ''}` },
         ]} />
         {d.has_file && <Button type="primary" size="large" block icon={<FilePdfOutlined />} href={fileUrl} target="_blank" rel="noopener noreferrer" style={{ marginTop: 16 }}>Open the full supplier SDS (PDF)</Button>}

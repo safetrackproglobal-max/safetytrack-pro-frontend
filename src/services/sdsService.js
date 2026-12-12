@@ -37,6 +37,7 @@ const sdsService = {
   },
   publicGet: (token) => apiGet(`/public/sds/${encodeURIComponent(token)}`),
   locations: () => apiGet('/sds/locations'),
+  statements: (codes) => apiGet('/sds/statements', { params: { codes: codes.join(',') } }),
   locationQr: (location, off = false) => apiPost('/sds/locations', { location, off }),
   emailRequest: (id, email) => apiPost(`/sds/register/${Number(id)}/email-request`, { email }),
   publicSite: (token) => apiGet(`/public/sds-site/${encodeURIComponent(token)}`),
