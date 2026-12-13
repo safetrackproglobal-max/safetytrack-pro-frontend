@@ -313,31 +313,121 @@ function EsgImpact({ esg }) {
   );
 }
 
-function Analysis() {
+const WATER_C = '#0072B2';
+const AIR_C = '#E69F00';
+const IMPACT_ORDER = ['high', 'medium', 'low', 'none'];
+const csvCell = (v) => { const t = v === null || v === undefined ? '' : String(v); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+
+function Analysis({ onOpen }) {
   const [year, setYear] = useState(dayjs().year());
   const [d, setD] = useState(null);
+  const [kindF, setKindF] = useState('all');
+  const [impactF, setImpactF] = useState('all');
   useEffect(() => { setD(null); apiGet(`/env/location-checks/analysis?year=${year}`).then((r) => setD(r.data)).catch((e) => message.error(err(e))); }, [year]);
   if (!d) return <Text type="secondary">Loading…</Text>;
   const TREND = { worse: ['Worse', 'red'], better: ['Better', 'green'], same: ['Same', 'default'] };
+  const keep = (p) => impactF === 'all' || p.impact === impactF;
+  const water = kindF === 'air' ? [] : d.water_points.filter(keep);
+  const air = kindF === 'water' ? [] : d.air_points.filter(keep);
+  const all = [...water.map((p) => ({ ...p, kind: 'water' })), ...air.map((p) => ({ ...p, kind: 'air' }))];
+  const months = (d.by_month || []).map((m) => ({ ...m, m: dayjs(`${m.month}-01`).format('MMM') }));
+  const impactRows = IMPACT_ORDER.map((k) => ({ k, label: IMPACT[k][0], n: all.filter((p) => p.impact === k).length }));
+  const pmRows = air.filter((p) => p.pm25_days).map((p) => ({ label: p.label.length > 26 ? `${p.label.slice(0, 25)}…` : p.label, over: p.pm25_over, within: p.pm25_days - p.pm25_over }));
+  const tparams = (d.test_params || []).slice(0, 8);
+  const exportCsv = () => {
+    const head = ['kind', 'point', 'latitude', 'longitude', 'checks', 'last check', 'latest', 'since previous', 'tests', 'tests outside', 'ESG impact'];
+    const rows = all.map((p) => [p.kind, p.label, p.lat, p.lon, p.checks, p.last_at, p.kind === 'water' ? `${p.ndci || ''} chlorophyll; ${p.ndti || ''}` : `${p.band_label || ''}; PM2.5 over WHO ${p.pm25_over ?? ''}/${p.pm25_days ?? ''}`,
+      p.trend || 'first check', p.tests, p.tests_failed, p.impact]);
+    const blob = new Blob([[head, ...rows].map((r) => r.map(csvCell).join(',')).join('\n')], { type: 'text/csv' });
+    const u = URL.createObjectURL(blob); const el = document.createElement('a'); el.href = u; el.download = `location-checks-${year}.csv`; el.click(); setTimeout(() => URL.revokeObjectURL(u), 3000);
+  };
+  const copySummary = () => navigator.clipboard?.writeText([...d.esg_summary, ...d.esg_topics.map((t) => `${t.topic} ${t.name}: ${t.disclosures.join('; ')}`)].join('\n'))
+    .then(() => message.success('ESG summary copied')).catch(() => {});
   const pointCols = (kind) => [
-    { title: 'Point', key: 'l', render: (_, p) => <span><b>{p.label}</b><div style={{ fontSize: 12, color: INK }}>{p.checks} check(s) · last {dayjs(p.last_at).format('D MMM')}{p.watched ? ' · watched' : ''}</div></span> },
+    { title: 'Point', key: 'l', render: (_, p) => <span><a onClick={() => onOpen && onOpen(p.check_id)}><b>{p.label}</b></a><div style={{ fontSize: 12, color: INK }}>{p.checks} check(s) · last {dayjs(p.last_at).format('D MMM')}{p.watched ? ' · watched' : ''}</div></span> },
     kind === 'water'
       ? { title: 'Latest', key: 'x', render: (_, p) => (p.ndci ? <Space size={4} wrap><Tag>{NDCI[p.ndci][0]} chlorophyll</Tag><Tag>{NDTI[p.ndti][0]}</Tag></Space> : '-') }
       : { title: 'Latest', key: 'x', render: (_, p) => <Space size={4} wrap>{p.band && <Tag color={BAND[p.band]}>{p.band_label}</Tag>}{p.pm25_days ? <Tag>PM2.5 over WHO {p.pm25_over}/{p.pm25_days} days</Tag> : null}{p.no2_ratio ? <Tag>NO2 {p.no2_ratio}×</Tag> : null}</Space> },
     { title: 'Since the previous check', key: 't', render: (_, p) => (p.trend ? <Tag color={TREND[p.trend][1]}>{TREND[p.trend][0]}</Tag> : <Text type="secondary">first check</Text>) },
     { title: 'Tests', key: 'ts', render: (_, p) => (p.tests ? <Tag color={p.tests_failed ? 'red' : 'green'}>{p.tests} test(s){p.tests_failed ? `, ${p.tests_failed} outside` : ''}</Tag> : '-') },
-    { title: 'ESG impact', key: 'i', render: (_, p) => <Tag color={IMPACT[p.impact][1]}>{IMPACT[p.impact][0]}</Tag> },
+    { title: 'ESG impact', key: 'i', sorter: (x, y) => IMPACT_ORDER.indexOf(x.impact) - IMPACT_ORDER.indexOf(y.impact), render: (_, p) => <Tag color={IMPACT[p.impact][1]}>{IMPACT[p.impact][0]}</Tag> },
   ];
   const ag = d.agreement;
+  const card = (title, child, extra) => <Card size="small" title={<span style={{ fontSize: 13 }}>{title}</span>} extra={extra} style={{ borderRadius: 10, height: '100%' }}>{child}</Card>;
+  const legend = (items) => <Space size={14} style={{ fontSize: 11, color: INK }}>{items.map(([c, l]) => <span key={l}><span style={{ display: 'inline-block', width: 10, height: 10, background: c, marginRight: 4, borderRadius: 2 }} />{l}</span>)}</Space>;
   return (
     <div data-testid="envq-analysis">
-      <Space style={{ marginBottom: 10 }}><Text>Year</Text>
-        <Select value={year} onChange={setYear} style={{ width: 100 }} options={[0, 1, 2].map((k) => ({ value: dayjs().year() - k, label: dayjs().year() - k }))} /></Space>
+      <Space wrap style={{ marginBottom: 10 }}>
+        <Text>Year</Text>
+        <Select value={year} onChange={setYear} style={{ width: 96 }} options={[0, 1, 2].map((k) => ({ value: dayjs().year() - k, label: dayjs().year() - k }))} />
+        <Segmented value={kindF} onChange={setKindF} options={[{ value: 'all', label: 'All points' }, { value: 'water', label: 'Water' }, { value: 'air', label: 'Air' }]} />
+        <Select value={impactF} onChange={setImpactF} style={{ width: 160 }} options={[{ value: 'all', label: 'Any ESG impact' }, ...IMPACT_ORDER.map((k) => ({ value: k, label: `ESG impact: ${IMPACT[k][0].toLowerCase()}` }))]} />
+        <Button onClick={exportCsv} data-testid="envq-csv">Export CSV</Button>
+        <Button onClick={copySummary}>Copy ESG summary</Button>
+      </Space>
       <Row gutter={[8, 8]} style={{ marginBottom: 12 }}>
         {d.metrics.map((m) => (
           <Col xs={12} md={6} key={m.key}><Card size="small" style={{ borderRadius: 8 }}>
             <Statistic title={m.label} value={m.value ?? '-'} suffix={m.unit || (m.of ? `/ ${m.of}` : m.closed !== undefined ? `(${m.closed})` : null)} />
           </Card></Col>))}
+      </Row>
+      <Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
+        <Col xs={24} lg={12}>{card('Checks per month', <>
+          <ResponsiveContainer width="100%" height={190}>
+            <BarChart data={months} margin={{ top: 6, right: 8, left: 0, bottom: 0 }} barCategoryGap="25%">
+              <CartesianGrid stroke={GRID} vertical={false} />
+              <XAxis dataKey="m" tick={{ fontSize: 10, fill: INK }} tickLine={false} axisLine={{ stroke: GRID }} />
+              <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: INK }} width={28} tickLine={false} axisLine={false} />
+              <Tooltip cursor={{ fill: 'rgba(0,0,0,0.04)' }} />
+              <Bar dataKey="water" name="Water" stackId="k" fill={WATER_C} stroke="#fff" strokeWidth={1} isAnimationActive={false} />
+              <Bar dataKey="air" name="Air" stackId="k" fill={AIR_C} stroke="#fff" strokeWidth={1} radius={[4, 4, 0, 0]} isAnimationActive={false} />
+            </BarChart>
+          </ResponsiveContainer>{legend([[WATER_C, 'Water'], [AIR_C, 'Air']])}</>)}</Col>
+        <Col xs={24} lg={12}>{card('Points by ESG impact', <>
+          <ResponsiveContainer width="100%" height={190}>
+            <BarChart data={impactRows} layout="vertical" margin={{ top: 6, right: 24, left: 8, bottom: 0 }}>
+              <CartesianGrid stroke={GRID} horizontal={false} />
+              <XAxis type="number" allowDecimals={false} tick={{ fontSize: 10, fill: INK }} tickLine={false} axisLine={{ stroke: GRID }} />
+              <YAxis type="category" dataKey="label" tick={{ fontSize: 11, fill: INK }} width={110} tickLine={false} axisLine={false} />
+              <Tooltip cursor={{ fill: 'rgba(0,0,0,0.04)' }} />
+              <Bar dataKey="n" name="Points" radius={[0, 4, 4, 0]} isAnimationActive={false} label={{ position: 'right', fontSize: 11, fill: INK }}>
+                {impactRows.map((r) => <Cell key={r.k} fill={IMPACT[r.k][1]} />)}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer></>)}</Col>
+        {pmRows.length > 0 && <Col xs={24} lg={12}>{card('PM2.5 days against the WHO guideline (latest check per point)', <>
+          <ResponsiveContainer width="100%" height={Math.max(120, 44 * pmRows.length + 30)}>
+            <BarChart data={pmRows} layout="vertical" margin={{ top: 6, right: 16, left: 8, bottom: 0 }}>
+              <CartesianGrid stroke={GRID} horizontal={false} />
+              <XAxis type="number" allowDecimals={false} tick={{ fontSize: 10, fill: INK }} tickLine={false} axisLine={{ stroke: GRID }} />
+              <YAxis type="category" dataKey="label" tick={{ fontSize: 11, fill: INK }} width={150} tickLine={false} axisLine={false} />
+              <Tooltip cursor={{ fill: 'rgba(0,0,0,0.04)' }} />
+              <Bar dataKey="over" name="Days above" stackId="d" fill={OVER} stroke="#fff" strokeWidth={1} isAnimationActive={false} />
+              <Bar dataKey="within" name="Days within" stackId="d" fill={BLUE} stroke="#fff" strokeWidth={1} radius={[0, 4, 4, 0]} isAnimationActive={false} />
+            </BarChart>
+          </ResponsiveContainer>{legend([[OVER, 'Days above'], [BLUE, 'Days within']])}</>)}</Col>}
+        {tparams.length > 0 && <Col xs={24} lg={12}>{card('Field and lab results by measurement', <>
+          <ResponsiveContainer width="100%" height={Math.max(120, 34 * tparams.length + 30)}>
+            <BarChart data={tparams} layout="vertical" margin={{ top: 6, right: 16, left: 8, bottom: 0 }}>
+              <CartesianGrid stroke={GRID} horizontal={false} />
+              <XAxis type="number" allowDecimals={false} tick={{ fontSize: 10, fill: INK }} tickLine={false} axisLine={{ stroke: GRID }} />
+              <YAxis type="category" dataKey="label" tick={{ fontSize: 11, fill: INK }} width={150} tickLine={false} axisLine={false} />
+              <Tooltip cursor={{ fill: 'rgba(0,0,0,0.04)' }} />
+              <Bar dataKey="outside" name="Outside the guideline" stackId="t" fill={OVER} stroke="#fff" strokeWidth={1} isAnimationActive={false} />
+              <Bar dataKey="within" name="Within" stackId="t" fill={BLUE} stroke="#fff" strokeWidth={1} radius={[0, 4, 4, 0]} isAnimationActive={false} />
+            </BarChart>
+          </ResponsiveContainer>{legend([[OVER, 'Outside the guideline'], [BLUE, 'Within']])}</>)}</Col>}
+        {all.length > 0 && <Col span={24}>{card('Map of monitored points (colour = ESG impact)', (
+          <div style={{ height: 320, borderRadius: 8, overflow: 'hidden' }}>
+            <MapContainer bounds={all.map((p) => [p.lat, p.lon])} boundsOptions={{ padding: [40, 40], maxZoom: 12 }} style={{ height: '100%', width: '100%' }} scrollWheelZoom={false}>
+              <TileLayer attribution="&copy; OpenStreetMap contributors" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+              {all.map((p) => (
+                <CircleMarker key={`${p.kind}${p.check_id}`} center={[p.lat, p.lon]} radius={9} eventHandlers={{ click: () => onOpen && onOpen(p.check_id) }}
+                  pathOptions={{ color: '#fff', weight: 2, fillColor: IMPACT[p.impact][1], fillOpacity: 1 }}>
+                  <MapTip>{p.label} · {p.kind} · ESG impact {IMPACT[p.impact][0].toLowerCase()}</MapTip>
+                </CircleMarker>))}
+            </MapContainer>
+          </div>), legend(IMPACT_ORDER.map((k) => [IMPACT[k][1], IMPACT[k][0]])))}</Col>}
       </Row>
       <Alert type="info" showIcon style={{ marginBottom: 12 }} message="ESG summary" description={<ul style={{ margin: 0, paddingLeft: 18 }}>{d.esg_summary.map((x, i) => <li key={i}>{x}</li>)}</ul>} />
       {d.esg_topics.length > 0 && <>
@@ -348,13 +438,12 @@ function Analysis() {
           { title: 'Disclosures it supports', key: 'd', render: (_, t) => <div style={{ fontSize: 12 }}>{t.disclosures.map((x) => <div key={x}>{x}</div>)}</div> },
         ]} />
       </>}
-      {d.water_points.length > 0 && <><Text strong>Water points</Text>
-        <Table size="small" rowKey="check_id" pagination={false} style={{ margin: '6px 0 14px' }} dataSource={d.water_points} columns={pointCols('water')} scroll={{ x: 700 }} /></>}
-      {d.air_points.length > 0 && <><Text strong>Air points</Text>
-        <Table size="small" rowKey="check_id" pagination={false} style={{ margin: '6px 0 14px' }} dataSource={d.air_points} columns={pointCols('air')} scroll={{ x: 700 }} /></>}
+      {water.length > 0 && <><Text strong>Water points</Text>
+        <Table size="small" rowKey="check_id" pagination={false} style={{ margin: '6px 0 14px' }} dataSource={water} columns={pointCols('water')} scroll={{ x: 700 }} /></>}
+      {air.length > 0 && <><Text strong>Air points</Text>
+        <Table size="small" rowKey="check_id" pagination={false} style={{ margin: '6px 0 14px' }} dataSource={air} columns={pointCols('air')} scroll={{ x: 700 }} /></>}
       {(ag.confirmed + ag.not_confirmed + ag.found_by_test_only) > 0 && <Paragraph style={{ fontSize: 13 }}>
         <b>Satellite against field tests:</b> {ag.confirmed} flagged point(s) confirmed by a test, {ag.not_confirmed} flagged but the test was within the guideline, {ag.found_by_test_only} found only by the test.</Paragraph>}
-      {d.test_failures.length > 0 && <Paragraph style={{ fontSize: 13 }}><b>Most often outside the guideline:</b> {d.test_failures.slice(0, 5).map((f) => `${f.label} (${f.count})`).join(', ')}</Paragraph>}
       <Paragraph type="secondary" style={{ fontSize: 12 }}>{d.note}</Paragraph>
     </div>
   );
@@ -586,7 +675,7 @@ export default function LocationCheck() {
                 </Space>
               </List.Item>)} />) },
           { key: 'tests', label: <span><ExperimentOutlined /> Field tests ({(tests.data || []).length})</span>, children: <TestRows tests={tests.data || []} canDelete={canRun} onDelete={delTest} /> },
-          { key: 'analysis', label: <span><LineChartOutlined /> Analysis & ESG</span>, children: <Analysis /> },
+          { key: 'analysis', label: <span><LineChartOutlined /> Analysis & ESG</span>, children: <Analysis onOpen={(id) => { const c = list?.data.find((x) => x.id === id); if (c) open(c); else apiGet(`/env/location-checks/${id}`).then((x) => x.data?.id && open(x.data)).catch(() => {}); }} /> },
         ]} />
       </Card>
 

@@ -26,7 +26,7 @@ export const MODULE_GROUPS = [
   ['Involve people', ['anonymous-safety-reporting', 'toolbox-talk-generator', 'workforce-management-software', 'csp-practice-exam']],
   ['Control and prove', ['capa-software', 'safety-inspection-software', 'document-control-software', 'ai-hse-document-generator', 'compliance-management-software', 'hse-dashboard-software', 'hse-analytics-software']],
   ['Stop unsafe work', ['ready-check-software', 'scan-before-use-equipment-verification', 'simops-management-software', 'management-of-change-software', 'mining-critical-controls', 'ground-tarp-software', 'fit-for-shift-assessment']],
-  ['Process safety & environment', ['bow-tie-software', 'hazop-pha-software', 'methane-ldar-flaring-software', 'esg-reporting-software', 'satellite-environmental-monitoring']],
+  ['Process safety & environment', ['bow-tie-software', 'hazop-pha-software', 'methane-ldar-flaring-software', 'esg-reporting-software', 'satellite-environmental-monitoring', 'air-water-quality-monitoring-software']],
   ['Sites & people', ['construction-site-diary-software', 'first-aid-management-software', 'site-check-software']],
   ['High-risk work', ['lift-planning-software', 'crane-load-chart-software', 'lockout-tagout-software', 'chemical-safety-software', 'laboratory-safety-software', 'enclosed-space-entry-software', 'hse-project-management-software']]
 ];
@@ -39,6 +39,26 @@ export const INDUSTRY_TOOLS = [
   { slug: 'construction', name: 'Construction', points: ['Scaffold tags checked before each shift', 'Excavations closed until safe to enter', 'Lift plans with 3D rigging and clash checks', 'AI camera PPE checks'] },
   { slug: 'healthcare', name: 'Hospitals & labs', points: ['Sharps injury log with the PEP clock', 'Biological agents by risk group', 'Biosafety cabinet and eyewash checks', 'Lab readiness board'] },
   { slug: 'maritime', name: 'Maritime', points: ['Enclosed space entry against your limits', 'Attendant and rescue checks', 'Entry and rescue drills per vessel', 'Stop-entry alert'] },
+];
+
+// Section photos (public domain / CC0 via Wikimedia Commons; see PHOTO_CREDITS). Files in public/img/home/<slug>.webp
+export const PHOTO_CREDITS = [
+  ['Offshore inspectors', 'https://commons.wikimedia.org/wiki/File:BSEE_Inspects_New_Appomattox_Platform_(41186909981).jpg', 'US BSEE, public domain'],
+  ['Haul truck', 'https://commons.wikimedia.org/wiki/File:20190802-OSEC-LSC-0514_(48443663852).jpg', 'USDA, public domain'],
+  ['Laboratory technicians', 'https://commons.wikimedia.org/wiki/File:BSL-4_Data-_Hands-On_Training_(3225)_(17976828355).jpg', 'public domain'],
+  ['Laboratory training', 'https://commons.wikimedia.org/wiki/File:BSL-4_Data-_Hands-On_Training_(0136)_(17950388096).jpg', 'public domain'],
+  ['Construction worker', 'https://commons.wikimedia.org/wiki/File:Construction_workers_in_Iran-_Qom_City-Photo_by_Mostafa_Meraji_05.jpg', 'Mostafa Meraji, CC0'],
+  ['Deck crew', 'https://commons.wikimedia.org/wiki/File:CGC_NORTHLAND_SUPPORTS_UNITAS_IN_BRAZIL_DVIDS1086833.jpg', 'US Coast Guard, public domain'],
+  ['Water sampling', 'https://commons.wikimedia.org/wiki/File:Water_Quality_Sampling_(6303049184).jpg', 'USFWS, public domain'],
+];
+
+// Hero feature links
+export const HERO_CHIPS = [
+  ['Air & water quality at your location', '/air-water-quality-monitoring-software'],
+  ['AI site check', '/site-check-software'],
+  ['Permits & isolations', '/permit-to-work-software'],
+  ['CAPA & audit pack', '/capa-software'],
+  ['ESG evidence', '/esg-reporting-software'],
 ];
 
 export const TRUST_POINTS = [

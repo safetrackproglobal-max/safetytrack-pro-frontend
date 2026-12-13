@@ -124,3 +124,38 @@
 .hm-band .hm-credit { max-width: 760px; margin-top: 36px; }
 @media (min-width: 900px) { .hm-band { padding: 110px 0; } }
 @media (max-width: 1039px) { .hm-band .hm-bgvideo::after { background: linear-gradient(180deg, rgba(10, 32, 56, 0.88) 0%, rgba(10, 32, 56, 0.8) 100%); } }
+
+/* 2026-12-13 refresh: eyebrows, glass chips, lifted cards, photo cards, environment band */
+.hm-eyebrow { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); background: #e8efff; padding: 5px 11px; border-radius: 999px; margin-bottom: 12px; }
+.hm-eyebrow.light { color: #fff; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.hm-btn { box-shadow: 0 8px 22px rgba(245, 158, 11, 0.28); transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease; }
+.hm-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(245, 158, 11, 0.36); }
+.hm-btn.light, .hm-btn.ghost { box-shadow: none; }
+.hm-chiprow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.hm-chiprow a { color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 600; padding: 7px 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background 0.18s ease, border-color 0.18s ease; }
+.hm-chiprow a:hover { background: rgba(255, 255, 255, 0.24); border-color: rgba(255, 255, 255, 0.55); }
+.hm-door { border-radius: 16px; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.hm-door:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(15, 47, 79, 0.16); }
+.hm-door-ic { display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center; border-radius: 12px; margin-bottom: 12px;
+  color: var(--blue); background: linear-gradient(135deg, #e8efff 0%, #dff4ff 100%); }
+.hm-card { border-radius: 16px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.hm-card:hover { box-shadow: 0 16px 36px rgba(15, 47, 79, 0.12); }
+.hm-trust { background: #fff; border: 1px solid var(--line); border-top: 3px solid #f59e0b; border-radius: 14px; padding: 20px; }
+.hm-photo-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.hm-photo-card:hover { transform: translateY(-4px); }
+.hm-photo { position: relative; aspect-ratio: 16 / 9; background-size: cover; background-position: center; display: flex; align-items: flex-end; padding: 16px 20px; }
+.hm-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 32, 56, 0) 35%, rgba(10, 32, 56, 0.82) 100%); transition: opacity 0.2s ease; }
+.hm-photo h3 { position: relative; z-index: 1; color: #fff !important; font-size: 22px !important; margin: 0 !important; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
+.hm-photo-body { padding: 18px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+.hm-photo-body .hm-modules { flex: 1; margin-bottom: 14px; }
+.hm-photo-credit { font-size: 11.5px; color: var(--soft); margin: 18px 0 0; line-height: 1.5; }
+.hm-photo-credit a { color: var(--soft); text-decoration: underline; }
+.hm-photo-band { background: #0b2540; }
+.hm-photo-band .hm-bgvideo img { object-position: 70% 40%; }
+.hm-ticks { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 8px; }
+.hm-ticks li { position: relative; padding-inline-start: 28px; color: #e6eef6; }
+.hm-ticks li::before { content: ''; position: absolute; inset-inline-start: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: #22c55e
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat; }
+.hm-sec.alt { background: linear-gradient(180deg, #f5f8fc 0%, #eef3f9 100%); }
+@media (prefers-reduced-motion: reduce) { .hm-btn, .hm-door, .hm-card, .hm-chiprow a { transition: none; } .hm-btn:hover, .hm-door:hover, .hm-photo-card:hover { transform: none; } }

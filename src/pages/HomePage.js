@@ -5,7 +5,7 @@ import Seo from '../components/SEO';
 import YouTubeLite from '../components/YouTubeLite';
 import { SITE_URL, SOLUTIONS, SOLUTIONS_BY_SLUG, INDUSTRIES, COMPLIANCE_PAGES } from '../data/marketingPages';
 import { TRUST_PAGES, AI_WARNING } from '../data/trustPages';
-import { HOME_TITLE, HOME_DESCRIPTION, HOME_H1, HOME_LEAD, DOORS, SPOTLIGHTS, MODULE_GROUPS, TRUST_POINTS, STEPS, HOME_FAQS, OTHER_PAGES, INDUSTRY_TOOLS } from '../data/homeContent';
+import { HOME_TITLE, HOME_DESCRIPTION, HOME_H1, HOME_LEAD, DOORS, SPOTLIGHTS, MODULE_GROUPS, TRUST_POINTS, STEPS, HOME_FAQS, OTHER_PAGES, INDUSTRY_TOOLS, HERO_CHIPS, PHOTO_CREDITS } from '../data/homeContent';
 import './HomePage.css'; // shared classes (.container, design tokens) used by the footer and other public pages
 import './home.css';
 
@@ -99,6 +99,41 @@ function BgVideo({ name, lazy = false }) {
   );
 }
 
+// Small line icons for the "Start here" doors (stroke = currentColor)
+const ICON = {
+  '/voice': 'M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v4',
+  '/signup': 'M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4zM8.5 12l2.5 2.5 4.5-5',
+  '/free-safety-documents': 'M6 2h8l4 4v16H6zM14 2v4h4M9 12h6M9 16h6',
+  '/csp-practice-exam/free-test': 'M4 4h16v12H4zM8 20h8M12 16v4M8 9l2 2 4-4',
+};
+const Icon = ({ d }) => (
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+);
+
+// Environment band: still photo background, the location check in a few lines
+function EnvBand() {
+  return (
+    <section className="hm-band hm-photo-band" aria-labelledby="hm-env-h">
+      <div className="hm-bgvideo" aria-hidden="true"><img src="/img/home/environment.webp" alt="" loading="lazy" /></div>
+      <div className="hm-wrap hm-band-inner">
+        <div className="hm-eyebrow light">New · Environmental</div>
+        <h2 id="hm-env-h">Water and air quality wherever you stand</h2>
+        <p>Press "Use my location" on site. Satellites, nearby ground stations and the air forecast show what stands out, where to take a sample and what it means for outdoor work, and each check shows its ESG impact.</p>
+        <ul className="hm-ticks">
+          <li>Air now, with advice for outdoor workers</li>
+          <li>Algae and sediment maps, with the points to sample</li>
+          <li>Field tests, watched points and alerts</li>
+          <li>ESRS and GRI topics each check supports</li>
+        </ul>
+        <div className="hm-actions">
+          <Link className="hm-btn" to="/air-water-quality-monitoring-software">See the location check</Link>
+          <Link className="hm-textlink" to="/satellite-environmental-monitoring">Satellite site monitoring</Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function WarehouseBand() {
   return (
     <section className="hm-band" aria-labelledby="hm-band-h">
@@ -136,6 +171,7 @@ function Videos() {
   return (
     <section className="hm-sec" id="videos">
       <div className="hm-wrap">
+        <div className="hm-eyebrow">Videos</div>
         <h2 className="hm-h2">Watch how it works</h2>
         <p className="hm-intro">Short videos recorded in the real app. Start with the tour, then follow the step-by-step tutorials.</p>
         <div className="hm-vid-grid">
@@ -187,6 +223,7 @@ export default function HomePage() {
               <Link className="hm-textlink" to="/demo">Book a demo</Link>
             </div>
             <p className="hm-small">No card needed for the free plan. <Link to="/data-use">See how we use your data</Link>.</p>
+            <nav className="hm-chiprow" aria-label="Popular tools">{HERO_CHIPS.map(([label, to]) => <Link key={to} to={to}>{label}</Link>)}</nav>
           </div>
           <div className="hm-livetag" aria-hidden="true"><span className="dot" />SafeTrack AI live check · demo footage</div>
         </div>
@@ -200,6 +237,7 @@ export default function HomePage() {
         <div className="hm-wrap hm-grid hm-4">
           {DOORS.map((d) => (
             <Link className="hm-door" to={d.to} key={d.to}>
+              {ICON[d.to] && <span className="hm-door-ic"><Icon d={ICON[d.to]} /></span>}
               <h2>{d.title}</h2>
               <p>{d.text}</p>
               <span>{d.cta} →</span>
@@ -212,6 +250,7 @@ export default function HomePage() {
 
       <section className="hm-sec alt" id="trust">
         <div className="hm-wrap">
+          <div className="hm-eyebrow">Trust</div>
           <h2 className="hm-h2">Know what happens to your data</h2>
           <p className="hm-intro">{AI_WARNING}</p>
           <div className="hm-grid hm-4">
@@ -228,6 +267,7 @@ export default function HomePage() {
 
       <section className="hm-sec" id="tools">
         <div className="hm-wrap">
+          <div className="hm-eyebrow">Explained</div>
           <h2 className="hm-h2">Four tools, fully explained</h2>
           <p className="hm-intro">Each one has a public guide: what it does, what it stores, and where it can be wrong.</p>
           <figure className="hm-shot hm-shot-tools">
@@ -248,6 +288,7 @@ export default function HomePage() {
 
       <section className="hm-sec alt" id="features">
         <div className="hm-wrap">
+          <div className="hm-eyebrow">Platform</div>
           <h2 className="hm-h2">The whole platform</h2>
           <div className="hm-grid hm-3">
             {MODULE_GROUPS.map(([name, slugs]) => (
@@ -266,19 +307,27 @@ export default function HomePage() {
 
       <section className="hm-sec" id="industry-tools">
         <div className="hm-wrap">
+          <div className="hm-eyebrow">Industries</div>
           <h2 className="hm-h2">Tools for high-risk work</h2>
           <p className="hm-intro">Each one stops an unsafe step, not just records it.</p>
           <div className="hm-grid hm-3">
             {INDUSTRY_TOOLS.map((t) => (
-              <div className="hm-card" key={t.slug}>
-                <h3>{t.name}</h3>
-                <ul className="hm-modules">{t.points.map((x) => <li key={x}>{x}</li>)}</ul>
-                <div className="hm-links"><Link to={`/industries/${t.slug}`}>{t.name} tools</Link></div>
+              <div className="hm-card hm-photo-card" key={t.slug}>
+                <div className="hm-photo" style={{ backgroundImage: `url(/img/home/${t.slug}.webp)` }} role="img" aria-label={`${t.name} work`}>
+                  <h3>{t.name}</h3>
+                </div>
+                <div className="hm-photo-body">
+                  <ul className="hm-modules">{t.points.map((x) => <li key={x}>{x}</li>)}</ul>
+                  <div className="hm-links"><Link to={`/industries/${t.slug}`}>{t.name} tools →</Link></div>
+                </div>
               </div>
             ))}
           </div>
+          <p className="hm-photo-credit">Photos: {PHOTO_CREDITS.map(([what, url, who], i) => <span key={url}>{i ? ' · ' : ''}<a href={url} target="_blank" rel="noopener noreferrer">{what}</a> ({who})</span>)}, via Wikimedia Commons.</p>
         </div>
       </section>
+
+      <EnvBand />
 
       <WarehouseBand />
 

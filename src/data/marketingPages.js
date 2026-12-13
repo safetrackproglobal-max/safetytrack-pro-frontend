@@ -1786,10 +1786,11 @@ export const SOLUTIONS = [
       'ESRS inline XBRL file using EFRAG taxonomy concepts, tested with an open-source XBRL validator',
       'Climate projections from CMIP6 models (via Open-Meteo) for your sites: 1995-2014 against the 2030s and 2040s',
       'Double materiality assessment and a decarbonisation planner with abatement cost, NPV and payback',
-      'Safety data (incidents, outcomes, hours) changes logged in the same audit trail'
+      'Safety data (incidents, outcomes, hours) changes logged in the same audit trail',
+      'Evidence from location checks: water and air quality at your sites, field tests and the ESRS / GRI topics each one supports'
     ],
     industries: ['mining', 'construction', 'manufacturing', 'oil-and-gas', 'chemical'],
-    related: ['environmental-monitoring-software', 'satellite-environmental-monitoring', 'methane-ldar-flaring-software'],
+    related: ['environmental-monitoring-software', 'satellite-environmental-monitoring', 'air-water-quality-monitoring-software', 'methane-ldar-flaring-software'],
     note:
       'The XBRL file is a draft for your reporting and assurance process: tag completeness and filing rules must be checked by your auditor or filing agent. Carbon prices used in the planner are the ones you enter, with their source.',
     faqs: [
@@ -1821,10 +1822,12 @@ export const SOLUTIONS = [
       'Tailings register: consequence class, raise method, engineer of record, dam safety review dates; pond area alerts',
       'InSAR ground movement through ASF HyP3 processing of Sentinel-1 pairs, with ramp removal and a noise estimate',
       'Commercial scene search for higher-resolution images when you need a closer look',
-      'Alerts to the Today board and to CAPA'
+      'Alerts to the Today board and to CAPA',
+      'Analysis views: portfolio risk points, land-change trend with a straight-line forecast against the permitted area, alert history and ground movement',
+      'Opens inside Environmental and from the Mining, Oil & Gas, Construction and General Industry workspaces'
     ],
     industries: ['mining', 'oil-and-gas', 'construction', 'chemical'],
-    related: ['esg-reporting-software', 'environmental-monitoring-software', 'mining-critical-controls'],
+    related: ['air-water-quality-monitoring-software', 'esg-reporting-software', 'environmental-monitoring-software', 'mining-critical-controls'],
     note:
       'Satellites see a site every few days, not all the time, and clouds block optical images. InSAR measures movement along the satellite\'s line of sight and can miss fast or local movement. It supports, and never replaces, your instruments, inspections and the engineer of record.',
     faqs: [
@@ -1832,7 +1835,45 @@ export const SOLUTIONS = [
       { q: 'How accurate is the ground movement?', a: 'Each result shows how much of the area gave a reliable signal and the noise in millimetres. Movement is shown only above 5 mm or twice the noise, and alerts only above 15 mm or twice the noise, whichever is larger.' },
       { q: 'Does it replace tailings monitoring instruments?', a: 'No. It adds a wide-area view between inspections. Piezometers, survey prisms, inspections and the engineer of record remain the main controls.' }
     ],
-    keywords: ['satellite site monitoring', 'InSAR monitoring', 'tailings dam monitoring', 'Sentinel-2 land change', 'flood detection satellite', 'FIRMS fire alerts', 'mine site satellite monitoring', 'ground deformation monitoring', 'GISTM tailings register']
+    keywords: ['satellite site monitoring', 'satellite monitoring analytics', 'InSAR monitoring', 'tailings dam monitoring', 'Sentinel-2 land change', 'flood detection satellite', 'FIRMS fire alerts', 'mine site satellite monitoring', 'ground deformation monitoring', 'GISTM tailings register']
+  },
+  {
+    slug: 'air-water-quality-monitoring-software',
+    name: 'Air & Water Quality Location Check',
+    summary: 'Water and air quality at any point: your phone\'s location, a site or a map click. Satellites, ground stations, forecast, field tests and ESG impact.',
+    title: 'Air & Water Quality Monitoring by Location | SafeTrack Pro',
+    description:
+      'Check water quality (chlorophyll, turbidity) and air quality (PM2.5 against WHO, NO2, dust forecast, fires) at your location from satellites and ground stations. Field tests, watched points, CAPA and ESG impact.',
+    h1: 'Water and air quality wherever you stand',
+    lead:
+      'Press "Use my location" on site, pick a satellite site or click the map. The check reads Sentinel-2 for the water around you and Sentinel-5P, nearby ground stations and the air forecast for the air, then tells you what stands out, where to take a sample and what it means for outdoor work and your ESG report.',
+    benefits: [
+      { title: 'Air now, with work advice', text: 'The worse of measured PM2.5 and today\'s model forecast, the days above the WHO 24-hour guideline at the nearest stations, desert dust and fires upwind, with advice for outdoor workers.' },
+      { title: 'Water you can act on', text: 'Chlorophyll (algae) and turbidity (sediment) maps, the last 12 months, rain that explains runoff, and the exact points to sample: hotspots and a clear reference.' },
+      { title: 'Evidence for ESG', text: 'Each check shows which ESRS and GRI topics it supports, with a sentence for your report. Field and laboratory tests sit next to the satellite result, and the ESG materiality page picks it up.' }
+    ],
+    capabilities: [
+      'Water: Sentinel-2 chlorophyll (NDCI) and turbidity (NDTI) indicators of the water around a point, against the same weeks last year',
+      '12-month water and air trends, bloom seasons and haze seasons named',
+      'Air: Sentinel-5P nitrogen dioxide, sulphur dioxide, carbon monoxide, formaldehyde and haze, here against the surrounding 60 km',
+      'Ground stations within 25 km: daily averages against the WHO 2021 guidelines',
+      'Air quality forecast for the coming days with outdoor-work advice; prevailing wind and fire hotspots upwind',
+      'Field and laboratory tests against WHO drinking-water and air guideline values, with alerts when a result is outside',
+      'Watched points re-checked every 7, 14 or 30 days, with an alert when they get worse',
+      'Corrective action (CAPA) from a check, PDF report, and an Analysis & ESG view across all points'
+    ],
+    industries: ['mining', 'oil-and-gas', 'construction', 'chemical'],
+    related: ['satellite-environmental-monitoring', 'environmental-monitoring-software', 'esg-reporting-software'],
+    note:
+      'Satellite and model values are indicators that show hotspots and changes. They are not laboratory results or readings from a calibrated monitor, which remain the evidence for permits and drinking water. Air near your site is context for your impacts, not your own emissions.',
+    faqs: [
+      { q: 'Can I check the air and water where I am standing?', a: 'Yes. Press "Use my location" and allow location in the browser. You can also choose one of your satellite sites or click any point on the map.' },
+      { q: 'Where do the numbers come from?', a: 'Copernicus Sentinel-2 for water, Copernicus Sentinel-5P for gases and haze, public ground stations shared through OpenAQ, the Copernicus atmosphere model forecast, weather models and NASA FIRMS fires. Each result names its sources.' },
+      { q: 'Does it replace water sampling or air monitors?', a: 'No. It shows where and when to look. Record your field and laboratory results next to the check: they are the evidence.' },
+      { q: 'How does it help with ESG reporting?', a: 'Each check lists the topics it supports, such as pollution, water, biodiversity, own workforce and affected communities, with the ESRS and GRI references, and feeds the ESG materiality evidence.' }
+    ],
+    keywords: ['air quality monitoring software', 'water quality monitoring software', 'air quality at my location', 'satellite water quality', 'chlorophyll turbidity satellite',
+      'PM2.5 WHO guideline', 'Sentinel-5P NO2', 'dust forecast outdoor work', 'environmental monitoring ESG', 'ESRS E2 pollution evidence', 'GRI 303 water']
   },
   {
     slug: 'construction-site-diary-software',
