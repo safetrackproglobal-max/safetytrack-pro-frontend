@@ -6,7 +6,7 @@ import {
   CarOutlined, CheckSquareOutlined, ClusterOutlined, CloudOutlined, DashboardOutlined, DeleteRowOutlined, ExperimentOutlined,
   FallOutlined, FileTextOutlined, FireOutlined, FolderOutlined, InboxOutlined, LineChartOutlined, LockOutlined, MedicineBoxOutlined,
   SafetyCertificateOutlined, SafetyOutlined, SettingOutlined, SoundOutlined, SwapOutlined, TeamOutlined, ThunderboltOutlined, ToolOutlined,
-  WarningOutlined, AppstoreOutlined, BlockOutlined,
+  WarningOutlined, AppstoreOutlined, BlockOutlined, GlobalOutlined,
 } from '@ant-design/icons';
 
 const i = (key, label, hint, icon) => ({ key, label, hint, icon });
@@ -37,6 +37,7 @@ const BY_INDUSTRY = {
     ] },
     { key: 'g-emissions', label: 'Emissions', icon: <ExperimentOutlined />, items: [
       i('methane', 'Methane and flaring', 'Leak repair, flaring and venting to the GHG inventory', <ExperimentOutlined />),
+      i('satellite', 'Satellite', 'Sites watched from space', <GlobalOutlined />),
     ] },
     { key: 'g-site', label: 'Shift and site', icon: <TeamOutlined />, items: [
       i('handover', 'Shift handover', 'Built from what is live now', <TeamOutlined />),
@@ -50,6 +51,7 @@ const BY_INDUSTRY = {
       i('tarp', 'Ground TARP', 'Trigger levels and actions', <AimOutlined />),
       i('blast', 'Blasting', 'Clearance before firing', <FireOutlined />),
       i('monitoring', 'Slope and tailings', 'Readings against limits', <LineChartOutlined />),
+      i('satellite', 'Satellite', 'Pits, dumps and tailings from space, ground movement', <GlobalOutlined />),
     ] },
     { key: 'g-people', label: 'People', icon: <TeamOutlined />, items: [
       i('fatigue', 'Fit for shift', 'Fatigue check before work', <AlertOutlined />),
@@ -64,6 +66,7 @@ const BY_INDUSTRY = {
     { key: 'g-machines', label: 'Machines', icon: <ToolOutlined />, items: [
       i('lockout', 'Machine lockout', 'Isolation steps per machine', <LockOutlined />),
       i('guarding', 'Guarding', 'Guard checks and findings', <ToolOutlined />),
+      i('satellite', 'Satellite', 'Plant sites from space', <GlobalOutlined />),
     ] },
     { key: 'g-warehouse', label: 'Warehouse', icon: <InboxOutlined />, items: [
       i('racking', 'Racking', 'Damage reports, red / amber / green', <BuildOutlined />),
@@ -76,6 +79,7 @@ const BY_INDUSTRY = {
       i('diary', 'Site diary', 'Signed daily record of the site', <BuildOutlined />),
       i('traffic', 'Traffic', 'Plant and people, daily route check', <WarningOutlined />),
       i('projects', 'Project KPIs', 'Safety performance per project', <ApartmentOutlined />),
+      i('satellite', 'Satellite', 'Site footprint, fires and flooding from space', <GlobalOutlined />),
     ] },
     { key: 'g-fatal', label: 'Fatal risks', icon: <WarningOutlined />, items: [
       i('falls', 'Falls', 'Openings, edges and rescue plans', <WarningOutlined />),

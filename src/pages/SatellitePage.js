@@ -73,7 +73,7 @@ const SiteForm = ({ form, kinds }) => (
   </Form>
 );
 
-export default function SatellitePage() {
+export default function SatellitePage({ embedded = false }) {
   const history = useHistory();
   const [home, setHome] = useState(null);
   const [e, setE] = useState('');
@@ -94,7 +94,13 @@ export default function SatellitePage() {
   const [esgYear, setEsgYearRaw] = useState(new Date().getFullYear() - 1);
   const loadSite = useCallback((id, y) => apiGet(`/satellite/sites/${id}?esg_year=${y || ''}`).then((r) => setSite(r.data)).catch((x) => message.error(err(x))), []);
   const setEsgYear = (y) => { setEsgYearRaw(y); if (sel) loadSite(sel, y); };
-  useEffect(() => { loadHome().then((d) => { if (d && d.sites.length) setSel(d.sites[0].id); }); }, [loadHome]);
+  useEffect(() => {
+    loadHome().then((d) => {
+      if (!d || !d.sites.length) return;
+      const want = Number(new URLSearchParams(window.location.search).get('site'));    // opened from a workspace or the portfolio
+      setSel(d.sites.some((x) => x.id === want) ? want : d.sites[0].id);
+    });
+  }, [loadHome]);
   useEffect(() => { apiGet('/inspections/people').then((r) => setPeople(r.data || [])).catch(() => setPeople([])); }, []);
   useEffect(() => { setSite(null); setPlanet(null); if (sel) loadSite(sel, esgYear); }, [sel, loadSite]); // eslint-disable-line
   useEffect(() => {        // poll while an analysis runs
@@ -175,7 +181,7 @@ export default function SatellitePage() {
   const openAlerts = (home.alerts || []).filter((a) => a.status === 'open');
 
   return (
-    <div style={{ padding: 16, maxWidth: 1400, margin: '0 auto' }}>
+    <div style={{ padding: embedded ? 0 : 16, maxWidth: 1400, margin: '0 auto' }}>
       <div style={{ borderLeft: '6px solid #0072B2', paddingLeft: 12, marginBottom: 12 }}>
         <Title level={2} style={{ margin: 0 }}><GlobalOutlined /> Satellite monitoring</Title>
         <Text type="secondary">Your site boundaries watched from space: land disturbed and rehabilitated, flooding, fires nearby, daily images.</Text>
@@ -283,6 +289,7 @@ export default function SatellitePage() {
                     <Select size="small" value={esgYear} onChange={setEsgYear} options={[0, 1, 2].map((k) => new Date().getFullYear() - k).map((y) => ({ value: y, label: y }))} />
                     <Popconfirm title="Add these satellite figures to the ESG data register? Check them on the ground first." onConfirm={toEsg} disabled={!site.esg.items.length}><Button size="small" icon={<SendOutlined />} disabled={!site.esg.items.length}>Send</Button></Popconfirm>
                     <Button size="small" type="link" onClick={() => history.push('/esg?tab=data')}>ESG data</Button>
+                    {s.kind === 'mine' || s.kind === 'tailings' ? <Button size="small" type="link" onClick={() => history.push('/hse-management/industry/mining?tab=satellite')}>Mining</Button> : null}
                   </Space>
                 </Card>)}
             </Card>

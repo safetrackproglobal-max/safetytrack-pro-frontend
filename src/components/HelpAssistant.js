@@ -2,8 +2,8 @@
 // Nothing typed here is sent to an AI provider or to our server.
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Button, Card, Input } from 'antd';
-import { CloseOutlined, MessageOutlined, SendOutlined } from '@ant-design/icons';
+import { Button, Card, Input, Tooltip } from 'antd';
+import { CloseOutlined, MessageOutlined, SendOutlined, QuestionCircleOutlined } from '@ant-design/icons';
 import { HELP_BY_ID, searchHelp } from '../data/helpDocs';
 
 const STARTERS = ['How do I register my company?', 'Why is a tool locked?', 'How do I use a promo code?', 'How do I pay?'];
@@ -65,9 +65,19 @@ function Chat({ onClose }) {
   );
 }
 
-export default function HelpAssistant({ inline = false }) {
+export default function HelpAssistant({ inline = false, header = false }) {
   const [open, setOpen] = useState(false);
   if (inline) return <Chat />;
+  if (header) {
+    // in the app's top bar: a small button; the chat opens over the page only when asked for
+    return (
+      <>
+        <Tooltip title="Help"><Button type="text" shape="circle" icon={<QuestionCircleOutlined style={{ fontSize: 18 }} />} onClick={() => setOpen((o) => !o)}
+          aria-label="Help" data-testid="help-header" /></Tooltip>
+        {open && <div style={{ position: 'fixed', right: 16, top: 72, zIndex: 1100, width: 'min(360px, calc(100vw - 32px))' }}><Chat onClose={() => setOpen(false)} /></div>}
+      </>
+    );
+  }
   return (
     <div style={{ position: 'fixed', right: 16, bottom: 16, zIndex: 1000, width: open ? 'min(360px, calc(100vw - 32px))' : 'auto' }}>
       {open ? <Chat onClose={() => setOpen(false)} />

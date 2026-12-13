@@ -18,6 +18,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useHistory, useLocation } from 'react-router-dom';
 import NotificationBell from './NotificationBell';
+import HelpAssistant from './HelpAssistant';
 import AuditReadyButton from './audit/AuditReadyModal';
 import './DashboardHeader.css';
 
@@ -180,6 +181,7 @@ function DashboardHeader({ onMenuToggle, sidebarCollapsed, isMobile, mobileOpen 
       {/* Right Section */}
       <div className="header-right">
         {!(typeof isEmployee === 'function' ? isEmployee() : isEmployee) && user?.company_id ? <AuditReadyButton compact={isMobile} /> : null}
+        <HelpAssistant header />
         <NotificationBell />
 
         <Dropdown

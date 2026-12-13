@@ -22,6 +22,9 @@ import './environmentalShell.css';
 import EmissionsPage from '../ehs/EmissionsPage';
 import '../ehs/ehsTools.css';
 import EnvironmentalDocumentGenerator from '../../components/environmental/EnvironmentalDocumentGenerator';
+import SatellitePage from '../SatellitePage';
+import SatelliteAnalytics from '../../components/satellite/SatelliteAnalytics';
+import LocationCheck from '../../components/environmental/LocationCheck';
 
 // Import the enhanced components
 
@@ -72,10 +75,20 @@ const ENV_GROUPS = [
   {
     key: 'e-monitor', label: 'Monitor', icon: <GlobalOutlined />, items: [
       { key: 'live-monitoring', label: 'Live map', hint: 'Sites, detections and cameras', icon: <GlobalOutlined /> },
+      { key: 'location-check', label: 'Location check', hint: 'Water and air quality, forecast and field tests at any point', icon: <EnvironmentOutlined /> },
       { key: 'air-quality', label: 'Air quality', hint: 'Sensors and readings', icon: <CloudOutlined /> },
       { key: 'water-quality', label: 'Water quality', hint: 'Samples and limits', icon: <ExperimentOutlined /> },
       { key: 'weather', label: 'Weather', hint: 'Area weather, not site readings', icon: <ThunderboltOutlined /> },
       { key: 'thermal', label: 'Heat and thermal', hint: 'Temperature and comfort', icon: <FireOutlined /> }
+    ]
+  },
+  {
+    key: 'e-sat', label: 'Satellite', icon: <GlobalOutlined />, items: [
+      { key: 'satellite', label: 'Sites and map', hint: 'Boundaries, images, change and alerts', icon: <GlobalOutlined /> },
+      { key: 'sat-portfolio', label: 'Portfolio', hint: 'All sites ranked by what needs attention', icon: <DashboardOutlined /> },
+      { key: 'sat-trends', label: 'Trends and forecasts', hint: 'Disturbance trend, permit, rehabilitation, water, fires', icon: <LineChartOutlined /> },
+      { key: 'sat-alerts', label: 'Alert analysis', hint: 'Alerts by month and type, response times', icon: <BellOutlined /> },
+      { key: 'sat-ground', label: 'Ground movement and tailings', hint: 'InSAR and tailings facilities across sites', icon: <RiseOutlined /> }
     ]
   },
   {
@@ -109,6 +122,7 @@ const ENV_GROUPS = [
 ];
 const ENV_KEYS = ENV_GROUPS.flatMap((g) => (g.items ? g.items.map((i) => i.key) : [g.key]));
 const ENV_OLD = { sustainability: 'goals', advanced: 'intelligence' };
+const SAT_VIEWS = { 'sat-portfolio': 'portfolio', 'sat-trends': 'trends', 'sat-alerts': 'alerts', 'sat-ground': 'ground' };
 const REPORT_KIND = { 'report-iso14001': 'iso14001', 'report-safety': 'safety', 'report-eia': 'eia' };
 const envTab = (search) => {
   const raw = new URLSearchParams(search).get('tab') || 'overview';
@@ -451,7 +465,10 @@ function EnvironmentalManagement() {
         <div className="ev-section"><EnvironmentalDocumentGenerator key={activeTab} kinds={[REPORT_KIND[activeTab]]} onGenerated={() => refetch()} /></div>
       )}
       {activeTab === 'ghg' && <div className="ev-section et-page"><EmissionsPage /></div>}
-      {!['overview', 'ai-services', 'ghg'].includes(activeTab) && !REPORT_KIND[activeTab] && (
+      {activeTab === 'satellite' && <div className="ev-section"><SatellitePage embedded /></div>}
+      {activeTab === 'location-check' && <div className="ev-section"><LocationCheck /></div>}
+      {SAT_VIEWS[activeTab] && <div className="ev-section"><SatelliteAnalytics view={SAT_VIEWS[activeTab]} /></div>}
+      {!['overview', 'ai-services', 'ghg', 'satellite', 'location-check'].includes(activeTab) && !SAT_VIEWS[activeTab] && !REPORT_KIND[activeTab] && (
         <div className="ev-section"><AdvancedEnvironmentalDashboard key={dataVersion} section={activeTab} /></div>
       )}
 

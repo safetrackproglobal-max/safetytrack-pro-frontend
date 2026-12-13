@@ -217,7 +217,6 @@ const TodayOnSitePage = lazyPage(() => import('./pages/TodayOnSitePage'));
 const CompetencePage = lazyPage(() => import('./pages/CompetencePage'));
 const SifPage = lazyPage(() => import('./pages/SifPage'));
 const SiteSignInPage = lazyPage(() => import('./pages/SiteSignInPage'));
-const SatellitePage = lazyPage(() => import('./pages/SatellitePage'));
 // First aid is in the main bundle (not lazy): the service worker pre-stores main, so the guides and emergency numbers open without signal.
 const SiteSignInPublic = lazyPage(() => import('./pages/SiteSignInPublic'));
 const QrOpenPage = lazyPage(() => import('./pages/QrOpenPage'));
@@ -325,9 +324,9 @@ const HELP_BUBBLE_PUBLIC = ['/signup', '/login', '/pricing', '/payment', '/conta
 const HELP_BUBBLE_HIDE = ['/help', '/sds/', '/sds-site/', '/sds-offline', '/first-aid', '/ready-check', '/roll-call', '/voice', '/signin/', '/tag/', '/verify/', '/shared/', '/survey/', '/emergency/', '/d/', '/editor', '/documents/', '/reviews'];
 const HelpBubble = () => {
   const { pathname } = useLocation();
-  const { isAuthenticated } = useAuth();
   if (HELP_BUBBLE_HIDE.some((p) => pathname.startsWith(p)) || /^\/lifting\/[^/]+\/day/.test(pathname) || FULL_PAGE_ROUTES.some((r) => pathname.startsWith(r))) return null;
-  if (!HELP_BUBBLE_PUBLIC.includes(pathname) && !(isAuthenticated && !['/', '/home'].includes(pathname))) return null;
+  // inside the app, Help is a button in the top bar (it no longer floats over page content); the bubble stays on public pages
+  if (!HELP_BUBBLE_PUBLIC.includes(pathname)) return null;
   return <React.Suspense fallback={null}><HelpAssistant /></React.Suspense>;
 };
 
@@ -1453,11 +1452,8 @@ const AppContent = () => {
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 
-          <ProtectedRoute path="/satellite">
-            <DashboardLayoutWrapper>
-              <SatellitePage />
-            </DashboardLayoutWrapper>
-          </ProtectedRoute>
+          {/* Satellite monitoring now lives in Environmental > Satellite; old links (and ?site=) still work */}
+          <Route path="/satellite" render={({ location }) => <Redirect to={`/environmental-management?tab=satellite${new URLSearchParams(location.search).get('site') ? `&site=${new URLSearchParams(location.search).get('site')}` : ''}`} />} />
 
           <ProtectedRoute path="/first-aid">
             <DashboardLayoutWrapper>

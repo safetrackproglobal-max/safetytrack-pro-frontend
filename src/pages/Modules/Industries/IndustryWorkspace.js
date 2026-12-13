@@ -8,7 +8,7 @@ import {
 } from 'antd';
 import {
   AlertOutlined, AuditOutlined, BookOutlined, CalculatorOutlined, DeleteOutlined, DeleteRowOutlined, EditOutlined, ExperimentOutlined, FileTextOutlined,
-  FolderOutlined, PlusOutlined, SafetyCertificateOutlined, TeamOutlined, WarningOutlined, CheckSquareOutlined, CloudOutlined, ClusterOutlined, ThunderboltOutlined,
+  FolderOutlined, GlobalOutlined, PlusOutlined, SafetyCertificateOutlined, TeamOutlined, WarningOutlined, CheckSquareOutlined, CloudOutlined, ClusterOutlined, ThunderboltOutlined,
 } from '@ant-design/icons';
 import { apiDelete, apiGet, apiPost, apiPut } from '../../../services/api';
 import DashboardOverview from '../../../components/dashboard/DashboardOverview';
@@ -18,6 +18,7 @@ import ChemicalWaste from './chemical/ChemicalWaste';
 import { Approval, ChemExposure, MajorHazard, Spill } from './chemical/ChemicalPart3';
 import ChemicalFolders from './chemical/ChemicalFolders';
 import SdsRegister from '../../../components/sds/SdsRegister';
+import SatelliteAnalytics from '../../../components/satellite/SatelliteAnalytics';
 import { useOilGasTabs } from './oilgas/OilGas';
 import { useMiningTabs } from './mining/Mining';
 import { useGeneralTabs } from './general/General';
@@ -172,6 +173,9 @@ const IndustryWorkspace = ({ industryId }) => {
           </div>
         ) },
         };
+        // satellite sites of this industry's types, from Environmental > Satellite
+        const satTab = (kinds, title) => ({ key: 'satellite', label: <span><GlobalOutlined /> Satellite</span>,
+          children: <SatelliteAnalytics view="portfolio" kinds={kinds} title={title} compact /> });
         const docs = cfg.chem ? { ...T.documents, label: <span><FolderOutlined /> Documents</span>, children: <ChemicalFolders /> } : T.documents;
         const items = cfg.chem ? [
           T.overview, ...chem.tabs,
@@ -184,7 +188,10 @@ const IndustryWorkspace = ({ industryId }) => {
           { key: 'spill', label: <span><ThunderboltOutlined /> Spill response</span>, children: <Spill register={chem.ctx?.data?.items} /> },
           docs, T.hazards, T.tools,
           { key: 'rules', label: <span><BookOutlined /> Rules by country</span>, children: chem.rules },
-        ] : cfg.og ? [T.overview, ...ogTabs, T.hazards, T.tools, T.documents] : key === 'mining' ? [T.overview, ...mnTabs, T.hazards, T.tools, T.documents] : key === 'general' ? [T.overview, ...gnTabs, T.hazards, T.tools, T.documents] : key === 'construction' ? [T.overview, ...cnTabs, T.hazards, T.tools, T.documents] : key === 'healthcare' ? [T.overview, ...hcTabs, T.hazards, T.tools, T.documents] : key === 'maritime' ? [T.overview, ...mrTabs, T.hazards, T.tools, T.documents] : [T.overview, T.hazards, T.tools, T.documents];
+        ] : cfg.og ? [T.overview, ...ogTabs, satTab(['oil_gas'], 'Oil and gas facilities from space'), T.hazards, T.tools, T.documents]
+          : key === 'mining' ? [T.overview, ...mnTabs, satTab(['mine', 'tailings'], 'Mines and tailings from space'), T.hazards, T.tools, T.documents]
+          : key === 'general' ? [T.overview, ...gnTabs, satTab(['plant'], 'Plants and factories from space'), T.hazards, T.tools, T.documents]
+          : key === 'construction' ? [T.overview, ...cnTabs, satTab(['construction'], 'Construction sites from space'), T.hazards, T.tools, T.documents] : key === 'healthcare' ? [T.overview, ...hcTabs, T.hazards, T.tools, T.documents] : key === 'maritime' ? [T.overview, ...mrTabs, T.hazards, T.tools, T.documents] : [T.overview, T.hazards, T.tools, T.documents];
         const active = items.some((t) => t.key === tabParam) ? tabParam : 'overview';
         const groups = industryGroups(key, items);
         const current = items.find((t) => t.key === active);
