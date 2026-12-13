@@ -12,6 +12,7 @@ import {
 } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import sdsService, { sdsErr } from '../../services/sdsService';
+import { offlineMeta, offlineSupported, removeOffline, saveOffline } from '../../services/sdsOffline';
 
 const { Text, Paragraph, Title } = Typography;
 const STATUS = {
@@ -119,6 +120,8 @@ function SdsRegister({ embedded = true, compact = false }) {
   const [askIds, setAskIds] = useState([]);
   const [askEveryone, setAskEveryone] = useState(false);
   const [askDays, setAskDays] = useState(14);
+  const [offMeta, setOffMeta] = useState(null);
+  const [offBusy, setOffBusy] = useState('');
   const [addForm] = Form.useForm();
   const [editForm] = Form.useForm();
   const canManage = !!data?.can_manage;
@@ -134,6 +137,16 @@ function SdsRegister({ embedded = true, compact = false }) {
   useEffect(() => { loadLocs(); }, [loadLocs]);
   const loadMine = useCallback(() => { sdsService.myReading().then((r) => setMyReading(r?.data || [])).catch(() => setMyReading([])); }, []);
   useEffect(() => { loadMine(); }, [loadMine]);
+  useEffect(() => { offlineMeta().then(setOffMeta).catch(() => setOffMeta(null)); }, []);
+  const saveForOffline = async () => {
+    setOffBusy('Starting...');
+    try {
+      const m = await saveOffline((p) => setOffBusy(p.total ? `Saving ${Math.min(p.done + 1, p.total)} of ${p.total}${p.name ? `: ${p.name}` : ''}` : 'Saving...'));
+      await import('../../pages/SdsOfflinePage');          // keep the offline page itself on the device too
+      setOffMeta(m);
+      message.success(`${m.sheets} safety data sheet(s) saved on this device. Open them without signal at /sds-offline.`);
+    } catch (e) { message.error(sdsErr(e, 'Could not save for offline use.')); } finally { setOffBusy(''); }
+  };
   const confirmRead = async (id) => {
     try { await sdsService.markRead(id); message.success('Thank you. Your reading is recorded.'); loadMine(); if (detail?.id === id) openDetail(id); } catch (e) { message.error(sdsErr(e)); }
   };
@@ -339,6 +352,23 @@ function SdsRegister({ embedded = true, compact = false }) {
           onRow={(r) => ({ onDoubleClick: () => openDetail(r.id) })}
           locale={{ emptyText: <Empty description={canManage ? 'No safety data sheets yet. Add the supplier PDF, or record a request to the supplier.' : 'No safety data sheets yet.'} /> }} />
       </Card>
+
+      {offlineSupported() && (
+        <Card size="small" style={{ marginTop: 12 }} title="Offline on this device" data-testid="sds-offline-card">
+          <Space wrap>
+            {offMeta ? <Text>{offMeta.sheets} sheet(s) saved {new Date(offMeta.saved_at).toLocaleString()} ({Math.round((offMeta.bytes || 0) / 1048576)} MB)</Text>
+              : <Text type="secondary">Not saved on this device.</Text>}
+            <Button type="primary" loading={!!offBusy} onClick={saveForOffline}>{offMeta ? 'Update offline copy' : 'Save for offline use'}</Button>
+            {offMeta && <Button href="/sds-offline" target="_blank">Open offline view</Button>}
+            {offMeta && <Button danger type="text" onClick={() => removeOffline().then(() => { setOffMeta(null); message.success('Removed from this device.'); })}>Remove from this device</Button>}
+          </Space>
+          {offBusy && <div style={{ marginTop: 6 }}><Text type="secondary">{offBusy}</Text></div>}
+          <Paragraph type="secondary" style={{ fontSize: 12, margin: '6px 0 0' }}>
+            For sites without signal: keeps every current SDS (summary, PDF, pictograms) on this phone or tablet, viewable at /sds-offline with no sign-in.
+            Use it on company devices; anyone holding the device can read them. The copy updates itself once a day when the device is online.
+          </Paragraph>
+        </Card>
+      )}
 
       {!!locs.length && (
         <Card size="small" style={{ marginTop: 12 }} title={<span><EnvironmentOutlined /> SDS by location</span>}
