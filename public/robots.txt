@@ -29,6 +29,14 @@ Disallow: /*?sessionid=
 Disallow: /*?token=
 Disallow: /voice/track
 Disallow: /voice/rewards
+# private links (QR codes, shared links, sign-in passes): pages exist only for the person holding the link
+Disallow: /app.html
+Disallow: /sds/
+Disallow: /sds-site/
+Disallow: /tag/
+Disallow: /signin/
+Disallow: /verify/
+Disallow: /sds-offline
 
 # ============================================
 # AI RETRIEVAL CRAWLERS — WELCOMED

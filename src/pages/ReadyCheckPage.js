@@ -170,11 +170,14 @@ const Check = ({ meta, cached, onSaved, startTask, permitId }) => {
       <Title level={3} style={{ marginTop: 4 }}><span aria-hidden="true">{PICTURE[task.key]}</span> {taskName(lang, task)}</Title>
       {permitId && /^\d+$/.test(permitId) && <Alert type="info" showIcon style={{ marginBottom: 12 }} message="This check is for a permit to work" description="Your answers are linked to the permit. A supervisor sees them before work starts." />}
       <Before data={before} t={t} />
+      {task.rain_level && <Alert type={task.rain_level === 'high' ? 'error' : 'warning'} showIcon style={{ marginBottom: 12 }} data-testid="rc-rain"
+        message={`Rain today${meta.rain?.place ? ` at ${meta.rain.place}` : ''}: flood risk ${task.rain_level === 'high' ? 'HIGH' : 'MEDIUM'}`}
+        description="Questions about rain are added for this work. If one of them is not in place, stop and tell your supervisor." />}
       <Paragraph type="secondary">{t.seeNow}</Paragraph>
       {task.controls.map((c, i) => (
         <Card key={c.id} size="small" style={{ marginBottom: 10, borderRadius: 12, borderLeft: `5px solid ${{ yes: '#52c41a', no: '#ff4d4f', na: '#8c8c8c' }[answers[c.id]] || '#d9d9d9'}` }}>
           <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', marginBottom: 10 }}>
-            <Text strong style={{ flex: 1, fontSize: 16 }} id={`rc-${c.id}`}>{i + 1}. {controlText(lang, task, c)}</Text>
+            <Text strong style={{ flex: 1, fontSize: 16 }} id={`rc-${c.id}`}>{i + 1}. {c.rain && <Tag color="blue" style={{ verticalAlign: 2 }}>Rain</Tag>}{controlText(lang, task, c)}</Text>
             <Button aria-label={t.readAloud} icon={<SoundOutlined />} onClick={() => speak(controlText(lang, task, c), lang)} />
           </div>
           <div role="group" aria-labelledby={`rc-${c.id}`} style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>

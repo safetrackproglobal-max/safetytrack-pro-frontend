@@ -10,6 +10,7 @@ import {
 } from '@ant-design/icons';
 import api from '../services/api';
 import { errorText } from '../services/siteSafetyService';
+import FloodPlanning from '../components/flood/FloodPlanning';
 import './todayOnSite.css';
 
 const { Title, Text } = Typography;
@@ -141,6 +142,7 @@ export default function TodayOnSitePage() {
         <Section testid="tos-site" title="Site" items={d.site} go={go} empty="No equipment, corrective action or incident problems today." />
         <Weather w={wx} err={wxErr} />
       </div>
+      {!screen && <div style={{ marginTop: 12 }}><FloodPlanning compact /></div>}
       <p className="tos-note">{d.note}</p>
       {!d.act_now.length && !d.work.length && !d.people.length && !d.site.length && (
         <Empty description="Nothing recorded for today yet. Ready Checks, lifts, permits and toolbox talks appear here as they are recorded." />

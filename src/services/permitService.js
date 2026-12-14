@@ -6,6 +6,7 @@ const call = async (method, url, data, config = {}) => {
   if (res.status >= 200 && res.status < 300 && res.data?.success !== false) return res.data;
   const err = new Error(res.data?.error || `Request failed (${res.status})`);
   err.status = res.status;
+  err.data = res.data;
   throw err;
 };
 
@@ -17,7 +18,7 @@ const permitService = {
   update: (id, data) => call('put', `/work-permits/${id}`, data),
   preview: (id) => call('get', `/work-permits/${id}/preview`),
   generate: (id) => call('post', `/work-permits/${id}/generate`),
-  setStatus: (id, action, notes) => call('post', `/work-permits/${id}/status`, { action, notes }),
+  setStatus: (id, action, notes, extra = {}) => call('post', `/work-permits/${id}/status`, { action, notes, ...extra }),
   attach: (id, requirement, file) => {
     const fd = new FormData();
     fd.append('requirement', requirement);

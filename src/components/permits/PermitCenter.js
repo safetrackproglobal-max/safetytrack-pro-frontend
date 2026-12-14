@@ -11,6 +11,7 @@ import {
 import permitService from '../../services/permitService';
 import PermitWizard from './PermitWizard';
 import SubmitForApproval from '../submissions/SubmitForApproval';
+import { PermitFloodTag } from '../flood/FloodPlanning';
 import './Permits.css';
 
 const { Text, Paragraph } = Typography;
@@ -43,6 +44,8 @@ function PermitCenter() {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [wizard, setWizard] = useState(null);        // { type } | { permit }
   const [submitDoc, setSubmitDoc] = useState(null);
+  const [gate, setGate] = useState(null);           // {permit, gate, error}
+  const [reason, setReason] = useState('');
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -82,7 +85,10 @@ function PermitCenter() {
       okButtonProps: { danger: action === 'cancel' || action === 'suspend' },
       onOk: async () => {
         try { await permitService.setStatus(p.id, action, notes); message.success(`Permit ${labels[action].toLowerCase()}d`); load(); }
-        catch (e) { message.error(e.message); throw e; }
+        catch (e) {
+          if (e.data?.code === 'GATE_BLOCKED' && e.data?.gate) { setReason(''); setGate({ permit: p, gate: e.data.gate, error: e.message }); return; }
+          message.error(e.message); throw e;
+        }
       },
     });
   };
@@ -109,6 +115,7 @@ function PermitCenter() {
       ) : '—'),
     },
     { title: 'Risk', dataIndex: 'risk_level', width: 90, render: (r) => (r ? <Tag color={RISK_COLOR[r]}>{r}</Tag> : '—') },
+    { title: 'Rain', key: 'rain', width: 120, render: (_, p) => (p.flood?.level ? <PermitFloodTag flood={p.flood} /> : '—') },
     { title: 'Status', dataIndex: 'status', width: 190, render: (s) => <Tag color={PERMIT_STATUS[s]?.color}>{PERMIT_STATUS[s]?.label || s}</Tag> },
     {
       title: '', key: 'a', width: 260,
@@ -192,6 +199,20 @@ function PermitCenter() {
 
       <PermitWizard open={!!wizard} catalog={catalog} permitType={wizard?.type} permit={wizard?.permit}
         onClose={() => { setWizard(null); load(); }} onSaved={() => load()} />
+      <Modal open={!!gate} title={gate ? `${gate.permit.permit_number}: work cannot start yet` : ''} onCancel={() => setGate(null)} okText="Start with this reason"
+        okButtonProps={{ danger: true, disabled: reason.trim().length < 10 }} data-testid="permit-gate"
+        onOk={async () => {
+          try { await permitService.setStatus(gate.permit.id, 'activate', '', { override_reason: reason.trim() }); message.success('Permit active: the reason is recorded and supervisors are told'); setGate(null); load(); }
+          catch (e) { message.error(e.message); }
+        }}>
+        {gate && (<>
+          {gate.gate.blockers.map((b) => <Alert key={b} type="error" showIcon style={{ marginBottom: 6 }} message={b} />)}
+          {gate.gate.warnings.map((w) => <Alert key={w} type="warning" showIcon style={{ marginBottom: 6 }} message={w} />)}
+          {(gate.gate.passed || []).length > 0 && <Paragraph type="secondary" style={{ fontSize: 12 }}>Passed: {gate.gate.passed.join(' ')}</Paragraph>}
+          <Paragraph style={{ marginTop: 8 }}>Wait for the conditions to improve, or, as a supervisor, start it with a full reason (at least 10 characters). The reason is kept on the permit and supervisors are told.</Paragraph>
+          <Input.TextArea rows={3} value={reason} onChange={(e) => setReason(e.target.value)} maxLength={500} placeholder="e.g. Emergency pumping: crew stays out of the trench, pumps running, watch posted" />
+        </>)}
+      </Modal>
       <SubmitForApproval open={!!submitDoc} document={submitDoc} onClose={() => setSubmitDoc(null)} onSubmitted={load} />
     </div>
   );

@@ -1,5 +1,6 @@
 // src/components/permits/PermitWizard.js
 // Guided permit form: details -> risk assessment -> precautions & PPE -> gas tests -> documents & sign-off -> style & preview.
+import { FloodHint } from '../flood/FloodPlanning';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Drawer, Steps, Form, Input, DatePicker, Button, Space, Table, InputNumber, Select, Checkbox, Tag, Alert, Upload,
@@ -36,6 +37,8 @@ function PermitWizard({ open, catalog, permitType, permit: existing, onClose, on
   const [step, setStep] = useState(0);
   const [permit, setPermit] = useState(existing || null);
   const [form] = Form.useForm();
+  const wLocation = Form.useWatch('location', form);
+  const wPeriod = Form.useWatch('period', form);
   const [hazards, setHazards] = useState([]);
   const [precautions, setPrecautions] = useState([]);
   const [ppe, setPpe] = useState([]);
@@ -189,6 +192,7 @@ function PermitWizard({ open, catalog, permitType, permit: existing, onClose, on
             rules={[{ required: true, message: 'Set when the permit starts and ends' }]}>
             <DatePicker.RangePicker showTime={{ format: 'HH:mm' }} format="DD MMM YYYY HH:mm" style={{ width: '100%' }} />
           </Form.Item>
+          <FloodHint location={wLocation} start={wPeriod?.[0]?.format('YYYY-MM-DDTHH:mm:ss')} end={wPeriod?.[1]?.format('YYYY-MM-DDTHH:mm:ss')} permitType={existing?.permit_type || permitType || 'custom'} />
           <Divider orientation="left" plain>Extra fields (optional)</Divider>
           {customFields.map((c, i) => (
             <Space key={i} style={{ display: 'flex', marginBottom: 8 }} wrap>

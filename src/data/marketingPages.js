@@ -181,7 +181,7 @@ export const SOLUTIONS = [
     summary: 'Create, approve, and manage work permits with audit trails and integrated risk assessments.',
     title: 'Permit to Work Software | SafeTrack Pro Global',
     description:
-      'Permit to work software to create, approve, and manage work permits with integrated risk assessments and complete audit trails.',
+      'Permit to work software to create, approve and manage work permits with risk assessments, start-of-work checks, a rain and flood check for the permit dates and a full audit trail.',
     h1: 'Permit to Work Software with Built-In Risk Assessment',
     lead:
       'Create, approve, and manage work permits with complete audit trails and integrated risk assessments, for oil and gas, construction, and other high-risk operations.',
@@ -200,6 +200,7 @@ export const SOLUTIONS = [
       }
     ],
     capabilities: [
+      'Rain and flood check for every permit: the Low / Medium / High level for its own days, the rain controls for its type, and a supervisor\'s reason needed to start excavation, confined space, height, scaffold, lifting or diving work on a High day',
       'Create and manage work permits',
       'Approval workflows',
       'Integrated risk assessments',
@@ -468,7 +469,7 @@ export const SOLUTIONS = [
     summary: 'Live KPIs, incident heatmaps, and compliance status, configurable for any role.',
     title: 'Real-Time HSE Dashboard Software | SafeTrack Pro Global',
     description:
-      'Real-time HSE dashboards with live KPIs, incident heatmaps, and compliance status, configurable for any industry and any role.',
+      'Real-time HSE dashboards with live KPIs, incident heatmaps and compliance status, plus a Today on site board for supervisors, configurable for any industry and role.',
     h1: 'Real-Time HSE Dashboard Software',
     lead:
       'Live KPIs, incident heatmaps, and compliance status, configurable for any industry and any role.',
@@ -2270,7 +2271,7 @@ export const INDUSTRIES = [
     name: 'Education',
     title: 'Education & Campus Safety Software | SafeTrack Pro Global',
     description:
-      'Education HSE software for student safety, campus security, emergency drills, and facility inspections. Aligned with FERPA.',
+      'Education HSE software for schools, colleges and universities: student and staff safety, campus incidents, emergency drills, facility inspections and safety documents.',
     lead:
       'Campus safety management for schools, universities, and educational institutions with student welfare, emergency preparedness, and facility safety monitoring.',
     tags: ['Student Safety', 'Campus Security', 'Emergency Drills', 'Facility Inspections'],

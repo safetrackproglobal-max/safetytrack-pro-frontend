@@ -250,6 +250,21 @@ export const HELP_ARTICLES = [
     links: [['ESG', '/esg'], ['Satellite', '/environmental-management?tab=satellite']],
   },
   {
+    id: 'flood-planning', cat: 'company-tools', title: 'Rain and flood planning for permits, Ready Checks and the morning briefing',
+    keywords: 'flood rain forecast level low medium high permit ready check today board toolbox talk place default match words storage pumping stop rule excavation confined space',
+    summary: 'One Low / Medium / High rain level per place and day, used by permits, Ready Checks, Today on site and the daily toolbox talk.',
+    steps: [
+      'Open Environmental > Monitor > Rain and flood planning. Satellite sites are listed automatically; press "Add a place" for other places (yard, depot, plant, project), click the map or use your location.',
+      'Give each place the words that appear in your permit and Ready Check locations (for example: yard, workshop, north trench), its rain alert level and, if you have one, the spare storage and pumping rate of its sump or pond. Choose the default place.',
+      'Each place gets a level for every one of the next 7 days: Medium from the rain alert level or half the storage, High from twice the rain alert level, full storage or a river flood.',
+      'Permits: the permit form shows the level for the permit\'s own days and its rain controls. On a High day, excavation, confined space, height, scaffold, lifting and diving permits cannot be started without a supervisor\'s reason (recorded and sent to supervisors); other types get a warning.',
+      'Ready Check: on Medium and High days the rain questions for the task are added (for example "A pump is ready"). A "No" stops the job like any other control.',
+      'Today on site lists High places in "Act now" and permits on wet days in "High-risk work", with the 7-day grid and charts. The daily toolbox talk picks heavy rain when a Medium or High day is coming.',
+    ],
+    notes: ['Forecasts are a planning aid: check the sky, the ground and the water before work. A permit or Ready Check uses the place whose words appear in its location, otherwise the default place.'],
+    links: [['Rain and flood planning', '/environmental-management?tab=flood-plan'], ['Today on site', '/today']],
+  },
+  {
     id: 'satellite-pro', cat: 'company-tools', title: 'Satellite: flood risk, ground movement, protected areas, methane and flares',
     keywords: 'satellite flood risk rain forecast tailings pit storage freeboard pumping river insar ground movement rate mm per year tank quay wall embankment point protected area forest reserve ramsar national park methane plume oil slick flare kiln history year by year compare',
     summary: 'The panel under each satellite site: rain and flood risk, ground movement rates and points, protected areas, methane / slicks / flares, and the same season every year since 2020.',
