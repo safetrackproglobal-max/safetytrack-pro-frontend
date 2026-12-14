@@ -71,7 +71,9 @@ function ComplaintDrawer({ id, meta, people, points, onClose, onChanged }) {
   const [inv, setInv] = useState('');
   const [resp, setResp] = useState('');
   const [outcome, setOutcome] = useState(null);
+  const [when, setWhen] = useState(null);
   const history = useHistory();
+  const at = () => (when ? { at: when.format('YYYY-MM-DDTHH:mm:ss') } : {});
   const load = useCallback(() => apiGet(`/env/complaints/${id}`).then((r) => { setC(r.data); setCan(r.can_manage); setInv(r.data.investigation); setResp(r.data.response); })
     .catch((e) => message.error(err(e))), [id]);
   useEffect(() => { load(); }, [load]);
@@ -110,7 +112,11 @@ function ComplaintDrawer({ id, meta, people, points, onClose, onChanged }) {
       {c.wind && c.category in { dust: 1, odour: 1, noise: 1 } && <Alert type="info" showIcon style={{ marginBottom: 12 }}
         message={`Wind came from the ${c.wind.from} that day: look first at sources to the ${c.wind.from} of the complainant.`} />}
       {can && <>
-        {c.status === 'new' && <Button type="primary" onClick={() => act({ action: 'acknowledge' }, 'Acknowledged')} style={{ marginBottom: 12 }}>Mark acknowledged to the complainant</Button>}
+        {c.status !== 'closed' && <Space wrap style={{ marginBottom: 10 }}>
+          <Text type="secondary" style={{ fontSize: 12 }}>Done earlier? Date it happened:</Text>
+          <DatePicker size="small" showTime value={when} onChange={setWhen} placeholder="Now" disabledDate={(d) => d && (d.isAfter(dayjs()) || d.isBefore(dayjs(c.received_at).startOf('day')))} />
+        </Space>}
+        {c.status === 'new' && <div><Button type="primary" onClick={() => act({ action: 'acknowledge', ...at() }, 'Acknowledged')} style={{ marginBottom: 12 }}>Mark acknowledged to the complainant</Button></div>}
         {c.status !== 'closed' && <Row gutter={10} style={{ marginBottom: 12 }}>
           <Col xs={24} md={12}><Select style={{ width: '100%' }} placeholder="Owner" value={c.owner_id || undefined} allowClear onChange={(v) => act({ owner_id: v || null })}
             options={people.map((p) => ({ value: p.id, label: p.name }))} /></Col>
@@ -122,7 +128,7 @@ function ComplaintDrawer({ id, meta, people, points, onClose, onChanged }) {
         <div><Button size="small" style={{ margin: '6px 0 12px' }} disabled={c.status === 'closed'} onClick={() => act({ investigation: inv }, 'Saved')}>Save investigation</Button></div>
         <Text strong>Response to the complainant</Text>
         <Input.TextArea rows={3} value={resp} onChange={(e) => setResp(e.target.value)} maxLength={6000} disabled={c.status === 'closed'} />
-        <div><Button size="small" type="primary" style={{ margin: '6px 0 12px' }} disabled={c.status === 'closed'} onClick={() => act({ action: 'respond', response: resp }, 'Response recorded')}>Record response</Button></div>
+        <div><Button size="small" type="primary" style={{ margin: '6px 0 12px' }} disabled={c.status === 'closed'} onClick={() => act({ action: 'respond', response: resp, ...at() }, 'Response recorded')}>Record response</Button></div>
         {c.status === 'responded' && <Space wrap style={{ display: 'flex', marginBottom: 12 }}>
           <Select placeholder="Was it substantiated?" style={{ width: 220 }} value={outcome} onChange={setOutcome} options={Object.entries(OUTCOME).map(([k, l]) => ({ value: k, label: l }))} />
           <Button onClick={() => act({ action: 'close', outcome }, 'Closed')} disabled={!outcome}>Close complaint</Button>
