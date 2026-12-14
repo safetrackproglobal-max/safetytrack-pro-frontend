@@ -5,7 +5,7 @@ import {
   Row, Col, Table, Tag, Progress, Alert, Button, Modal, Form, Input, Select, Space, message, Spin, Descriptions, DatePicker, Dropdown, Switch, InputNumber, Drawer
 } from 'antd';
 import {
-  EnvironmentOutlined, CloudOutlined, WarningOutlined, RiseOutlined, SafetyCertificateOutlined, PlusOutlined, DownloadOutlined, DashboardOutlined, RobotOutlined, ThunderboltOutlined, ReloadOutlined, CheckCircleOutlined, ExclamationCircleOutlined, TrophyOutlined, LineChartOutlined, GlobalOutlined, FireOutlined, FilePdfOutlined, BellOutlined, MenuOutlined, ExperimentOutlined
+  EnvironmentOutlined, CloudOutlined, WarningOutlined, RiseOutlined, SafetyCertificateOutlined, PlusOutlined, DownloadOutlined, DashboardOutlined, RobotOutlined, ThunderboltOutlined, ReloadOutlined, CheckCircleOutlined, ExclamationCircleOutlined, TrophyOutlined, LineChartOutlined, GlobalOutlined, FireOutlined, FilePdfOutlined, BellOutlined, MenuOutlined, ExperimentOutlined, ScheduleOutlined, TeamOutlined
 } from '@ant-design/icons';
 import moment from 'moment';
 import { useHistory, useLocation } from 'react-router-dom';
@@ -25,6 +25,8 @@ import EnvironmentalDocumentGenerator from '../../components/environmental/Envir
 import SatellitePage from '../SatellitePage';
 import SatelliteAnalytics from '../../components/satellite/SatelliteAnalytics';
 import LocationCheck from '../../components/environmental/LocationCheck';
+import MonitoringPlan from '../../components/environmental/MonitoringPlan';
+import CommunityComplaints from '../../components/environmental/CommunityComplaints';
 
 // Import the enhanced components
 
@@ -75,6 +77,7 @@ const ENV_GROUPS = [
   {
     key: 'e-monitor', label: 'Monitor', icon: <GlobalOutlined />, items: [
       { key: 'live-monitoring', label: 'Live map', hint: 'Sites, detections and cameras', icon: <GlobalOutlined /> },
+      { key: 'monitoring-plan', label: 'Monitoring plan', hint: 'Sampling points, schedule, permit limits, missed samples', icon: <ScheduleOutlined /> },
       { key: 'location-check', label: 'Location check', hint: 'Water and air quality, forecast and field tests at any point', icon: <EnvironmentOutlined /> },
       { key: 'air-quality', label: 'Air quality', hint: 'Sensors and readings', icon: <CloudOutlined /> },
       { key: 'water-quality', label: 'Water quality', hint: 'Samples and limits', icon: <ExperimentOutlined /> },
@@ -94,6 +97,7 @@ const ENV_GROUPS = [
   {
     key: 'e-respond', label: 'Respond', icon: <WarningOutlined />, items: [
       { key: 'incidents', label: 'Incidents', hint: 'Report and follow up', icon: <WarningOutlined /> },
+      { key: 'complaints', label: 'Community complaints', hint: 'Grievances from neighbours, response deadlines, outcome', icon: <TeamOutlined /> },
       { key: 'alerts', label: 'Alerts', hint: 'Open alerts from your records', icon: <BellOutlined /> }
     ]
   },
@@ -467,8 +471,10 @@ function EnvironmentalManagement() {
       {activeTab === 'ghg' && <div className="ev-section et-page"><EmissionsPage /></div>}
       {activeTab === 'satellite' && <div className="ev-section"><SatellitePage embedded /></div>}
       {activeTab === 'location-check' && <div className="ev-section"><LocationCheck /></div>}
+      {activeTab === 'monitoring-plan' && <div className="ev-section"><MonitoringPlan /></div>}
+      {activeTab === 'complaints' && <div className="ev-section"><CommunityComplaints /></div>}
       {SAT_VIEWS[activeTab] && <div className="ev-section"><SatelliteAnalytics view={SAT_VIEWS[activeTab]} /></div>}
-      {!['overview', 'ai-services', 'ghg', 'satellite', 'location-check'].includes(activeTab) && !SAT_VIEWS[activeTab] && !REPORT_KIND[activeTab] && (
+      {!['overview', 'ai-services', 'ghg', 'satellite', 'location-check', 'monitoring-plan', 'complaints'].includes(activeTab) && !SAT_VIEWS[activeTab] && !REPORT_KIND[activeTab] && (
         <div className="ev-section"><AdvancedEnvironmentalDashboard key={dataVersion} section={activeTab} /></div>
       )}
 

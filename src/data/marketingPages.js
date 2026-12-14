@@ -355,7 +355,10 @@ export const SOLUTIONS = [
       'Readings you enter, import or connect',
       'AI predictions',
       'Automated ESG reporting',
-      'Instant regulatory alerts'
+      'Instant regulatory alerts',
+      'Monitoring plan: sampling points with frequency and permit limits, reminders, overdue alerts, missed samples and 12-month baselines',
+      'Dust fallout and noise monitoring against published guideline values you can replace with your permit limits',
+      'Community complaints register with wind at the time, response deadlines, outcome and CAPA'
     ],
     industries: ['oil-and-gas', 'mining', 'chemical', 'manufacturing'],
     related: ['compliance-management-software', 'hse-analytics-software', 'hse-dashboard-software'],

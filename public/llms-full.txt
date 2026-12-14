@@ -826,6 +826,24 @@ Water and air quality at any place from satellites, ground stations and forecast
 6. Press "Watch" to re-check the point every 7, 14 or 30 days; supervisors get an alert when it gets worse. "CAPA" raises a corrective action from the findings; "PDF" downloads the report.
 Note: Satellite and model values show hotspots and changes; a laboratory sample or a calibrated monitor is the evidence for permits and drinking water. Supervisors run checks, up to 30 a day per company; everyone can read results and record field tests.
 
+## Monitoring plan: sampling schedule and permit limits
+List what you sample, how often and against which limits; see what is due, overdue or over the limit.
+1. Open Environmental > Monitor > Monitoring plan and press "Add monitoring point".
+2. Choose what is monitored (water, effluent, groundwater, air, dust fallout, noise, stack), how often, and who samples it.
+3. Type the limits from your permit. Defaults appear only where a published guideline exists and say which one.
+4. Set a baseline start month if you need 12 months of baseline data.
+5. Press "Record" to enter a result. Results over the limit are flagged and supervisors are told; raise a CAPA from the result.
+Note: The person who samples gets a reminder before each due date; supervisors are told once when a sample is overdue. Overdue samples also show on the Today board.
+
+## Community complaints (grievance register)
+Log complaints from neighbours, respond on time and record the outcome.
+1. Open Environmental > Respond > Community complaints and press "Log a complaint".
+2. Record what was said, where, the category and an owner. Mark it anonymous if the person asked: no name or contact is stored.
+3. With a location, the wind on that day is added automatically: it shows which direction the dust, noise or odour came from.
+4. Acknowledge within 2 days, investigate, record the response within 10 days, then close it as substantiated or not.
+5. Raise a CAPA from the complaint to remove the cause.
+Note: Contact details are seen only by supervisors and the owner. Late complaints alert supervisors and show on the Today board. Complaints count as evidence for affected communities (ESG S3).
+
 ## Construction site diary and controls
 A signed daily diary filled from the day's records, plus falls, permit to dig, traffic, silica and vibration.
 1. Open HSE Management, choose Construction, then Site diary.
