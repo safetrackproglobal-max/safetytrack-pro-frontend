@@ -13,6 +13,7 @@ import {
 import dayjs from 'dayjs';
 import sdsService, { sdsErr } from '../../services/sdsService';
 import { offlineMeta, offlineSupported, removeOffline, saveOffline } from '../../services/sdsOffline';
+import { PubchemFill, ReferenceCheck } from './SdsLookup';
 
 const { Text, Paragraph, Title } = Typography;
 const STATUS = {
@@ -411,6 +412,7 @@ function SdsRegister({ embedded = true, compact = false }) {
             </Upload.Dragger>
             {(reading || readNote) && <Alert style={{ margin: '10px 0' }} type="info" showIcon message={reading ? 'Reading the sheet...' : readNote} />}
             {addOpen?.mode === 'revision' && <Paragraph type="secondary" style={{ marginTop: 8 }}>The old revision stays current until you approve this one. Fields left empty are copied from it.</Paragraph>}
+            {addOpen?.mode !== 'revision' && <PubchemFill form={addForm} />}
           </>
         )}
         <Form form={addForm} layout="vertical" style={{ marginTop: 12 }}>
@@ -506,6 +508,8 @@ function SdsRegister({ embedded = true, compact = false }) {
                 {!!detail.precautionary.length && <div style={{ marginTop: 6 }}>{detail.precautionary.map((c) => <div key={c} style={{ fontSize: 12 }}><Text strong>{c}</Text> {wording[c] || ''}</div>)}</div>}
               </Card>
             )}
+
+            {!!detail.cas_numbers?.length && <ReferenceCheck sheetId={detail.id} />}
 
             {!!detail.regulatory?.length && (
               <Card size="small" style={{ marginBottom: 12 }} title="What this means for your company (from the hazard statements)">

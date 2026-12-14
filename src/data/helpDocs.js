@@ -186,6 +186,8 @@ export const HELP_ARTICLES = [
     steps: [
       'Open HSE > Chemical > Safety data sheets (or Document Management > Safety > SDS). Both show the same register.',
       'Click "Add SDS" and drop the supplier PDF. We read the product, supplier, CAS and UN numbers, signal word, pictograms and H and P codes from it. Check every field against the sheet.',
+      'Under "Fill from PubChem" in the same window, search the substance name or CAS number and click "Use": empty fields are filled with the GHS classification, first aid, storage, PPE and transport details from PubChem (free chemical database). Fields you already filled are kept. When the UN number depends on the concentration, choose the one on the sheet. Only the name or CAS number is sent.',
+      'Open a sheet with one CAS number and click "Check" under "Check the hazards against PubChem" to see hazard codes, pictograms or a signal word that differ from the reference classification. A mixture or a diluted product can differ for good reason.',
       'No sheet yet? Click "Request from supplier". We remind supervisors if the supplier is late.',
       'A supervisor checks the sheet, enters the revision date printed on it and clicks Approve. It becomes the current sheet for the linked chemicals.',
       'When the supplier sends a newer version, open the sheet and click "New revision". Approving it replaces the old one and moves the chemicals across.',
@@ -196,7 +198,7 @@ export const HELP_ARTICLES = [
       'No signal on site? On the phone or tablet, open Safety data sheets with signal and click "Save for offline use". The sheets then open at /sds-offline with no signal and no sign-in, and update themselves once a day when online.',
       'Decanting into a bottle, spray or tank? Open the approved sheet and click "Print GHS labels": product name, signal word, GHS pictograms, hazard and precautionary statements in full, supplier and emergency phone, in four sizes.',
     ],
-    notes: ['The register lists every chemical that has no current SDS. Review dates (every 36 months by default) are company practice: the legal duty is to hold the supplier\'s latest version and make it available to workers.'],
+    notes: ['PubChem describes the pure substance: the supplier\'s sheet stays the document of record. The register lists every chemical that has no current SDS. Review dates (every 36 months by default) are company practice: the legal duty is to hold the supplier\'s latest version and make it available to workers.'],
     links: [['Safety data sheets', '/hse-management/industry/chemical?tab=sds']],
   },
   {
@@ -253,7 +255,8 @@ export const HELP_ARTICLES = [
     summary: 'The panel under each satellite site: rain and flood risk, ground movement rates and points, protected areas, methane / slicks / flares, and the same season every year since 2020.',
     steps: [
       'Open Environmental > Satellite > Sites and map and choose a site. The panel below the map has five tabs.',
-      'Rain and flood: press "Site water settings" and enter the catchment, the spare storage before overflow and the pumping rate. The forecast is checked every 2.5 hours and gives a level (low, medium, high), the reasons and what to do.',
+      'Rain and flood: press "Site water settings" and enter the catchment, the spare storage before overflow and the pumping rate. The forecast is checked every 2.5 hours and gives a level (Low, Medium, High), the reasons and what to do.',
+      'The flood analysis shows the level for each of the next 7 days, the storage used day by day and the day it would be full, the rain in one day that fills the storage, a what-if with half or 50% more rain, the rain of the last 14 days (wet ground runs off more) and the level given on each past day.',
       'Ground movement: switch it on (the first run processes the last 6 months of radar). Press "Add a point on the map" for tanks, quay walls or embankment sections; each gets a rate in mm/year with its uncertainty. Set the alert level from the design or TARP.',
       'Protected areas: areas within 10 km from OpenStreetMap are listed with distance, overlap and newly disturbed land nearby. Upload your own (EIA maps, KBAs, water intakes) as GeoJSON or KML and set the alert distance.',
       'Methane, slicks, flares: switch the screening on, then confirm what each recurring heat source is. Hotspots at a routine flare are logged as flaring; emergency flares and unusual intensity raise alerts.',

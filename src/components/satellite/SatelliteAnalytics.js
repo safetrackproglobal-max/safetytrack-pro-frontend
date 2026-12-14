@@ -172,6 +172,7 @@ function Trends({ d, siteId, setSiteId }) {
     outd: c.outside.new_disturbed, wnew: c.inside.new_water, wlost: -(c.inside.water_lost || 0) }));
   const years = (r.years || []).map((y) => ({ y: String(y.year), bare: y.bare, veg: (y.sparse || 0) + (y.dense || 0), pct: y.bare_change_pct, lab: y.bare_change_pct != null ? `${y.bare_change_pct > 0 ? '+' : ''}${Math.round(y.bare_change_pct)}%` : '' }));
   const flood = (r.flood?.by_month || []).map((x) => ({ m: mon(x.month), medium: x.medium, high: x.high }));
+  const fhist = (r.flood?.history || []).map((h) => ({ d: dayjs(h.date).format('D MMM'), lvl: { low: 1, medium: 2, high: 3 }[h.level] || 0, level: h.level, rain: h.rain_72h, peak: h.peak_pct }));
   return (
     <>
       <Space wrap style={{ marginBottom: 12 }}>
@@ -283,6 +284,14 @@ function Trends({ d, siteId, setSiteId }) {
           </ChartCard>
         </Col>
       </Row>
+      <ChartCard title="Flood risk level each day, last 60 days" height={190} empty={fhist.length < 2 && 'Builds up from the daily rain forecast checks.'}
+        note="Bar height and colour: the level given that day (Low, Medium, High) from the forecast rain, storage and river. Hover for the rain forecast for the next 3 days.">
+        <BarChart data={fhist} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
+          {grid}<XAxis dataKey="d" tick={axis} /><YAxis tick={axis} width={60} domain={[0, 3]} ticks={[1, 2, 3]} tickFormatter={(v) => ({ 1: 'Low', 2: 'Medium', 3: 'High' }[v] || '')} />
+          <Tooltip formatter={(v, n, p) => [`${{ 1: 'Low', 2: 'Medium', 3: 'High' }[v] || '-'} · ${fmt(p.payload.rain)} mm in 3 days${p.payload.peak != null ? ` · storage peak ${fmt(p.payload.peak, 0)}%` : ''}`, 'Flood risk']} />
+          <Bar isAnimationActive={false} dataKey="lvl" name="Flood risk" radius={[3, 3, 0, 0]}>{fhist.map((h) => <Cell key={h.d} fill={h.level === 'high' ? UP : h.level === 'medium' ? OI[1] : DOWN} />)}</Bar>
+        </BarChart>
+      </ChartCard>
       <Card style={card} title="Rehabilitation in the last year">
         {!r.rehab ? <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="The change map is made after the first year of figures." /> : (
           <Row gutter={8}>

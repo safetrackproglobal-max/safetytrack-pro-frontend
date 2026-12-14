@@ -9,7 +9,7 @@ import {
   Typography, Upload, message,
 } from 'antd';
 import { AimOutlined, CloudOutlined, DeleteOutlined, EnvironmentOutlined, FireOutlined, HistoryOutlined, ReloadOutlined, RiseOutlined, SettingOutlined, UploadOutlined } from '@ant-design/icons';
-import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import dayjs from 'dayjs';
 import { apiDelete, apiGet, apiPost, apiPut } from '../../services/api';
 
@@ -50,31 +50,130 @@ export default function SatellitePro({ sid, pro, reload, startPick, picked, mapT
 }
 
 // ------------------------------------------------------------------------------------------------ rain and flood
+const LVL_COL = { low: C.green, medium: C.orange, high: C.red };
+const LVL_NUM = { low: 1, medium: 2, high: 3 };
+
+// Low / Medium / High band with the current level marked and labelled
+const LevelGauge = ({ level, label }) => (
+  <div style={{ minWidth: 260 }} data-testid="flood-gauge">
+    <div style={{ display: 'flex', gap: 3 }}>
+      {['low', 'medium', 'high'].map((k) => (
+        <div key={k} style={{ flex: 1, textAlign: 'center' }}>
+          <div style={{ height: 14, borderRadius: 4, background: LVL_COL[k], opacity: level === k ? 1 : 0.25, outline: level === k ? '2px solid #1f2d3d' : 'none' }} />
+          <div style={{ fontSize: 12, marginTop: 3, fontWeight: level === k ? 700 : 400, color: level === k ? '#1f2d3d' : '#8c98a4' }}>{LEVEL[k].text}</div>
+        </div>))}
+    </div>
+    {label && <div style={{ fontSize: 12, color: '#55697f', marginTop: 2 }}>{label}</div>}
+  </div>
+);
+
 function Flood({ pro, refresh, saveSite }) {
   const f = pro.flood;
   const s = pro.site;
   const [edit, setEdit] = useState(false);
   const [form] = Form.useForm();
   const a = f?.assess;
-  const daily = (f?.forecast?.daily || []).map((d) => ({ d: dayjs(d.date).format('ddd D'), rain: d.rain_mm, chance: d.chance_pct }));
+  const pr = f?.prediction;
+  const alert = f?.used?.rain_alert_mm || 50;
+  const rainRows = [...(f?.past || []).map((d) => ({ d: dayjs(d.date).format('D MMM'), observed: d.rain_mm, kind: 'observed' })),
+    ...(f?.forecast?.daily || []).map((d) => ({ d: dayjs(d.date).format('D MMM'), forecast: d.rain_mm, chance: d.chance_pct, kind: 'forecast' }))];
+  const todayLabel = f?.forecast?.daily?.[0] ? dayjs(f.forecast.daily[0].date).format('D MMM') : null;
+  const dayRows = (pr?.days || []).map((d) => ({ ...d, d: dayjs(d.date).format('ddd D'), n: LVL_NUM[d.level], tag: LEVEL[d.level].text }));
+  const storageMode = !!s.storage_m3;
+  const scen = (pr?.scenarios || []).map((x) => ({ ...x, name: { drier: 'Half the rain', forecast: 'As forecast', wetter: '50% more rain' }[x.scenario],
+    v: storageMode ? x.peak_storage_pct : x.total_rain_mm }));
+  const hist = (f?.history || []).map((h) => ({ ...h, d: dayjs(h.date).format('D MMM'), v: storageMode ? h.storage_pct : h.rain_72h }));
   const river = (f?.river?.days || []).map((d) => ({ d: dayjs(d.date).format('ddd D'), flow: d.flow_max }));
   const clim = f?.river_clim;
   const rows = a ? ['24h', '48h', '72h', '7d'].map((k) => ({ k, rain: f.forecast.windows[k].rain_mm, ...(a.calc[k] || {}) })) : [];
+  const counts = hist.reduce((m, h) => ({ ...m, [h.level]: (m[h.level] || 0) + 1 }), {});
+  const lvlTag = (l) => <Tag color={LEVEL[l].color} style={{ marginInlineEnd: 0 }}>{LEVEL[l].text}</Tag>;
   return (
     <div data-testid="flood">
       <Space wrap style={{ marginBottom: 8 }}>
-        {a ? <Tag color={LEVEL[a.level].color} style={{ fontSize: 14, padding: '2px 10px' }}>Flood risk: {LEVEL[a.level].text}</Tag> : <Tag>No forecast yet</Tag>}
         {f?.at && <Text type="secondary" style={{ fontSize: 12 }}>Forecast checked {dayjs(f.at).format('D MMM HH:mm')} · every 2.5 hours automatically</Text>}
         <Button size="small" onClick={() => refresh('flood')}>Check now</Button>
         <Button size="small" icon={<SettingOutlined />} onClick={() => { form.setFieldsValue({ catchment_ha: s.catchment_ha, runoff_coef: s.runoff_coef, storage_m3: s.storage_m3, pump_m3_day: s.pump_m3_day, rain_alert_mm: s.rain_alert_mm }); setEdit(true); }}>Site water settings</Button>
       </Space>
-      {!a ? <Empty description="Run the check to get the rain forecast for this site." image={Empty.PRESENTED_IMAGE_SIMPLE} /> : (
+      {!a ? <Empty description="Run the check to get the rain forecast for this site." image={Empty.PRESENTED_IMAGE_SIMPLE} /> : (<>
+        <Row gutter={[16, 12]} align="middle" style={{ marginBottom: 8 }}>
+          <Col xs={24} md={8}><Text strong>Flood risk now (next 3 days)</Text><LevelGauge level={a.level} label={a.reasons[0] || 'No heavy rain, river flood or overflow expected.'} /></Col>
+          <Col xs={12} md={4}><Statistic title="Rain next 24 h" value={f.forecast.windows['24h'].rain_mm} suffix="mm" /></Col>
+          <Col xs={12} md={4}><Statistic title="Rain next 3 days" value={f.forecast.windows['72h'].rain_mm} suffix="mm" /></Col>
+          <Col xs={12} md={4}><Statistic title={storageMode ? 'Peak storage use (7 days)' : 'Worst day (7 days)'} value={storageMode ? (pr?.peak?.storage_used_pct ?? '-') : (pr?.peak ? LEVEL[pr.peak.level].text : '-')} suffix={storageMode ? '%' : ''}
+            valueStyle={{ color: pr?.peak ? LVL_COL[pr.peak.level] : undefined }} /></Col>
+          <Col xs={12} md={4}>{pr?.fill_rain_mm != null ? <Statistic title="Rain in a day that fills the storage" value={pr.fill_rain_mm} suffix="mm" />
+            : <Statistic title="Your rain alert level" value={alert} suffix="mm / 24 h" />}</Col>
+        </Row>
+        {pr?.full_on && <Alert type="error" showIcon style={{ marginBottom: 8 }} message={`At this forecast the spare storage would be full on ${dayjs(pr.full_on).format('dddd D MMM')}: start dewatering before then.`} />}
+        {pr?.antecedent && <Alert type={pr.antecedent.ground === 'wet' ? 'warning' : 'info'} showIcon style={{ marginBottom: 8 }}
+          message={`Rain in the last 7 days: ${fmt(pr.antecedent.rain_7d_mm)} mm (14 days: ${fmt(pr.antecedent.rain_14d_mm)} mm). ${pr.antecedent.note}`} />}
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 10 }} data-testid="flood-days">
+          {dayRows.map((d) => (
+            <div key={d.date} style={{ border: `2px solid ${LVL_COL[d.level]}`, borderRadius: 8, padding: '4px 8px', minWidth: 92, textAlign: 'center', background: '#fff' }}>
+              <div style={{ fontSize: 12, fontWeight: 600 }}>{d.d}</div>
+              <div style={{ fontSize: 12 }}>{fmt(d.rain_mm)} mm{d.chance_pct != null ? ` · ${d.chance_pct}%` : ''}</div>
+              {storageMode && <div style={{ fontSize: 11, color: '#55697f' }}>storage {fmt(d.storage_used_pct, 0)}%</div>}
+              {lvlTag(d.level)}
+            </div>))}
+        </div>
         <Row gutter={16}>
+          <Col xs={24} xl={12}>
+            <Text strong style={{ fontSize: 13 }}>Rain: last 14 days measured by the weather model, next 7 days forecast (mm/day)</Text>
+            <div style={{ width: '100%', height: 220 }}><ResponsiveContainer><BarChart data={rainRows} margin={{ top: 18, right: 8, left: 0, bottom: 0 }}>
+              <CartesianGrid stroke="#eef2f6" vertical={false} /><XAxis dataKey="d" tick={axis} interval={2} /><YAxis tick={axis} width={36} />
+              <Tooltip formatter={(v, n, p) => [`${fmt(v)} mm${p?.payload?.chance != null ? ` (chance ${p.payload.chance}%)` : ''}`, n]} /><Legend wrapperStyle={{ fontSize: 12 }} />
+              <ReferenceLine y={alert} stroke={C.red} strokeDasharray="4 4" label={{ value: `alert ${alert} mm`, fontSize: 11, fill: '#55697f', position: 'insideTopLeft' }} />
+              {todayLabel && <ReferenceLine x={todayLabel} stroke="#8c98a4" label={{ value: 'today', fontSize: 11, fill: '#55697f', position: 'top' }} />}
+              <Bar isAnimationActive={false} dataKey="observed" name="Last 14 days" fill="#56B4E9" radius={[3, 3, 0, 0]} />
+              <Bar isAnimationActive={false} dataKey="forecast" name="Forecast" fill={C.blue} radius={[3, 3, 0, 0]} />
+            </BarChart></ResponsiveContainer></div>
+          </Col>
+          <Col xs={24} xl={12}>
+            <Text strong style={{ fontSize: 13 }}>{storageMode ? 'Predicted storage use day by day (%), with the level each day' : 'Predicted level each day (rain against your alert level)'}</Text>
+            <div style={{ width: '100%', height: 220 }}><ResponsiveContainer><BarChart data={dayRows} margin={{ top: 18, right: 64, left: 0, bottom: 0 }}>
+              <CartesianGrid stroke="#eef2f6" vertical={false} /><XAxis dataKey="d" tick={axis} />
+              {storageMode ? <YAxis tick={axis} width={40} unit="%" /> : <YAxis tick={axis} width={40} unit=" mm" />}
+              <Tooltip formatter={(v, n, p) => [storageMode ? `${fmt(v, 0)}% of the storage (${fmt(p.payload.held_m3, 0)} m³ held) · ${p.payload.tag}` : `${fmt(v)} mm · ${p.payload.tag}`, storageMode ? 'Storage used' : 'Rain']} />
+              {storageMode ? <ReferenceLine y={50} stroke={C.orange} strokeDasharray="4 4" label={{ value: 'Medium', fontSize: 11, fill: '#55697f', position: 'right' }} />
+                : <ReferenceLine y={alert} stroke={C.orange} strokeDasharray="4 4" label={{ value: 'Medium', fontSize: 11, fill: '#55697f', position: 'right' }} />}
+              {storageMode ? <ReferenceLine y={100} stroke={C.red} strokeDasharray="4 4" label={{ value: 'Full: High', fontSize: 11, fill: '#55697f', position: 'right' }} />
+                : <ReferenceLine y={2 * alert} stroke={C.red} strokeDasharray="4 4" label={{ value: 'High', fontSize: 11, fill: '#55697f', position: 'right' }} />}
+              <Bar isAnimationActive={false} dataKey={storageMode ? 'storage_used_pct' : 'rain_mm'} name={storageMode ? 'Storage used' : 'Rain'} radius={[4, 4, 0, 0]}>
+                {dayRows.map((d) => <Cell key={d.date} fill={LVL_COL[d.level]} />)}
+                <LabelList dataKey="tag" position="top" style={{ fontSize: 10, fill: '#55697f' }} />
+              </Bar>
+            </BarChart></ResponsiveContainer></div>
+          </Col>
+          <Col xs={24} xl={12}>
+            <Text strong style={{ fontSize: 13 }}>What if the forecast is wrong? ({storageMode ? 'peak storage use, %' : 'rain over 7 days, mm'})</Text>
+            <div style={{ width: '100%', height: 190 }}><ResponsiveContainer><BarChart data={scen} layout="vertical" margin={{ top: 4, right: 70, left: 8, bottom: 0 }}>
+              <CartesianGrid stroke="#eef2f6" horizontal={false} /><XAxis type="number" tick={axis} unit={storageMode ? '%' : ''} /><YAxis type="category" dataKey="name" tick={axis} width={110} />
+              <Tooltip formatter={(v, n, p) => [`${fmt(v, 0)}${storageMode ? '%' : ' mm'} · ${LEVEL[p.payload.level].text} risk`, storageMode ? 'Peak storage use' : 'Rain']} />
+              {storageMode && <ReferenceLine x={100} stroke={C.red} strokeDasharray="4 4" />}
+              <Bar isAnimationActive={false} dataKey="v" name="Peak" barSize={18} radius={[0, 4, 4, 0]}>
+                {scen.map((x) => <Cell key={x.scenario} fill={LVL_COL[x.level]} />)}
+                <LabelList dataKey="level" position="right" formatter={(l) => `${LEVEL[l]?.text || ''} risk`} style={{ fontSize: 11, fill: '#55697f' }} />
+              </Bar>
+            </BarChart></ResponsiveContainer></div>
+            <Text type="secondary" style={{ fontSize: 12 }}>Weather forecasts often miss rain totals by half or more; plan for the wetter case when it reaches High.</Text>
+          </Col>
+          <Col xs={24} xl={12}>
+            <Text strong style={{ fontSize: 13 }}>Flood risk level, day by day (last {hist.length} day(s) checked)</Text>
+            <Space size={6} style={{ marginLeft: 8 }}>{['high', 'medium', 'low'].map((l) => <span key={l} style={{ fontSize: 12 }}>{lvlTag(l)} {counts[l] || 0} day(s)</span>)}</Space>
+            {hist.length < 2 ? <div style={{ marginTop: 8 }}><Text type="secondary" style={{ fontSize: 12 }}>The history builds up with each day's check.</Text></div> : (
+              <div style={{ width: '100%', height: 170 }}><ResponsiveContainer><BarChart data={hist} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
+                <CartesianGrid stroke="#eef2f6" vertical={false} /><XAxis dataKey="d" tick={axis} /><YAxis tick={axis} width={40} unit={storageMode ? '%' : ' mm'} />
+                <Tooltip formatter={(v, n, p) => [`${fmt(v)}${storageMode ? '% of storage (3 days)' : ' mm in 3 days'} · ${LEVEL[p.payload.level]?.text || '-'}`, 'Forecast that day']} />
+                <Bar isAnimationActive={false} dataKey="v" name="Forecast that day" radius={[3, 3, 0, 0]}>{hist.map((h) => <Cell key={h.date} fill={LVL_COL[h.level] || '#bfc8d2'} />)}</Bar>
+              </BarChart></ResponsiveContainer></div>)}
+          </Col>
+        </Row>
+        <Row gutter={16} style={{ marginTop: 8 }}>
           <Col xs={24} lg={10}>
-            {a.reasons.length > 0 ? <List size="small" header={<Text strong>Why</Text>} dataSource={a.reasons} renderItem={(x) => <List.Item style={{ fontSize: 13 }}>{x}</List.Item>} />
-              : <Paragraph style={{ fontSize: 13 }}>No heavy rain, river flood or overflow expected in the next 7 days.</Paragraph>}
+            {a.reasons.length > 0 && <List size="small" header={<Text strong>Why</Text>} dataSource={a.reasons} renderItem={(x) => <List.Item style={{ fontSize: 13 }}>{x}</List.Item>} />}
             <List size="small" header={<Text strong>What to do</Text>} dataSource={a.actions} renderItem={(x) => <List.Item style={{ fontSize: 13 }}>{x}</List.Item>} />
-            {!s.storage_m3 && <Alert style={{ marginTop: 8 }} type="info" showIcon message="Add the spare storage of the pit, sump or pond (and the pumping rate) in the water settings to turn rain into an overflow check." />}
+            {!s.storage_m3 && <Alert style={{ marginTop: 8 }} type="info" showIcon message="Add the spare storage of the pit, sump or pond (and the pumping rate) in the water settings to turn rain into an overflow prediction." />}
           </Col>
           <Col xs={24} lg={14}>
             <Table size="small" pagination={false} rowKey="k" dataSource={rows} style={{ marginBottom: 8 }}
@@ -84,31 +183,21 @@ function Flood({ pro, refresh, saveSite }) {
                 { title: 'Pumped out', dataIndex: 'pumped_m3', render: (v) => fmt(v, 0) },
                 { title: 'Storage used', dataIndex: 'storage_used_pct', render: (v) => (v == null ? '-' : <Text type={v >= 100 ? 'danger' : v >= 50 ? 'warning' : undefined} strong={v >= 50}>{fmt(v, 0)}%</Text>) }]} />
             <Text type="secondary" style={{ fontSize: 12 }}>Catchment {fmt(f.used.catchment_ha)} ha{f.used.catchment_is_site ? ' (the site area: set the real catchment)' : ''} · runoff {f.used.runoff_coef}{f.used.runoff_assumed ? ' (assumed for this site type)' : ''} · storage {f.used.storage_m3 ? `${fmt(f.used.storage_m3, 0)} m³` : 'not set'} · pumping {f.used.pump_m3_day ? `${fmt(f.used.pump_m3_day, 0)} m³/day` : 'not set'} · rain alert {f.used.rain_alert_mm} mm/24 h</Text>
-            <Row gutter={12} style={{ marginTop: 8 }}>
-              <Col xs={24} md={12}>
-                <Text strong style={{ fontSize: 13 }}>Rain forecast per day (mm)</Text>
-                <div style={{ width: '100%', height: 170 }}><ResponsiveContainer><BarChart data={daily} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
-                  <CartesianGrid stroke="#eef2f6" vertical={false} /><XAxis dataKey="d" tick={axis} /><YAxis tick={axis} width={36} />
-                  <Tooltip formatter={(v, n, p) => [`${fmt(v)} mm (chance ${p?.payload?.chance ?? '-'}%)`, 'Rain']} />
-                  <ReferenceLine y={f.used.rain_alert_mm} stroke={C.red} strokeDasharray="4 4" label={{ value: 'alert level', fontSize: 11, fill: '#55697f', position: 'insideTopRight' }} />
-                  <Bar isAnimationActive={false} dataKey="rain" name="Rain" fill={C.blue} radius={[4, 4, 0, 0]} />
-                </BarChart></ResponsiveContainer></div>
-              </Col>
-              <Col xs={24} md={12}>
-                <Text strong style={{ fontSize: 13 }}>Nearest modelled river (m³/s)</Text>
-                {!river.length ? <div><Text type="secondary" style={{ fontSize: 12 }}>No river forecast for this spot.</Text></div> : (
-                  <div style={{ width: '100%', height: 170 }}><ResponsiveContainer><LineChart data={river} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
-                    <CartesianGrid stroke="#eef2f6" vertical={false} /><XAxis dataKey="d" tick={axis} /><YAxis tick={axis} width={40} />
-                    <Tooltip formatter={(v) => [`${fmt(v, 2)} m³/s`, 'Forecast flow']} />
-                    {clim && <ReferenceLine y={clim.p95} stroke={C.orange} strokeDasharray="4 4" label={{ value: 'high (top 5%)', fontSize: 11, fill: '#55697f', position: 'insideTopLeft' }} />}
-                    {clim && <ReferenceLine y={clim.max} stroke={C.red} strokeDasharray="4 4" label={{ value: '3-year highest', fontSize: 11, fill: '#55697f', position: 'insideTopRight' }} />}
-                    <Line isAnimationActive={false} dataKey="flow" name="Forecast flow" stroke={C.blue} strokeWidth={2} dot={{ r: 3 }} />
-                  </LineChart></ResponsiveContainer></div>)}
-              </Col>
-            </Row>
-            <Text type="secondary" style={{ fontSize: 11 }}>{a.basis}</Text>
+            <div style={{ marginTop: 8 }}>
+              <Text strong style={{ fontSize: 13 }}>Nearest modelled river (m³/s)</Text>
+              {!river.length ? <div><Text type="secondary" style={{ fontSize: 12 }}>No river forecast for this spot.</Text></div> : (
+                <div style={{ width: '100%', height: 160 }}><ResponsiveContainer><LineChart data={river} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
+                  <CartesianGrid stroke="#eef2f6" vertical={false} /><XAxis dataKey="d" tick={axis} /><YAxis tick={axis} width={40} />
+                  <Tooltip formatter={(v) => [`${fmt(v, 2)} m³/s`, 'Forecast flow']} />
+                  {clim && <ReferenceLine y={clim.p95} stroke={C.orange} strokeDasharray="4 4" label={{ value: 'high (top 5%)', fontSize: 11, fill: '#55697f', position: 'insideTopLeft' }} />}
+                  {clim && <ReferenceLine y={clim.max} stroke={C.red} strokeDasharray="4 4" label={{ value: '3-year highest', fontSize: 11, fill: '#55697f', position: 'insideTopRight' }} />}
+                  <Line isAnimationActive={false} dataKey="flow" name="Forecast flow" stroke={C.blue} strokeWidth={2} dot={{ r: 3 }} />
+                </LineChart></ResponsiveContainer></div>)}
+            </div>
           </Col>
-        </Row>)}
+        </Row>
+        <Text type="secondary" style={{ fontSize: 11 }}>{a.basis} Day-by-day prediction: water held from one day to the next, less pumping; it ignores evaporation and seepage.</Text>
+      </>)}
       <Modal open={edit} title="Site water settings" onCancel={() => setEdit(false)} okText="Save" destroyOnClose
         onOk={async () => { const v = await form.validateFields(); if (await saveSite(v)) setEdit(false); }}>
         <Form form={form} layout="vertical">

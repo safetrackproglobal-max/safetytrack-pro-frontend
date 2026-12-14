@@ -769,16 +769,18 @@ Run checklists on a phone, turn findings into actions and track them to closure.
 One register of supplier safety data sheets, shared by Document Management and the Chemical workspace.
 1. Open HSE > Chemical > Safety data sheets (or Document Management > Safety > SDS). Both show the same register.
 2. Click "Add SDS" and drop the supplier PDF. We read the product, supplier, CAS and UN numbers, signal word, pictograms and H and P codes from it. Check every field against the sheet.
-3. No sheet yet? Click "Request from supplier". We remind supervisors if the supplier is late.
-4. A supervisor checks the sheet, enters the revision date printed on it and clicks Approve. It becomes the current sheet for the linked chemicals.
-5. When the supplier sends a newer version, open the sheet and click "New revision". Approving it replaces the old one and moves the chemicals across.
-6. Click "Point-of-use QR" to print a code for the store or container. Anyone who scans it sees the hazards, first aid and the PDF without signing in.
-7. Under "SDS by location", create one QR per store: it lists every current SDS kept there.
-8. "SDS binder (PDF)" puts every current sheet in one PDF with an index, for inspectors or an emergency. "Export" gives the register or your chemicals with their SDS status as a spreadsheet.
-9. For a request, "E-mail the supplier" sends the request from SafeTrack Pro with your e-mail as the reply address.
-10. No signal on site? On the phone or tablet, open Safety data sheets with signal and click "Save for offline use". The sheets then open at /sds-offline with no signal and no sign-in, and update themselves once a day when online.
-11. Decanting into a bottle, spray or tank? Open the approved sheet and click "Print GHS labels": product name, signal word, GHS pictograms, hazard and precautionary statements in full, supplier and emergency phone, in four sizes.
-Note: The register lists every chemical that has no current SDS. Review dates (every 36 months by default) are company practice: the legal duty is to hold the supplier's latest version and make it available to workers.
+3. Under "Fill from PubChem" in the same window, search the substance name or CAS number and click "Use": empty fields are filled with the GHS classification, first aid, storage, PPE and transport details from PubChem (free chemical database). Fields you already filled are kept. When the UN number depends on the concentration, choose the one on the sheet. Only the name or CAS number is sent.
+4. Open a sheet with one CAS number and click "Check" under "Check the hazards against PubChem" to see hazard codes, pictograms or a signal word that differ from the reference classification. A mixture or a diluted product can differ for good reason.
+5. No sheet yet? Click "Request from supplier". We remind supervisors if the supplier is late.
+6. A supervisor checks the sheet, enters the revision date printed on it and clicks Approve. It becomes the current sheet for the linked chemicals.
+7. When the supplier sends a newer version, open the sheet and click "New revision". Approving it replaces the old one and moves the chemicals across.
+8. Click "Point-of-use QR" to print a code for the store or container. Anyone who scans it sees the hazards, first aid and the PDF without signing in.
+9. Under "SDS by location", create one QR per store: it lists every current SDS kept there.
+10. "SDS binder (PDF)" puts every current sheet in one PDF with an index, for inspectors or an emergency. "Export" gives the register or your chemicals with their SDS status as a spreadsheet.
+11. For a request, "E-mail the supplier" sends the request from SafeTrack Pro with your e-mail as the reply address.
+12. No signal on site? On the phone or tablet, open Safety data sheets with signal and click "Save for offline use". The sheets then open at /sds-offline with no signal and no sign-in, and update themselves once a day when online.
+13. Decanting into a bottle, spray or tank? Open the approved sheet and click "Print GHS labels": product name, signal word, GHS pictograms, hazard and precautionary statements in full, supplier and emergency phone, in four sizes.
+Note: PubChem describes the pure substance: the supplier's sheet stays the document of record. The register lists every chemical that has no current SDS. Review dates (every 36 months by default) are company practice: the legal duty is to hold the supplier's latest version and make it available to workers.
 
 ## ISO 45001, 14001 and 9001 document coverage
 See which requirements your controlled documents cover, and where the gaps are.
@@ -819,12 +821,13 @@ ESG data with approval and an audit trail, ESRS XBRL export, and satellite check
 ## Satellite: flood risk, ground movement, protected areas, methane and flares
 The panel under each satellite site: rain and flood risk, ground movement rates and points, protected areas, methane / slicks / flares, and the same season every year since 2020.
 1. Open Environmental > Satellite > Sites and map and choose a site. The panel below the map has five tabs.
-2. Rain and flood: press "Site water settings" and enter the catchment, the spare storage before overflow and the pumping rate. The forecast is checked every 2.5 hours and gives a level (low, medium, high), the reasons and what to do.
-3. Ground movement: switch it on (the first run processes the last 6 months of radar). Press "Add a point on the map" for tanks, quay walls or embankment sections; each gets a rate in mm/year with its uncertainty. Set the alert level from the design or TARP.
-4. Protected areas: areas within 10 km from OpenStreetMap are listed with distance, overlap and newly disturbed land nearby. Upload your own (EIA maps, KBAs, water intakes) as GeoJSON or KML and set the alert distance.
-5. Methane, slicks, flares: switch the screening on, then confirm what each recurring heat source is. Hotspots at a routine flare are logged as flaring; emergency flares and unusual intensity raise alerts.
-6. Year by year: build the history, move the slider to see each year on the map, and compare any two years.
-7. The analysis views (Portfolio, Trends and forecasts, Alert analysis, Ground movement) chart the differences across sites and over time.
+2. Rain and flood: press "Site water settings" and enter the catchment, the spare storage before overflow and the pumping rate. The forecast is checked every 2.5 hours and gives a level (Low, Medium, High), the reasons and what to do.
+3. The flood analysis shows the level for each of the next 7 days, the storage used day by day and the day it would be full, the rain in one day that fills the storage, a what-if with half or 50% more rain, the rain of the last 14 days (wet ground runs off more) and the level given on each past day.
+4. Ground movement: switch it on (the first run processes the last 6 months of radar). Press "Add a point on the map" for tanks, quay walls or embankment sections; each gets a rate in mm/year with its uncertainty. Set the alert level from the design or TARP.
+5. Protected areas: areas within 10 km from OpenStreetMap are listed with distance, overlap and newly disturbed land nearby. Upload your own (EIA maps, KBAs, water intakes) as GeoJSON or KML and set the alert distance.
+6. Methane, slicks, flares: switch the screening on, then confirm what each recurring heat source is. Hotspots at a routine flare are logged as flaring; emergency flares and unusual intensity raise alerts.
+7. Year by year: build the history, move the slider to see each year on the map, and compare any two years.
+8. The analysis views (Portfolio, Trends and forecasts, Alert analysis, Ground movement) chart the differences across sites and over time.
 Note: These are screening tools: methane plumes and oil slicks are "possible: verify", the flood level is an estimate, and radar measures movement along its line of sight. Check on the ground and with your instruments before you report.
 
 ## Water and air quality at your location
