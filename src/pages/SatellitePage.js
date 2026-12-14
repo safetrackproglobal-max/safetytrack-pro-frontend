@@ -13,8 +13,9 @@ import {
 } from '@ant-design/icons';
 import { CircleMarker, ImageOverlay, MapContainer, Polygon, Polyline, Rectangle, TileLayer, Tooltip as MapTip, useMap, useMapEvents } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, Legend, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import api, { apiDelete, apiGet, apiPost, apiPut } from '../services/api';
+import SatellitePro from '../components/satellite/SatellitePro';
 import dayjs from 'dayjs';
 
 const { Title, Text, Paragraph } = Typography;
@@ -34,6 +35,12 @@ const FitTo = ({ bb }) => {
   useEffect(() => { if (bb) map.fitBounds(bounds(bb), { padding: [16, 16] }); }, [key]); // eslint-disable-line
   return null;
 };
+
+const PickLayer = ({ pick, onPick }) => {
+  useMapEvents({ click: (e) => { if (pick) onPick(e.latlng.lat, e.latlng.lng); } });
+  return null;
+};
+const ZONE_COL = { ramsar: '#0072B2', national_park: '#009E73', forest_reserve: '#009E73', world_heritage: '#CC79A7', nature_reserve: '#009E73', kba: '#CC79A7' };
 
 const DrawLayer = ({ drawing, pts, setPts }) => {
   useMapEvents({ click: (e) => { if (drawing) setPts((p) => [...p, [e.latlng.lat, e.latlng.lng]]); } });
@@ -66,9 +73,8 @@ const SiteForm = ({ form, kinds }) => (
       <Col span={8}><Form.Item name="buffer_m" label="Watch around it (m)" tooltip="Land and water just outside the boundary are watched too."><InputNumber min={0} max={10000} step={250} style={{ width: '100%' }} /></Form.Item></Col>
       <Col span={8}><Form.Item name="fire_km" label="Fire alert distance (km)"><InputNumber min={0.5} max={50} step={0.5} style={{ width: '100%' }} /></Form.Item></Col>
       <Col span={8}><Form.Item name="permitted_ha" label="Permitted area (ha)" tooltip="From the mining lease / permit, if you know it."><InputNumber min={0} style={{ width: '100%' }} /></Form.Item></Col>
-      <Form.Item noStyle shouldUpdate={(a, b) => a.kind !== b.kind}>{({ getFieldValue }) => (['mine', 'tailings'].includes(getFieldValue('kind')) ? (
-        <Col span={24}><Form.Item name="insar" label="Measure ground movement by radar (InSAR)" valuePropName="checked"
-          tooltip="Pit walls and dams: Sentinel-1 interferometry every 6-12 days. Uses ASF processing credits."><Switch /></Form.Item></Col>) : null)}</Form.Item>
+      <Col span={24}><Form.Item name="insar" label="Measure ground movement by radar (InSAR)" valuePropName="checked"
+        tooltip="Dams, pit walls, tank farms, quay walls, foundations: Sentinel-1 interferometry every 6-12 days, rate in mm/year. Uses ASF processing credits."><Switch /></Form.Item></Col>
     </Row>
   </Form>
 );
@@ -87,12 +93,18 @@ export default function SatellitePage({ embedded = false }) {
   const [act, setAct] = useState(null);             // {alert, kind:'dismiss'|'action'}
   const [planet, setPlanet] = useState(null);
   const [people, setPeople] = useState([]);
+  const [pro, setPro] = useState(null);
+  const [pick, setPick] = useState(null);           // 'target' | 'heat': next map click places it
+  const [picked, setPicked] = useState(null);
+  const [proMap, setProMap] = useState({ tab: null });
   const [form] = Form.useForm();
   const [aform] = Form.useForm();
 
   const loadHome = useCallback(() => apiGet('/satellite').then((r) => { setHome(r.data); return r.data; }).catch((x) => setE(err(x))), []);
   const [esgYear, setEsgYearRaw] = useState(new Date().getFullYear() - 1);
   const loadSite = useCallback((id, y) => apiGet(`/satellite/sites/${id}?esg_year=${y || ''}`).then((r) => setSite(r.data)).catch((x) => message.error(err(x))), []);
+  const loadPro = useCallback((id) => apiGet(`/satellite/sites/${id}/pro`).then((r) => setPro(r.data?.site ? r.data : null)).catch(() => setPro(null)), []);
+  const mapTo = useCallback((tab, extra) => setProMap({ tab, ...(extra || {}) }), []);
   const setEsgYear = (y) => { setEsgYearRaw(y); if (sel) loadSite(sel, y); };
   useEffect(() => {
     loadHome().then((d) => {
@@ -102,15 +114,17 @@ export default function SatellitePage({ embedded = false }) {
     });
   }, [loadHome]);
   useEffect(() => { apiGet('/inspections/people').then((r) => setPeople(r.data || [])).catch(() => setPeople([])); }, []);
-  useEffect(() => { setSite(null); setPlanet(null); if (sel) loadSite(sel, esgYear); }, [sel, loadSite]); // eslint-disable-line
+  useEffect(() => { setSite(null); setPlanet(null); setPro(null); if (sel) { loadSite(sel, esgYear); loadPro(sel); } }, [sel, loadSite]); // eslint-disable-line
   useEffect(() => {        // poll while an analysis runs
     if (!site?.site?.running) return undefined;
     const t = setInterval(() => { loadSite(site.site.id, esgYear); loadHome(); }, 8000);
     return () => clearInterval(t);
   }, [site, loadSite, loadHome, esgYear]);
 
-  const img = site?.images?.[layer];
+  const proImg = layer === 'history' ? proMap.image : layer === 'methane' ? (pro?.emissions?.methane || [])[0]?.data?.image : layer === 'slick' ? (pro?.emissions?.slick || [])[0]?.data?.image : null;
+  const img = ['history', 'methane', 'slick'].includes(layer) ? proImg : site?.images?.[layer];
   const overlayUrl = useBlobUrl(img ? `/satellite/images/${img.id}` : null);
+  useEffect(() => { if (proMap.tab === 'history' && proMap.image) setLayer('history'); else if (proMap.tab !== 'history' && layer === 'history') setLayer('truecolor'); }, [proMap]); // eslint-disable-line
 
   const openNew = (geometry) => { form.resetFields(); form.setFieldsValue({ kind: 'mine', buffer_m: 1000, fire_km: 5, insar: false }); setModal({ mode: 'new', geometry }); };
   const finishDraw = () => {
@@ -217,7 +231,12 @@ export default function SatellitePage({ embedded = false }) {
               {!drawing && <Upload accept=".geojson,.json,.kml" showUploadList={false} beforeUpload={readFile}><Button icon={<UploadOutlined />}>Upload boundary</Button></Upload>}
             </Space>}>
             <div style={{ overflowX: 'auto', marginBottom: 8 }}><Segmented size="small" value={layer} onChange={setLayer} options={[{ value: 'truecolor', label: 'Satellite image' }, { value: 'change', label: 'Change in a year' }, { value: 'water', label: 'New water' },
-              ...(site?.images?.insar ? [{ value: 'insar', label: 'Ground movement' }] : []), { value: 'none', label: 'Map only' }]} /></div>
+              ...(site?.images?.insar ? [{ value: 'insar', label: 'Ground movement' }] : []),
+              ...((pro?.emissions?.methane || [])[0]?.data?.image ? [{ value: 'methane', label: 'Possible methane' }] : []),
+              ...((pro?.emissions?.slick || [])[0]?.data?.image ? [{ value: 'slick', label: 'Possible slick' }] : []),
+              ...(pro?.history?.years?.length ? [{ value: 'history', label: 'Year by year' }] : []), { value: 'none', label: 'Map only' }]} /></div>
+            {pick && <Alert style={{ marginBottom: 8 }} type="info" showIcon message={`Click the map where the ${pick === 'target' ? 'measurement point (tank, quay wall, embankment)' : 'flare or kiln'} is.`}
+              action={<Button size="small" onClick={() => setPick(null)}>Cancel</Button>} />}
             {drawing && <Alert style={{ marginBottom: 8 }} type="warning" showIcon message={`Click the map to add the corners of the boundary (${pts.length} so far).`}
               action={<Space><Button size="small" onClick={() => setPts((p) => p.slice(0, -1))} disabled={!pts.length}>Undo</Button>
                 <Button size="small" type="primary" onClick={finishDraw}>Finish</Button><Button size="small" onClick={() => { setDrawing(false); setPts([]); if (pending) { setModal(pending); setPending(null); } }}>Cancel</Button></Space>} />}
@@ -235,6 +254,16 @@ export default function SatellitePage({ embedded = false }) {
                 ))}
                 {fires.map((a) => <CircleMarker key={a.id} center={[a.lat, a.lon]} radius={8} pathOptions={{ color: '#fff', weight: 2, fillColor: a.level === 'red' ? '#cf1322' : '#E69F00', fillOpacity: 1 }}><MapTip>{a.title}</MapTip></CircleMarker>)}
                 <DrawLayer drawing={drawing} pts={pts} setPts={setPts} />
+                <PickLayer pick={pick} onPick={(lat, lon) => { setPicked({ kind: pick, lat: Math.round(lat * 1e6) / 1e6, lon: Math.round(lon * 1e6) / 1e6, n: Date.now() }); setPick(null); }} />
+                {pro && (pro.zones || []).filter((z) => z.active && z.geometry).map((z) => (
+                  <Polygon key={`z${z.id}`} positions={toLL(z.geometry)} pathOptions={{ color: ZONE_COL[z.kind] || '#009E73', weight: 2, dashArray: '4 6', fillOpacity: 0.06 }}>
+                    <MapTip>{z.name} ({z.kind_text}) · {z.distance_m === 0 ? 'touches the site' : `${Math.round(z.distance_m)} m away`}</MapTip></Polygon>))}
+                {pro?.insar && (pro.insar.targets || []).map((t) => (
+                  <CircleMarker key={`t${t.id}`} center={[t.lat, t.lon]} radius={7} pathOptions={{ color: '#fff', weight: 2, fillColor: t.state === 'over' ? '#cf1322' : '#CC79A7', fillOpacity: 1 }}>
+                    <MapTip>{t.name}: {t.rate ? `${t.rate.rate_mm_yr} mm/year` : 'rate building up'}</MapTip></CircleMarker>))}
+                {pro && (pro.heat || []).map((h) => (
+                  <CircleMarker key={`h${h.id}`} center={[h.lat, h.lon]} radius={7} pathOptions={{ color: '#111', weight: 2, fillColor: '#E69F00', fillOpacity: 1 }}>
+                    <MapTip>{h.name} ({h.kind_text})</MapTip></CircleMarker>))}
               </MapContainer>
             </div>
             <Space wrap size={12} style={{ marginTop: 6, fontSize: 12 }}>
@@ -243,7 +272,10 @@ export default function SatellitePage({ embedded = false }) {
                 <Text style={{ fontSize: 12 }}><span style={{ display: 'inline-block', width: 12, height: 12, background: C.water, marginRight: 4, verticalAlign: -2 }} />new water</Text></>}
               {layer === 'insar' && <><Text style={{ fontSize: 12 }}><span style={{ display: 'inline-block', width: 12, height: 12, background: '#B2182B', marginRight: 4, verticalAlign: -2 }} />towards the satellite</Text>
                 <Text style={{ fontSize: 12 }}><span style={{ display: 'inline-block', width: 12, height: 12, background: '#2166AC', marginRight: 4, verticalAlign: -2 }} />away from the satellite (e.g. settling)</Text></>}
-              {img && layer !== 'none' && <Text type="secondary" style={{ fontSize: 12 }}>{layer === 'change' ? `Same season, a year apart (to ${img.to})` : `${img.from} to ${img.to}`}</Text>}
+              {layer === 'methane' && <Text style={{ fontSize: 12 }}><span style={{ display: 'inline-block', width: 12, height: 12, background: '#CC79A7', marginRight: 4, verticalAlign: -2 }} />possible methane plume (verify)</Text>}
+              {layer === 'slick' && <Text style={{ fontSize: 12 }}><span style={{ display: 'inline-block', width: 12, height: 12, background: '#111', marginRight: 4, verticalAlign: -2 }} />possible oil slick (verify)</Text>}
+              {layer === 'history' && proMap.label && <Text style={{ fontSize: 12 }}>{proMap.label}</Text>}
+              {img && layer !== 'none' && !['history', 'methane', 'slick'].includes(layer) && <Text type="secondary" style={{ fontSize: 12 }}>{layer === 'change' ? `Same season, a year apart (to ${img.to})` : `${img.from} to ${img.to}`}</Text>}
               {s && !img && layer !== 'none' && <Text type="secondary" style={{ fontSize: 12 }}>No image yet for this layer.</Text>}
               <Text type="secondary" style={{ fontSize: 12 }}>{home.attribution.sentinel}</Text>
             </Space>
@@ -297,6 +329,7 @@ export default function SatellitePage({ embedded = false }) {
         </Col>
       </Row>
 
+      {site && pro && <SatellitePro sid={sel} pro={pro} reload={() => { loadPro(sel); loadHome(); }} startPick={setPick} picked={picked} mapTo={mapTo} />}
       {site && s?.kind === 'tailings' && <TsfCard site={site} sid={sel} insarOn={cfg.insar} onSaved={() => loadSite(sel, esgYear)} />}
       {site && s?.kind === 'mine' && s.insar && <Card style={card} title="Pit and wall stability from space"><InsarSection site={site} insarOn={cfg.insar} /></Card>}
 
@@ -316,6 +349,8 @@ export default function SatellitePage({ embedded = false }) {
           <Text type="secondary" style={{ fontSize: 12 }}>Each month is the median of cloud-free passes in the 3 months to its end. Months with a low clear view (rainy season) are less reliable: see the tooltip. {home.method}</Text>
         </Card>
       )}
+
+      {site && <SiteDifferences site={site} buffer={s?.buffer_m} />}
 
       {site && (
         <Row gutter={12}>
@@ -374,6 +409,43 @@ export default function SatellitePage({ embedded = false }) {
     </div>
   );
 }
+
+// What changed between the same season a year apart, inside the boundary and around it, and month to month.
+const SiteDifferences = ({ site, buffer }) => {
+  const ch = site.change?.data;
+  const rows = ch ? [['Newly disturbed', 'new_disturbed'], ['Rehabilitated / regrown', 'rehabilitated'], ['Vegetation thinned', 'vegetation_thinned'], ['New water', 'new_water'], ['Water lost', 'water_lost']]
+    .map(([l, k]) => ({ l, inside: ch.inside[k], outside: ch.outside[k] })) : [];
+  const clear = (site.land || []).filter((o) => (o.data.inside.clear_pct || 0) >= 60);
+  const steps = clear.slice(1).map((o, i) => {
+    const a = clear[i].data.inside; const b = o.data.inside;
+    return { m: dayjs(o.data.month + '-01').format('MMM YY'), bare: Math.round((b.bare - a.bare) * 100) / 100, veg: Math.round(((b.sparse + b.dense) - (a.sparse + a.dense)) * 100) / 100 };
+  });
+  if (!rows.length && steps.length < 1) return null;
+  return (
+    <Row gutter={12}>
+      {rows.length > 0 && <Col xs={24} lg={12}>
+        <Card style={card} title={`What changed in a year, inside and within ${buffer} m outside (ha)`} data-testid="sat-diff">
+          <div style={{ width: '100%', height: 240 }}><ResponsiveContainer><BarChart data={rows} layout="vertical" margin={{ top: 4, right: 16, left: 8, bottom: 0 }}>
+            <CartesianGrid stroke="#eef2f6" horizontal={false} /><XAxis type="number" tick={axis} /><YAxis type="category" dataKey="l" tick={axis} width={150} />
+            <Tooltip formatter={(v) => `${fmt(v)} ha`} /><Legend wrapperStyle={{ fontSize: 12 }} />
+            <Bar isAnimationActive={false} dataKey="inside" name="Inside the boundary" fill={C.water} radius={[0, 4, 4, 0]} barSize={12} />
+            <Bar isAnimationActive={false} dataKey="outside" name="Around it" fill={C.sparse} radius={[0, 4, 4, 0]} barSize={12} />
+          </BarChart></ResponsiveContainer></div>
+          <Text type="secondary" style={{ fontSize: 12 }}>Same season, {ch.before[0].slice(0, 7)} against {ch.after[1].slice(0, 7)}, pixel by pixel.</Text>
+        </Card></Col>}
+      {steps.length > 0 && <Col xs={24} lg={12}>
+        <Card style={card} title="Change from the previous clear month inside the boundary (ha)">
+          <div style={{ width: '100%', height: 240 }}><ResponsiveContainer><BarChart data={steps} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
+            <CartesianGrid stroke="#eef2f6" vertical={false} /><XAxis dataKey="m" tick={axis} /><YAxis tick={axis} width={44} /><ReferenceLine y={0} stroke="#8c98a4" />
+            <Tooltip formatter={(v, n) => [`${v > 0 ? '+' : ''}${fmt(v)} ha`, n]} /><Legend wrapperStyle={{ fontSize: 12 }} />
+            <Bar isAnimationActive={false} dataKey="bare" name="Bare / disturbed" fill={C.bare} radius={[3, 3, 3, 3]} />
+            <Bar isAnimationActive={false} dataKey="veg" name="Vegetation" fill={C.dense} radius={[3, 3, 3, 3]} />
+          </BarChart></ResponsiveContainer></div>
+          <Text type="secondary" style={{ fontSize: 12 }}>Only months with at least 60% clear view are compared; cloudy months are skipped.</Text>
+        </Card></Col>}
+    </Row>
+  );
+};
 
 const PlanetThumb = ({ sid, id }) => {
   const url = useBlobUrl(`/satellite/sites/${sid}/planet/${id}/thumb`);

@@ -248,6 +248,22 @@ export const HELP_ARTICLES = [
     links: [['ESG', '/esg'], ['Satellite', '/environmental-management?tab=satellite']],
   },
   {
+    id: 'satellite-pro', cat: 'company-tools', title: 'Satellite: flood risk, ground movement, protected areas, methane and flares',
+    keywords: 'satellite flood risk rain forecast tailings pit storage freeboard pumping river insar ground movement rate mm per year tank quay wall embankment point protected area forest reserve ramsar national park methane plume oil slick flare kiln history year by year compare',
+    summary: 'The panel under each satellite site: rain and flood risk, ground movement rates and points, protected areas, methane / slicks / flares, and the same season every year since 2020.',
+    steps: [
+      'Open Environmental > Satellite > Sites and map and choose a site. The panel below the map has five tabs.',
+      'Rain and flood: press "Site water settings" and enter the catchment, the spare storage before overflow and the pumping rate. The forecast is checked every 2.5 hours and gives a level (low, medium, high), the reasons and what to do.',
+      'Ground movement: switch it on (the first run processes the last 6 months of radar). Press "Add a point on the map" for tanks, quay walls or embankment sections; each gets a rate in mm/year with its uncertainty. Set the alert level from the design or TARP.',
+      'Protected areas: areas within 10 km from OpenStreetMap are listed with distance, overlap and newly disturbed land nearby. Upload your own (EIA maps, KBAs, water intakes) as GeoJSON or KML and set the alert distance.',
+      'Methane, slicks, flares: switch the screening on, then confirm what each recurring heat source is. Hotspots at a routine flare are logged as flaring; emergency flares and unusual intensity raise alerts.',
+      'Year by year: build the history, move the slider to see each year on the map, and compare any two years.',
+      'The analysis views (Portfolio, Trends and forecasts, Alert analysis, Ground movement) chart the differences across sites and over time.',
+    ],
+    notes: ['These are screening tools: methane plumes and oil slicks are "possible: verify", the flood level is an estimate, and radar measures movement along its line of sight. Check on the ground and with your instruments before you report.'],
+    links: [['Satellite', '/environmental-management?tab=satellite'], ['Trends', '/environmental-management?tab=sat-trends']],
+  },
+  {
     id: 'location-check', cat: 'company-tools', title: 'Water and air quality at your location',
     keywords: 'water quality air quality satellite location gps my location chlorophyll algae turbidity sediment no2 so2 dust pm2.5 who guideline sentinel forecast aqi fires wind field test lab sample watch alert capa',
     summary: 'Water and air quality at any place from satellites, ground stations and forecasts, with field tests, watched points, CAPA and a PDF report.',

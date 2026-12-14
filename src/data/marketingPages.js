@@ -1806,17 +1806,20 @@ export const SOLUTIONS = [
   {
     slug: 'satellite-environmental-monitoring',
     name: 'Satellite Site Monitoring & InSAR',
-    summary: 'Satellite checks of your sites: land change, flooding, fires nearby, tailings ponds and ground movement by InSAR.',
-    title: 'Satellite Site Monitoring, Tailings & InSAR | SafeTrack Pro',
+    summary: 'Satellite checks of your sites: land change year by year, flood-risk forecasts, ground movement rates by InSAR, protected areas nearby, methane and oil slick screening, flares.',
+    title: 'Satellite Site Monitoring, InSAR, Flood Risk & Methane | SafeTrack Pro',
     description:
-      'Monitor sites from space: Sentinel-2 land change, Sentinel-1 radar flooding, NASA FIRMS fires nearby, tailings pond size and InSAR ground movement, with alerts to CAPA.',
+      'Monitor sites from space: land change since 2020, rain and flood-risk forecasts for pits and tailings, InSAR ground movement in mm/year at tanks and quay walls, protected areas nearby, methane and oil slick screening, flare records.',
     h1: 'Satellite monitoring for sites, tailings and ground movement',
     lead:
       'Draw your site boundary once. Satellites then check it for land disturbance outside the permitted area, flooding, active fires nearby, tailings pond growth and ground movement, and anything worth acting on becomes an alert you can turn into a corrective action.',
     benefits: [
       { title: 'See beyond the fence', text: 'Land disturbance outside your boundary, flooding seen by radar through clouds and fires detected nearby are reported with the date and the image.' },
       { title: 'Tailings in view', text: 'A tailings register with consequence class, engineer of record and dam safety review dates, plus pond area from radar compared with previous checks.' },
-      { title: 'Ground movement with its noise shown', text: 'InSAR from Sentinel-1 shows movement in millimetres with the noise level, and alerts only above both a fixed limit and twice the noise.' }
+      { title: 'Ground movement with its noise shown', text: 'InSAR from Sentinel-1 shows movement in millimetres with the noise level, and alerts only above both a fixed limit and twice the noise.' },
+      { title: 'Rain turned into a flood-risk level', text: 'The rain forecast for the next 3 days becomes the water reaching your pit or pond, compared with the spare storage your engineer enters, with the actions for a tailings dam, a pit or a construction site.' },
+      { title: 'Movement rates at the structures that matter', text: 'Place points on tanks, quay walls or embankment sections and get a rate in mm/year with its uncertainty, worked out from the radar already processed.' },
+      { title: 'Nature and emissions next to the site', text: 'Protected areas within 10 km with distance, overlap and new disturbance nearby; methane and oil slick screening marked "possible: verify"; flares logged as flaring, not fires.' }
     ],
     capabilities: [
       'Land cover change from Sentinel-2 (cloud-masked median of clear images), with disturbance outside the boundary from 1 ha',
@@ -1824,9 +1827,16 @@ export const SOLUTIONS = [
       'Active fires from NASA FIRMS, closest fires flagged red within 1 km',
       'Tailings register: consequence class, raise method, engineer of record, dam safety review dates; pond area alerts',
       'InSAR ground movement through ASF HyP3 processing of Sentinel-1 pairs, with ramp removal and a noise estimate',
+      'Rain and flood-risk forecast every 2.5 hours: rain for 24 h, 48 h, 3 and 7 days, water reaching the pit or pond against the storage you enter, the nearest modelled river against its last 3 years, and the tailings pond size',
+      'Ground movement rate in mm/year with its standard error from a chain of Sentinel-1 burst pairs (about 20 m), back-filled 6 months; measurement points for tanks, quay walls, embankments and foundations',
+      'Protected areas within 10 km from OpenStreetMap (national parks, forest and nature reserves, Ramsar sites) plus areas you upload; overlap and newly disturbed land nearby; evidence for GRI 304-1 and ESRS E4',
+      'Methane super-emitter screening with Sentinel-2 shortwave infrared, with quality checks against haze and surface change',
+      'Possible oil slicks from Sentinel-1 radar on the water around ports and terminals, with the wind at the time of the pass',
+      'Flare records from NASA FIRMS at the flares you confirm, with alerts for emergency flares and unusual intensity',
+      'The same season every year since 2020: picture, land classes, year-on-year change and any two years compared',
       'Commercial scene search for higher-resolution images when you need a closer look',
       'Alerts to the Today board and to CAPA',
-      'Analysis views: portfolio risk points, land-change trend with a straight-line forecast against the permitted area, alert history and ground movement',
+      'Analysis views: portfolio risk points, change by site, land-cover mix, month-to-month and year-on-year differences, inside versus outside the boundary, water against last year, flood-risk days, alerts by site and response time, movement rates with uncertainty',
       'Opens inside Environmental and from the Mining, Oil & Gas, Construction and General Industry workspaces'
     ],
     industries: ['mining', 'oil-and-gas', 'construction', 'chemical'],
@@ -1836,9 +1846,11 @@ export const SOLUTIONS = [
     faqs: [
       { q: 'Which satellites are used?', a: 'Copernicus Sentinel-2 for land, Sentinel-1 radar for water and ground movement, and NASA FIRMS for active fires. Higher-resolution commercial scenes can be searched when needed.' },
       { q: 'How accurate is the ground movement?', a: 'Each result shows how much of the area gave a reliable signal and the noise in millimetres. Movement is shown only above 5 mm or twice the noise, and alerts only above 15 mm or twice the noise, whichever is larger.' },
-      { q: 'Does it replace tailings monitoring instruments?', a: 'No. It adds a wide-area view between inspections. Piezometers, survey prisms, inspections and the engineer of record remain the main controls.' }
+      { q: 'Does it replace tailings monitoring instruments?', a: 'No. It adds a wide-area view between inspections. Piezometers, survey prisms, inspections and the engineer of record remain the main controls.' },
+      { q: 'Can it find methane leaks?', a: 'It screens for very large plumes only: Sentinel-2 sees sources of the order of a tonne of methane an hour or more. Results are marked "possible plume: verify" and point a leak survey to the spot. It is not an emissions inventory.' },
+      { q: 'How is the flood risk worked out?', a: 'Forecast rain times the catchment area and a runoff coefficient, minus pumping, compared with the spare storage you enter; plus heavy-rain levels, the tailings pond size and the nearest modelled river. It is a screening estimate, not a dam-safety or dewatering design.' }
     ],
-    keywords: ['satellite site monitoring', 'satellite monitoring analytics', 'InSAR monitoring', 'tailings dam monitoring', 'Sentinel-2 land change', 'flood detection satellite', 'FIRMS fire alerts', 'mine site satellite monitoring', 'ground deformation monitoring', 'GISTM tailings register']
+    keywords: ['satellite flood risk forecast', 'tailings rainfall forecast', 'InSAR mm per year', 'tank settlement monitoring', 'quay wall monitoring', 'protected area proximity', 'methane satellite screening', 'oil slick detection radar', 'flare monitoring satellite', 'satellite site monitoring', 'satellite monitoring analytics', 'InSAR monitoring', 'tailings dam monitoring', 'Sentinel-2 land change', 'flood detection satellite', 'FIRMS fire alerts', 'mine site satellite monitoring', 'ground deformation monitoring', 'GISTM tailings register']
   },
   {
     slug: 'air-water-quality-monitoring-software',
