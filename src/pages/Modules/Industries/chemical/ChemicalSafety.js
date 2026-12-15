@@ -35,7 +35,7 @@ const Pictogram = ({ code }) => {
 };
 
 const GhsBlock = ({ ghs }) => {
-  if (!ghs) return <Alert type="info" showIcon message="No GHS classification found in PubChem for this record. Use the supplier SDS." />;
+  if (!ghs) return <Alert type="info" showIcon message="No GHS classification found in the chemical database for this record. Use the supplier SDS." />;
   return (
     <div>
       <Space wrap align="start" style={{ marginBottom: 8 }}>
@@ -44,7 +44,7 @@ const GhsBlock = ({ ghs }) => {
       </Space>
       <ul style={{ paddingLeft: 18, margin: 0 }}>{(ghs.h || []).slice(0, 15).map((h) => <li key={h}>{h}</li>)}</ul>
       {ghs.p?.length > 0 && <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 6 }}>Precautionary: {ghs.p.slice(0, 30).join(', ')}</Paragraph>}
-      <Text type="secondary" style={{ fontSize: 12 }}>Source: {ghs.source} (via PubChem){ghs.other_sources ? `; ${ghs.other_sources} other classification(s) available` : ''}</Text>
+      <Text type="secondary" style={{ fontSize: 12 }}>Source: {ghs.source}{ghs.other_sources ? `; ${ghs.other_sources} other classification(s) available` : ''}</Text>
     </div>
   );
 };
@@ -158,7 +158,7 @@ const AddDrawer = ({ open, groups, onClose, onSaved }) => {
       extra={(sub || manual) && <Button type="primary" loading={busy} onClick={save}>Save</Button>}>
       {!sub && !manual && (
         <>
-          <Paragraph>Search by name or CAS number. Hazards, first aid and reactivity come from PubChem (US National Library of Medicine). Only the name or CAS number is sent.</Paragraph>
+          <Paragraph>Search by name or CAS number. Hazards, first aid and reactivity come from a public chemical database. Only the name or CAS number is sent.</Paragraph>
           <Space.Compact style={{ width: '100%', maxWidth: 520 }}>
             <Input size="large" value={q} maxLength={120} onChange={(e) => setQ(e.target.value)} onPressEnter={search} placeholder="e.g. acetone or 67-64-1" />
             <Button size="large" type="primary" icon={<SearchOutlined />} loading={busy} onClick={search}>Search</Button>
@@ -167,7 +167,7 @@ const AddDrawer = ({ open, groups, onClose, onSaved }) => {
             <List style={{ marginTop: 12 }} bordered locale={{ emptyText: 'Nothing found. Check the spelling, try the CAS number, or add it by hand.' }}
               dataSource={hits} renderItem={(h) => (
                 <List.Item actions={[<Button key="u" onClick={() => pick(h.cid)} loading={busy}>Use</Button>]}>
-                  <List.Item.Meta title={h.name} description={`${h.formula || ''}${h.cas ? ` · CAS ${h.cas}` : ''} · PubChem ${h.cid}`} />
+                  <List.Item.Meta title={h.name} description={`${h.formula || ''}${h.cas ? ` · CAS ${h.cas}` : ''}`} />
                 </List.Item>
               )} />
           )}
@@ -176,7 +176,7 @@ const AddDrawer = ({ open, groups, onClose, onSaved }) => {
             <Paragraph style={{ marginBottom: 8 }}>Upload the SDS (PDF, or a photo of it). The name, CAS number, supplier, signal word and hazard codes are read from it; you check them before saving. Scans are read with text recognition.</Paragraph>
             <Space wrap>
               <Upload accept=".pdf,.jpg,.jpeg,.png" showUploadList={false} beforeUpload={fromSds}><Button icon={<UploadOutlined />} loading={busy}>Choose SDS file</Button></Upload>
-              <Checkbox checked={useAi} onChange={(e) => setUseAi(e.target.checked)}>Also use AI for hard-to-read sheets (the text is sent to DeepSeek)</Checkbox>
+              <Checkbox checked={useAi} onChange={(e) => setUseAi(e.target.checked)}>Also use AI for hard-to-read sheets (the text is sent to an AI service)</Checkbox>
             </Space>
           </Card>
         </>
@@ -284,7 +284,7 @@ const ItemDrawer = ({ item, groups, canManage, onClose, onChanged }) => {
               {!sub ? <Skeleton active /> : sub.error ? <Alert type="warning" message="The chemical database could not be reached. Try again later." /> : <GhsBlock ghs={sub.ghs} />}
               <Title level={5} style={{ marginTop: 16 }}>First aid, fire, spills, storage, PPE</Title>
               {sub && !sub.error && <Sections sections={sub.sections} />}
-              {sub?.pubchem_url && <Paragraph style={{ marginTop: 8 }}><a href={sub.pubchem_url} target="_blank" rel="noopener noreferrer">Open the full PubChem record</a></Paragraph>}
+              {sub?.pubchem_url && <Paragraph style={{ marginTop: 8 }}><a href={sub.pubchem_url} target="_blank" rel="noopener noreferrer">Open the full source record</a></Paragraph>}
             </>
           ) : <Alert type="info" showIcon message="Added by hand: no reference data linked. Use the supplier SDS." />}
           {canManage && (

@@ -8,12 +8,14 @@ import {
 } from 'antd';
 import {
   CheckCircleOutlined, ClockCircleOutlined, CloudUploadOutlined, DownloadOutlined, EnvironmentOutlined, ExclamationCircleOutlined, FilePdfOutlined, LinkOutlined,
-  MailOutlined, PlusOutlined, QrcodeOutlined, ReloadOutlined, SafetyCertificateOutlined, SendOutlined, StopOutlined, SyncOutlined,
+  MailOutlined, PlusOutlined, QrcodeOutlined, ReloadOutlined, SafetyCertificateOutlined, SendOutlined, StopOutlined, SyncOutlined, TranslationOutlined,
 } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import sdsService, { sdsErr } from '../../services/sdsService';
 import { offlineMeta, offlineSupported, removeOffline, saveOffline } from '../../services/sdsOffline';
 import { PubchemFill, ReferenceCheck } from './SdsLookup';
+import SdsOfflineQr from './SdsOfflineQr';
+import SdsTranslations from './SdsTranslations';
 
 const { Text, Paragraph, Title } = Typography;
 const STATUS = {
@@ -123,6 +125,8 @@ function SdsRegister({ embedded = true, compact = false }) {
   const [askDays, setAskDays] = useState(14);
   const [offMeta, setOffMeta] = useState(null);
   const [offBusy, setOffBusy] = useState('');
+  const [offQr, setOffQr] = useState(null);
+  const [trOpen, setTrOpen] = useState(false);
   const [addForm] = Form.useForm();
   const [editForm] = Form.useForm();
   const canManage = !!data?.can_manage;
@@ -305,6 +309,7 @@ function SdsRegister({ embedded = true, compact = false }) {
             onClick: ({ key }) => download(key === 'r' ? '/sds/export.csv' : '/sds/export.csv?what=chemicals', key === 'r' ? 'sds_register.csv' : 'chemicals_sds_status.csv') }}>
             <Button icon={<DownloadOutlined />}>Export</Button>
           </Dropdown>
+          {canManage && Object.keys(data?.languages_machine || {}).length > 0 && <Button icon={<TranslationOutlined />} onClick={() => setTrOpen(true)}>Languages</Button>}
           {canManage && <Button icon={<MailOutlined />} onClick={() => startAdd('request')}>Request from supplier</Button>}
           {canManage && <Button type="primary" icon={<PlusOutlined />} onClick={() => startAdd('upload')}>Add SDS</Button>}
         </Space>
@@ -460,7 +465,10 @@ function SdsRegister({ embedded = true, compact = false }) {
       {/* ------------------------------------------------ detail */}
       <Drawer open={!!detail} width={Math.min(900, window.innerWidth)} onClose={() => setDetail(null)} destroyOnClose
         title={detail && <Space wrap>{detail.product_name}<Tag color={STATUS[detail.status]?.color}>{STATUS[detail.status]?.label}</Tag></Space>}
-        extra={detail?.has_file && <Button icon={<FilePdfOutlined />} onClick={() => sdsService.openFile(detail.id, detail.product_name).catch((e) => message.error(sdsErr(e)))}>Open the PDF</Button>}>
+        extra={<Space wrap>
+          {detail?.status === 'current' && <Button icon={<QrcodeOutlined />} onClick={() => setOffQr(detail)}>Offline QR (no signal)</Button>}
+          {detail?.has_file && <Button icon={<FilePdfOutlined />} onClick={() => sdsService.openFile(detail.id, detail.product_name).catch((e) => message.error(sdsErr(e)))}>Open the PDF</Button>}
+        </Space>}>
         {detail && (
           <>
             {detail.flags.map((f) => <Alert key={f.kind} type={f.level === 'high' ? 'error' : f.level === 'medium' ? 'warning' : 'info'} showIcon message={f.text} style={{ marginBottom: 8 }} />)}
@@ -565,6 +573,8 @@ function SdsRegister({ embedded = true, compact = false }) {
           </>
         )}
       </Drawer>
+      <SdsOfflineQr open={!!offQr} sheet={offQr} onClose={() => setOffQr(null)} languages={data?.languages_machine} />
+      {trOpen && <SdsTranslations open={trOpen} onClose={() => setTrOpen(false)} languages={data?.languages_machine} />}
     </div>
   );
 }

@@ -37,7 +37,7 @@ export function PubchemFill({ form }) {
   };
   return (
     <Card size="small" style={{ margin: '10px 0', borderRadius: 10, background: '#f7fbff' }} data-testid="sds-pubchem"
-      title={<span><ExperimentOutlined /> Fill from PubChem (free chemical database)</span>}>
+      title={<span><ExperimentOutlined /> Fill from the chemical database</span>}>
       <Space.Compact style={{ width: '100%' }}>
         <Input value={q} onChange={(e) => setQ(e.target.value)} onPressEnter={search} maxLength={120} placeholder="Substance name or CAS number, e.g. acetone or 67-64-1" />
         <Button icon={<SearchOutlined />} loading={busy} onClick={search}>Search</Button>
@@ -45,12 +45,12 @@ export function PubchemFill({ form }) {
       {hits && (hits.length ? (
         <List size="small" style={{ marginTop: 6 }} dataSource={hits} renderItem={(h) => (
           <List.Item actions={[<Button key="u" size="small" type="primary" onClick={() => use(h.cid)}>Use</Button>]}>
-            <span><b>{h.name}</b> <Text type="secondary" style={{ fontSize: 12 }}>{h.formula} · PubChem {h.cid}</Text></span>
+            <span><b>{h.name}</b> <Text type="secondary" style={{ fontSize: 12 }}>{h.formula}</Text></span>
           </List.Item>)} />) : <Alert style={{ marginTop: 6 }} type="info" showIcon message={note || 'Nothing found.'} />)}
       {got && (
         <div style={{ marginTop: 8 }}>
           <Alert type="success" showIcon message={`Filled ${got.filled.length} empty field(s) from ${got.fields.product_name}.`}
-            description={<span style={{ fontSize: 12 }}>Classification from: {got.sources.classification || 'not given'}{got.sources.other_classifications ? ` (and ${got.sources.other_classifications} other source(s))` : ''}. Fields you had already filled were kept. <a href={got.pubchem_url} target="_blank" rel="noreferrer">Open in PubChem</a>{got.erg_url ? <> · <a href={got.erg_url} target="_blank" rel="noreferrer">Emergency response guide</a></> : null}</span>} />
+            description={<span style={{ fontSize: 12 }}>Classification from: {got.sources.classification || 'not given'}{got.sources.other_classifications ? ` (and ${got.sources.other_classifications} other source(s))` : ''}. Fields you had already filled were kept. <a href={got.pubchem_url} target="_blank" rel="noreferrer">Open the source record</a>{got.erg_url ? <> · <a href={got.erg_url} target="_blank" rel="noreferrer">Emergency response guide</a></> : null}</span>} />
           {got.un_note && (
             <Space style={{ marginTop: 6 }} wrap>
               <Text type="warning" style={{ fontSize: 12 }}>{got.un_note}</Text>
@@ -71,7 +71,7 @@ export function ReferenceCheck({ sheetId }) {
     try { const x = await sdsService.checkReference(sheetId); setR(x.data); } catch (e) { message.error(sdsErr(e)); } finally { setBusy(false); }
   };
   return (
-    <Card size="small" style={{ marginBottom: 12 }} title="Check the hazards against PubChem" data-testid="sds-refcheck"
+    <Card size="small" style={{ marginBottom: 12 }} title="Check the hazards against the reference classification" data-testid="sds-refcheck"
       extra={<Button size="small" loading={busy} onClick={run}>{r ? 'Check again' : 'Check'}</Button>}>
       {!r ? <Text type="secondary" style={{ fontSize: 12 }}>Compares the H codes, pictograms and signal word on this sheet with the reference classification of its substance (single-substance sheets).</Text>
         : !r.checked ? <Text type="secondary">{r.reason}</Text> : (
@@ -84,7 +84,7 @@ export function ReferenceCheck({ sheetId }) {
                 {!!r.extra_pictograms.length && <div style={{ marginTop: 4 }}><Text strong>Extra pictograms: </Text>{r.extra_pictograms.map((c) => <Tag key={c}>{c}</Tag>)}</div>}
                 {(r.signal_sheet || null) !== (r.signal_reference || null) && <div style={{ marginTop: 4 }}><Text strong>Signal word: </Text>sheet {r.signal_sheet || 'none'} · reference {r.signal_reference || 'none'}</div>}
               </>)}
-            <div style={{ marginTop: 6 }}><Text type="secondary" style={{ fontSize: 12 }}>{r.note} Reference: {r.source || 'PubChem'}. <a href={r.pubchem_url} target="_blank" rel="noreferrer">Open in PubChem</a></Text></div>
+            <div style={{ marginTop: 6 }}><Text type="secondary" style={{ fontSize: 12 }}>{r.note} Reference: {r.source || 'chemical database'}. <a href={r.pubchem_url} target="_blank" rel="noreferrer">Open the source record</a></Text></div>
           </div>)}
     </Card>
   );

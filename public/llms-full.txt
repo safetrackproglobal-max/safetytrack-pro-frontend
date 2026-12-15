@@ -770,17 +770,20 @@ One register of supplier safety data sheets, shared by Document Management and t
 1. Open HSE > Chemical > Safety data sheets (or Document Management > Safety > SDS). Both show the same register.
 2. Click "Add SDS" and drop the supplier PDF. We read the product, supplier, CAS and UN numbers, signal word, pictograms and H and P codes from it. Check every field against the sheet.
 3. Under "Fill from PubChem" in the same window, search the substance name or CAS number and click "Use": empty fields are filled with the GHS classification, first aid, storage, PPE and transport details from PubChem (free chemical database). Fields you already filled are kept. When the UN number depends on the concentration, choose the one on the sheet. Only the name or CAS number is sent.
-4. Open a sheet with one CAS number and click "Check" under "Check the hazards against PubChem" to see hazard codes, pictograms or a signal word that differ from the reference classification. A mixture or a diluted product can differ for good reason.
+4. Open a sheet with one CAS number and click "Check" under "Check the hazards against the reference classification" to see hazard codes, pictograms or a signal word that differ from the reference classification. A mixture or a diluted product can differ for good reason.
 5. No sheet yet? Click "Request from supplier". We remind supervisors if the supplier is late.
 6. A supervisor checks the sheet, enters the revision date printed on it and clicks Approve. It becomes the current sheet for the linked chemicals.
 7. When the supplier sends a newer version, open the sheet and click "New revision". Approving it replaces the old one and moves the chemicals across.
 8. Click "Point-of-use QR" to print a code for the store or container. Anyone who scans it sees the hazards, first aid and the PDF without signing in.
 9. Under "SDS by location", create one QR per store: it lists every current SDS kept there.
-10. "SDS binder (PDF)" puts every current sheet in one PDF with an index, for inspectors or an emergency. "Export" gives the register or your chemicals with their SDS status as a spreadsheet.
-11. For a request, "E-mail the supplier" sends the request from SafeTrack Pro with your e-mail as the reply address.
-12. No signal on site? On the phone or tablet, open Safety data sheets with signal and click "Save for offline use". The sheets then open at /sds-offline with no signal and no sign-in, and update themselves once a day when online.
-13. Decanting into a bottle, spray or tank? Open the approved sheet and click "Print GHS labels": product name, signal word, GHS pictograms, hazard and precautionary statements in full, supplier and emergency phone, in four sizes.
-Note: PubChem describes the pure substance: the supplier's sheet stays the document of record. The register lists every chemical that has no current SDS. Review dates (every 36 months by default) are company practice: the legal duty is to hold the supplier's latest version and make it available to workers.
+10. On the scanned page, workers pick their language: English and French use the official wording; Twi, Fante, Ga, Ewe, Dagbani, Yoruba and other African languages, and Arabic, Hindi, Nepali, Filipino, Chinese and more, are machine translated with the English kept underneath. "Listen" reads the hazards and first aid aloud for people who cannot read the sheet.
+11. A supervisor who speaks the language can correct the wording: click "Languages", choose the language and approve each line. Approved wording replaces the machine translation for your company.
+12. No signal and no phone sign-in? Open a current sheet and click "Offline QR (no signal)". The hazards, first aid, protective equipment and emergency phone are written inside the code itself, so any phone camera shows them as text without internet. Choose the language and print the label; print a new one after a new revision.
+13. "SDS binder (PDF)" puts every current sheet in one PDF with an index, for inspectors or an emergency. "Export" gives the register or your chemicals with their SDS status as a spreadsheet.
+14. For a request, "E-mail the supplier" sends the request from SafeTrack Pro with your e-mail as the reply address.
+15. No signal on site? On the phone or tablet, open Safety data sheets with signal and click "Save for offline use". The sheets then open at /sds-offline with no signal and no sign-in, and update themselves once a day when online.
+16. Decanting into a bottle, spray or tank? Open the approved sheet and click "Print GHS labels": product name, signal word, GHS pictograms, hazard and precautionary statements in full, supplier and emergency phone, in four sizes.
+Note: The chemical database describes the pure substance: the supplier's sheet stays the document of record. The register lists every chemical that has no current SDS. Review dates (every 36 months by default) are company practice: the legal duty is to hold the supplier's latest version and make it available to workers.
 
 ## ISO 45001, 14001 and 9001 document coverage
 See which requirements your controlled documents cover, and where the gaps are.

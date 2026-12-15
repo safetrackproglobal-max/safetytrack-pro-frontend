@@ -167,7 +167,7 @@ const ChemEntry = ({ e, groups, onChange, onRemove }) => {
       {opts.length > 0 && <List size="small" dataSource={opts} renderItem={(o) => <List.Item style={{ cursor: 'pointer' }} onClick={() => pick(o.cid)}>{o.name} <Text type="secondary">{o.formula}</Text></List.Item>} />}
       <Select mode="multiple" style={{ width: '100%', marginTop: 6 }} placeholder="Reactivity group(s)" value={e.groups} onChange={(g) => onChange({ ...e, groups: g, suggested: false })}
         options={groups.map((g) => ({ value: g.id, label: `${g.id} ${g.name}` }))} optionFilterProp="label" maxTagCount={3} />
-      {e.suggested && e.groups.length > 0 && <Text type="secondary" style={{ fontSize: 12 }}>Groups suggested from PubChem data: check them.</Text>}
+      {e.suggested && e.groups.length > 0 && <Text type="secondary" style={{ fontSize: 12 }}>Groups suggested from chemical database data: check them.</Text>}
       {e.hazards?.length > 0 && <div style={{ marginTop: 4 }}>{e.hazards.slice(0, 6).map((h) => <Tag key={h} style={{ marginBottom: 2 }}>{String(h).slice(0, 60)}</Tag>)}</div>}
     </Card>
   );

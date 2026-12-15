@@ -74,11 +74,11 @@ export const Approval = ({ groups, onAdded }) => {
       <Modal open={open} title="Request a new chemical" onCancel={() => setOpen(false)} width={Math.min(760, window.innerWidth - 24)}
         footer={[<Button key="c" onClick={runChecks} loading={busy}>Run the checks</Button>, <Button key="s" type="primary" onClick={submit} loading={busy}>Send for approval</Button>]}>
         <Space.Compact style={{ width: '100%', marginBottom: 8 }}>
-          <Input placeholder="Look up by name or CAS (PubChem: only this text is sent)" value={q} onChange={(e) => setQ(e.target.value)} onPressEnter={search} />
+          <Input placeholder="Look up by name or CAS (only this text is sent)" value={q} onChange={(e) => setQ(e.target.value)} onPressEnter={search} />
           <Button icon={<SearchOutlined />} onClick={search}>Look up</Button>
         </Space.Compact>
         {hits.length > 0 && <List size="small" bordered style={{ marginBottom: 8 }} dataSource={hits} renderItem={(h) => <List.Item key={h.cid} onClick={() => pick(h.cid)} style={{ cursor: 'pointer' }}>{h.name} <Text type="secondary">{h.formula}</Text></List.Item>} />}
-        {sub && <Alert type="info" style={{ marginBottom: 8 }} message={`PubChem: ${sub.name}${sub.cas ? ` (${sub.cas})` : ''}`} description={(sub.ghs?.h || []).slice(0, 6).join(' · ') || 'No GHS hazard statements found'} />}
+        {sub && <Alert type="info" style={{ marginBottom: 8 }} message={`${sub.name}${sub.cas ? ` (${sub.cas})` : ''}`} description={(sub.ghs?.h || []).slice(0, 6).join(' · ') || 'No GHS hazard statements found'} />}
         <Form form={form} layout="vertical">
           <Row gutter={8}>
             <Col xs={24} md={12}><Form.Item name="name" label="Chemical" rules={[{ required: true, min: 2 }]}><Input maxLength={200} /></Form.Item></Col>

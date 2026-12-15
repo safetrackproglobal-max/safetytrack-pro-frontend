@@ -48,6 +48,10 @@ const sdsService = {
   statements: (codes) => apiGet('/sds/statements', { params: { codes: codes.join(',') } }),
   locationQr: (location, off = false) => apiPost('/sds/locations', { location, off }),
   emailRequest: (id, email) => apiPost(`/sds/register/${Number(id)}/email-request`, { email }),
+  offlineQrText: (id, lang = 'en') => apiGet(`/sds/register/${Number(id)}/offline-qr`, { params: { lang, format: 'text' } }),
+  offlineQrPng: async (id, lang = 'en') => (await api.get(`/sds/register/${Number(id)}/offline-qr`, { params: { lang }, responseType: 'blob' })).data,
+  translations: (lang, fetch = false) => apiGet('/sds/translations', { params: { lang, fetch: fetch ? 1 : undefined }, timeout: 180000 }),
+  saveTranslation: (lang, src, out) => apiPut('/sds/translations', { lang, src, out }),
   publicSite: (token, lang = 'en') => apiGet(`/public/sds-site/${encodeURIComponent(token)}`, { params: { lang } }),
   download: async (path, name) => {
     const blob = (await api.get(path, { responseType: 'blob', timeout: 180000 })).data;
