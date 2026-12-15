@@ -214,6 +214,7 @@ const ReadyCheckPage = lazyPage(() => import('./pages/ReadyCheckPage'));
 const EsgPage = lazyPage(() => import('./pages/EsgPage'));
 const RollCallPage = lazyPage(() => import('./pages/RollCallPage'));
 const TodayOnSitePage = lazyPage(() => import('./pages/TodayOnSitePage'));
+const SiteSafetyIndexPage = lazyPage(() => import('./pages/SiteSafetyIndexPage'));
 const CompetencePage = lazyPage(() => import('./pages/CompetencePage'));
 const SifPage = lazyPage(() => import('./pages/SifPage'));
 const SiteSignInPage = lazyPage(() => import('./pages/SiteSignInPage'));
@@ -1431,6 +1432,12 @@ const AppContent = () => {
           <ProtectedRoute path="/today">
             <DashboardLayoutWrapper>
               <TodayOnSitePage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/site-index">
+            <DashboardLayoutWrapper>
+              <SiteSafetyIndexPage />
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Menu, Divider, Typography, Button } from 'antd';
-import { AlertOutlined,
+import { LineChartOutlined, AlertOutlined,
   LockOutlined,
   HeartOutlined,
 
@@ -106,6 +106,7 @@ function Sidebar({ collapsed, userType, userModule, currentPath, onNavigate, onC
   const adminMenuItems = [
     { key: dashboardPath, icon: <DashboardOutlined />, label: 'Dashboard' },
     { key: '/today', icon: <AlertOutlined />, label: 'Today on site' },
+    { key: '/site-index', icon: <LineChartOutlined />, label: 'Site safety index' },
     { key: '/ready-check', icon: <SafetyCertificateOutlined />, label: 'Ready Check' },
     { key: '/incidents', icon: <WarningOutlined />, label: 'Incidents' },
     { key: '/risk-assessment', icon: <ExceptionOutlined />, label: 'Risk Assessment' },
@@ -158,6 +159,7 @@ function Sidebar({ collapsed, userType, userModule, currentPath, onNavigate, onC
   const superAdminMenuItems = [
     { key: dashboardPath, icon: <DashboardOutlined />, label: 'Dashboard' },
     { key: '/today', icon: <AlertOutlined />, label: 'Today on site' },
+    { key: '/site-index', icon: <LineChartOutlined />, label: 'Site safety index' },
     { key: '/ready-check', icon: <SafetyCertificateOutlined />, label: 'Ready Check' },
     { key: '/incidents', icon: <WarningOutlined />, label: 'Incidents' },
     { key: '/risk-assessment', icon: <ExceptionOutlined />, label: 'Risk Assessment' },

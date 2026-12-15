@@ -250,6 +250,20 @@ export const HELP_ARTICLES = [
     links: [['ESG', '/esg'], ['Satellite', '/environmental-management?tab=satellite']],
   },
   {
+    id: 'site-safety-index', cat: 'company-tools', title: 'Site safety index: which site is drifting toward an incident',
+    keywords: 'site safety index leading indicators conditions weakening trend score per site ready check inspections permits corrective actions near miss reporting incidents weather',
+    summary: 'A 0-100 index per site and week (or month) from the conditions that come before harm, with the reasons when a site is weakening.',
+    steps: [
+      'Add your sites in Environmental > Rain and flood planning (or as satellite sites) and give each the words that appear in your records\' locations (for example: yard, workshop, north pit).',
+      'Open Site safety index from the menu or the Today on site board. Each site shows its index, whether it is steady, improving or weakening, and how far it is from its own usual level.',
+      'The index combines seven parts with fixed weights: controls in place in Ready Checks (25), inspections (20), permit discipline (15), corrective actions on time (15), near-miss reporting (10), incidents (10) and weather / flood conditions (5).',
+      'A site is "weakening" when it drops 10 points since the last cycle, sits 15 points below its own baseline, or falls three cycles in a row. Supervisors get one notice per cycle.',
+      '"What moved the index" shows each part against the site\'s baseline, with what to do and a link to the module.',
+    ],
+    notes: ['It measures conditions from your own records; it does not predict that an incident will happen. A site needs data covering 40% of the weight in a cycle to get a score. Records without a site word in their location show as Unassigned.'],
+    links: [['Site safety index', '/site-index'], ['Rain and flood planning (sites)', '/environmental-management?tab=flood-plan']],
+  },
+  {
     id: 'flood-planning', cat: 'company-tools', title: 'Rain and flood planning for permits, Ready Checks and the morning briefing',
     keywords: 'flood rain forecast level low medium high permit ready check today board toolbox talk place default match words storage pumping stop rule excavation confined space',
     summary: 'One Low / Medium / High rain level per place and day, used by permits, Ready Checks, Today on site and the daily toolbox talk.',
