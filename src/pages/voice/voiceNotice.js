@@ -1,4 +1,6 @@
 // Notice a worker accepts before recording, filming or typing a report. Non-English text should be reviewed by native speakers.
+import AFRICA_N from './voiceNoticeAfrica';   // machine translated (Khaya); English shown with it
+
 export const VOICE_NOTICE_VERSION = '2026-11-24';
 const KEY = 'wv:notice';
 let memory = '';
@@ -25,6 +27,6 @@ const N = {
   sw: ['Kabla ya kuripoti', ['Hatari sasa? Piga nambari ya dharura kwanza.', 'Sauti, picha, video na maandishi yako yanatumwa kwa kampuni hii na kuhifadhiwa na ripoti.', 'AI hutafsiri na kupanga ripoti yako. AI inaweza kukosea. Watu lazima wakague.', 'Hatuonyeshi jina lako ukichagua bila jina. Lakini sauti, uso au maelezo yanaweza kukutambulisha.', 'Piga watu video tu ikiwa ni salama na inaruhusiwa.'], 'Nimeelewa na nakubali', 'Soma zaidi']
 };
 export const voiceNotice = (lang) => {
-  const [title, points, accept, more] = N[lang] || N.en;
+  const [title, points, accept, more] = N[lang] || AFRICA_N[lang] || N.en;
   return { title, points, accept, more };
 };

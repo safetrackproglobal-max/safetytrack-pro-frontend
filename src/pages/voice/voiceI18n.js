@@ -1,5 +1,7 @@
 // Interface text for the public Workplace Voice portal. Workers may SPEAK in any language (AI detects it);
 // these are only the on-screen words. Non-English strings should be reviewed by native speakers before launch.
+// African-language words (voiceI18nAfrica.js) are machine translated; `audio` = recorded prompts in /voice-audio/<code>/.
+import AFRICA_T from './voiceI18nAfrica';
 export const VOICE_LANGS = {
   en: { name: 'English', speech: 'en-US' },
   ar: { name: 'العربية', speech: 'ar-SA', rtl: true },
@@ -11,14 +13,25 @@ export const VOICE_LANGS = {
   ml: { name: 'മലയാളം', speech: 'ml-IN' },
   tl: { name: 'Tagalog', speech: 'fil-PH' },
   fr: { name: 'Français', speech: 'fr-FR' },
-  sw: { name: 'Kiswahili', speech: 'sw-KE' },
+  sw: { name: 'Kiswahili', speech: 'sw-KE', audio: true },
   es: { name: 'Español', speech: 'es-ES' },
   pt: { name: 'Português', speech: 'pt-PT' },
   zh: { name: '中文', speech: 'zh-CN' },
   ha: { name: 'Hausa', speech: 'ha-NG' },
-  yo: { name: 'Yorùbá', speech: 'yo-NG' },
-  tw: { name: 'Twi', speech: 'ak-GH' },
+  yo: { name: 'Yorùbá', speech: 'yo-NG', audio: true },
+  tw: { name: 'Twi', speech: 'ak-GH', audio: true },
   am: { name: 'አማርኛ', speech: 'am-ET' },
+  fat: { name: 'Fante', speech: 'ak-GH', audio: true },
+  gaa: { name: 'Gã', speech: 'gaa-GH', audio: true },
+  ee: { name: 'Eʋegbe (Ewe)', speech: 'ee-GH', audio: true },
+  dag: { name: 'Dagbanli', speech: 'dag-GH', audio: true },
+  gur: { name: 'Gurenɛ', speech: 'gur-GH', audio: true },
+  kus: { name: 'Kusaal', speech: 'kus-GH', audio: true },
+  ki: { name: 'Gĩkũyũ', speech: 'ki-KE', audio: true },
+  mer: { name: 'Kĩmĩrũ', speech: 'mer-KE', audio: true },
+  luo: { name: 'Dholuo', speech: 'luo-KE', audio: true },
+  ig: { name: 'Igbo', speech: 'ig-NG' },
+  pcm: { name: 'Naija Pidgin', speech: 'en-NG' },
 };
 
 const EN = {
@@ -238,6 +251,8 @@ const T = {
     noResults: 'Kampuni haijapatikana. Muulize msimamizi QR code.',
   },
 };
+
+Object.keys(AFRICA_T).forEach((k) => { if (!T[k]) T[k] = AFRICA_T[k]; });
 
 export const t = (lang, key) => (T[lang] && T[lang][key]) || EN[key] || key;
 export const hasUiText = (lang) => !!T[lang];

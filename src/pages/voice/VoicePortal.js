@@ -29,7 +29,15 @@ const allRewards = () => {
 };
 const logoSrc = (u) => (!u ? null : /^https:\/\//.test(u) ? u : `${SERVER_BASE}${u}`);
 
-const speak = (lang, text) => {
+// FNV-1a over UTF-8: the same key the prompt-recording script uses (scripts/voice-audio)
+const promptKey = (text) => {
+  let h = 0x811c9dc5;
+  new TextEncoder().encode(String(text || '')).forEach((b) => { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; });
+  return h.toString(16).padStart(8, '0');
+};
+let promptAudio = null;
+
+const speakDevice = (lang, text) => {
   try {
     if (!('speechSynthesis' in window)) return;
     const u = new SpeechSynthesisUtterance(text);
@@ -38,6 +46,18 @@ const speak = (lang, text) => {
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(u);
   } catch (e) { /* ignore */ }
+};
+
+// African languages: play the recorded prompt (phones have no Twi/Ga/Ewe voice); otherwise the phone reads it
+const speak = (lang, text) => {
+  try { if (promptAudio) promptAudio.pause(); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+  if (!VOICE_LANGS[lang]?.audio) { speakDevice(lang, text); return; }
+  try {
+    const a = new Audio(`/voice-audio/${lang}/${promptKey(text)}.mp3`);
+    promptAudio = a;
+    a.onerror = () => { if (promptAudio === a) speakDevice(lang, text); };
+    a.play().catch(() => {});
+  } catch (e) { speakDevice(lang, text); }
 };
 
 const Listen = ({ lang, text }) => (
@@ -293,6 +313,7 @@ export const VoiceReport = () => {
   const [loadError, setLoadError] = useState('');
   const [lang, setLang] = useState(readLang());
   const [step, setStep] = useState('lang');
+  const [showMore, setShowMore] = useState(false);
   const [group, setGroup] = useState(null);
   const [category, setCategory] = useState('not_sure');
   const [projectId, setProjectId] = useState(projectParam || '');
@@ -321,14 +342,14 @@ export const VoiceReport = () => {
       setInfo(d);
       const langs = d.channel.languages || ['en'];
       const saved = readLang();
-      if (saved && langs.includes(saved)) { setLang(saved); setStep('type'); } else if (langs.length === 1) { setLang(langs[0]); setStep('type'); }
+      if (saved && (langs.includes(saved) || (d.channel.more_languages || []).includes(saved))) { setLang(saved); setStep('type'); } else if (langs.length === 1) { setLang(langs[0]); setStep('type'); }
       const allowed = ['anonymous', 'protected', 'open'].filter((a) => d.channel[`allow_${a}`]);
       setAnonymity(allowed[0] || 'anonymous');
     }).catch((e) => setLoadError(e.message || 'Not available'));
     voicePublic.impact(slug).then((r) => setImpact(r.data)).catch(() => {});
   }, [slug, projectParam]);
 
-  const rec = useRecorder({ lang: lang || 'en', browserSpeech: info && !info.server_speech_to_text });
+  const rec = useRecorder({ lang: lang || 'en', browserSpeech: info && !info.server_speech_to_text && !(info.server_speech_langs || []).includes(lang) });
   const L = lang || 'en';
 
   const photoUrls = useMemo(() => photos.map((p) => URL.createObjectURL(p)), [photos]);
@@ -413,17 +434,22 @@ export const VoiceReport = () => {
   };
 
   const langs = (info.channel.languages || ['en']).filter((l) => VOICE_LANGS[l]);
-  const shell = (children) => <Shell lang={L} company={info.company} onLang={langs.length > 1 ? () => setStep('lang') : null}>{children}</Shell>;
+  const moreLangs = (info.channel.more_languages || []).filter((l) => VOICE_LANGS[l] && !langs.includes(l));
+  const shownLangs = langs.includes(L) || !moreLangs.includes(L) ? langs : [...langs, L];
+  const shell = (children) => <Shell lang={L} company={info.company} onLang={langs.length + moreLangs.length > 1 ? () => setStep('lang') : null}>{children}</Shell>;
 
   if (step === 'lang') {
     return shell(
       <>
         <div className="wv-h">🌐 {t(L, 'chooseLanguage')}</div>
         <div className="wv-grid">
-          {langs.map((l) => (
+          {(showMore ? [...langs, ...moreLangs] : shownLangs).map((l) => (
             <button key={l} type="button" className={`wv-tile wv-lang ${l === lang ? 'on' : ''}`} onClick={() => chooseLang(l)} lang={l}>{VOICE_LANGS[l].name}</button>
           ))}
         </div>
+        {!showMore && moreLangs.length > 0 && (
+          <button type="button" className="wv-langbtn" style={{ marginTop: 12 }} onClick={() => setShowMore(true)}>🌐 More languages ({moreLangs.length})</button>
+        )}
       </>,
     );
   }

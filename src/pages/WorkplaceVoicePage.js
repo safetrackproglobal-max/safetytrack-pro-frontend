@@ -22,7 +22,8 @@ const STATUS_COLOR = { received: 'blue', under_review: 'processing', action_take
 const STATUS_LABEL = { received: 'Received', under_review: 'Under review', action_taken: 'Action taken', shared: 'Shared with workforce', closed: 'Closed', not_valid: 'No action needed', duplicate: 'Repeat of another report' };
 const GROUP_LABEL = { safety: 'Safety', environmental: 'Environmental', welfare: 'Welfare', ethics: 'Ethics & culture', suggestions: 'Suggestions', all: 'All report types' };
 const LANG_LABEL = { en: 'English', ar: 'Arabic', hi: 'Hindi', ur: 'Urdu', ne: 'Nepali', bn: 'Bengali', ta: 'Tamil', ml: 'Malayalam', tl: 'Tagalog', fr: 'French',
-  sw: 'Swahili', es: 'Spanish', pt: 'Portuguese', zh: 'Chinese', ha: 'Hausa', yo: 'Yoruba', tw: 'Twi', am: 'Amharic' };
+  sw: 'Swahili', es: 'Spanish', pt: 'Portuguese', zh: 'Chinese', ha: 'Hausa', yo: 'Yoruba', tw: 'Twi', am: 'Amharic',
+  fat: 'Fante', gaa: 'Ga', ee: 'Ewe', dag: 'Dagbani', gur: 'Gurene', kus: 'Kusaal', ki: 'Kikuyu', mer: 'Kimeru', luo: 'Luo', ig: 'Igbo', pcm: 'Nigerian Pidgin' };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const catLabel = (c) => (CATEGORY_META[c] ? `${CATEGORY_META[c][0]} ${CATEGORY_META[c][1]}` : c);
 
