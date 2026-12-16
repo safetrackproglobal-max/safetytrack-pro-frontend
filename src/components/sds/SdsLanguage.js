@@ -66,7 +66,10 @@ export function Statement({ local, code, en }) {
 export function MachineNote({ local }) {
   if (!local?.machine) return null;
   return <Alert type="info" showIcon style={{ marginBottom: 12 }} message={local.name}
-    description={local.available === false ? 'The translation is not available right now: the English text is shown.' : local.note} />;
+    description={local.available === false
+      ? (local.pending ? 'The translation is being prepared. The English text is shown for now: open this page again in a few minutes.'
+        : 'The translation is not available right now: the English text is shown.')
+      : `${local.note}${local.pending ? ' Some lines are still being translated.' : ''}`} />;
 }
 
 // what the phone reads aloud: product, signal word, hazards, first aid (translated where available)
