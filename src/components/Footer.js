@@ -65,6 +65,23 @@ function Footer() {
               </a>
             </div>
 
+            {/* ✅ What's New Today Badge */}
+            <div className="footer-launch-badge" style={{ marginBottom: '20px' }}>
+              <a 
+                href="https://whatisnew.today/p/safetrack-pro-global?ref=badge" 
+                target="_blank" 
+                rel="noopener noreferrer"
+              >
+                <img 
+                  src="https://whatisnew.today/badge/safetrack-pro-global.svg?theme=dark" 
+                  alt="SafeTrack Pro Global on What's New Today" 
+                  width="172" 
+                  height="40"
+                  style={{ borderRadius: '8px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}
+                />
+              </a>
+            </div>
+
             {/* Social */}
             <div className="footer-social">
               <a href="https://linkedin.com/company/safetrackproglobal" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
