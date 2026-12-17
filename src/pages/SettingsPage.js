@@ -354,6 +354,13 @@ function SettingsPage() {
                   <Segmented value={prefs.notificationFrequency} onChange={(v) => setPrefs((p) => ({ ...p, notificationFrequency: v }))}
                              options={[{ value: 'realtime', label: 'Right away' }, { value: 'hourly', label: 'Hourly' }, { value: 'daily', label: 'Daily digest' }, { value: 'weekly', label: 'Weekly' }]} />
                 </div>
+                <Text type="secondary" style={{ display: 'block', fontSize: 12, marginTop: 6 }}>
+                  {!prefs.emailNotifications ? 'E-mail is off: no alert e-mails are sent or saved for later.'
+                    : { realtime: 'Each alert e-mail is sent when it happens.', hourly: 'Alert e-mails are collected and sent as one summary every hour.',
+                        daily: 'Alert e-mails are collected and sent as one summary each morning (07:00 UTC).',
+                        weekly: 'Alert e-mails are collected and sent as one summary on Monday morning (07:00 UTC).' }[prefs.notificationFrequency || 'realtime']}
+                  {' '}Password, sign-in and payment e-mails always arrive straight away.
+                </Text>
               </div>
               <Divider style={{ margin: '4px 0' }} />
               <Text strong>Tell me about</Text>
