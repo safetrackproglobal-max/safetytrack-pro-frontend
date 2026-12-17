@@ -7,7 +7,8 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { buildReal, craneMaterials, hookBlock, liveRod, rodMesh, rbox, setRod, skyTexture, groundTexture, TYPE_INFO, person, cabSide, blindSector, loadShape } from './craneModels';
 import { STATUS as UST, utilStatus } from './CraneCharts';
-import { OperatePanel, liveState, partKey } from './LiftOperate';
+import { OperatePanel, liveState, partKey, partLabel, liveClash, tandemState, TandemPanel } from './LiftOperate';
+import api from '../../services/api';
 import { Button, Segmented, Slider, Switch, Tooltip, message } from 'antd';
 import {
   CameraOutlined, ReloadOutlined, ArrowLeftOutlined, ArrowRightOutlined, ArrowUpOutlined, ArrowDownOutlined, SyncOutlined,
@@ -622,7 +623,7 @@ const VIEWS = {
 const LOOK_KEY = 'lift3d:look';
 const readLook = () => { try { return localStorage.getItem(LOOK_KEY) === 'diagram' ? 'diagram' : 'real'; } catch (e) { return 'real'; } };
 
-export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true, title = 'Lift', slewPath = null, liftPath = null, underground = null, typeLabel = null, info = null, live = null }) {
+export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true, title = 'Lift', slewPath = null, liftPath = null, underground = null, typeLabel = null, info = null, live = null, planId = null }) {
   const host = useRef(null);
   const st = useRef({});
   const [view, setView] = useState('iso');
@@ -651,6 +652,16 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
   const [onHook, setOnHook] = useState(true);   // operate mode: main load on the hook or set down
   const [sel, setSel] = useState(null);         // operate mode: part selected for inspection
   const opRef = useRef({});
+  const [rigMeta, setRigMeta] = useState({ accessories: [], can_take_out: false, canSave: false });
+  const [sessions, setSessions] = useState([]);
+  const [recOn, setRecOn] = useState(false);
+  const [recSec, setRecSec] = useState(0);
+  const [replaying, setReplaying] = useState(null);
+  const [share, setShare] = useState(null);       // tandem: % of the load on crane 1
+  const [stopAtLimit, setStopAtLimit] = useState(true);
+  const pracRef = useRef({ frames: [], t0: 0, timer: null, last: null });
+  const playRef = useRef([]);
+  const poseRef = useRef({});
   const [fade, setFade] = useState(false);
   const frames = (liftPath && liftPath.frames) || [];
   const nF = frames.length;
@@ -805,13 +816,50 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
   const rMax = () => { const a = anim(); if (a.maxR) return Math.max(r0, a.maxR); if (a.boom) return Math.max(r0, a.boom.base[0] + a.boom.L * 0.97); return Math.max(r0 * 1.6, (sc && sc.tip ? sc.tip[0] : r0) * 1.05); };
   const hMax = () => { const a = anim(); return Math.max(1, (a.tipY != null && a.hook0 != null ? a.tipY - a.hook0 - (a.block || 0) - 1 : 15)); };
   const slingCount = (anim().slings || []).length;
+  // clash checks for a pose: boom, hoist rope and load against power lines, obstacles and other cranes
+  const clashAt = (p) => {
+    if (!free || !liftPath) return { stops: [], warns: [] };
+    const a = anim(); const rr = p.r;
+    let tipX = rr; let tipY = a.tipY; let base = null;
+    if (a.boom) {
+      const { base: b, L } = a.boom;
+      const th = Math.acos(Math.max(-1, Math.min(0.999, (rr - b[0]) / L)));
+      tipX = b[0] + L * Math.cos(th); tipY = b[1] + L * Math.sin(th); base = b;
+    }
+    if (tipY == null) return { stops: [], warns: [] };
+    const hookY = (a.hook0 != null ? a.hook0 : tipY - 3) + p.h;
+    const carrying = p.onHook || p.extras;
+    const lb = carrying ? (a.bottom0 || 0) + p.h : hookY - 0.6;
+    const lt = carrying ? lb + (L0.h || 1) : hookY;
+    const rad = carrying ? Math.hypot(L0.l || 1, L0.w || 1) / 2 : 0.3;
+    return liveClash({ path: liftPath, slewDeg: p.slew, r: rr, tipX, tipY, boomBase: base, hookY, loadBottom: lb, loadTop: lt, loadRad: rad });
+  };
+  const pose = { slew, r: mr ?? r0, h: mh, onHook, extras: extras.length > 0 };
+  const clash = clashAt(pose);
+  const tl = live && live.tandem_live;
+  const shareNow = share != null ? share : tl ? Math.round((tl.share1 || 0.5) * 100) : 50;
+  const ts = free && tl ? tandemState(tl, shareNow, extras.reduce((t, x) => t + (x.t || 0), 0), onHook) : null;
   const ls = liveState({ live: live && live.live_chart, chart: live && live.chart, planCap: sc && sc.capacity_t, radius: mr ?? r0, slew,
     loadT: live ? live.load_t : (L0.weight_t || 0), hookT: live ? live.hook_t : 0, riggingT: live ? live.rigging_t : 0,
-    onHook, extras, parts, slingCount });
+    onHook, extras, parts, slingCount, extraStops: ts ? ts.stops : [], clashStops: clash.stops, warns: clash.warns });
   // the rated capacity limiter: the load does not leave the ground when the lift is not allowed
-  const blocked = free && (onHook || extras.length) && ls.stops.length > 0;
+  const blocked = free && (onHook || extras.length) && ls.capStops.length > 0;
   const mhEff = blocked ? 0 : mh;
-  opRef.current = { free, slew, mr: mr ?? r0, mh, setSlew, setMr, setMh, setMt, mt: mt ?? turnDef, rMax, hMax, canRadius, setSel };
+  // anti-collision: with "Stop at limits" on, a move that makes a clash worse is refused (moving away is always allowed)
+  const tryPose = (patch) => {
+    const cur = poseRef.current.pose || pose; const nx = { ...cur, ...patch };
+    if (poseRef.current.stopAtLimit && !poseRef.current.replaying) {
+      const c1 = clashAt(nx).stops;
+      if (c1.length > clashAt(cur).stops.length) { message.warning({ content: c1[0], key: 'l3d-stop' }); return; }
+    }
+    poseRef.current.pose = nx;
+    if (patch.slew != null) setSlew(patch.slew);
+    if (patch.r != null) setMr(patch.r);
+    if (patch.h != null) setMh(patch.h);
+  };
+  poseRef.current = { pose, stopAtLimit, replaying, ls, mt: mt ?? turnDef, onHook, extras, mhEff };
+  const gSlew = (v) => tryPose({ slew: v }); const gMr = (v) => tryPose({ r: v }); const gMh = (v) => tryPose({ h: v });
+  opRef.current = { free, slew, mr: mr ?? r0, mh, setSlew: gSlew, setMr: gMr, setMh: gMh, setMt, mt: mt ?? turnDef, rMax, hMax, canRadius, setSel, tryPose, clashAt };
   useEffect(() => {
     if (!free) return;
     const m = st.current.model; if (!m || !m.anim) return;
@@ -879,12 +927,13 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
       for (const h of hits) { let v = true; for (let p = h.object; p; p = p.parent) if (p.visible === false) { v = false; break; } if (v && h.object.userData.part) return h; }
       return null;
     };
+    s.hitAt = hitAt;
     let down = null;
     const onDown = (ev) => {
       const o = opRef.current; if (!o.free) return;
       const h = hitAt(ev); if (!h) return;
       const part = h.object.userData.part;
-      down = { x: ev.clientX, y: ev.clientY, part, drag: ['hook', 'load', 'extra'].includes(part.kind), moved: false, planeY: h.point.y };
+      down = { x: ev.clientX, y: ev.clientY, part, drag: ['hook', 'load', 'extra', 'sling', 'spreader'].includes(part.kind), moved: false, planeY: h.point.y };
       if (down.drag) { s.controls.enabled = false; try { el.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ } }
     };
     const onMove = (ev) => {
@@ -923,6 +972,104 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
       el.removeEventListener('wheel', onWheel, { capture: true });
     };
   }, [sc, title]); // eslint-disable-line
+  // ---- saved rigging checks and practice runs (company accounts, saved plans)
+  const loadSessions = () => api.get(`/lifting/${planId}/sessions`).then((r) => setSessions((r.data && r.data.data) || [])).catch(() => {});
+  useEffect(() => {
+    if (!free || !planId) return;
+    let gone = false;
+    api.get(`/lifting/${planId}/rig-checks`).then((r) => {
+      if (gone) return;
+      const d = (r.data && r.data.data) || {};
+      setRigMeta({ accessories: d.accessories || [], can_take_out: !!d.can_take_out, canSave: true });
+      const seed = {};
+      Object.entries(d.latest || {}).forEach(([k, c]) => {
+        seed[k] = { status: c.status, note: c.note, equipment_id: c.equipment_id, out_of_service: c.out_of_service, at: c.at, by: c.by };
+      });
+      setParts((ps) => { const o = { ...seed }; Object.entries(ps).forEach(([k, v]) => { o[k] = { ...(o[k] || {}), removed: v.removed }; }); return o; });
+      loadSessions();
+    }).catch(() => { if (!gone) setRigMeta({ accessories: [], can_take_out: false, canSave: false }); });
+    return () => { gone = true; };
+  }, [free, planId]); // eslint-disable-line
+  const setPart = (k, v) => {
+    setParts((ps) => ({ ...ps, [k]: { ...(ps[k] || { status: 'ok' }), ...v } }));
+    if (!v.status || !planId || !rigMeta.canSave) return;
+    const [kind, i] = k.split(':');
+    api.post(`/lifting/${planId}/rig-checks`, { part_key: k, part_label: partLabel({ kind, i: i != null ? Number(i) : null }), status: v.status,
+      note: v.note || null, equipment_id: v.equipment_id || null, out_of_service: !!v.out_of_service })
+      .then((r) => { const c = (r.data && r.data.data) || {}; setParts((ps) => ({ ...ps, [k]: { ...(ps[k] || {}), at: c.at, by: c.by } })); })
+      .catch((e) => message.error((e.response && e.response.data && e.response.data.error) || 'Could not save the check.'));
+  };
+  const snapFrame = (t) => {
+    const p = poseRef.current; const q = p.pose || {}; const l = p.ls || {};
+    return { t: Math.round(t * 100) / 100, slew: q.slew, r: q.r, h: p.mhEff, turn: p.mt, hook: p.onHook ? 1 : 0,
+      extras: (p.extras || []).map((x) => ({ name: x.name, t: x.t })), st: l.st || null, stops: (l.stops || []).slice(0, 5), warn: (l.warns || []).slice(0, 5),
+      util: l.util != null ? Math.round(l.util * 10) / 10 : null };
+  };
+  const recStart = () => {
+    const R = pracRef.current; R.frames = []; R.t0 = Date.now(); R.last = null;
+    R.frames.push(snapFrame(0)); setRecOn(true); setRecSec(0);
+    R.timer = setInterval(() => {
+      const t = (Date.now() - R.t0) / 1000; const f = snapFrame(t);
+      const key = JSON.stringify({ ...f, t: 0 });
+      if (key !== R.last || t - R.frames[R.frames.length - 1].t >= 2) { R.frames.push(f); R.last = key; }
+      setRecSec(Math.round(t));
+      if (R.frames.length >= 2990) recStop(); // eslint-disable-line no-use-before-define
+    }, 200);
+  };
+  const recCancel = () => { const R = pracRef.current; clearInterval(R.timer); R.timer = null; setRecOn(false); };
+  const recStop = () => {
+    const R = pracRef.current; clearInterval(R.timer); R.timer = null; setRecOn(false);
+    const fr = R.frames.slice(); const t = (Date.now() - R.t0) / 1000;
+    if (fr.length < 2 || t - fr[fr.length - 1].t > 0.1) fr.push(snapFrame(t));
+    api.post(`/lifting/${planId}/sessions`, { frames: fr })
+      .then(() => { message.success('Practice run saved. Open it from the list to replay it in a briefing.'); loadSessions(); })
+      .catch((e) => message.error((e.response && e.response.data && e.response.data.error) || 'Could not save the practice run.'));
+  };
+  const stopReplay = () => { playRef.current.forEach(clearTimeout); playRef.current = []; setReplaying(null); };
+  const replay = (x) => {
+    stopReplay();
+    api.get(`/lifting/${planId}/sessions/${x.id}`).then((r) => {
+      const fr = ((r.data && r.data.data) || {}).frames || []; if (!fr.length) return;
+      setReplaying(x.title); const t0 = fr[0].t;
+      fr.forEach((f, k) => {
+        playRef.current.push(setTimeout(() => {
+          if (f.slew != null) setSlew(f.slew); if (f.r != null) setMr(f.r); if (f.h != null) setMh(f.h); if (f.turn != null) setMt(f.turn);
+          setOnHook(!!f.hook); setExtras((f.extras || []).map((e, j) => ({ id: `r${j}`, name: e.name, t: e.t })));
+          if (k === fr.length - 1) setTimeout(() => setReplaying(null), 600);
+        }, (f.t - t0) * 1000));
+      });
+    }).catch(() => message.error('Could not open the practice run.'));
+  };
+  const removeSession = (x) => api.delete(`/lifting/${planId}/sessions/${x.id}`).then(loadSessions)
+    .catch((e) => message.error((e.response && e.response.data && e.response.data.error) || 'Could not delete it.'));
+  useEffect(() => () => { clearInterval(pracRef.current.timer); playRef.current.forEach(clearTimeout); }, []);
+  useEffect(() => { if (!free) { recCancel(); stopReplay(); } }, [free]); // eslint-disable-line
+
+  // test hook (only with localStorage l3d:test = 1): screen position of parts and the live state, for the browser checks
+  useEffect(() => {
+    let on = false; try { on = localStorage.getItem('l3d:test') === '1'; } catch (e) { /* ignore */ }
+    if (!on) return undefined;
+    window.__l3d = {
+      set: (patch) => opRef.current.tryPose(patch),
+      pick: (x, y) => { const h = st.current.hitAt && st.current.hitAt({ clientX: x, clientY: y }); return h ? h.object.userData.part : null; },
+      clash: (patch) => opRef.current.clashAt({ ...(poseRef.current.pose || {}), ...patch }),
+      at: (kind, i = null) => {
+        const s2 = st.current; const m = s2.model; if (!m) return null;
+        let obj = null;
+        m.root.traverse((o) => { if (!obj && o.userData.part && o.userData.part.kind === kind && (i == null || o.userData.part.i === i) && o.visible) obj = o; });
+        if (!obj) return null;
+        let best = null; let vol = -1;                      // aim at the biggest solid piece, not the middle of the group
+        obj.traverse((o) => { if (!o.isMesh || !o.visible) return; const b = new THREE.Box3().setFromObject(o); const v = b.getSize(new THREE.Vector3()); const q = v.x * v.y * v.z; if (q > vol) { vol = q; best = b; } });
+        const c = (best || new THREE.Box3().setFromObject(obj)).getCenter(new THREE.Vector3()).project(s2.camera);
+        const rc = s2.renderer.domElement.getBoundingClientRect();
+        return { x: rc.left + ((c.x + 1) / 2) * rc.width, y: rc.top + ((1 - c.y) / 2) * rc.height };
+      },
+      state: () => { const p = poseRef.current; return { ...(p.pose || {}), mh: p.mhEff, sel: opRef.current.sel || null, ls: p.ls, parts: opRef.current.parts }; },
+    };
+    return () => { delete window.__l3d; };
+  }, []);
+  opRef.current.sel = sel; opRef.current.parts = parts;
+
   const onOperateKey = (ev) => {
     const o = opRef.current; if (!o.free) return;
     const k = ev.key; let used = true;
@@ -1029,18 +1176,23 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
           <b>Load {L0.weight_t ? `${L0.weight_t} t` : ''}{L0.l ? ` · ${L0.l} x ${L0.w || '?'} x ${L0.h || '?'} m` : ''}</b>
           {canRadius() && (
             <span className="l3d-ctl"><span>Radius</span>
-              <Slider min={2} max={Math.round(rMax())} step={0.5} value={mr ?? r0} onChange={setMr} tooltip={{ formatter: (x) => `${x} m` }} aria-label="Hook radius" /></span>
+              <Slider min={2} max={Math.round(rMax())} step={0.5} value={mr ?? r0} onChange={gMr} tooltip={{ formatter: (x) => `${x} m` }} aria-label="Hook radius" /></span>
           )}
           <span className="l3d-ctl"><span>Hoist</span>
-            <Slider min={0} max={Math.round(hMax())} step={0.25} value={mh} onChange={setMh} tooltip={{ formatter: (x) => `+${x} m` }} aria-label="Raise or lower the load" /></span>
+            <Slider min={0} max={Math.round(hMax())} step={0.25} value={mh} onChange={gMh} tooltip={{ formatter: (x) => `+${x} m` }} aria-label="Raise or lower the load" /></span>
           <span className="l3d-ctl"><span>Turn load</span>
             <Slider min={-180} max={180} value={mt ?? turnDef} onChange={setMt} tooltip={{ formatter: (x) => `${x}°` }} aria-label="Turn the load on the hook" /></span>
           <Button size="small" type="primary" onClick={focusLoad}>Focus load</Button>
           <span className="rd-tog"><Switch size="small" checked={fade} onChange={setFade} /> Fade crane</span>
+          {liftPath && <span className="rd-tog"><Switch size="small" checked={stopAtLimit} onChange={setStopAtLimit} aria-label="Stop at limits" /> Stop at limits</span>}
           <Button size="small" onClick={() => { setMr(r0); setMh(0); setMt(turnDef); setSlew(0); setParts({}); setExtras([]); setOnHook(true); setSel(null); }}>Back to the plan</Button>
           <OperatePanel ls={ls} radius={mr ?? r0} mh={mhEff} slew={slew} extras={extras} setExtras={setExtras} onHook={onHook} setOnHook={setOnHook}
-            sel={sel} parts={parts} setPart={(k, v) => setParts((ps) => ({ ...ps, [k]: { ...(ps[k] || { status: 'ok' }), ...v } }))}
-            live={live} unsupported={!(live && live.live_chart)} />
+            sel={sel} parts={parts} setPart={setPart} accessories={rigMeta.accessories} canTakeOut={rigMeta.can_take_out}
+            live={live} unsupported={!(live && live.live_chart)} sessions={sessions}
+            tandem={ts ? <TandemPanel ts={ts} share={shareNow} setShare={setShare} /> : null}
+            rec={{ on: recOn, seconds: recSec, replaying, canSave: !!planId && rigMeta.canSave, canDelete: true,
+              why: planId ? 'Practice runs and inspection results are saved for company accounts.' : 'Save the plan first to keep practice runs.',
+              start: recStart, stop: recStop, cancel: recCancel, replay, stopReplay, remove: removeSession }} />
         </div>
       )}
       {nF > 0 && !free && (() => {
