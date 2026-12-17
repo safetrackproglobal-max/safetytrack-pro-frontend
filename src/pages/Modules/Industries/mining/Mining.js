@@ -8,6 +8,7 @@ import { AimOutlined, AlertOutlined, CarOutlined, CloudOutlined, FireOutlined, L
 import { apiGet, apiPost } from '../../../../services/api';
 import { Exposure, Fleet, Monitoring, TagBoard } from './Mining2';
 import { ControlRoom } from './ControlRoom';
+import MiningProximity from './MiningProximity';
 
 const { Text, Paragraph } = Typography;
 const err = (e) => e?.response?.data?.error || e?.data?.error || e?.message || 'Something went wrong';
@@ -256,5 +257,6 @@ export const useMiningTabs = (enabled) => (enabled ? [
   { key: 'exposure', label: <span><CloudOutlined /> Dust & silica</span>, children: <Exposure /> },
   { key: 'fleet', label: <span><CarOutlined /> Fleet pre-start</span>, children: <Fleet /> },
   { key: 'monitoring', label: <span><LineChartOutlined /> Monitoring & sensors</span>, children: <Monitoring /> },
+  { key: 'proximity', label: <span><CarOutlined /> Proximity & collision</span>, children: <MiningProximity /> },
 ] : []);
 

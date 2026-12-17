@@ -51,6 +51,7 @@ const BY_INDUSTRY = {
       i('tarp', 'Ground TARP', 'Trigger levels and actions', <AimOutlined />),
       i('blast', 'Blasting', 'Clearance before firing', <FireOutlined />),
       i('monitoring', 'Monitoring and sensors', 'Slope, tailings, gas: device feeds', <LineChartOutlined />),
+      i('proximity', 'Proximity and collision', 'Vehicles close to people', <CarOutlined />),
       i('satellite', 'Satellite', 'Pits, dumps and tailings from space, ground movement', <GlobalOutlined />),
     ] },
     { key: 'g-people', label: 'People', icon: <TeamOutlined />, items: [
