@@ -230,7 +230,7 @@ function Ground({ pro, sid, reload, saveSite, startPick, picked, mapTo }) {
     try { await apiPost(`/satellite/sites/${sid}/targets`, v); message.success('Point added: its movement is worked out from the radar already processed.'); setAdd(null); reload(); } catch (x) { message.error(err(x)); }
   };
   const del = async (id) => { try { await apiDelete(`/satellite/targets/${id}`); reload(); } catch (x) { message.error(err(x)); } };
-  if (!pro.configured.insar) return <Alert type="info" showIcon message="Ground movement needs the NASA Earthdata account on the server." />;
+  if (!pro.configured.insar) return <Alert type="info" showIcon message="Ground movement (InSAR) is not switched on for this account yet." description="Satellite radar measures ground and structure movement in mm per year. A pilot is available on request: contact us to switch it on." />;
   if (!s.insar) {
     return (<Space direction="vertical">
       <Text>Ground movement by radar is switched off for this site.</Text>

@@ -511,7 +511,7 @@ const TsfCard = ({ site, sid, insarOn, onSaved }) => {
 const InsarSection = ({ site, insarOn }) => (
   <div style={{ marginTop: 12 }} data-testid="insar">
         <Text strong>{site.site.kind === 'tailings' ? 'Ground movement of the facility' : 'Ground movement of the pit and walls'}, mm (radar interferometry)</Text>
-        {!insarOn ? <div><Text type="secondary" style={{ fontSize: 12 }}>Not connected: needs a NASA Earthdata account on the server (EARTHDATA_USERNAME / EARTHDATA_PASSWORD).</Text></div>
+        {!insarOn ? <div><Text type="secondary" style={{ fontSize: 12 }}>Ground movement (InSAR) is not switched on for this account yet: a pilot is available on request.</Text></div>
           : !site.site.insar ? <div><Text type="secondary" style={{ fontSize: 12 }}>Switched off for this site (edit the site to switch it on).</Text></div>
           : !(site.insar || []).length ? <div><Text type="secondary" style={{ fontSize: 12 }}>Waiting for the first pair of radar passes to be processed (about a day). Jobs: {(site.insar_jobs || []).map((j) => `${j.from} to ${j.to}: ${j.status.toLowerCase()}`).join('; ') || 'none yet'}.</Text></div>
           : (() => {
