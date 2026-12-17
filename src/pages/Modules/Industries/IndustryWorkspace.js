@@ -16,6 +16,7 @@ import { useChemicalTabs } from './chemical/ChemicalSafety';
 import ChemicalLab from './chemical/ChemicalLab';
 import ChemicalWaste from './chemical/ChemicalWaste';
 import { Approval, ChemExposure, MajorHazard, Spill } from './chemical/ChemicalPart3';
+import { ChemAnalytics, ChemAssessments, EmergencyCover, HealthChecks } from './chemical/ChemicalPart4';
 import ChemicalFolders from './chemical/ChemicalFolders';
 import SdsRegister from '../../../components/sds/SdsRegister';
 import SatelliteAnalytics from '../../../components/satellite/SatelliteAnalytics';
@@ -186,6 +187,10 @@ const IndustryWorkspace = ({ industryId }) => {
           { key: 'exposure', label: <span><CloudOutlined /> Exposure monitoring</span>, children: <ChemExposure register={chem.ctx?.data?.items} /> },
           { key: 'majorhazard', label: <span><ClusterOutlined /> Major-hazard thresholds</span>, children: <MajorHazard /> },
           { key: 'spill', label: <span><ThunderboltOutlined /> Spill response</span>, children: <Spill register={chem.ctx?.data?.items} /> },
+          { key: 'assessment', label: <span><CheckSquareOutlined /> Risk assessment</span>, children: <ChemAssessments register={chem.ctx?.data?.items} /> },
+          { key: 'health', label: <span><CloudOutlined /> Health checks</span>, children: <HealthChecks /> },
+          { key: 'emergency', label: <span><ThunderboltOutlined /> Spill kits and eyewash</span>, children: <EmergencyCover /> },
+          { key: 'chem-analytics', label: <span><ClusterOutlined /> Chemical analytics</span>, children: <ChemAnalytics /> },
           docs, T.hazards, T.tools,
           { key: 'rules', label: <span><BookOutlined /> Rules by country</span>, children: chem.rules },
         ] : cfg.og ? [T.overview, ...ogTabs, satTab(['oil_gas'], 'Oil and gas facilities from space'), T.hazards, T.tools, T.documents]

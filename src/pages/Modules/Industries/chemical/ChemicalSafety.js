@@ -73,7 +73,8 @@ const ItemForm = ({ form, groups, suggested }) => (
       <Col xs={12} md={6}><Form.Item name="quantity" label="Quantity"><InputNumber min={0} style={{ width: '100%' }} /></Form.Item></Col>
       <Col xs={12} md={6}><Form.Item name="unit" label="Unit"><Select allowClear options={['L', 'mL', 'kg', 'g', 'm³', 'cylinders', 'drums'].map((u) => ({ value: u, label: u }))} /></Form.Item></Col>
       <Col xs={12} md={6}><Form.Item name="containers" label="Containers"><InputNumber min={0} style={{ width: '100%' }} /></Form.Item></Col>
-      <Col xs={24} md={18}><Form.Item name="supplier" label="Supplier"><Input maxLength={160} /></Form.Item></Col>
+      <Col xs={12} md={6}><Form.Item name="min_quantity" label="Reorder below" tooltip="Minimum stock in the same unit: below it the chemical shows in Alerts as low stock."><InputNumber min={0} style={{ width: '100%' }} /></Form.Item></Col>
+      <Col xs={24} md={12}><Form.Item name="supplier" label="Supplier"><Input maxLength={160} /></Form.Item></Col>
       <Col span={24}>
         <Form.Item name="groups" label="Reactivity groups (EPA compatibility chart)"
           extra={suggested?.length ? `Suggested from the chemical's data: ${suggested.map((g) => groups.find((x) => x.id === g)?.name || g).join('; ')}. Check them.` : 'Pick every group the chemical belongs to. The storage and mixing checks use them.'}>
