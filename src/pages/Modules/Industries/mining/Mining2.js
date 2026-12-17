@@ -9,6 +9,7 @@ import {
 import dayjs from 'dayjs';
 import { AlertOutlined, LoginOutlined, LogoutOutlined, PlusOutlined, ReloadOutlined } from '@ant-design/icons';
 import { apiGet, apiPost, apiPut } from '../../../../services/api';
+import MiningFeeds from './MiningFeeds';
 
 const { Text, Paragraph } = Typography;
 const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
@@ -297,6 +298,7 @@ export const Monitoring = () => {
   useEffect(() => { load(); }, [load]);
   const kind = Form.useWatch('kind', form);
   const measure = (d?.kinds || []).find((k) => k.id === kind)?.measure;
+  const gasKind = /^gas_|^dust$|^heat$/.test(kind || '');
   const add = async () => { const v = await form.validateFields().catch(() => null); if (!v) return; try { await apiPost('/mining/monitoring', v); setAdding(false); form.resetFields(); load(); } catch (e) { message.error(err(e)); } };
   const record = async () => {
     try {
@@ -308,7 +310,7 @@ export const Monitoring = () => {
   return (
     <Card style={{ borderRadius: 16 }}>
       <Space wrap style={{ marginBottom: 12, width: '100%', justifyContent: 'space-between' }}>
-        <Text>Prisms, extensometers, radar points and piezometers against your trigger levels. Accelerating movement gets an inverse-velocity estimate.</Text>
+        <Text>Prisms, extensometers, radar points, piezometers and gas / air sensors against your trigger levels. Accelerating movement gets an inverse-velocity estimate.</Text>
         {d?.can_manage && <Button type="primary" icon={<PlusOutlined />} onClick={() => { form.setFieldsValue({ kind: 'prism', unit: 'mm' }); setAdding(true); }}>Monitoring point</Button>}
       </Space>
       {(d?.data || []).length === 0 && <Empty description="No monitoring points" />}
@@ -323,12 +325,13 @@ export const Monitoring = () => {
                 <Spark series={p.series} color={a.level === 'red' ? '#cf1322' : a.level === 'amber' ? '#d46b08' : '#1677ff'} />
                 {a.predicted_failure && <Alert type="error" showIcon style={{ margin: '6px 0' }} message={`Inverse-velocity estimate: ${dt(a.predicted_failure)}`} />}
                 {a.reasons.map((r) => <div key={r} style={{ fontSize: 12 }}>{r}</div>)}
-                <Text type="secondary" style={{ fontSize: 11 }}>Triggers: {p.amber_rate != null ? `amber ${p.amber_rate}, red ${p.red_rate} ${p.unit}/day` : `amber ${p.amber_level}, red ${p.red_level} ${p.unit}`}</Text>
+                <Text type="secondary" style={{ fontSize: 11 }}>Triggers: {p.amber_rate != null ? `amber ${p.amber_rate}, red ${p.red_rate} ${p.unit}/day` : p.kind === 'gas_o2' ? `amber below ${p.amber_level}, red below ${p.red_level} ${p.unit}` : `amber ${p.amber_level}, red ${p.red_level} ${p.unit}`}{p.device_ref ? ` · sensor ${p.device_ref}` : ''}</Text>
               </Card>
             </Col>
           );
         })}
       </Row>
+      <MiningFeeds onData={load} />
       <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 8 }}>Trigger levels come from your ground control plan or dam design; nothing is assumed. The inverse-velocity method (Fukuzono 1985) extrapolates 1/velocity to zero: it supports the geotechnical engineer's judgement and is not a forecast.</Paragraph>
       <Modal open={adding} title="Monitoring point" onCancel={() => setAdding(false)} onOk={add} okText="Save">
         <Form form={form} layout="vertical">
@@ -337,9 +340,12 @@ export const Monitoring = () => {
             <Col span={12}><Form.Item name="kind" label="Instrument"><Select options={(d?.kinds || []).map((k) => ({ value: k.id, label: k.name }))} /></Form.Item></Col>
             <Col span={16}><Form.Item name="structure" label="Wall, slope or dam" rules={[{ required: true }]}><Input maxLength={160} placeholder="North wall" /></Form.Item></Col>
             <Col span={8}><Form.Item name="unit" label="Unit"><Input maxLength={10} /></Form.Item></Col>
-            {measure === 'level' ? (<>
-              <Col span={12}><Form.Item name="amber_level" label="Amber level" rules={[{ required: true }]}><InputNumber style={{ width: '100%' }} /></Form.Item></Col>
-              <Col span={12}><Form.Item name="red_level" label="Red level" rules={[{ required: true }]}><InputNumber style={{ width: '100%' }} /></Form.Item></Col>
+            <Col span={24}><Form.Item name="device_ref" label="Sensor id used by the device (optional)" extra="Readings sent by a device feed or a CSV upload are matched to this point by this id.">
+              <Input maxLength={80} placeholder="e.g. MX-0012" /></Form.Item></Col>
+            {measure === 'level' || measure === 'low' ? (<>
+              <Col span={12}><Form.Item name="amber_level" label={measure === 'low' ? 'Amber alarm (low)' : 'Amber level'} rules={[{ required: !gasKind }]}
+                extra={gasKind ? 'Empty: typical alarm setting. Set your own from your rules.' : null}><InputNumber style={{ width: '100%' }} /></Form.Item></Col>
+              <Col span={12}><Form.Item name="red_level" label={measure === 'low' ? 'Red alarm (low)' : 'Red level'} rules={[{ required: !gasKind }]}><InputNumber style={{ width: '100%' }} /></Form.Item></Col>
             </>) : (<>
               <Col span={12}><Form.Item name="amber_rate" label="Amber rate per day" rules={[{ required: true }]}><InputNumber min={0} style={{ width: '100%' }} /></Form.Item></Col>
               <Col span={12}><Form.Item name="red_rate" label="Red rate per day" rules={[{ required: true }]}><InputNumber min={0} style={{ width: '100%' }} /></Form.Item></Col>

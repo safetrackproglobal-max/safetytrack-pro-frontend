@@ -50,7 +50,7 @@ const BY_INDUSTRY = {
       i('controls', 'Critical controls', 'Verification and blind spots', <SafetyOutlined />),
       i('tarp', 'Ground TARP', 'Trigger levels and actions', <AimOutlined />),
       i('blast', 'Blasting', 'Clearance before firing', <FireOutlined />),
-      i('monitoring', 'Slope and tailings', 'Readings against limits', <LineChartOutlined />),
+      i('monitoring', 'Monitoring and sensors', 'Slope, tailings, gas: device feeds', <LineChartOutlined />),
       i('satellite', 'Satellite', 'Pits, dumps and tailings from space, ground movement', <GlobalOutlined />),
     ] },
     { key: 'g-people', label: 'People', icon: <TeamOutlined />, items: [

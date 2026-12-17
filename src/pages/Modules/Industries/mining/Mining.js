@@ -255,6 +255,6 @@ export const useMiningTabs = (enabled) => (enabled ? [
   { key: 'tagboard', label: <span><TeamOutlined /> Underground tag board</span>, children: <TagBoard /> },
   { key: 'exposure', label: <span><CloudOutlined /> Dust & silica</span>, children: <Exposure /> },
   { key: 'fleet', label: <span><CarOutlined /> Fleet pre-start</span>, children: <Fleet /> },
-  { key: 'monitoring', label: <span><LineChartOutlined /> Slope & tailings</span>, children: <Monitoring /> },
+  { key: 'monitoring', label: <span><LineChartOutlined /> Monitoring & sensors</span>, children: <Monitoring /> },
 ] : []);
 
