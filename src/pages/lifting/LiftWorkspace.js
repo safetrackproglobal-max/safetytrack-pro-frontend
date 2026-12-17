@@ -169,7 +169,7 @@ export default function LiftWorkspace({ plan, form, res, set, update, disabled, 
           {view === '3d' && (
             <Suspense fallback={<div className="ws-loading" style={{ height }}><Spin tip="Loading 3D" /></div>}>
               <Lift3D scene={scene} height={height} title={title} slewPath={res.slew} liftPath={res.lift_path} underground={ugShapes}
-                typeLabel={((meta && meta.equipment_types) || []).find((t) => t.key === form.equipment_type)?.label} info={info3d} />
+                typeLabel={((meta && meta.equipment_types) || []).find((t) => t.key === form.equipment_type)?.label} info={info3d} live={res} />
             </Suspense>
           )}
           {view === 'plan' && (

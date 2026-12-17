@@ -7,6 +7,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { buildReal, craneMaterials, hookBlock, liveRod, rodMesh, rbox, setRod, skyTexture, groundTexture, TYPE_INFO, person, cabSide, blindSector, loadShape } from './craneModels';
 import { STATUS as UST, utilStatus } from './CraneCharts';
+import { OperatePanel, liveState, partKey } from './LiftOperate';
 import { Button, Segmented, Slider, Switch, Tooltip, message } from 'antd';
 import {
   CameraOutlined, ReloadOutlined, ArrowLeftOutlined, ArrowRightOutlined, ArrowUpOutlined, ArrowDownOutlined, SyncOutlined,
@@ -207,6 +208,9 @@ function buildUpper(sc, grp) {
   return anim;
 }
 
+// mark a mesh (and its children) as a part the person can click, inspect, fix or take off in the operate mode
+function tagPart(o, kind, i) { o.traverse((x) => { x.userData.part = { kind, i }; }); return o; }
+
 function buildRig(sc, upper, real, info = {}) {
   // hook, rigging and load move together (rig group); the rope is redrawn each frame from the tip to the hook
   const L = sc.load || {};
@@ -217,7 +221,7 @@ function buildRig(sc, upper, real, info = {}) {
   const outer = new THREE.Group(); upper.add(outer);
   const turn = new THREE.Group(); turn.position.set(x, 0, 0); outer.add(turn);
   const grp = new THREE.Group(); grp.position.set(-x, 0, 0); turn.add(grp);
-  let rope = null; let ropes = null;
+  let rope = null; let ropes = null; let hookObj = null; let spreader = null; const slings = [];
   if (sc.tip && sc.hook_y != null) {
     if (real) {
       const rm = new THREE.MeshStandardMaterial({ color: 0x3b3b42, metalness: 0.7, roughness: 0.4 });
@@ -225,17 +229,19 @@ function buildRig(sc, upper, real, info = {}) {
     } else { rope = line([[x, sc.tip[1], 0], [x, sc.hook_y + (sc.block_h || 0), 0]], COL.rope); upper.add(rope); }
   }
   if (sc.hook_y != null) {
-    if (real) grp.add(hookBlock(x, sc.hook_y, sc.block_h || 0.9));
-    else grp.add(box(0.7, sc.block_h || 0.9, 0.5, COL.block, x, sc.hook_y + (sc.block_h || 0.9) / 2, 0));
+    hookObj = tagPart(real ? hookBlock(x, sc.hook_y, sc.block_h || 0.9) : box(0.7, sc.block_h || 0.9, 0.5, COL.block, x, sc.hook_y + (sc.block_h || 0.9) / 2, 0), 'hook');
+    grp.add(hookObj);
     const s = sc.slings || {};
     const a = (s.spread || 0) / 2;
     const zs = s.legs >= 4 ? [-(L.w || 1) * 0.4, (L.w || 1) * 0.4] : [0];
     const pts = s.legs <= 1 || a <= 0 ? [[0, 0]] : [[-a, 0], [a, 0]];
     const sm = real ? new THREE.MeshStandardMaterial({ color: COL.sling, roughness: 0.8 }) : null;
-    const sline = real ? (p) => rodMesh(sm, p[0], p[1], 0.035) : (p, c) => line(p, c);
+    const sline0 = real ? (p) => rodMesh(sm, p[0], p[1], 0.035) : (p, c) => line(p, c);
+    const sline = (p, c) => { const o = tagPart(sline0(p, c), 'sling', slings.length); slings.push(o); return o; };
     if (s.spreader && a > 0) {
       const sy = top + 1.2;
-      grp.add(real ? rbox(new THREE.MeshStandardMaterial({ color: 0xf2b705, metalness: 0.3, roughness: 0.45 }), a * 2 + 0.4, 0.35, 0.3, x, sy + 0.17, 0, 0.04) : box(a * 2 + 0.4, 0.35, 0.35, COL.steel, x, sy + 0.17, 0));
+      spreader = tagPart(real ? rbox(new THREE.MeshStandardMaterial({ color: 0xf2b705, metalness: 0.3, roughness: 0.45 }), a * 2 + 0.4, 0.35, 0.3, x, sy + 0.17, 0, 0.04) : box(a * 2 + 0.4, 0.35, 0.35, COL.steel, x, sy + 0.17, 0), 'spreader');
+      grp.add(spreader);
       pts.forEach(([dx]) => {
         grp.add(sline([[x, sc.hook_y, 0], [x + dx, sy + 0.35, 0]], COL.sling));
         zs.forEach((z) => grp.add(sline([[x + dx, sy, 0], [x + dx, top, z]], COL.sling)));
@@ -244,16 +250,17 @@ function buildRig(sc, upper, real, info = {}) {
       pts.forEach(([dx]) => zs.forEach((z) => grp.add(sline([[x, sc.hook_y, 0], [x + dx, top, z]], COL.sling))));
     }
   }
-  const ld = box(L.l || 2, L.h || 1, L.w || 1.5, COL.load, lx, (L.bottom || 0) + (L.h || 1) / 2, 0, { transparent: true, opacity: 0.88 });
+  const ld = tagPart(box(L.l || 2, L.h || 1, L.w || 1.5, COL.load, lx, (L.bottom || 0) + (L.h || 1) / 2, 0, { transparent: true, opacity: 0.88 }), 'load');
   grp.add(ld);
   const edges = new THREE.LineSegments(new THREE.EdgesGeometry(ld.geometry), new THREE.LineBasicMaterial({ color: 0x1e3a8a }));
-  edges.position.copy(ld.position); grp.add(edges);
+  edges.position.copy(ld.position); tagPart(edges, 'load'); grp.add(edges);
   const shp = real && info.load_shape && info.load_shape !== 'box' ? loadShape(info.load_shape, L.l || 2, L.h || 1, L.w || 1.5, ld.material) : null;
   if (shp) {                    // the box stays (invisible) for tag lines, focus and clash colour; the shape shows instead
     ld.material.opacity = 1; ld.material.transparent = false; ld.visible = false; edges.visible = false;
-    shp.position.copy(ld.position); grp.add(shp);
+    shp.position.copy(ld.position); tagPart(shp, 'load'); grp.add(shp);
   }
-  return { rig: outer, turn, rope, ropes, load: ld, x0: x, lx0: lx, bottom0: L.bottom || 0, hook0: sc.hook_y, block: sc.block_h || 0, tipY: sc.tip ? sc.tip[1] : null };
+  return { rig: outer, turn, rope, ropes, load: ld, x0: x, lx0: lx, bottom0: L.bottom || 0, hook0: sc.hook_y, block: sc.block_h || 0, tipY: sc.tip ? sc.tip[1] : null,
+    rigInner: grp, slings, spreader, hookObj, loadObjs: [ld, edges, shp].filter(Boolean), loadTop: top };
 }
 
 // plan-view point (drawing metres, y down) -> crane-local 3D (x towards the pick at the start, z = clockwise side)
@@ -615,7 +622,7 @@ const VIEWS = {
 const LOOK_KEY = 'lift3d:look';
 const readLook = () => { try { return localStorage.getItem(LOOK_KEY) === 'diagram' ? 'diagram' : 'real'; } catch (e) { return 'real'; } };
 
-export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true, title = 'Lift', slewPath = null, liftPath = null, underground = null, typeLabel = null, info = null }) {
+export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true, title = 'Lift', slewPath = null, liftPath = null, underground = null, typeLabel = null, info = null, live = null }) {
   const host = useRef(null);
   const st = useRef({});
   const [view, setView] = useState('iso');
@@ -639,6 +646,11 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
   const [mr, setMr] = useState(null);           // hook radius (m)
   const [mh, setMh] = useState(0);              // load raised above its start (m)
   const [mt, setMt] = useState(null);           // load turn on the hook (deg)
+  const [parts, setParts] = useState({});       // operate mode: part key -> {status, note, removed}
+  const [extras, setExtras] = useState([]);     // operate mode: loads added to the hook
+  const [onHook, setOnHook] = useState(true);   // operate mode: main load on the hook or set down
+  const [sel, setSel] = useState(null);         // operate mode: part selected for inspection
+  const opRef = useRef({});
   const [fade, setFade] = useState(false);
   const frames = (liftPath && liftPath.frames) || [];
   const nF = frames.length;
@@ -773,6 +785,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
     s.camera.position.copy(s.controls.target.clone().add(off)); s.controls.update();
   };
   const onKey = (e) => {
+    if (opRef.current.free) { onOperateKey(e); return; }          // operating: the keys drive the crane
     const m = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
     if (m) { e.preventDefault(); orbit(...m); }
   };
@@ -791,12 +804,139 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
   const canRadius = () => !!(anim().boom || anim().trolley);
   const rMax = () => { const a = anim(); if (a.maxR) return Math.max(r0, a.maxR); if (a.boom) return Math.max(r0, a.boom.base[0] + a.boom.L * 0.97); return Math.max(r0 * 1.6, (sc && sc.tip ? sc.tip[0] : r0) * 1.05); };
   const hMax = () => { const a = anim(); return Math.max(1, (a.tipY != null && a.hook0 != null ? a.tipY - a.hook0 - (a.block || 0) - 1 : 15)); };
+  const slingCount = (anim().slings || []).length;
+  const ls = liveState({ live: live && live.live_chart, chart: live && live.chart, planCap: sc && sc.capacity_t, radius: mr ?? r0, slew,
+    loadT: live ? live.load_t : (L0.weight_t || 0), hookT: live ? live.hook_t : 0, riggingT: live ? live.rigging_t : 0,
+    onHook, extras, parts, slingCount });
+  // the rated capacity limiter: the load does not leave the ground when the lift is not allowed
+  const blocked = free && (onHook || extras.length) && ls.stops.length > 0;
+  const mhEff = blocked ? 0 : mh;
+  opRef.current = { free, slew, mr: mr ?? r0, mh, setSlew, setMr, setMh, setMt, mt: mt ?? turnDef, rMax, hMax, canRadius, setSel };
   useEffect(() => {
     if (!free) return;
     const m = st.current.model; if (!m || !m.anim) return;
-    applyFrame(m, { o: -slew, r: mr ?? r0, bottom: (m.anim.bottom0 || 0) + mh, clash: null },
+    applyFrame(m, { o: -slew, r: mr ?? r0, bottom: (m.anim.bottom0 || 0) + mhEff, clash: ls.clash },
       { orientation: 'tagline', load_angle_deg: mt ?? turnDef });
-  }, [free, slew, mr, mh, mt, sc, dark, slewPath, liftPath, real]); // eslint-disable-line
+  }, [free, slew, mr, mhEff, mt, sc, dark, slewPath, liftPath, real, ls.clash]); // eslint-disable-line
+
+  // operate mode: rigging parts taken off / defective / selected, loads added, main load set down
+  useEffect(() => {
+    const m = st.current.model; const a = m && m.anim; if (!a || !a.rigInner) return;
+    const tint = (o, hex) => o.traverse((x) => {
+      const mats = x.material ? (Array.isArray(x.material) ? x.material : [x.material]) : [];
+      mats.forEach((mm) => {
+        if (mm.userData.c0 === undefined) mm.userData.c0 = mm.color ? mm.color.getHex() : null;
+        if (mm.emissive) { mm.emissive.setHex(hex == null ? 0x000000 : hex); mm.emissiveIntensity = hex == null ? 0 : 0.8; }
+        else if (mm.color && mm.userData.c0 != null) mm.color.setHex(hex == null ? mm.userData.c0 : hex);
+      });
+    });
+    const look = (o, key) => {
+      if (!o) return;
+      const p = parts[key] || {};
+      o.visible = !(free && p.removed);
+      tint(o, !free ? null : sel && partKey(sel) === key ? 0x06b6d4 : p.status === 'defect' ? 0xdc2626 : p.status === 'fixed' ? 0x2563eb : null);
+    };
+    (a.slings || []).forEach((o, i) => look(o, `sling:${i}`));
+    look(a.spreader, 'spreader');
+    if (a.hookObj) tint(a.hookObj, free && sel && sel.kind === 'hook' ? 0x06b6d4 : (free && (parts.hook || {}).status === 'defect') ? 0xdc2626 : null);
+    // extra loads hang beside the main load
+    const s = st.current;
+    (s.extraMeshes || []).forEach((o) => { if (o.parent) o.parent.remove(o); });
+    s.extraMeshes = [];
+    if (free) {
+      let z = (L0.w || 1.5) / 2 + 0.3;
+      extras.forEach((x, k) => {
+        const w = Math.max(0.2, x.w || 1); z += w / 2;
+        const o = tagPart(box(x.l || 1.5, x.h || 1, w, 0x93c5fd, a.lx0, (a.bottom0 || 0) + (x.h || 1) / 2, z), 'extra', k);
+        a.rigInner.add(o); s.extraMeshes.push(o); z += w / 2 + 0.25;
+      });
+    }
+    // main load set down: it stays where it was put, the hook rises without it
+    if (s.setDown) { if (s.setDown.parent) s.setDown.parent.remove(s.setDown); s.setDown = null; }
+    (a.loadObjs || []).forEach((o) => { if (o.userData.vis0 === undefined) o.userData.vis0 = o.visible; o.visible = free && !onHook ? false : o.userData.vis0; });
+    if (free && !onHook && a.load) {
+      const g = new THREE.Group();
+      (a.loadObjs || []).filter((o) => o.userData.vis0).forEach((o) => {
+        const c = o.clone(); c.visible = true; c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); g.add(c);
+      });
+      const wp = new THREE.Vector3(); a.load.getWorldPosition(wp);
+      const q = new THREE.Quaternion(); a.load.getWorldQuaternion(q);
+      g.position.set(wp.x, (L0.h || 1) / 2, wp.z); g.quaternion.copy(q);
+      m.root.add(g); s.setDown = g;
+    }
+  }, [free, parts, sel, extras, onHook, sc, dark, slewPath, liftPath, real]); // eslint-disable-line
+
+  // operate mode: drag the hook / load to slew and move the boom, scroll over it to hoist, click a part to inspect it
+  useEffect(() => {
+    const s = st.current; const el = s.renderer && s.renderer.domElement; if (!el) return undefined;
+    const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
+    const hitAt = (ev) => {
+      const m = s.model; if (!m) return null;
+      const r = el.getBoundingClientRect();
+      ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, s.camera);
+      const hits = ray.intersectObjects(m.root.children, true);
+      for (const h of hits) { let v = true; for (let p = h.object; p; p = p.parent) if (p.visible === false) { v = false; break; } if (v && h.object.userData.part) return h; }
+      return null;
+    };
+    let down = null;
+    const onDown = (ev) => {
+      const o = opRef.current; if (!o.free) return;
+      const h = hitAt(ev); if (!h) return;
+      const part = h.object.userData.part;
+      down = { x: ev.clientX, y: ev.clientY, part, drag: ['hook', 'load', 'extra'].includes(part.kind), moved: false, planeY: h.point.y };
+      if (down.drag) { s.controls.enabled = false; try { el.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ } }
+    };
+    const onMove = (ev) => {
+      if (!down || !down.drag) return;
+      if (Math.abs(ev.clientX - down.x) + Math.abs(ev.clientY - down.y) > 3) down.moved = true;
+      if (!down.moved) return;
+      const o = opRef.current; const m = s.model; if (!m) return;
+      const r = el.getBoundingClientRect();
+      ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, s.camera);
+      const pt = new THREE.Vector3();
+      if (!ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -down.planeY), pt)) return;
+      const c = new THREE.Vector3(); m.upper.getWorldPosition(c);
+      const dx = pt.x - c.x; const dz = pt.z - c.z;
+      const ang = Math.round((Math.atan2(-dz, dx) * 180) / Math.PI);
+      o.setSlew(Math.max(-180, Math.min(180, ang)));
+      if (o.canRadius()) o.setMr(Math.max(2, Math.min(o.rMax(), Math.round(Math.hypot(dx, dz) * 10) / 10)));
+    };
+    const onUp = (ev) => {
+      if (!down) return;
+      if (!down.moved) opRef.current.setSel(down.part);
+      s.controls.enabled = true;
+      try { el.releasePointerCapture(ev.pointerId); } catch (e) { /* ignore */ }
+      down = null;
+    };
+    const onWheel = (ev) => {
+      const o = opRef.current; if (!o.free) return;
+      const h = hitAt(ev); if (!h || !['hook', 'load', 'extra', 'sling', 'spreader'].includes(h.object.userData.part.kind)) return;
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      o.setMh(Math.max(0, Math.min(o.hMax(), Math.round((o.mh - ev.deltaY * 0.01) * 4) / 4)));
+    };
+    el.addEventListener('pointerdown', onDown, true); el.addEventListener('pointermove', onMove); el.addEventListener('pointerup', onUp);
+    el.addEventListener('wheel', onWheel, { passive: false, capture: true });
+    return () => {
+      el.removeEventListener('pointerdown', onDown, true); el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerup', onUp);
+      el.removeEventListener('wheel', onWheel, { capture: true });
+    };
+  }, [sc, title]); // eslint-disable-line
+  const onOperateKey = (ev) => {
+    const o = opRef.current; if (!o.free) return;
+    const k = ev.key; let used = true;
+    if (k === 'ArrowLeft') o.setSlew(Math.max(-180, o.slew - 2));
+    else if (k === 'ArrowRight') o.setSlew(Math.min(180, o.slew + 2));
+    else if (k === 'ArrowUp' && o.canRadius()) o.setMr(Math.min(o.rMax(), Math.round((o.mr + 0.5) * 10) / 10));
+    else if (k === 'ArrowDown' && o.canRadius()) o.setMr(Math.max(2, Math.round((o.mr - 0.5) * 10) / 10));
+    else if (k === 'w' || k === 'W') o.setMh(Math.min(o.hMax(), o.mh + 0.25));
+    else if (k === 's' || k === 'S') o.setMh(Math.max(0, o.mh - 0.25));
+    else if (k === 'q' || k === 'Q') o.setMt(Math.max(-180, o.mt - 5));
+    else if (k === 'e' || k === 'E') o.setMt(Math.min(180, o.mt + 5));
+    else used = false;
+    if (used) ev.preventDefault();
+  };
   useEffect(() => {                                              // fade everything except the hook, rigging and load
     const m = st.current.model; if (!m) return;
     const rig = m.anim && m.anim.rig;
@@ -819,7 +959,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
   };
   const startFree = (on) => {
     setFree(on); setPlaying(false);
-    if (on) { setMr(r0); setMh(0); setMt(turnDef); }
+    if (on) { setMr(r0); setMh(0); setMt(turnDef); setSel(null); }
   };
 
   function frame(v) {
@@ -874,7 +1014,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
         )}
         <Segmented size="small" value={look} onChange={setLook} aria-label="Model look"
           options={[{ value: 'real', label: 'Real look' }, { value: 'diagram', label: 'Diagram' }]} />
-        <span className="rd-tog"><Switch size="small" checked={free} onChange={startFree} aria-label="Free control of crane and load" /> Free control</span>
+        <span className="rd-tog"><Switch size="small" checked={free} onChange={startFree} aria-label="Operate the crane and the load" /> Operate the crane</span>
         <span className="rd-tog"><Switch size="small" checked={showZones} onChange={setShowZones} /> Zones</span>
         <span className="rd-tog"><Switch size="small" checked={showLabels} onChange={setShowLabels} /> Labels</span>
         {real && <span className="rd-tog"><Switch size="small" checked={showPeople} onChange={setShowPeople} aria-label="Show people and tag lines" /> People</span>}
@@ -897,8 +1037,10 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
             <Slider min={-180} max={180} value={mt ?? turnDef} onChange={setMt} tooltip={{ formatter: (x) => `${x}°` }} aria-label="Turn the load on the hook" /></span>
           <Button size="small" type="primary" onClick={focusLoad}>Focus load</Button>
           <span className="rd-tog"><Switch size="small" checked={fade} onChange={setFade} /> Fade crane</span>
-          <Button size="small" onClick={() => { setMr(r0); setMh(0); setMt(turnDef); setSlew(0); }}>Back to the plan</Button>
-          <span className="lp-muted">For looking and explaining only: the checks, radius and capacity of the plan do not change.</span>
+          <Button size="small" onClick={() => { setMr(r0); setMh(0); setMt(turnDef); setSlew(0); setParts({}); setExtras([]); setOnHook(true); setSel(null); }}>Back to the plan</Button>
+          <OperatePanel ls={ls} radius={mr ?? r0} mh={mhEff} slew={slew} extras={extras} setExtras={setExtras} onHook={onHook} setOnHook={setOnHook}
+            sel={sel} parts={parts} setPart={(k, v) => setParts((ps) => ({ ...ps, [k]: { ...(ps[k] || { status: 'ok' }), ...v } }))}
+            live={live} unsupported={!(live && live.live_chart)} />
         </div>
       )}
       {nF > 0 && !free && (() => {
