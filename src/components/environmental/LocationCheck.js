@@ -183,7 +183,7 @@ function AirResult({ r }) {
             { title: 'This area (10 km)', key: 'h', render: (_, v) => (v.error ? <Text type="danger" style={{ fontSize: 12 }}>{v.error}</Text> : v.below_detection ? <Text type="secondary">Below detection</Text> : `${sci(v.here)} ${v.unit || ''}`) },
             { title: 'Surroundings (60 km)', key: 'a', render: (_, v) => (v.below_detection ? '-' : sci(v.around)) },
             { title: 'Compared with the surroundings', key: 'r', render: (_, v) => (v.ratio_to_around != null ? <Tag color={v.ratio_to_around >= 1.3 ? 'orange' : 'default'}>{v.ratio_to_around}×</Tag>
-              : v.diff_to_around != null ? `${v.diff_to_around > 0 ? '+' : ''}${v.diff_to_around}` : '-') },
+              : v.diff_to_around != null ? `${v.diff_to_around > 0 ? '+' : ''}${v.diff_to_around}${v.unit === 'ppb' ? ' ppb' : ''}` : '-') },
             { title: 'vs same weeks last year', key: 'y', render: (_, v) => (v.change_vs_year_pct != null ? `${v.change_vs_year_pct > 0 ? '+' : ''}${v.change_vs_year_pct}%`
               : v.change_vs_year != null ? `${v.change_vs_year > 0 ? '+' : ''}${v.change_vs_year}` : '-') },
           ]} />

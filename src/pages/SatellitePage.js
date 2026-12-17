@@ -16,6 +16,7 @@ import 'leaflet/dist/leaflet.css';
 import { Bar, BarChart, CartesianGrid, Legend, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import api, { apiDelete, apiGet, apiPost, apiPut } from '../services/api';
 import SatellitePro from '../components/satellite/SatellitePro';
+import { BudgetBar, MethaneReconciliation, SiteRules } from '../components/satellite/SiteTypeCards';
 import dayjs from 'dayjs';
 
 const { Title, Text, Paragraph } = Typography;
@@ -179,7 +180,7 @@ export default function SatellitePage({ embedded = false }) {
   };
   const findScenes = async () => { try { const r = await apiGet(`/satellite/sites/${sel}/planet?days=30`); setPlanet(r.data); } catch (x) { message.error(err(x)); } };
 
-  const land = useMemo(() => (site?.land || []).map((o) => {
+  const land = useMemo(() => (site?.land || []).filter((o) => o?.data?.inside && o.data.month).map((o) => {   // skip incomplete records
     const i = o.data.inside;
     const seen = (i.water || 0) + (i.bare || 0) + (i.sparse || 0) + (i.dense || 0);
     return { m: dayjs(o.data.month + '-01').format('MMM YY'), ...i, nodata: Math.max(0, Math.round(((i.area_ha || 0) - seen) * 100) / 100), clear: i.clear_pct };
@@ -189,9 +190,9 @@ export default function SatellitePage({ embedded = false }) {
   const cfg = home.configured;
   const s = site?.site;
   const fires = (home.alerts || []).filter((a) => a.kind === 'fire' && a.status === 'open' && a.lat != null);
-  const lastLand = site?.land?.length ? site.land[site.land.length - 1].data : null;
+  const lastLand = [...(site?.land || [])].reverse().find((o) => o?.data?.inside)?.data || null;
   const ch = site?.change?.data;
-  const water = site?.water?.length ? site.water[site.water.length - 1].data : null;
+  const water = [...(site?.water || [])].reverse().find((o) => o?.data?.now?.inside && o.data.baseline?.inside)?.data || null;
   const openAlerts = (home.alerts || []).filter((a) => a.status === 'open');
 
   return (
@@ -203,7 +204,7 @@ export default function SatellitePage({ embedded = false }) {
       <Space wrap style={{ marginBottom: 12 }}>
         {[['sentinel', 'Sentinel-2 / Sentinel-1'], ['firms', 'NASA fires'], ['planet', 'Planet daily images']].map(([k, l]) => (
           <Tag key={k} color={cfg[k] ? 'green' : 'default'}>{l}: {cfg[k] ? 'connected' : 'not set'}</Tag>))}
-        <Text type="secondary" style={{ fontSize: 12 }}>Processing used this month: {fmt(home.usage.processing_units_this_month, 0)} units</Text>
+        <BudgetBar used={home.usage.processing_units_this_month} cap={home.limits?.pu_month_cap} />
       </Space>
       {!cfg.sentinel && !cfg.firms && <Alert style={{ marginBottom: 12 }} type="info" showIcon message="Satellite keys are not set on the server yet. You can draw your sites now; analysis starts once the keys are added." />}
 
@@ -321,7 +322,7 @@ export default function SatellitePage({ embedded = false }) {
                     <Select size="small" value={esgYear} onChange={setEsgYear} options={[0, 1, 2].map((k) => new Date().getFullYear() - k).map((y) => ({ value: y, label: y }))} />
                     <Popconfirm title="Add these satellite figures to the ESG data register? Check them on the ground first." onConfirm={toEsg} disabled={!site.esg.items.length}><Button size="small" icon={<SendOutlined />} disabled={!site.esg.items.length}>Send</Button></Popconfirm>
                     <Button size="small" type="link" onClick={() => history.push('/esg?tab=data')}>ESG data</Button>
-                    {s.kind === 'mine' || s.kind === 'tailings' ? <Button size="small" type="link" onClick={() => history.push('/hse-management/industry/mining?tab=satellite')}>Mining</Button> : null}
+                    {s.profile?.industry ? <Button size="small" type="link" onClick={() => history.push(`/hse-management/industry/${s.profile.industry}?tab=satellite`)}>{s.profile.label}</Button> : null}
                   </Space>
                 </Card>)}
             </Card>
@@ -331,7 +332,9 @@ export default function SatellitePage({ embedded = false }) {
 
       {site && pro && <SatellitePro sid={sel} pro={pro} reload={() => { loadPro(sel); loadHome(); }} startPick={setPick} picked={picked} mapTo={mapTo} />}
       {site && s?.kind === 'tailings' && <TsfCard site={site} sid={sel} insarOn={cfg.insar} onSaved={() => loadSite(sel, esgYear)} />}
-      {site && s?.kind === 'mine' && s.insar && <Card style={card} title="Pit and wall stability from space"><InsarSection site={site} insarOn={cfg.insar} /></Card>}
+      {site && s?.kind !== 'tailings' && s?.insar && <Card style={card} title={s.profile?.insar_title || 'Ground movement from space'}><InsarSection site={site} insarOn={cfg.insar} /></Card>}
+      {site && (s?.kind === 'oil_gas' || s?.kind === 'chemical') && <MethaneReconciliation siteId={sel} />}
+      {site && <SiteRules profile={s?.profile} />}
 
       {site && land.length > 0 && (
         <Card style={card} title="Land inside the boundary, by month (ha)">
@@ -415,7 +418,7 @@ const SiteDifferences = ({ site, buffer }) => {
   const ch = site.change?.data;
   const rows = ch ? [['Newly disturbed', 'new_disturbed'], ['Rehabilitated / regrown', 'rehabilitated'], ['Vegetation thinned', 'vegetation_thinned'], ['New water', 'new_water'], ['Water lost', 'water_lost']]
     .map(([l, k]) => ({ l, inside: ch.inside[k], outside: ch.outside[k] })) : [];
-  const clear = (site.land || []).filter((o) => (o.data.inside.clear_pct || 0) >= 60);
+  const clear = (site.land || []).filter((o) => o?.data?.inside && (o.data.inside.clear_pct || 0) >= 60);
   const steps = clear.slice(1).map((o, i) => {
     const a = clear[i].data.inside; const b = o.data.inside;
     return { m: dayjs(o.data.month + '-01').format('MMM YY'), bare: Math.round((b.bare - a.bare) * 100) / 100, veg: Math.round(((b.sparse + b.dense) - (a.sparse + a.dense)) * 100) / 100 };
@@ -510,7 +513,7 @@ const TsfCard = ({ site, sid, insarOn, onSaved }) => {
 
 const InsarSection = ({ site, insarOn }) => (
   <div style={{ marginTop: 12 }} data-testid="insar">
-        <Text strong>{site.site.kind === 'tailings' ? 'Ground movement of the facility' : 'Ground movement of the pit and walls'}, mm (radar interferometry)</Text>
+        <Text strong>{site.site.kind === 'tailings' ? 'Ground movement of the facility' : (site.site.profile?.insar_title || 'Ground movement')}, mm (radar interferometry)</Text>
         {!insarOn ? <div><Text type="secondary" style={{ fontSize: 12 }}>Ground movement (InSAR) is not switched on for this account yet: a pilot is available on request.</Text></div>
           : !site.site.insar ? <div><Text type="secondary" style={{ fontSize: 12 }}>Switched off for this site (edit the site to switch it on).</Text></div>
           : !(site.insar || []).length ? <div><Text type="secondary" style={{ fontSize: 12 }}>Waiting for the first pair of radar passes to be processed (about a day). Jobs: {(site.insar_jobs || []).map((j) => `${j.from} to ${j.to}: ${j.status.toLowerCase()}`).join('; ') || 'none yet'}.</Text></div>
