@@ -9,6 +9,7 @@ import {
   List,
   Tag,
   Space,
+  Checkbox,
   Modal,
   message,
   Spin,
@@ -249,6 +250,37 @@ const MultiDomainRiskDashboard = ({ analysis }) => {
     </Card>
   );
 };
+
+// ---- what each CCTV camera checks: the site type and the PPE required there (an office camera demands no hard hat)
+const CAM_SITE_TYPES = [['construction', 'Construction'], ['industrial', 'Industrial / plant'], ['warehouse', 'Warehouse'], ['mining', 'Mining'],
+  ['lab', 'Laboratory'], ['healthcare', 'Healthcare'], ['office', 'Office / canteen']];
+const CAM_PPE = [['hardhat', 'Hard hat'], ['vest', 'Hi-vis vest'], ['goggles', 'Eye protection'], ['gloves', 'Gloves'], ['mask', 'Mask']];
+const CAM_DEFAULT_PPE = { construction: ['hardhat', 'vest'], industrial: ['hardhat', 'vest', 'goggles'], warehouse: ['vest'], mining: ['hardhat', 'vest'],
+  lab: ['goggles', 'gloves'], healthcare: ['mask', 'gloves'], office: [] };
+const camKey = (id) => `cam-rules:${id}`;
+export const camRules = (id) => {
+  try { const v = JSON.parse(localStorage.getItem(camKey(id)) || 'null'); if (v && v.site_type) return v; } catch (e) { /* none saved */ }
+  return { site_type: 'construction', required_ppe: CAM_DEFAULT_PPE.construction };
+};
+function CameraRules({ cameraId, disabled }) {
+  const [r, setR] = React.useState(() => camRules(cameraId));
+  React.useEffect(() => { setR(camRules(cameraId)); }, [cameraId]);
+  if (!cameraId) return null;
+  const save = (v) => { setR(v); try { localStorage.setItem(camKey(cameraId), JSON.stringify(v)); } catch (e) { /* private mode */ } };
+  return (
+    <div style={{ border: '1px solid #e5e7eb', borderRadius: 10, padding: '8px 12px', marginBottom: 12 }} aria-label="What this camera checks">
+      <div style={{ fontWeight: 600, marginBottom: 6 }}>What this camera checks</div>
+      <Space wrap>
+        <span>Place:</span>
+        <Select size="small" style={{ minWidth: 170 }} value={r.site_type} disabled={disabled}
+          onChange={(v) => save({ site_type: v, required_ppe: CAM_DEFAULT_PPE[v] || [] })} options={CAM_SITE_TYPES.map(([value, label]) => ({ value, label }))} />
+        <span>PPE required here:</span>
+        <Checkbox.Group disabled={disabled} value={r.required_ppe} onChange={(v) => save({ ...r, required_ppe: v })} options={CAM_PPE.map(([value, label]) => ({ value, label }))} />
+      </Space>
+      <div style={{ fontSize: 12, color: '#666', marginTop: 4 }}>Only the PPE ticked here raises alerts on this camera (for example none in an office, so nobody is flagged for not wearing a hard hat).</div>
+    </div>
+  );
+}
 
 const EnvironmentalCameraMonitoringPage = () => {
   const [socket, setSocket] = useState(null);
@@ -742,7 +774,7 @@ const EnvironmentalCameraMonitoringPage = () => {
     try {
       setLoading(true);
 
-      const response = await environmentalAIService.startCCTVFeed(selectedCamera);
+      const response = await environmentalAIService.startCCTVFeed(selectedCamera, camRules(selectedCamera));
 
       if (response.success) {
         setCurrentSessionId(response.session_id);
@@ -1065,6 +1097,7 @@ const EnvironmentalCameraMonitoringPage = () => {
                   }
                   key="cctv"
                 >
+                  <CameraRules cameraId={selectedCamera} disabled={isMonitoring} />
                   <CameraControls
                     cameras={cctvCameras}
                     selectedCamera={selectedCamera}

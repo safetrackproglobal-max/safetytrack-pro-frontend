@@ -634,10 +634,11 @@ export const environmentalAIService = {
     return response.data || response;
   },
 
-  startCCTVFeed: async (cameraId) => {
+  startCCTVFeed: async (cameraId, rules = null) => {
     console.log('🚀 STARTING CCTV FEED:', cameraId);
     const response = await enhancedApiCall('/camera/cctv/start', { 
       camera_id: cameraId,
+      ...(rules ? { site_type: rules.site_type, required_ppe: rules.required_ppe } : {}),
       timestamp: new Date().toISOString()
     }, {
       requiredPlan: 'pro'
