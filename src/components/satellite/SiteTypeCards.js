@@ -83,3 +83,34 @@ export const MethaneReconciliation = ({ siteId }) => {
     </Card>
   );
 };
+
+// Mines and tailings: seepage around the facility (from the monthly land figures) and river turbidity around the site.
+const TURB = { clear: 'Clear', slightly_turbid: 'Slightly turbid', turbid: 'Turbid', very_turbid: 'Very turbid' };
+export const MiningChecks = ({ siteId, kind }) => {
+  const [d, setD] = useState(null);
+  useEffect(() => { apiGet(`/satellite/sites/${siteId}/mining`).then((r) => setD(r.data)).catch(() => setD(null)); }, [siteId]);
+  if (!d || !d.applies) return null;
+  const sp = d.seepage; const tb = (d.turbidity || [])[0];
+  return (
+    <Card style={card} title="Mining checks from space">
+      {kind === 'tailings' && (
+        <div style={{ marginBottom: 12 }}>
+          <Space wrap><Text strong>Seepage / wet ground around the facility</Text>{sp ? <Tag color={sp.flag ? 'orange' : 'green'}>{sp.flag ? 'Check the dam toe' : 'No change'}</Tag> : <Tag>Needs 4 clear months</Tag>}</Space>
+          {sp && <Paragraph style={{ margin: '4px 0 0' }}>{sp.month}: {sp.water_ha} ha of open water / wet ground around the facility, against {sp.baseline_ha} ha in {sp.basis}.</Paragraph>}
+          <Text type="secondary" style={{ fontSize: 12 }}>From the monthly Sentinel-2 land figures (no extra cost). Rain ponding looks the same from space: walk the toe before deciding.</Text>
+        </div>
+      )}
+      <div>
+        <Space wrap><Text strong>Rivers and ponds around the site</Text>
+          {tb ? <Tag color={tb.flag ? 'orange' : 'green'}>{tb.flag ? 'Muddier than a year ago' : 'No rise'}</Tag> : <Tag>Checked after the next analysis</Tag>}</Space>
+        {tb && tb.now && tb.now.ndti && (
+          <Paragraph style={{ margin: '4px 0 0' }}>
+            {tb.period[0]} to {tb.period[1]}: {TURB[tb.now.ndti.class] || tb.now.ndti.class} (turbidity index {tb.now.ndti.median})
+            {tb.year_ago_stats?.ndti ? `, a year earlier ${TURB[tb.year_ago_stats.ndti.class] || tb.year_ago_stats.ndti.class} (${tb.year_ago_stats.ndti.median})` : ''}; {tb.now.water_ha} ha of open water within {tb.ring_m / 1000} km, the site itself left out.
+          </Paragraph>
+        )}
+        <Text type="secondary" style={{ fontSize: 12 }}>Muddy rivers next to a mine are the usual sign of unlicensed small-scale mining or a sediment release. Checked about once a month, within the satellite budget.</Text>
+      </div>
+    </Card>
+  );
+};

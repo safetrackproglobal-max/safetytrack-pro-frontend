@@ -16,7 +16,7 @@ import 'leaflet/dist/leaflet.css';
 import { Bar, BarChart, CartesianGrid, Legend, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import api, { apiDelete, apiGet, apiPost, apiPut } from '../services/api';
 import SatellitePro from '../components/satellite/SatellitePro';
-import { BudgetBar, MethaneReconciliation, SiteRules } from '../components/satellite/SiteTypeCards';
+import { BudgetBar, MethaneReconciliation, MiningChecks, SiteRules } from '../components/satellite/SiteTypeCards';
 import dayjs from 'dayjs';
 
 const { Title, Text, Paragraph } = Typography;
@@ -334,6 +334,7 @@ export default function SatellitePage({ embedded = false }) {
       {site && s?.kind === 'tailings' && <TsfCard site={site} sid={sel} insarOn={cfg.insar} onSaved={() => loadSite(sel, esgYear)} />}
       {site && s?.kind !== 'tailings' && s?.insar && <Card style={card} title={s.profile?.insar_title || 'Ground movement from space'}><InsarSection site={site} insarOn={cfg.insar} /></Card>}
       {site && (s?.kind === 'oil_gas' || s?.kind === 'chemical') && <MethaneReconciliation siteId={sel} />}
+      {site && (s?.kind === 'mine' || s?.kind === 'tailings') && <MiningChecks siteId={sel} kind={s.kind} />}
       {site && <SiteRules profile={s?.profile} />}
 
       {site && land.length > 0 && (
