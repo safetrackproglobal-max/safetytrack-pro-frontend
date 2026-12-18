@@ -150,6 +150,7 @@ const RouteLoading = () => (
 
 const PaymentCallbackPage = lazyPage(() => import('./pages/PaymentCallbackPage'));
 const HelpCenterPage = lazyPage(() => import('./pages/HelpCenterPage'));
+const EmbedToolPage = lazyPage(() => import('./pages/tools/EmbedToolPage'));
 const HelpAssistant = lazyPage(() => import('./components/HelpAssistant'));
 const SafetyProDashboard = lazyPage(() => import('./pages/safetyproDashboard'));
 const CompanySetup = lazyPage(() => import('./pages/CompanySetup'));
@@ -691,6 +692,7 @@ const AppContent = () => {
             </Route>
           ))}
           <Route exact path="/free-safety-documents"><MainLayoutWrapper><LibraryPage /></MainLayoutWrapper></Route>
+          <Route exact path="/embed/tool/:slug"><EmbedToolPage /></Route>
           <Route exact path="/free-safety-tools/:slug?"><MainLayoutWrapper><FreeToolsPage /></MainLayoutWrapper></Route>
           <Route exact path="/free-safety-documents/:slug"><MainLayoutWrapper><LibraryDocPage /></MainLayoutWrapper></Route>
           <Route exact path="/csp-practice-exam/free-test"><MainLayoutWrapper><PracticeTestPage /></MainLayoutWrapper></Route>

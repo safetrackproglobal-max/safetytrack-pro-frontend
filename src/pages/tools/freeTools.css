@@ -12,3 +12,16 @@
 .ft-sources a { color: var(--mk-blue, #2563eb); }
 .ft-note { color: var(--mk-muted, #4a5568); font-size: 14px; }
 @media (max-width: 480px) { .ft-tool { padding: 14px; } }
+
+.ft-embed-code { width: 100%; max-width: 980px; font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; padding: 10px; border: 1px solid var(--mk-border, #e2e8f0); border-radius: 10px; background: #f8fafc; color: #1e293b; resize: vertical; }
+.ft-embed-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 10px; }
+.ft-embed-actions a { color: var(--mk-blue, #2563eb); }
+.ft-embed-btn { background: var(--mk-blue, #2563eb); color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; font-weight: 600; cursor: pointer; }
+.ft-embed-btn:hover { background: #1d4ed8; }
+body.ft-embed-body { background: #fff; margin: 0; }
+.ft-embed { padding: 14px; font-family: inherit; color: #1a202c; }
+.ft-embed-head { margin-bottom: 12px; }
+.ft-embed-head strong { display: block; font-size: 17px; color: #0f172a; }
+.ft-embed-head span { display: block; font-size: 13px; color: #475569; margin-top: 2px; }
+.ft-embed-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; }
+.ft-embed-foot a { color: #2563eb; }
