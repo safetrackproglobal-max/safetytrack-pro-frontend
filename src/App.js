@@ -15,6 +15,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import { AdminProvider } from './context/AdminContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import ConsentGate, { AiWarningBar } from './components/ConsentGate';
+import { track } from './services/tracker';
 import { syncLanguage } from './services/languageSync';
 import ResponsiveWrapper from './components/ResponsiveWrapper';
 
@@ -221,6 +222,9 @@ const SifPage = lazyPage(() => import('./pages/SifPage'));
 const SiteSignInPage = lazyPage(() => import('./pages/SiteSignInPage'));
 // First aid is in the main bundle (not lazy): the service worker pre-stores main, so the guides and emergency numbers open without signal.
 const SiteSignInPublic = lazyPage(() => import('./pages/SiteSignInPublic'));
+const RemindersOff = lazyPage(() => import('./pages/RemindersOff'));
+const CnInductionPage = lazyPage(() => import('./pages/CnPublic').then((m) => ({ default: m.InductionPage })));
+const CnSwmsPage = lazyPage(() => import('./pages/CnPublic').then((m) => ({ default: m.SwmsSignPage })));
 const QrOpenPage = lazyPage(() => import('./pages/QrOpenPage'));
 const ContractorsPage = lazyPage(() => import('./pages/ContractorsPage'));
 const InspectionsPage = lazyPage(() => import('./pages/InspectionsPage'));
@@ -324,6 +328,13 @@ const FULL_PAGE_ROUTES = [
 // Floating help assistant: signed-in screens and the sign-up / payment pages, not on full-screen or emergency tools
 const HELP_BUBBLE_PUBLIC = ['/signup', '/login', '/pricing', '/payment', '/contact-team', '/employee-login', '/admin-signup'];
 const HELP_BUBBLE_HIDE = ['/help', '/sds/', '/sds-site/', '/sds-offline', '/first-aid', '/ready-check', '/roll-call', '/voice', '/signin/', '/tag/', '/verify/', '/shared/', '/survey/', '/emergency/', '/d/', '/editor', '/documents/', '/reviews'];
+// counts page views for the platform team (no cookies, nothing stored on the device; see services/tracker.js)
+const RouteTracker = () => {
+  const { pathname } = useLocation();
+  useEffect(() => { track('pv'); }, [pathname]);
+  return null;
+};
+
 const HelpBubble = () => {
   const { pathname } = useLocation();
   if (HELP_BUBBLE_HIDE.some((p) => pathname.startsWith(p)) || /^\/lifting\/[^/]+\/day/.test(pathname) || FULL_PAGE_ROUTES.some((r) => pathname.startsWith(r))) return null;
@@ -565,6 +576,9 @@ const AppContent = () => {
           <Route path="/sds-site/:token"><PublicSdsSitePage /></Route>
           <Route path="/sds-offline"><SdsOfflinePage /></Route>
           <Route path="/signin/:token"><SiteSignInPublic /></Route>
+          <Route path="/induction/:token"><CnInductionPage /></Route>
+          <Route path="/reminders-off/:uid/:tok"><RemindersOff /></Route>
+          <Route path="/swms/:token"><CnSwmsPage /></Route>
           <Route path="/verify/:id"><VerifyCertificatePage /></Route>
           <Route path="/shared/:token"><SharedRecordPage /></Route>
           <Route path="/survey/:token"><SurveyPublicPage /></Route>
@@ -1688,6 +1702,7 @@ const AppContent = () => {
         </Switch>
         </React.Suspense>
         <HelpBubble />
+        <RouteTracker />
       </ConsentGate>
       </NotificationProvider>
     </Router>

@@ -78,6 +78,10 @@ const BY_INDUSTRY = {
   construction: [
     { key: 'g-daily', label: 'Daily site', icon: <BuildOutlined />, items: [
       i('diary', 'Site diary', 'Signed daily record of the site', <BuildOutlined />),
+      i('siteplan', 'Site plan', 'Live status pinned on the site drawing', <BuildOutlined />),
+      i('clash', 'Trade clash', 'Lookahead: trades that must not overlap', <WarningOutlined />),
+      i('swms', 'SWMS and pre-task', 'Method statements signed by the crew', <WarningOutlined />),
+      i('firewatch', 'Fire watch', 'Countdown after hot work', <WarningOutlined />),
       i('traffic', 'Traffic', 'Plant and people, daily route check', <WarningOutlined />),
       i('projects', 'Project KPIs', 'Safety performance per project', <ApartmentOutlined />),
       i('satellite', 'Satellite', 'Site footprint, fires and flooding from space', <GlobalOutlined />),
@@ -85,8 +89,16 @@ const BY_INDUSTRY = {
     { key: 'g-fatal', label: 'Fatal risks', icon: <WarningOutlined />, items: [
       i('falls', 'Falls', 'Openings, edges and rescue plans', <WarningOutlined />),
       i('dig', 'Permit to dig', 'Buried services and overhead lines', <WarningOutlined />),
+      i('electrical', 'Temporary electrical', 'Tool tests, RCDs and boards', <WarningOutlined />),
+      i('cndrops', 'Dropped objects', 'Things that can fall from height', <WarningOutlined />),
+      i('plant', 'Plant and people', 'Near misses and proximity alerts', <WarningOutlined />),
     ] },
     { key: 'g-people', label: 'People and health', icon: <ApartmentOutlined />, items: [
+      i('heat', 'Heat stress', 'WBGT, work/rest, water and new workers', <WarningOutlined />),
+      i('induction', 'Site induction', 'On the phone, in their language, with a quiz', <ApartmentOutlined />),
+      i('wellbeing', 'Mental health', 'Anonymous check-in, peer support, psychosocial risk', <ApartmentOutlined />),
+      i('fatigue', 'Fatigue', 'Long shifts and days in a row from sign-in', <WarningOutlined />),
+      i('welfare', 'Welfare and housing', 'Site welfare and worker accommodation', <ApartmentOutlined />),
       i('health', 'Silica and vibration', 'OSHA Table 1 and daily vibration exposure', <WarningOutlined />),
       i('subcontractors', 'Subcontractor scorecard', 'Safety score per firm', <ApartmentOutlined />),
     ] },
@@ -94,6 +106,9 @@ const BY_INDUSTRY = {
       i('scaffolds', 'Scaffold tags', 'Inspections and tag status', <BuildOutlined />),
       i('excavations', 'Excavations', 'Daily checks and protection', <WarningOutlined />),
       i('tempworks', 'Temporary works', 'Design check, permit to load and strike', <ApartmentOutlined />),
+      i('demolition', 'Demolition', 'Surveys, asbestos and start gate', <WarningOutlined />),
+      i('legal', 'Legal pack', 'Documents the law needs, by country', <ApartmentOutlined />),
+      i('design', 'Design risks', 'Risks the design could not remove', <ApartmentOutlined />),
       { key: 'lift-link', label: 'Lifting operations', hint: 'Lift plans and crane checks', icon: <ApartmentOutlined />, to: '/lifting' },
     ] },
   ],

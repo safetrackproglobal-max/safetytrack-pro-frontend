@@ -178,8 +178,10 @@ Depending on your law you can ask to see, correct, move, limit or delete your da
 ## 10. Young people
 The service is for workplaces. People under 18 need a parent or guardian’s consent, and it is not for children under 13.
 
-## 11. Cookies and browser storage
-We use browser storage needed for login, language, settings, drafts and accepted notices. We do not use advertising cookies. Some outside providers listed above receive your IP address when the page loads their fonts, maps or images.
+## 11. Cookies, browser storage and visit counting
+We use browser storage needed for login, language, settings, drafts and accepted notices. We do not use advertising or tracking cookies. Some outside providers listed above receive your IP address when the page loads their fonts, maps or images.
+To understand how the site is used, our own server counts page visits and sign-up steps without cookies and without storing anything on your device. It records the page, the site you came from, the type of device, an approximate country from your browser time zone and, when you are signed in, your account. It does not keep IP addresses for this, and the visitor code changes every day. If your browser sends Do Not Track or Global Privacy Control, visits are not counted (signed-in use is still logged for security and support). These records are kept for up to 13 months.
+If you start creating an account and do not finish, we may e-mail you up to three times to help. Each e-mail has a link to stop them.
 
 ## 12. Changes
 We will change the date above and ask logged-in users to accept important changes.

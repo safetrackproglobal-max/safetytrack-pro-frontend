@@ -1,11 +1,12 @@
 // Command-center security view: attack signals, blocked IPs, recent attacks and a privileged-account audit.
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Card, Row, Col, Table, Tag, Button, Space, Input, Popconfirm, Tooltip, Typography, Empty, Alert, Badge, message, Segmented } from 'antd';
+import { Card, Row, Col, Table, Tag, Button, Space, Input, Popconfirm, Tooltip, Typography, Empty, Alert, Badge, message, Segmented, Select } from 'antd';
 import {
   SafetyOutlined, StopOutlined, UnlockOutlined, ReloadOutlined, WarningOutlined, BugOutlined, CrownOutlined,
   LockOutlined, ExclamationCircleOutlined,
 } from '@ant-design/icons';
 import SafetyProService from '../../services/safetyproservice';
+import SecurityTrace from './SecurityTrace';
 
 const { Text } = Typography;
 const SEV_COLOR = { critical: 'red', high: 'volcano', medium: 'orange', low: 'default' };
@@ -32,6 +33,7 @@ const SecurityCenter = () => {
   const [error, setError] = useState(null);
   const [ipInput, setIpInput] = useState('');
   const [filter, setFilter] = useState('all');
+  const [dur, setDur] = useState('24h');
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -52,9 +54,9 @@ const SecurityCenter = () => {
     return () => clearInterval(t);
   }, [load]);
 
-  const setBlock = async (ip, action) => {
+  const setBlock = async (ip, action, duration) => {
     try {
-      const res = await SafetyProService.setIpBlock(ip, action);
+      const res = await SafetyProService.setIpBlock(ip, action, duration || '30m');
       if (res?.success === false) throw new Error(res.error);
       message.success(res.message || 'Done');
       setIpInput('');
@@ -75,6 +77,7 @@ const SecurityCenter = () => {
   return (
     <Space direction="vertical" size={16} style={{ width: '100%' }}>
       {error && <Alert type="error" showIcon message={error} action={<Button size="small" onClick={load}>Retry</Button>} />}
+      <SecurityTrace onChange={load} />
       {(c.privilege_escalation_attempt || 0) > 0 && (
         <Alert type="error" showIcon icon={<CrownOutlined />}
                message={`${c.privilege_escalation_attempt} attempt(s) to gain super-admin / platform rights were blocked in the last 7 days`}
@@ -133,11 +136,13 @@ const SecurityCenter = () => {
           <Card size="small" title="Blocked IPs">
             <Space.Compact style={{ width: '100%', marginBottom: 8 }}>
               <Input placeholder="IP address" value={ipInput} onChange={(e) => setIpInput(e.target.value.trim())} />
-              <Button danger icon={<StopOutlined />} disabled={!IPV.test(ipInput)} onClick={() => setBlock(ipInput, 'block')}>Block</Button>
+              <Select value={dur} onChange={setDur} style={{ width: 110 }} aria-label="Block for"
+                options={[{ value: '30m', label: '30 min' }, { value: '24h', label: '24 hours' }, { value: '7d', label: '7 days' }, { value: '30d', label: '30 days' }, { value: 'permanent', label: 'Permanent' }]} />
+              <Button danger icon={<StopOutlined />} disabled={!IPV.test(ipInput)} onClick={() => setBlock(ipInput, 'block', dur)}>Block</Button>
             </Space.Compact>
             {(data?.blocked_ips || []).length ? (data.blocked_ips.map((b) => (
               <div key={b.ip} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 0' }}>
-                <span><Badge status="error" /> {b.ip} <Text type="secondary" style={{ fontSize: 11 }}>until {new Date(b.until).toLocaleTimeString()}</Text></span>
+                <span><Badge status="error" /> {b.ip} <Text type="secondary" style={{ fontSize: 11 }}>until {new Date(b.until).getFullYear() > new Date().getFullYear() + 5 ? 'permanent' : new Date(b.until).toLocaleString()}</Text></span>
                 <Button size="small" icon={<UnlockOutlined />} onClick={() => setBlock(b.ip, 'unblock')}>Unblock</Button>
               </div>
             ))) : <Text type="secondary">No IP is blocked right now</Text>}

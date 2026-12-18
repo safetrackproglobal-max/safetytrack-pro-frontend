@@ -18,6 +18,7 @@ import VerificationModal from '../components/VerificationModal';
 import SocialSignIn, { SOCIAL_SIGNUP_KEY } from '../components/SocialSignIn';
 import { useLanguage } from '../context/LanguageContext';
 import api from '../services/api';
+import { track, errorCategory } from '../services/tracker';
 import { POLICY_VERSIONS, MIN_AGE, MINOR_AGE_FLOOR, PASSWORD_RULES, passwordValidator, INDUSTRY_OPTIONS } from '../constants/accountFlow';
 import { COUNTRY_NAMES } from '../constants/countries';
 import './SignupPage.css';
@@ -67,6 +68,10 @@ function SignupPage() {
   const [userType, setUserType] = useState(initialType);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const startedRef = useRef(false);
+  useEffect(() => { track('signup_view'); }, []);
+  useEffect(() => { if (error) track('signup_error', { x: errorCategory(error) }); }, [error]);
+  const onFirstInput = () => { if (!startedRef.current) { startedRef.current = true; track('signup_start'); } };
   const [isMinor, setIsMinor] = useState(false);
   const [password, setPassword] = useState('');
   const [honeypot, setHoneypot] = useState('');
@@ -113,6 +118,7 @@ function SignupPage() {
   const handleSubmit = async (v) => {
     setError('');
     if (honeypot) { setError('Registration failed. Please try again.'); return; }
+    track('signup_submit');
     const email = social ? social.email : v.email.toLowerCase().trim();
     const payload = {
       name: v.name.trim(),
@@ -273,7 +279,7 @@ function SignupPage() {
 
           <Form form={form} layout="vertical" requiredMark={false} onFinish={handleSubmit}
             initialValues={social ? { name: social.name || undefined } : undefined}
-            onFinishFailed={() => setError('')} scrollToFirstError size="large" className="su-form">
+            onFinishFailed={() => setError('')} onValuesChange={onFirstInput} scrollToFirstError size="large" className="su-form">
             {/* Honeypot: bots fill it, people never see it.
                 NOTE: do not name/id this like a real field (e.g. "company_url", "website", "url") and
                 do not rely on autoComplete="off" alone — Chrome/Edge/password managers ignore both and

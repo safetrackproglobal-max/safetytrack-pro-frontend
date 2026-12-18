@@ -315,8 +315,8 @@ class SafetyProService {
     return apiGet('/admin/security/overview');
   }
 
-  static async setIpBlock(ip, action = 'block') {
-    return apiPost('/admin/security/block-ip', { ip, action });
+  static async setIpBlock(ip, action = 'block', duration = '30m', reason = '') {
+    return apiPost('/admin/security/block-ip', { ip, action, duration, reason });
   }
 
   static async getSecurityEvents() {

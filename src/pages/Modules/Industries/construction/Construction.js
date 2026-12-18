@@ -11,6 +11,9 @@ import { apiGet, apiPost, apiPut } from '../../../../services/api';
 import { TempWorks } from './TempWorks';
 import { SiteDiary } from './SiteDiary';
 import { DigPermits, Falls, Health, ProjectKpis, Subcontractors, Traffic } from './CnControls';
+import { Demolition, Electrical, Heat, Lookahead, SitePlan } from './CnPart3';
+import { DesignRisks, Fatigue, FireWatch, Induction, LegalPack, Plant, Swms, Welfare, Wellbeing } from './CnPart4';
+import { Drops } from '../oilgas/OilGas2';
 
 const { Text, Paragraph } = Typography;
 const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
@@ -201,4 +204,19 @@ export const useConstructionTabs = (enabled) => (enabled ? [
   { key: 'scaffolds', label: <span><BuildOutlined /> Scaffold tags</span>, children: <Scaffolds /> },
   { key: 'excavations', label: <span><WarningOutlined /> Excavations</span>, children: <Excavations /> },
   { key: 'tempworks', label: <span><BuildOutlined /> Temporary works</span>, children: <TempWorks /> },
+  { key: 'heat', label: <span><CloudOutlined /> Heat stress</span>, children: <Heat /> },
+  { key: 'electrical', label: <span><WarningOutlined /> Temporary electrical</span>, children: <Electrical /> },
+  { key: 'siteplan', label: <span><BuildOutlined /> Site plan</span>, children: <SitePlan /> },
+  { key: 'clash', label: <span><WarningOutlined /> Trade clash</span>, children: <Lookahead /> },
+  { key: 'demolition', label: <span><WarningOutlined /> Demolition</span>, children: <Demolition /> },
+  { key: 'cndrops', label: <span><WarningOutlined /> Dropped objects</span>, children: <Drops /> },
+  { key: 'induction', label: <span><CheckCircleOutlined /> Site induction</span>, children: <Induction /> },
+  { key: 'swms', label: <span><CheckCircleOutlined /> SWMS and pre-task</span>, children: <Swms /> },
+  { key: 'legal', label: <span><CheckCircleOutlined /> Legal pack</span>, children: <LegalPack /> },
+  { key: 'design', label: <span><BuildOutlined /> Design risks</span>, children: <DesignRisks /> },
+  { key: 'wellbeing', label: <span><CheckCircleOutlined /> Mental health</span>, children: <Wellbeing /> },
+  { key: 'fatigue', label: <span><WarningOutlined /> Fatigue</span>, children: <Fatigue /> },
+  { key: 'welfare', label: <span><CheckCircleOutlined /> Welfare and housing</span>, children: <Welfare /> },
+  { key: 'plant', label: <span><WarningOutlined /> Plant and people</span>, children: <Plant /> },
+  { key: 'firewatch', label: <span><WarningOutlined /> Fire watch</span>, children: <FireWatch /> },
 ] : []);

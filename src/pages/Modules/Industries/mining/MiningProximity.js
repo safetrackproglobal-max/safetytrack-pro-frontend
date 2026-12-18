@@ -13,7 +13,8 @@ const LV = { critical: ['red', 'Critical'], warning: ['orange', 'Warning'], info
 const C = { critical: '#d1495b', warning: '#d98e04' };
 const legend = (v) => <span style={{ color: '#434343' }}>{v}</span>;
 
-export default function MiningProximity() {
+export default function MiningProximity({ industry = 'mining' }) {
+  const cn = industry === 'construction';
   const [d, setD] = useState(null);
   const [days, setDays] = useState(30);
   const [rulesOpen, setRulesOpen] = useState(false);
@@ -41,13 +42,13 @@ export default function MiningProximity() {
   return (
     <Card style={{ borderRadius: 16 }}>
       <Space wrap style={{ width: '100%', justifyContent: 'space-between', marginBottom: 12 }}>
-        <Text>Vehicles close to people or other vehicles: the leading cause of deaths in mining.</Text>
+        <Text>{cn ? 'Plant and vehicles close to people: a leading cause of deaths in construction.' : 'Vehicles close to people or other vehicles: the leading cause of deaths in mining.'}</Text>
         <Space wrap>
           <Segmented value={days} onChange={setDays} options={[{ value: 7, label: '7 days' }, { value: 30, label: '30 days' }, { value: 90, label: '90 days' }]} />
           {can && <Upload accept=".csv,.txt" maxCount={1} showUploadList={false} beforeUpload={(f) => { setFile(f); setPreview(null); return false; }}>
             <Button icon={<UploadOutlined />}>Upload events (CSV)</Button></Upload>}
           {can && <Button icon={<SettingOutlined />} onClick={() => setRulesOpen(true)}>Distances</Button>}
-          {can && <Button type="primary" icon={<PlusOutlined />} onClick={() => { lf.resetFields(); lf.setFieldsValue({ vehicle_class: 'haul_truck', party: 'person' }); setLogOpen(true); }}>Log a near miss</Button>}
+          {can && <Button type="primary" icon={<PlusOutlined />} onClick={() => { lf.resetFields(); lf.setFieldsValue({ vehicle_class: cn ? 'dumper' : 'haul_truck', party: 'person' }); setLogOpen(true); }}>Log a near miss</Button>}
         </Space>
       </Space>
       {file && (

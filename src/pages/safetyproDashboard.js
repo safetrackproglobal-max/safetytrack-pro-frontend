@@ -239,7 +239,7 @@ const SafetyProDashboard = () => {
   const handleSuspendUser = async (user) => {
     Modal.confirm({
       title: `Suspend ${user.name}?`,
-      content: `This will suspend the user's account. They won't be able to log in.`,
+      content: `This turns the account off and signs them out on every device. Use Activate to undo it.`,
       okButtonProps: { danger: true },
       onOk: async () => {
         try {
@@ -295,7 +295,7 @@ const SafetyProDashboard = () => {
   const handleBlockUser = async (user) => {
     Modal.confirm({
       title: `Block ${user.name}?`,
-      content: `This will block the user's IP and email from accessing the platform.`,
+      content: `This turns the account off, signs them out on every device and blocks the IP they last signed in from for 30 days. Use Activate to undo it.`,
       okButtonProps: { danger: true },
       onOk: async () => {
         try {
