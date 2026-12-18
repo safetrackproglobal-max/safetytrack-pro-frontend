@@ -169,6 +169,14 @@ const UserTimeline = ({ uid, onClose }) => {
               columns={[{ title: 'When', dataIndex: 'at', render: when }, { title: 'Result', render: (_, r) => <Tag color={r.ok ? 'green' : 'red'}>{r.ok ? 'ok' : (r.reason || 'failed')}</Tag> }, { title: 'From', render: (_, r) => <IpGeo ip={r.ip} geo={r.geo} showOrg={false} /> }]} /> },
             { key: 'actions', label: `Actions (${d.actions.length})`, children: <List size="small" dataSource={d.actions} renderItem={(a) => <List.Item>{when(a.at)} · {a.type} · {a.text}</List.Item>} /> },
             { key: 'sessions', label: 'Sessions', children: <List size="small" dataSource={d.sessions} renderItem={(s) => <List.Item>{when(s.at)} · <IpGeo ip={s.ip} geo={s.geo} showOrg={false} /> · {s.active ? <Tag color="green">active</Tag> : <Tag>ended</Tag>}</List.Item>} /> },
+            { key: 'devices', label: `Devices (${(d.devices || []).length})`, children: (
+              <>
+                <List size="small" dataSource={d.devices || []} locale={{ emptyText: 'No devices recorded yet' }}
+                  renderItem={(x) => <List.Item><List.Item.Meta title={`${x.label} · ${x.sign_ins} sign-in(s)`}
+                    description={<span>First {when(x.first_seen)} · last {when(x.last_seen)} · <IpGeo ip={x.ip} geo={x.geo} showOrg={false} /></span>} /></List.Item>} />
+                <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 8 }}>Networks this account signed in from:</Paragraph>
+                <Space wrap>{(d.networks || []).map((n) => <Tag key={n.asn} color={n.kind === 'hosting' ? 'orange' : 'default'}>{n.org || `AS${n.asn}`}{n.source === 'email_verified' ? ' · confirmed by e-mail code' : ''}</Tag>)}</Space>
+              </>) },
             { key: 'controls', label: 'Suspend / block history', children: <List size="small" dataSource={d.controls} locale={{ emptyText: 'None' }} renderItem={(c) => <List.Item>{when(c.at)} · {c.action} by {c.by}{c.reason ? ` · ${c.reason}` : ''}</List.Item>} /> },
           ]} />
         </>)}

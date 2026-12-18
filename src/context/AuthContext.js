@@ -1,6 +1,7 @@
 // src/context/AuthContext.js - Full Compliance & Security Version
 import React, { createContext, useState, useContext, useEffect, useRef, useCallback } from 'react';
 import api, { planUtils } from '../services/api';
+import { getDeviceId } from '../utils/deviceId';
 import { message } from 'antd';
 import i18n from '../i18n';
 import {
@@ -318,7 +319,7 @@ export const AuthProvider = ({ children }) => {
 
       const response = await api.post(
         endpoint,
-        socialTicket ? { ticket: socialTicket } : { email, password },
+        socialTicket ? { ticket: socialTicket, device_id: getDeviceId() } : { email, password, device_id: getDeviceId() },
         {
           validateStatus: () => true,
           headers: { 'Content-Type': 'application/json' },
@@ -857,7 +858,7 @@ const acceptTerms = async ({
     try {
       const response = await api.post(
         '/auth/mfa/verify',
-        { mfa_token: mfaToken, code },
+        { mfa_token: mfaToken, code, device_id: getDeviceId() },
         { validateStatus: () => true }
       );
 
@@ -871,7 +872,7 @@ const acceptTerms = async ({
           tokenRef.current = cleanToken;
 
           const normalizedUser = normalizeUserPlan(res.user);
-          normalizedUser.mfa_enabled = true;
+          normalizedUser.mfa_enabled = res.user && res.user.mfa_enabled !== undefined ? !!res.user.mfa_enabled : true;
           normalizedUser.needs_consent = false;
 
           setUser(normalizedUser);

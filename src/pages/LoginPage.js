@@ -99,6 +99,8 @@ function LoginPage() {
   // MFA
   const [mfaToken, setMfaToken] = useState(null);
   const [mfaCode, setMfaCode] = useState('');
+  const [mfaMethod, setMfaMethod] = useState('totp');   // 'email': admin signing in through a new VPN network
+  const [mfaMsg, setMfaMsg] = useState('');
   const [mfaLoading, setMfaLoading] = useState(false);
 
   // forgot password
@@ -186,6 +188,8 @@ function LoginPage() {
 
     if (result.mfa_required) {
       setMfaToken(result.mfa_token);
+      setMfaMethod(result.method || 'totp');
+      setMfaMsg(result.message || '');
       setMfaCode('');
       return;
     }
@@ -263,7 +267,7 @@ function LoginPage() {
 
   const handleMfaSubmit = async () => {
     if (!/^\d{6}$/.test(mfaCode)) {
-      setError('Enter the 6-digit code from your authenticator app.');
+      setError(mfaMethod === 'email' ? 'Enter the 6-digit code from the e-mail we sent you.' : 'Enter the 6-digit code from your authenticator app.');
       return;
     }
     setMfaLoading(true);
@@ -467,10 +471,10 @@ function LoginPage() {
         <Space direction="vertical" size="large" style={{ width: '100%' }}>
           <div style={{ textAlign: 'center' }}>
             <SafetyCertificateOutlined style={{ fontSize: 32, color: '#1890ff', marginBottom: 16 }} />
-            <Title level={2}>{mfaToken ? 'Two-Step Verification' : 'Welcome Back'}</Title>
+            <Title level={2}>{mfaToken ? (mfaMethod === 'email' ? 'Check your e-mail' : 'Two-Step Verification') : 'Welcome Back'}</Title>
             <Text type="secondary">
               {mfaToken
-                ? 'Enter the 6-digit code from your authenticator app.'
+                ? (mfaMethod === 'email' ? (mfaMsg || 'We sent a 6-digit code to your e-mail. Enter it to continue.') : 'Enter the 6-digit code from your authenticator app.')
                 : 'Users, employees and administrators all sign in here.'}
             </Text>
           </div>
@@ -498,7 +502,7 @@ function LoginPage() {
               <Button type="link" block onClick={() => { setMfaToken(null); setError(''); }}>
                 ← Use a different account
               </Button>
-              <Text type="secondary" style={{ fontSize: 12 }}>The code expires 5 minutes after you entered your password.</Text>
+              <Text type="secondary" style={{ fontSize: 12 }}>{mfaMethod === 'email' ? 'The e-mailed code works for 10 minutes. Check your spam folder if you cannot see it.' : 'The code expires 5 minutes after you entered your password.'}</Text>
             </Space>
           ) : (
             <>
