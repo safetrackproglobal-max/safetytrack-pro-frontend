@@ -361,3 +361,20 @@
 .mk-page .mk-table-wrap { overflow-x: auto; }
 .mk-page .mk-table th[scope='row'] { text-align: left; font-weight: 600; background: transparent; color: var(--mk-text); }
 .mk-page .mk-table td, .mk-page .mk-table th { vertical-align: top; min-width: 130px; text-align: left; }
+
+/* photo cards with colour overlays (trust centre guides) */
+.mk-photo-card { position: relative; overflow: hidden; padding: 0 !important; border: 0 !important; min-height: 230px; background-size: cover; background-position: center; display: flex; color: #fff; }
+.mk-photo-card::before { content: ''; position: absolute; inset: 0; }
+.mk-photo-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(15, 47, 79, .25); }
+.mk-photo-in { position: relative; z-index: 1; padding: 24px 26px; display: flex; flex-direction: column; justify-content: flex-end; width: 100%; }
+.mk-photo-card h3 { color: #fff !important; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+.mk-photo-card p { color: rgba(255, 255, 255, .93) !important; text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
+.mk-photo-card .mk-card-link { color: #fff !important; align-self: flex-start; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .45); padding: 6px 14px; border-radius: 999px; }
+.mk-tone-blue::before { background: linear-gradient(135deg, rgba(13, 71, 161, .92), rgba(30, 136, 229, .55)); }
+.mk-tone-indigo::before { background: linear-gradient(135deg, rgba(26, 35, 126, .92), rgba(57, 73, 171, .55)); }
+.mk-tone-amber::before { background: linear-gradient(135deg, rgba(150, 60, 0, .93), rgba(239, 108, 0, .58)); }
+.mk-tone-rose::before { background: linear-gradient(135deg, rgba(136, 14, 79, .92), rgba(216, 27, 96, .55)); }
+.mk-tone-teal::before { background: linear-gradient(135deg, rgba(0, 77, 64, .93), rgba(0, 137, 123, .58)); }
+.mk-tone-green::before { background: linear-gradient(135deg, rgba(27, 94, 32, .92), rgba(67, 160, 71, .55)); }
+.mk-tone-violet::before { background: linear-gradient(135deg, rgba(74, 20, 140, .92), rgba(142, 36, 170, .55)); }
+@media (prefers-reduced-motion: reduce) { .mk-photo-card:hover { transform: none; } }

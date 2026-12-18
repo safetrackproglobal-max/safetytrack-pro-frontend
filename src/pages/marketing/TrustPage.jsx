@@ -1,14 +1,19 @@
 import React from 'react';
 import Seo from '../../components/SEO';
 import { SITE_URL, CONTACT } from '../../data/marketingPages';
-import { TRUST_PAGES, CONTROLS, STATUS_ROWS, AI_WARNING, TRUST_META, REGISTRATION } from '../../data/trustPages';
+import { TRUST_PAGES, CONTROLS, AI_WARNING, TRUST_META, REGISTRATION } from '../../data/trustPages';
 import { PageHero, Section, CardGrid, CtaBand, buildPageJsonLd } from './shared';
-import { DataTable } from './TrustContentPage';
 
 export default function TrustPage() {
   const path = '/trust';
   const breadcrumbs = [{ name: 'Home', to: '/' }, { name: 'Trust centre', to: path }];
-  const cards = TRUST_PAGES.map((p) => ({ title: p.nav, text: p.lead, to: p.path, group: p.group }));
+  const PHOTOS = {
+    '/lift-planning-software/how-it-works': ['/img/home/spot-lift.webp', 'blue'], '/crane-load-chart-software/how-it-works': ['/img/home/spot-loadchart.webp', 'indigo'],
+    '/lift-planning-software/lift-day': ['/img/home/spot-liftday.webp', 'amber'], '/csp-practice-exam/exam-guide': ['/img/home/spot-exam.webp', 'rose'],
+    '/ai-camera-monitoring/how-it-works': ['/img/home/spot-camera.webp', 'teal'], '/environmental-monitoring-software/how-it-works': ['/img/home/environment.webp', 'green'],
+    '/anonymous-safety-reporting/how-it-works': ['/img/home/spot-voice2.webp', 'violet'],
+  };
+  const cards = TRUST_PAGES.map((p) => ({ title: p.nav, text: p.lead, to: p.path, group: p.group, img: PHOTOS[p.path]?.[0], tone: PHOTOS[p.path]?.[1] }));
   return (
     <div className="mk-page">
       <Seo
@@ -21,7 +26,7 @@ export default function TrustPage() {
         breadcrumbs={breadcrumbs}
         eyebrow="Trust centre"
         h1="Clear answers about your data, AI and security"
-        lead="What we do with your information, what AI does with it, what protects it, and what we cannot claim."
+        lead="What we do with your information, what AI does with it and what protects it."
         primary={{ label: 'How we use your data', to: '/data-use' }}
         secondary={{ label: 'AI transparency', to: '/ai-transparency' }}
       />
@@ -30,9 +35,6 @@ export default function TrustPage() {
       <Section title="How each tool works" alt><CardGrid items={cards.filter((c) => c.group !== 'Trust')} /></Section>
       <Section title="Security measures in the software"><CardGrid items={CONTROLS} /></Section>
       <Section title="Registered business"><p className="mk-prose">{REGISTRATION}</p></Section>
-      <Section title="What we do not claim" alt intro="We would rather tell you now than have you find out later.">
-        <DataTable table={{ head: ['Standard or promise', 'Status'], rows: STATUS_ROWS }} />
-      </Section>
       <Section title="Report a security or privacy problem">
         <p className="mk-prose">
           Write to <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> or call {CONTACT.phone}. Please do not test

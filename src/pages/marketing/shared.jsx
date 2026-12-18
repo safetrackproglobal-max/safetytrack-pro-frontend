@@ -97,6 +97,7 @@ export function CardGrid({ items }) {
   return (
     <div className="mk-grid">
       {items.map((item) => {
+        const photo = item.img ? { className: ` mk-photo-card mk-tone-${item.tone || 'blue'}`, style: { backgroundImage: `url(${item.img})` } } : { className: '', style: undefined };
         const body = (
           <>
             <h3>{item.title}</h3>
@@ -105,8 +106,8 @@ export function CardGrid({ items }) {
           </>
         );
         return item.to ? (
-          <Link key={item.title} to={item.to} className="mk-card mk-card-link-wrap">
-            {body}
+          <Link key={item.title} to={item.to} className={`mk-card mk-card-link-wrap${photo.className}`} style={photo.style}>
+            {item.img ? <div className="mk-photo-in">{body}</div> : body}
           </Link>
         ) : (
           <div key={item.title} className="mk-card">

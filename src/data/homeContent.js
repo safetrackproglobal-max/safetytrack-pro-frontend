@@ -14,11 +14,11 @@ export const DOORS = [
 ];
 
 export const SPOTLIGHTS = [
-  { title: 'Lift planning & 3D rigging', text: 'Crane lift plans drawn in 2D CAD and 3D, capacity checked along the slew, clash and ground checks, permits and a phone screen with STOP.', to: '/lift-planning-software', guide: '/lift-planning-software/how-it-works', guideLabel: 'How a lift plan works' },
-  { title: 'Workplace Voice', text: 'Workers scan a code, speak in their language and follow what happens next. They choose anonymous, protected or named.', to: '/anonymous-safety-reporting', guide: '/anonymous-safety-reporting/how-it-works', guideLabel: 'Is it really anonymous?' },
-  { title: 'AI camera monitoring', text: 'Checks live cameras and videos for people, PPE and hazards. No face recognition. A person checks every alert.', to: '/ai-camera-monitoring', guide: '/ai-camera-monitoring/how-it-works', guideLabel: 'What happens to the picture?' },
-  { title: 'Environmental monitoring', text: 'Readings, sites, trends and reports, with area weather and air quality shown separately from your own measurements.', to: '/environmental-monitoring-software', guide: '/environmental-monitoring-software/how-it-works', guideLabel: 'Where do the numbers come from?' },
-  { title: 'CSP-style practice exam', text: '100 timed questions, scored on our server with explanations. Not the official exam and no CEUs.', to: '/csp-practice-exam', guide: '/csp-practice-exam/exam-guide', guideLabel: 'Exam and certificate rules' }
+  { title: 'Lift planning & 3D rigging', text: 'Crane lift plans drawn in 2D CAD and 3D, capacity checked along the slew, clash and ground checks, permits and a phone screen with STOP.', to: '/lift-planning-software', img: '/img/home/spot-lift.webp', tone: 'blue', guide: '/lift-planning-software/how-it-works', guideLabel: 'How a lift plan works' },
+  { title: 'Workplace Voice', text: 'Workers scan a code, speak in their language and follow what happens next. They choose anonymous, protected or named.', to: '/anonymous-safety-reporting', img: '/img/home/spot-voice.webp', tone: 'violet', guide: '/anonymous-safety-reporting/how-it-works', guideLabel: 'Is it really anonymous?' },
+  { title: 'AI camera monitoring', text: 'Checks live cameras and videos for people, PPE and hazards. No face recognition. A person checks every alert.', to: '/ai-camera-monitoring', img: '/img/home/spot-camera.webp', tone: 'teal', guide: '/ai-camera-monitoring/how-it-works', guideLabel: 'What happens to the picture?' },
+  { title: 'Environmental monitoring', text: 'Readings, sites, trends and reports, with area weather and air quality shown separately from your own measurements.', to: '/environmental-monitoring-software', img: '/img/home/environment.webp', tone: 'green', guide: '/environmental-monitoring-software/how-it-works', guideLabel: 'Where do the numbers come from?' },
+  { title: 'CSP-style practice exam', text: '100 timed questions, scored on our server with explanations. Not the official exam and no CEUs.', to: '/csp-practice-exam', img: '/img/home/spot-exam.webp', tone: 'amber', guide: '/csp-practice-exam/exam-guide', guideLabel: 'Exam and certificate rules' }
 ];
 
 export const MODULE_GROUPS = [
@@ -49,6 +49,13 @@ export const INDUSTRY_TOOLS = [
 
 // Section photos (public domain / CC0 via Wikimedia Commons; see PHOTO_CREDITS). Files in public/img/home/<slug>.webp
 export const PHOTO_CREDITS = [
+  ["Crane lift", "https://commons.wikimedia.org/wiki/File:NNSA-NSO-1441.jpg", "Public domain"],
+  ["Crawler crane", "https://commons.wikimedia.org/wiki/File:Cranes_near_Amsterdam_pic01.JPG", "CC0"],
+  ["Bridge beam lift", "https://commons.wikimedia.org/wiki/File:Taunton,_Bay_Street_Bridge,_December_10,_2012_(8261850734).jpg", "Public domain"],
+  ["Port crew briefing", "https://commons.wikimedia.org/wiki/File:21st_TSC_Denmark_Port_Operations_(6683383).jpg", "Public domain"],
+  ["Port operations team", "https://commons.wikimedia.org/wiki/File:Port_Operations_in_Esbjerg,_Denmark_(7142492).jpg", "Public domain"],
+  ["Bridge site team", "https://commons.wikimedia.org/wiki/File:2024-05_Samal_Bridge_Construction_008.jpg", "Public domain"],
+  ["City construction site", "https://commons.wikimedia.org/wiki/File:Building_cranes_and_earthworks_between_Amsterdam_Central_Station_and_the_waterfront_of_the_IJ,_2006.jpg", "CC0"],
   ['Offshore inspectors', 'https://commons.wikimedia.org/wiki/File:BSEE_Inspects_New_Appomattox_Platform_(41186909981).jpg', 'US BSEE, public domain'],
   ['Haul truck', 'https://commons.wikimedia.org/wiki/File:20190802-OSEC-LSC-0514_(48443663852).jpg', 'USDA, public domain'],
   ['Laboratory technicians', 'https://commons.wikimedia.org/wiki/File:BSL-4_Data-_Hands-On_Training_(3225)_(17976828355).jpg', 'public domain'],

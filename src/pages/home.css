@@ -159,3 +159,21 @@
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat; }
 .hm-sec.alt { background: linear-gradient(180deg, #f5f8fc 0%, #eef3f9 100%); }
 @media (prefers-reduced-motion: reduce) { .hm-btn, .hm-door, .hm-card, .hm-chiprow a { transition: none; } .hm-btn:hover, .hm-door:hover, .hm-photo-card:hover { transform: none; } }
+
+/* colourful photo spotlight cards (home) and guide cards (trust centre) */
+.hm-spot { position: relative; overflow: hidden; padding: 0 !important; border: 0 !important; min-height: 250px; background-size: cover; background-position: center; display: flex; color: #fff; }
+.hm-spot::before { content: ''; position: absolute; inset: 0; transition: opacity .25s ease; }
+.hm-spot:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(15, 47, 79, .25); }
+.hm-spot-in { position: relative; z-index: 1; padding: 26px 28px; display: flex; flex-direction: column; justify-content: flex-end; width: 100%; }
+.hm-spot h3 { color: #fff !important; font-size: 22px !important; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+.hm-spot p { color: rgba(255, 255, 255, .93) !important; text-shadow: 0 1px 8px rgba(0, 0, 0, .35); max-width: 560px; }
+.hm-spot .hm-links a { color: #fff; text-decoration: none; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .45); padding: 7px 14px; border-radius: 999px; backdrop-filter: blur(6px); font-size: 14px; }
+.hm-spot .hm-links a:hover, .hm-spot .hm-links a:focus-visible { background: #fff; color: #0b2540; }
+.hm-tone-blue::before { background: linear-gradient(135deg, rgba(13, 71, 161, .92) 0%, rgba(30, 136, 229, .62) 55%, rgba(13, 71, 161, .35) 100%); }
+.hm-tone-violet::before { background: linear-gradient(135deg, rgba(74, 20, 140, .92) 0%, rgba(142, 36, 170, .62) 55%, rgba(74, 20, 140, .35) 100%); }
+.hm-tone-teal::before { background: linear-gradient(135deg, rgba(0, 77, 64, .93) 0%, rgba(0, 137, 123, .66) 55%, rgba(0, 77, 64, .4) 100%); }
+.hm-tone-green::before { background: linear-gradient(135deg, rgba(27, 94, 32, .92) 0%, rgba(67, 160, 71, .6) 55%, rgba(27, 94, 32, .35) 100%); }
+.hm-tone-amber::before { background: linear-gradient(135deg, rgba(150, 60, 0, .93) 0%, rgba(239, 108, 0, .66) 55%, rgba(150, 60, 0, .38) 100%); }
+.hm-tone-rose::before { background: linear-gradient(135deg, rgba(136, 14, 79, .92) 0%, rgba(216, 27, 96, .62) 55%, rgba(136, 14, 79, .35) 100%); }
+.hm-tone-indigo::before { background: linear-gradient(135deg, rgba(26, 35, 126, .92) 0%, rgba(57, 73, 171, .62) 55%, rgba(26, 35, 126, .35) 100%); }
+@media (prefers-reduced-motion: reduce) { .hm-spot:hover { transform: none; } }

@@ -276,10 +276,12 @@ export default function HomePage() {
           </figure>
           <div className="hm-grid hm-2">
             {SPOTLIGHTS.map((s) => (
-              <div className="hm-card" key={s.to}>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <div className="hm-links"><Link to={s.guide}>{s.guideLabel}</Link><Link to={s.to}>About this tool</Link></div>
+              <div className={`hm-card hm-spot hm-tone-${s.tone || 'blue'}`} key={s.to} style={s.img ? { backgroundImage: `url(${s.img})` } : undefined}>
+                <div className="hm-spot-in">
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <div className="hm-links"><Link to={s.guide}>{s.guideLabel}</Link><Link to={s.to}>About this tool</Link></div>
+                </div>
               </div>
             ))}
           </div>
