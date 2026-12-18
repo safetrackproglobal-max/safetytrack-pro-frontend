@@ -658,7 +658,7 @@ export const SOLUTIONS = [
       { q: 'Can the company see who reported?', a: 'Not for anonymous reports - no identity is collected. With protected identity, only SafeTrack holds the name and the company sees the report without it.' },
       { q: 'Do workers need an account?', a: 'No. Workers scan the QR code or open the company page and report straight away.' }
     ],
-    keywords: ["Workplace Voice", "anonymous safety reporting", "anonymous hazard reporting app", "QR code hazard reporting", "speak up app", "whistleblowing safety", "near miss reporting app", "worker voice", "report in your language", "anonymous incident reporting"]
+    keywords: ["Workplace Voice", "anonymous safety reporting", "anonymous hazard reporting app", "QR code hazard reporting", "speak up app", "whistleblowing safety", "near miss reporting app", "worker voice", "report in your language", "anonymous incident reporting", "environmental monitoring app", "noise monitoring", "emissions monitoring", "environmental data management", "incident report form", "accident reporting app", "safety observation app", "permit to work app", "electronic permit to work", "confined space permit", "work at height permit", "toolbox talk topics", "daily toolbox talk", "toolbox meeting", "safety talk ideas", "risk assessment template", "risk assessment app", "hazard identification", "JSA template", "PPE detection camera", "CCTV safety monitoring", "hard hat detection", "AI safety camera"]
   },
   {
     slug: 'csp-practice-exam',
@@ -743,19 +743,7 @@ export const SOLUTIONS = [
       "safety-inspection-software",
       "compliance-management-software"
     ],
-    "keywords": [
-      "CAPA software",
-      "corrective and preventive action software",
-      "corrective action tracking",
-      "action tracker",
-      "5 whys root cause analysis",
-      "effectiveness check",
-      "audit ready",
-      "audit pack",
-      "ISO 45001 corrective action",
-      "safety audit software",
-      "repeat incident analysis"
-    ],
+    "keywords": ["CAPA software", "corrective and preventive action software", "corrective action tracking", "action tracker", "5 whys root cause analysis", "effectiveness check", "audit ready", "audit pack", "ISO 45001 corrective action", "safety audit software", "repeat incident analysis", "audit findings tracking", "corrective and preventive action"],
     "faqs": [
       {
         "q": "What does CAPA mean?",
@@ -813,18 +801,7 @@ export const SOLUTIONS = [
       "permit-to-work-software",
       "lockout-tagout-software"
     ],
-    "keywords": [
-      "safety inspection software",
-      "inspection checklist app",
-      "equipment inspection software",
-      "QR code equipment tags",
-      "scaffold inspection app",
-      "harness inspection",
-      "fire extinguisher inspection",
-      "lifting equipment inspection",
-      "safety audit checklist",
-      "mobile inspection app"
-    ],
+    "keywords": ["safety inspection software", "inspection checklist app", "equipment inspection software", "QR code equipment tags", "scaffold inspection app", "harness inspection", "fire extinguisher inspection", "lifting equipment inspection", "safety audit checklist", "mobile inspection app", "safety inspection app", "site inspection checklist", "workplace inspection"],
     "faqs": [
       {
         "q": "Can workers inspect from a phone?",
@@ -879,19 +856,7 @@ export const SOLUTIONS = [
       "capa-software",
       "safety-inspection-software"
     ],
-    "keywords": [
-      "chemical safety software",
-      "chemical inventory software",
-      "SDS management",
-      "chemical compatibility chart",
-      "chemical storage compatibility",
-      "exposure monitoring software",
-      "TWA calculator",
-      "Seveso III threshold",
-      "OSHA PSM threshold quantity",
-      "chemical spill response",
-      "hazardous waste tracking"
-    ],
+    "keywords": ["chemical safety software", "chemical inventory software", "SDS management", "chemical compatibility chart", "chemical storage compatibility", "exposure monitoring software", "TWA calculator", "Seveso III threshold", "OSHA PSM threshold quantity", "chemical spill response", "hazardous waste tracking", "chemical register", "COSHH assessment", "chemical storage compatibility chart"],
     "faqs": [
       {
         "q": "Where do the threshold quantities come from?",
@@ -1007,16 +972,7 @@ export const SOLUTIONS = [
       "safety-inspection-software",
       "capa-software"
     ],
-    "keywords": [
-      "lockout tagout software",
-      "LOTO software",
-      "energy isolation software",
-      "isolation management",
-      "OSHA 1910.147",
-      "machine specific lockout procedure",
-      "zero energy verification",
-      "permit isolation register"
-    ],
+    "keywords": ["lockout tagout software", "LOTO software", "energy isolation software", "isolation management", "OSHA 1910.147", "machine specific lockout procedure", "zero energy verification", "permit isolation register", "LOTO procedure software", "lockout tagout app", "energy control procedure"],
     "faqs": [
       {
         "q": "Does it replace physical locks?",
@@ -1614,7 +1570,7 @@ export const SOLUTIONS = [
       { q: 'Does it work without signal on site?', a: 'The lift day phone screen keeps a copy of the plan on the phone. Readings, STOP and resume made without signal are saved with their time and sent when the connection is back. Starting and finishing the lift need a connection.' },
       { q: 'Which standards does it refer to?', a: 'Each check names its basis, for example EN 13414-1 sling factors, EN 13000 wind on loads, OSHA 1926.1408 power line distances and the ASME B30 and BS 7121 parts for each machine. Your local law and the maker\'s manual come first.' }
     ],
-    keywords: ['lift planning software', 'crane lift plan software', 'rigging diagram software', '3D lift planning', 'critical lift plan', 'lift plan template', 'crane lift plan app', 'rigging plan', 'lifting operations software', 'lift study software']
+    keywords: ['lift planning software', 'crane lift plan software', 'rigging diagram software', '3D lift planning', 'critical lift plan', 'lift plan template', 'crane lift plan app', 'rigging plan', 'lifting operations software', 'lift study software', 'lift plan app', 'lifting plan template', 'critical lift checklist', 'rigging calculator', 'sling angle calculator', 'crane lift plan template']
   },
   {
     video: { id: 'UPaHF7f334w', title: 'How to plan a crane lift in SafeTrackPro Global, start to finish', note: "Recorded in the live app. The checks use the numbers you enter; they do not replace the crane maker's load chart or a competent person." },
@@ -1655,7 +1611,7 @@ export const SOLUTIONS = [
       { q: 'How is capacity read between chart values?', a: 'Never by interpolating upwards. A radius between two rows uses the next larger radius, and a boom length between two columns uses the lower of the two neighbouring capacities. Beyond the chart there is no capacity.' },
       { q: 'What is the boom deflection allowance?', a: 'Booms bend under load, so the real radius is a little larger. The plan adds an allowance (3 % for telescopic and 2 % for lattice booms by default, editable) before reading the chart.' }
     ],
-    keywords: ['crane load chart software', 'crane capacity calculator', 'load chart reader', 'crane slew zone capacity', 'over the rear capacity', 'crane chart digital']
+    keywords: ['crane load chart software', 'crane capacity calculator', 'load chart reader', 'crane slew zone capacity', 'over the rear capacity', 'crane chart digital', 'crane load chart calculator', 'crane capacity chart', 'load chart app']
   }
   ,
   {
@@ -1802,7 +1758,7 @@ export const SOLUTIONS = [
       { q: 'What stops someone editing a published number?', a: 'Publishing locks the year\'s GHG entries and ESG data. Changes need a restatement, which is a new version with a reason. The change log cannot be edited or deleted, and each entry is chained to the previous one.' },
       { q: 'Where do the climate projections come from?', a: 'From CMIP6 climate models through the Open-Meteo climate service, compared for 1995-2014 against the 2030s and 2040s. The source and licence are shown on the page.' }
     ],
-    keywords: ['ESG reporting software', 'ESRS XBRL', 'CSRD reporting software', 'iXBRL ESG', 'ESG audit trail', 'double materiality assessment tool', 'IFRS S2 reporting', 'GRI reporting software', 'decarbonisation planning', 'climate risk projection']
+    keywords: ['ESG reporting software', 'ESRS XBRL', 'CSRD reporting software', 'iXBRL ESG', 'ESG audit trail', 'double materiality assessment tool', 'IFRS S2 reporting', 'GRI reporting software', 'decarbonisation planning', 'climate risk projection', 'carbon accounting software', 'GRI reporting', 'scope 1 2 3 emissions', 'sustainability reporting software']
   },
   {
     slug: 'satellite-environmental-monitoring',
@@ -1851,7 +1807,7 @@ export const SOLUTIONS = [
       { q: 'Can it find methane leaks?', a: 'It screens for very large plumes only: Sentinel-2 sees sources of the order of a tonne of methane an hour or more. Results are marked "possible plume: verify" and point a leak survey to the spot. It is not an emissions inventory.' },
       { q: 'How is the flood risk worked out?', a: 'Forecast rain times the catchment area and a runoff coefficient, minus pumping, compared with the spare storage you enter; plus heavy-rain levels, the tailings pond size and the nearest modelled river. It is a screening estimate, not a dam-safety or dewatering design.' }
     ],
-    keywords: ['satellite flood risk forecast', 'tailings rainfall forecast', 'InSAR mm per year', 'tank settlement monitoring', 'quay wall monitoring', 'protected area proximity', 'methane satellite screening', 'oil slick detection radar', 'flare monitoring satellite', 'satellite site monitoring', 'satellite monitoring analytics', 'InSAR monitoring', 'tailings dam monitoring', 'Sentinel-2 land change', 'flood detection satellite', 'FIRMS fire alerts', 'mine site satellite monitoring', 'ground deformation monitoring', 'GISTM tailings register']
+    keywords: ['satellite flood risk forecast', 'tailings rainfall forecast', 'InSAR mm per year', 'tank settlement monitoring', 'quay wall monitoring', 'protected area proximity', 'methane satellite screening', 'oil slick detection radar', 'flare monitoring satellite', 'satellite site monitoring', 'satellite monitoring analytics', 'InSAR monitoring', 'tailings dam monitoring', 'Sentinel-2 land change', 'flood detection satellite', 'FIRMS fire alerts', 'mine site satellite monitoring', 'ground deformation monitoring', 'GISTM tailings register', 'satellite monitoring mine site', 'InSAR ground movement', 'tailings dam monitoring satellite']
   },
   {
     slug: 'air-water-quality-monitoring-software',
@@ -1888,8 +1844,7 @@ export const SOLUTIONS = [
       { q: 'Does it replace water sampling or air monitors?', a: 'No. It shows where and when to look. Record your field and laboratory results next to the check: they are the evidence.' },
       { q: 'How does it help with ESG reporting?', a: 'Each check lists the topics it supports, such as pollution, water, biodiversity, own workforce and affected communities, with the ESRS and GRI references, and feeds the ESG materiality evidence.' }
     ],
-    keywords: ['air quality monitoring software', 'water quality monitoring software', 'air quality at my location', 'satellite water quality', 'chlorophyll turbidity satellite',
-      'PM2.5 WHO guideline', 'Sentinel-5P NO2', 'dust forecast outdoor work', 'environmental monitoring ESG', 'ESRS E2 pollution evidence', 'GRI 303 water']
+    keywords: ['air quality monitoring software', 'water quality monitoring software', 'air quality at my location', 'satellite water quality', 'chlorophyll turbidity satellite', 'PM2.5 WHO guideline', 'Sentinel-5P NO2', 'dust forecast outdoor work', 'environmental monitoring ESG', 'ESRS E2 pollution evidence', 'GRI 303 water', 'air quality monitoring app', 'water quality testing log', 'PM2.5 monitoring site', 'effluent monitoring']
   },
   {
     slug: 'construction-site-diary-software',
@@ -1957,6 +1912,1917 @@ export const SOLUTIONS = [
       { q: 'Who can see the treatment log?', a: 'Supervisors and managers, and first aiders whose certificate is in date. It is health information and is not shared outside your company.' }
     ],
     keywords: ['first aid management software', 'first aid log app', 'first aid needs assessment', 'first aider register', 'AED check app', 'first aid kit inspection', 'workplace first aid', 'first aid treatment record']
+  },
+  {
+    "slug": "site-induction-software",
+    "name": "Site Induction App",
+    "summary": "Workers do the site induction on their phone, in their own language, answer a short quiz and sign before their first day.",
+    "title": "Online Site Induction App with Quiz & Sign-off | SafeTrack Pro",
+    "description": "Online site induction on the worker's phone: site rules, a quiz with a pass mark, typed signature, safety card check and a gate that refuses the uninducted.",
+    "h1": "Site inductions done on the phone, in the worker's language, before day one",
+    "lead": "Print one QR code. Workers open the induction on their phone, read it in their own language, answer the questions and sign. Passing updates the contractor list, and the gate can refuse contractors who have not passed.",
+    "benefits": [
+      {
+        "title": "No more induction queues",
+        "text": "Workers finish the induction before they arrive, so the first morning starts with work, not paperwork."
+      },
+      {
+        "title": "Understood, not just signed",
+        "text": "A short quiz with your pass mark shows the induction was understood; wrong answers are shown so they read it again."
+      },
+      {
+        "title": "Checked at the gate",
+        "text": "Link the induction to a site gate and contractors without a valid induction are refused at sign-in."
+      }
+    ],
+    "capabilities": [
+      "Sections for emergency arrangements, PPE, site hazards and rules, plus an optional video link",
+      "Quiz with up to 20 questions and your own pass mark",
+      "Signature by typing the name again; reference number on the result screen",
+      "Construction safety card check (White Card, CSCS, OSHA 10/30 card and others) with expiry date",
+      "Validity period; the record expires early if the safety card expires first",
+      "Machine translation into African and international languages on the phone, with a note to ask when something is unclear",
+      "Passing updates the matching contractor worker record; results list with score, card and date"
+    ],
+    "industries": [
+      "construction",
+      "oil-and-gas",
+      "mining",
+      "manufacturing"
+    ],
+    "related": [
+      "visitor-sign-in-app",
+      "contractor-management-software",
+      "swms-software"
+    ],
+    "faqs": [
+      {
+        "q": "Do workers need an account?",
+        "a": "No. They open the induction from the QR code or link on their own phone. Nothing is installed."
+      },
+      {
+        "q": "Can the induction be in other languages?",
+        "a": "Yes. Workers choose a language on the page and the content is machine translated. The English text stays the reference."
+      },
+      {
+        "q": "What happens when the induction changes?",
+        "a": "Changing the content creates a new version; records keep the version that was passed."
+      }
+    ],
+    "keywords": [
+      "site induction app",
+      "online site induction",
+      "construction site induction",
+      "contractor induction software",
+      "safety induction quiz",
+      "digital induction QR code",
+      "induction checklist",
+      "site orientation app",
+      "white card check",
+      "CSCS card check"
+    ]
+  },
+  {
+    "slug": "visitor-sign-in-app",
+    "name": "Site Sign-in & Visitor Management",
+    "summary": "QR code sign-in at the gate for workers, contractors and visitors, a live list of who is on site and a pass on the phone.",
+    "title": "Site Sign-in App & Visitor Management by QR Code | SafeTrack Pro",
+    "description": "QR code site sign-in for contractors, visitors and staff: site rules accepted on the phone, a digital pass, sign-out and a live on-site list for roll call.",
+    "h1": "Know who is on site right now, without a paper book",
+    "lead": "Put a QR code at each gate. People sign in on their own phone, accept the site rules and get a pass. Supervisors see who is on site now, the roll call uses the same list and nobody is left behind in an emergency.",
+    "benefits": [
+      {
+        "title": "Live headcount",
+        "text": "The on-site list updates as people sign in and out, and feeds the emergency roll call."
+      },
+      {
+        "title": "Rules accepted every time",
+        "text": "Site rules are shown before sign-in and the acceptance is recorded."
+      },
+      {
+        "title": "Contractor checks",
+        "text": "Contractor names are matched to your approved firms and their induction status is shown to staff."
+      }
+    ],
+    "capabilities": [
+      "QR code per gate or site; no app to install",
+      "Visitor, contractor and employee sign-in with host and purpose",
+      "Digital pass on the phone; sign-out from the pass or by staff",
+      "Flags people still signed in after 18 hours",
+      "Live on-site list for supervisors and the Today board",
+      "Feeds emergency roll call and shows first aiders on site",
+      "Optional: refuse contractors without a valid site induction"
+    ],
+    "industries": [
+      "construction",
+      "manufacturing",
+      "oil-and-gas",
+      "mining",
+      "chemical"
+    ],
+    "related": [
+      "emergency-roll-call-app",
+      "site-induction-software",
+      "contractor-management-software"
+    ],
+    "faqs": [
+      {
+        "q": "Do visitors need to download an app?",
+        "a": "No. The QR code opens a web page on any phone."
+      },
+      {
+        "q": "What if someone forgets to sign out?",
+        "a": "Staff can sign them out, and people still signed in after 18 hours are flagged so the list stays accurate."
+      }
+    ],
+    "keywords": [
+      "site sign in app",
+      "visitor management system",
+      "contractor sign in app",
+      "QR code sign in",
+      "construction site sign in",
+      "digital visitor book",
+      "who is on site",
+      "gate sign in system",
+      "visitor log app",
+      "site attendance app"
+    ]
+  },
+  {
+    "slug": "contractor-management-software",
+    "name": "Contractor Management",
+    "summary": "Approve contractor firms, keep their workers, inductions and documents in date, and score each firm on safety.",
+    "title": "Contractor Management Software & Safety Scorecard | SafeTrack Pro",
+    "description": "Contractor management: pre-qualification and insurance before approval, worker lists with induction validity, and a safety scorecard per firm from real site records.",
+    "h1": "Contractors approved, inducted and scored on what really happens on site",
+    "lead": "Approve a firm only when its pre-qualification answers and insurance are in order. Keep its workers and their inductions in date, and see a safety score built from inductions, documents, sign-out discipline and the events recorded against the firm.",
+    "benefits": [
+      {
+        "title": "Approve with evidence",
+        "text": "A firm drops back to pending when an answer or the insurance stops being valid."
+      },
+      {
+        "title": "Workers in date",
+        "text": "Induction validity per worker, shown at the gate and on the Today board."
+      },
+      {
+        "title": "Score that means something",
+        "text": "The subcontractor scorecard weighs inductions, documents, sign-out, approval and safety events."
+      }
+    ],
+    "capabilities": [
+      "Contractor firms with trade, contacts, pre-qualification answers and insurance expiry",
+      "Approval only when every pre-qualification answer is yes and insurance is valid",
+      "Contractor workers with induction date and expiry",
+      "Subcontractor scorecard: inductions 30, documents 20, sign-out 10, approval 10, events 30",
+      "Site induction and SWMS sign-on on the worker's phone",
+      "Site sign-in matched to approved firms"
+    ],
+    "industries": [
+      "construction",
+      "oil-and-gas",
+      "mining",
+      "manufacturing",
+      "chemical"
+    ],
+    "related": [
+      "site-induction-software",
+      "visitor-sign-in-app",
+      "swms-software"
+    ],
+    "faqs": [
+      {
+        "q": "How is the contractor score worked out?",
+        "a": "From five parts: inductions (30), documents (20), signing out (10), approval status (10) and the safety events recorded against the firm (30)."
+      },
+      {
+        "q": "Can contractors see their own score?",
+        "a": "The score is for your team. Share it in your contractor reviews."
+      }
+    ],
+    "keywords": [
+      "contractor management software",
+      "subcontractor management",
+      "contractor prequalification",
+      "contractor safety management",
+      "contractor compliance tracking",
+      "subcontractor scorecard",
+      "contractor insurance tracking",
+      "contractor onboarding"
+    ]
+  },
+  {
+    "slug": "swms-software",
+    "name": "SWMS & Method Statements",
+    "summary": "Safe work method statements with steps, hazards and controls, approved by a supervisor and signed by the crew on their phones.",
+    "title": "SWMS Software: Method Statements Signed by the Crew | SafeTrack Pro",
+    "description": "SWMS and method statement software: the 18 high-risk construction work activities, steps with hazards and controls, approval, versions and crew sign-on by QR code.",
+    "h1": "Method statements the crew has actually read and signed",
+    "lead": "Write the SWMS step by step with its hazards and controls, tick the high-risk construction work it covers and send it for approval. The crew read it on their phones in their own language and sign. Change it, and it needs approving and signing again.",
+    "benefits": [
+      {
+        "title": "Every high-risk activity covered",
+        "text": "Tick the high-risk construction work activities from the model WHS Regulations, such as falls over 2 m, trenches over 1.5 m or tilt-up panels."
+      },
+      {
+        "title": "Signed by the people doing the work",
+        "text": "Crew members sign on their phone; the list shows who signed which version."
+      },
+      {
+        "title": "Daily pre-task plans",
+        "text": "Before work, the crew lead records today's hazards and controls and who was briefed."
+      }
+    ],
+    "capabilities": [
+      "18 high-risk construction work activities (model WHS Regulations r. 291) to tick",
+      "Steps with hazards, controls and who is responsible; PPE, plant and permits",
+      "Approval by another supervisor when one exists; review date",
+      "Editing an approved SWMS makes a new version that must be approved and signed again",
+      "Crew sign-on by QR code without an account, with machine translation",
+      "Daily pre-task plans linked to the SWMS, with the crew briefed",
+      "SWMS past their review date shown on the Today board"
+    ],
+    "industries": [
+      "construction",
+      "mining",
+      "oil-and-gas",
+      "manufacturing"
+    ],
+    "related": [
+      "site-induction-software",
+      "permit-to-work-software",
+      "ai-risk-assessment-software"
+    ],
+    "faqs": [
+      {
+        "q": "Is a SWMS the same as a method statement or JSA?",
+        "a": "They cover the same idea: the steps of the job, the hazards and the controls. Australia calls it a SWMS for high-risk construction work; elsewhere it is often a method statement, JSA or JHA."
+      },
+      {
+        "q": "What happens to signatures when the SWMS changes?",
+        "a": "They stay with the old version. The new version needs approval and new signatures."
+      }
+    ],
+    "keywords": [
+      "SWMS software",
+      "safe work method statement",
+      "method statement software",
+      "JSA app",
+      "job safety analysis software",
+      "JHA app",
+      "pre task plan app",
+      "high risk construction work SWMS",
+      "SWMS template",
+      "method statement template"
+    ]
+  },
+  {
+    "slug": "training-matrix-software",
+    "name": "Competence & Training Matrix",
+    "summary": "Who is trained and competent for what, with expiry dates, reminders, and checks when someone starts high-risk work.",
+    "title": "Training Matrix & Competence Management Software | SafeTrack Pro",
+    "description": "Training matrix and competence software: certificates and competences per person with expiry dates, reminders before they expire, and checks for high-risk work.",
+    "h1": "A training matrix that warns you before a ticket runs out",
+    "lead": "Keep each person's training and competence records, including contractor workers, with their expiry dates. See the gaps in the matrix, get reminders before certificates expire and see when someone starts high-risk work without the competence it needs.",
+    "benefits": [
+      {
+        "title": "The whole matrix on one page",
+        "text": "People down the side, competences across the top, coloured by in date, expiring or missing."
+      },
+      {
+        "title": "Reminders before expiry",
+        "text": "Alerts go out before certificates run out so renewals are booked in time."
+      },
+      {
+        "title": "Checked at the task",
+        "text": "High-risk Ready Check tasks show when the person does not hold an in-date competence."
+      }
+    ],
+    "capabilities": [
+      "Competences per employee and contractor worker with issue and expiry dates",
+      "Matrix view with in date, expiring soon and missing",
+      "Reminders before certificates expire",
+      "First aiders, respirator fit tests and other roles taken from the matrix by other modules",
+      "High-risk tasks checked against the matrix on the Today board"
+    ],
+    "industries": [
+      "construction",
+      "manufacturing",
+      "oil-and-gas",
+      "mining",
+      "healthcare"
+    ],
+    "related": [
+      "workforce-management-software",
+      "contractor-management-software",
+      "ready-check-software"
+    ],
+    "faqs": [
+      {
+        "q": "Does it include contractors?",
+        "a": "Yes. Contractor workers can hold competences just like employees."
+      },
+      {
+        "q": "Can other modules use the matrix?",
+        "a": "Yes. For example first aid cover uses in-date first aiders, and silica records check the respirator fit test."
+      }
+    ],
+    "keywords": [
+      "training matrix software",
+      "competency management system",
+      "training records software",
+      "certificate expiry tracking",
+      "skills matrix",
+      "competence matrix",
+      "training tracker",
+      "ticket expiry reminders"
+    ]
+  },
+  {
+    "slug": "emergency-roll-call-app",
+    "name": "Emergency Roll Call",
+    "summary": "In an evacuation, everyone signed in on site is listed on a phone so wardens can mark who is safe and see who is missing.",
+    "title": "Emergency Roll Call & Mustering App | SafeTrack Pro",
+    "description": "Emergency roll call app: start from the live site sign-in list, mark people safe at the muster point on a phone and see at once who is still missing.",
+    "h1": "Know in minutes who is safe and who is missing",
+    "lead": "When the alarm goes, start a roll call. Everyone signed in on site is listed on the wardens' phones. Mark people safe as they arrive at the muster point; the people still missing stay at the top.",
+    "benefits": [
+      {
+        "title": "From the real headcount",
+        "text": "The list comes from site sign-in, including visitors and contractors, not from a paper book."
+      },
+      {
+        "title": "Missing people first",
+        "text": "Anyone not yet accounted for stays at the top so the search starts sooner."
+      },
+      {
+        "title": "A record afterwards",
+        "text": "The roll call keeps who was marked safe and when, for the drill or incident report."
+      }
+    ],
+    "capabilities": [
+      "Roll call started from the live on-site list",
+      "Wardens mark people safe on a phone",
+      "Missing list always visible",
+      "Includes visitors and contractors signed in at the gate",
+      "Record kept for drills and incidents"
+    ],
+    "industries": [
+      "construction",
+      "manufacturing",
+      "oil-and-gas",
+      "mining",
+      "chemical"
+    ],
+    "related": [
+      "visitor-sign-in-app",
+      "first-aid-management-software",
+      "workforce-management-software"
+    ],
+    "faqs": [
+      {
+        "q": "Where does the list come from?",
+        "a": "From site sign-in, so it is only as good as signing in and out. People still signed in after 18 hours are flagged before an emergency."
+      }
+    ],
+    "keywords": [
+      "emergency roll call app",
+      "mustering app",
+      "evacuation roll call",
+      "muster point app",
+      "fire roll call",
+      "emergency headcount app",
+      "evacuation management software"
+    ]
+  },
+  {
+    "slug": "osha-300-log-software",
+    "name": "Injury Cases & OSHA 300 Log",
+    "summary": "Injury cases from the first report to return to work, with the recordability check and an OSHA-style log.",
+    "title": "Injury Case Management & OSHA 300 Log Software | SafeTrack Pro",
+    "description": "Injury case management and OSHA 300 log: cases from incident reports, recordability checks against the OSHA first aid list, and injury rates such as TRIR and LTIFR.",
+    "h1": "Injury cases and the OSHA log, kept in step with your incidents",
+    "lead": "Each injury becomes a case linked to its incident. The recordability check uses the OSHA first aid list, the log is built from the cases and the injury rates in analytics use the same records.",
+    "benefits": [
+      {
+        "title": "One record, many uses",
+        "text": "The incident, the case, the log and the KPI dashboard use the same data."
+      },
+      {
+        "title": "Recordable or not",
+        "text": "Treatments beyond the OSHA first aid list are flagged as possibly recordable."
+      },
+      {
+        "title": "Rates you can trust",
+        "text": "TRIR comes from classified injury outcomes, not from a manual count."
+      }
+    ],
+    "capabilities": [
+      "Injury cases linked to incidents",
+      "Recordability check against OSHA 29 CFR 1904.7(b)(5)(ii) first aid list",
+      "OSHA-style injury and illness log from the cases",
+      "TRIR and LTIFR in the analytics dashboard",
+      "First aid log prompts \"raise incident\" when a case goes beyond first aid"
+    ],
+    "industries": [
+      "construction",
+      "manufacturing",
+      "healthcare",
+      "oil-and-gas",
+      "mining"
+    ],
+    "related": [
+      "incident-reporting-software",
+      "sif-prevention-software",
+      "hse-analytics-software"
+    ],
+    "faqs": [
+      {
+        "q": "Does it file with OSHA for me?",
+        "a": "No. It keeps your records and the log; you submit to OSHA yourself where required."
+      }
+    ],
+    "keywords": [
+      "OSHA 300 log software",
+      "injury case management",
+      "OSHA recordable",
+      "injury tracking software",
+      "OSHA 300 log template",
+      "workplace injury log",
+      "TRIR calculator",
+      "lost time injury tracking"
+    ],
+    "note": "Check recordability decisions against the OSHA rules or your local reporting law."
+  },
+  {
+    "slug": "sif-prevention-software",
+    "name": "SIF Prevention",
+    "summary": "Find the events that could have killed or seriously injured someone, even when nobody was hurt, and fix them first.",
+    "title": "SIF Prevention Software: Fatality Potential Reviews | SafeTrack Pro",
+    "description": "SIF prevention software: review incidents and near misses for serious injury and fatality potential, with energy-based classes and a CAPA for each.",
+    "h1": "Spot the near misses that could have been fatal",
+    "lead": "Most serious injuries come from a small group of high-energy events. Review each incident and near miss for serious injury and fatality (SIF) potential, and every potential SIF event gets its own corrective action.",
+    "benefits": [
+      {
+        "title": "Potential, not just outcome",
+        "text": "A dropped load that missed someone is treated as the serious event it was."
+      },
+      {
+        "title": "Energy-based classes",
+        "text": "High-energy sources such as gravity, motion and electricity guide the review."
+      },
+      {
+        "title": "Fixed, not filed",
+        "text": "Each potential SIF event needs a CAPA, tracked to closure."
+      }
+    ],
+    "capabilities": [
+      "SIF potential review for incidents and near misses",
+      "Energy-based potential SIF classes",
+      "A corrective action (CAPA) per SIF event",
+      "Injury case lock so the review cannot be quietly downgraded",
+      "SIF trends in analytics"
+    ],
+    "industries": [
+      "construction",
+      "oil-and-gas",
+      "mining",
+      "manufacturing"
+    ],
+    "related": [
+      "incident-reporting-software",
+      "capa-software",
+      "osha-300-log-software"
+    ],
+    "faqs": [
+      {
+        "q": "What is a SIF?",
+        "a": "A serious injury or fatality. SIF potential means the event could have caused one, whatever actually happened."
+      }
+    ],
+    "keywords": [
+      "SIF prevention",
+      "serious injury and fatality",
+      "SIF potential",
+      "high energy hazards",
+      "near miss SIF",
+      "fatality prevention software",
+      "SIF exposure"
+    ]
+  },
+  {
+    "slug": "heat-stress-management-software",
+    "name": "Heat Stress Management",
+    "summary": "Hourly work, rest and water plan from WBGT, Gulf midday bans, new-worker acclimatisation and welfare checks.",
+    "title": "Heat Stress Management Software: WBGT Work/Rest Plan | SafeTrack Pro",
+    "description": "Heat stress software: WBGT from the forecast or a meter, hourly work/rest and water plan, Gulf midday ban hours, acclimatisation and welfare checks.",
+    "h1": "A heat stress plan for every hour of the shift",
+    "lead": "See the WBGT for each hour of the day, from the forecast or from a meter reading on site, and the work and rest cycle it means for light, moderate and heavy work. Midday bans, new-worker acclimatisation and water and shade checks are built in.",
+    "benefits": [
+      {
+        "title": "Hour by hour",
+        "text": "Normal work, 45/15, 30/30, 15/45 or stop, shown for each hour of the shift."
+      },
+      {
+        "title": "Gulf rules built in",
+        "text": "Midday outdoor work bans for Qatar, the UAE, Saudi Arabia, Kuwait and Oman, and the Qatar WBGT 32.1 C stop value."
+      },
+      {
+        "title": "New workers protected",
+        "text": "New and returning workers follow a reduced schedule, building up day by day."
+      }
+    ],
+    "capabilities": [
+      "WBGT from the forecast (shade estimate plus an allowance for direct sun) or from a WBGT meter reading",
+      "Work/rest regimen per workload, with limits your company can change",
+      "Midday bans by country and the Qatar 32.1 C WBGT stop",
+      "Acclimatisation: 20, 40, 60, 80, 100 % for new workers; 50, 60, 80, 100 % for returning workers",
+      "Water guidance and daily welfare check (water, shade, cooling, buddy system, first aid)",
+      "Alerts and Today board entries when work must stop"
+    ],
+    "industries": [
+      "construction",
+      "oil-and-gas",
+      "mining",
+      "manufacturing"
+    ],
+    "related": [
+      "weather-safety-alerts",
+      "construction-site-diary-software",
+      "ready-check-software"
+    ],
+    "faqs": [
+      {
+        "q": "Is the forecast WBGT accurate?",
+        "a": "It is an estimate. Near a limit, measure WBGT on site with a meter and record the reading; the plan uses it straight away."
+      },
+      {
+        "q": "Which limits are used?",
+        "a": "Screening values for acclimatised workers as printed in the OSHA Technical Manual, which your company can edit. Check the current ACGIH TLV and your local law."
+      }
+    ],
+    "keywords": [
+      "heat stress management",
+      "WBGT work rest schedule",
+      "heat illness prevention plan",
+      "heat stress app",
+      "WBGT calculator",
+      "Qatar midday ban",
+      "summer working hours ban",
+      "acclimatization schedule",
+      "heat stress monitoring construction",
+      "work rest cycle heat"
+    ],
+    "note": "Heat illness can kill. Use measured WBGT near the limits and follow your local law."
+  },
+  {
+    "slug": "psychosocial-risk-software",
+    "name": "Workplace Mental Health & Psychosocial Risk",
+    "summary": "Anonymous wellbeing check-ins, peer supporters on site, crisis lines and psychosocial risk assessments.",
+    "title": "Workplace Mental Health & Psychosocial Risk Software | SafeTrack Pro",
+    "description": "Workplace mental health tools: anonymous check-ins, results only for groups of five or more, peer supporters, requests to talk and psychosocial risk.",
+    "h1": "Look after minds on site, not just bodies",
+    "lead": "Workers check in anonymously in a few taps. Results are shown only for groups of five or more, people can ask to be contacted, named peer supporters are listed for each site and the psychosocial risk assessment covers 14 common hazards.",
+    "benefits": [
+      {
+        "title": "Anonymous by design",
+        "text": "No name is stored unless the person asks to be contacted."
+      },
+      {
+        "title": "Help is one tap away",
+        "text": "Peer supporters and a free crisis line are shown on every check-in."
+      },
+      {
+        "title": "Managed like any other risk",
+        "text": "Rate job demands, support, bullying, remote work and more, with controls and review dates."
+      }
+    ],
+    "capabilities": [
+      "Daily anonymous check-in with mood and optional concerns",
+      "Weekly results only for groups of 5 or more",
+      "Request to talk alerts supervisors",
+      "Peer supporters per site with languages and phone",
+      "Crisis line for the company country, or a link to free helplines worldwide",
+      "Psychosocial risk assessment covering 14 common hazards with controls"
+    ],
+    "industries": [
+      "construction",
+      "mining",
+      "oil-and-gas",
+      "manufacturing",
+      "healthcare"
+    ],
+    "related": [
+      "anonymous-safety-reporting",
+      "fatigue-management-software",
+      "toolbox-talk-generator"
+    ],
+    "faqs": [
+      {
+        "q": "Can managers see who answered?",
+        "a": "No. Check-ins are not linked to a person, and results for small groups are hidden."
+      }
+    ],
+    "keywords": [
+      "workplace mental health app",
+      "psychosocial risk assessment",
+      "construction mental health",
+      "wellbeing check in app",
+      "suicide prevention construction",
+      "psychosocial hazards",
+      "peer support program",
+      "mental health toolbox talk"
+    ],
+    "note": "Not a medical or crisis service. In danger, call your local emergency number."
+  },
+  {
+    "slug": "hot-work-permit-software",
+    "name": "Hot Work Permit & Fire Watch",
+    "summary": "Hot work permits, a fire watch countdown after the work ends and the final checks before the watch is closed.",
+    "title": "Hot Work Permit & Fire Watch App | SafeTrack Pro",
+    "description": "Hot work permit and fire watch app: a timed fire watch when welding or cutting ends, 60 minutes minimum, final checks and a fire alarm from the phone.",
+    "h1": "The fire watch does not end until the checks are done",
+    "lead": "When welding, cutting or grinding ends, the fire watcher starts a timed watch. It cannot be closed early, closing needs the final checks and a fire or smoke alarm alerts supervisors at once.",
+    "benefits": [
+      {
+        "title": "A timer everyone can see",
+        "text": "Running watches show the minutes left; overdue sign-offs turn red on the Today board."
+      },
+      {
+        "title": "No early finish",
+        "text": "At least 60 minutes after hot work ends (NFPA 51B, 2019 edition), longer if your company sets it."
+      },
+      {
+        "title": "Hot work kept apart",
+        "text": "Trade clash checks flag hot work next to combustibles or confined space entry."
+      }
+    ],
+    "capabilities": [
+      "Hot work permits in the permit to work module",
+      "Fire watch linked to the permit, with watcher and location",
+      "Company minimum fire watch time (default 60 minutes)",
+      "Final checks: no smoke or glowing, surfaces cooled, extinguisher at hand, debris cleared",
+      "Fire or smoke alarm from the phone alerts supervisors",
+      "Trade clash warnings for hot work near combustibles"
+    ],
+    "industries": [
+      "construction",
+      "oil-and-gas",
+      "manufacturing",
+      "maritime",
+      "chemical"
+    ],
+    "related": [
+      "permit-to-work-software",
+      "trade-clash-lookahead-software",
+      "site-check-software"
+    ],
+    "faqs": [
+      {
+        "q": "How long is the fire watch?",
+        "a": "At least 60 minutes after hot work ends under NFPA 51B (2019 edition). Your company can require longer, and local fire rules may differ."
+      }
+    ],
+    "keywords": [
+      "hot work permit app",
+      "fire watch log",
+      "fire watch app",
+      "hot work permit software",
+      "welding permit",
+      "NFPA 51B fire watch",
+      "hot work checklist"
+    ]
+  },
+  {
+    "slug": "test-and-tag-software",
+    "name": "Test & Tag / Temporary Electrical",
+    "summary": "Portable tools, leads, RCD/GFCI devices and site boards tested on time, with red tags for anything overdue or failed.",
+    "title": "Test and Tag Software: RCD, GFCI & Tool Testing | SafeTrack Pro",
+    "description": "Test and tag software for construction: tools, leads, RCD/GFCI and boards with US or UK test intervals, RCD trip times, quarterly colours and do-not-use alerts.",
+    "h1": "Every tool, lead and RCD tested on time",
+    "lead": "Register portable tools, extension leads, RCD/GFCI devices, distribution boards, generators and lighting. Each item shows its next checks; anything failed or overdue is marked do not use and appears on the Today board.",
+    "benefits": [
+      {
+        "title": "US or UK rules",
+        "text": "OSHA 1926.404 assured equipment grounding intervals or HSE INDG236 / IET Guidance Note 3 intervals."
+      },
+      {
+        "title": "RCD trip times",
+        "text": "Enter the measured trip time; more than 300 ms is a fail."
+      },
+      {
+        "title": "Tags you can trust",
+        "text": "The quarterly colour is recorded with each passed test."
+      }
+    ],
+    "capabilities": [
+      "Tools, leads, RCD/GFCI, boards, generators, transformers and lighting",
+      "Daily or weekly user checks, formal visual inspections and combined inspection and test",
+      "RCD trip time test with a 300 ms limit",
+      "Competent person named on every formal test",
+      "Quarterly colour code (your own colours if you prefer)",
+      "Failed or overdue items marked do not use, with alerts",
+      "Boards and RCDs pinned on the live site plan"
+    ],
+    "industries": [
+      "construction",
+      "manufacturing",
+      "mining",
+      "oil-and-gas"
+    ],
+    "related": [
+      "scaffold-inspection-software",
+      "site-logistics-plan-software",
+      "safety-inspection-software"
+    ],
+    "faqs": [
+      {
+        "q": "Is the colour code a legal requirement?",
+        "a": "No. OSHA asks for a record of the tests; the colour is a common way to show a tool was tested this quarter."
+      }
+    ],
+    "keywords": [
+      "test and tag software",
+      "PAT testing app",
+      "GFCI testing log",
+      "RCD testing",
+      "assured equipment grounding program",
+      "electrical tool inspection",
+      "extension cord inspection",
+      "construction electrical safety"
+    ]
+  },
+  {
+    "slug": "scaffold-inspection-software",
+    "name": "Scaffold Inspection & Tags",
+    "summary": "Scaffold tags that turn red when an inspection is missed, with checks before each shift and a register for every scaffold.",
+    "title": "Scaffold Inspection App & Scaffold Tag System | SafeTrack Pro",
+    "description": "Scaffold inspection app: each scaffold with its tag status, checks before every shift or by days, failed checks marked do not use, pins on the site plan.",
+    "h1": "Scaffold tags that know when the last inspection was",
+    "lead": "Every scaffold is in the equipment register with a red, amber or green tag. The tag turns amber when the shift inspection is due and red when a check fails or the inspection is overdue, so nobody climbs a scaffold that has not been checked.",
+    "benefits": [
+      {
+        "title": "Before each shift",
+        "text": "Use the OSHA 1926.451(f)(3) rule of an inspection before each shift, or your own interval in days."
+      },
+      {
+        "title": "Red means stop",
+        "text": "A failed inspection marks the scaffold do not use straight away."
+      },
+      {
+        "title": "Seen on the plan",
+        "text": "Pin scaffolds on the site drawing and the pin takes the tag colour."
+      }
+    ],
+    "capabilities": [
+      "Scaffold register from the equipment register with QR tags",
+      "Inspection rule: each shift (default 12 hours) or every N days",
+      "Red, amber and green tag status with the reason",
+      "Inspections on a phone from the equipment register",
+      "Live site plan pins with the tag colour"
+    ],
+    "industries": [
+      "construction",
+      "oil-and-gas",
+      "manufacturing"
+    ],
+    "related": [
+      "safety-inspection-software",
+      "scan-before-use-equipment-verification",
+      "site-logistics-plan-software"
+    ],
+    "faqs": [
+      {
+        "q": "Can workers scan the scaffold tag?",
+        "a": "Yes. The QR tag from the equipment register shows the status; public scanning is a company setting, off by default."
+      }
+    ],
+    "keywords": [
+      "scaffold inspection app",
+      "scaffold tag system",
+      "scaffold inspection checklist",
+      "scaffold register",
+      "scafftag",
+      "scaffold inspection software",
+      "OSHA scaffold inspection"
+    ]
+  },
+  {
+    "slug": "excavation-safety-software",
+    "name": "Excavation & Trench Safety",
+    "summary": "Excavations closed until a competent person checks them, protection rules by depth and a permit to dig for buried services.",
+    "title": "Excavation & Trench Safety Software | SafeTrack Pro",
+    "description": "Excavation safety software: daily competent person checks, protection from 1.5 m (5 ft), engineer design over 6.1 m and a permit to dig for services.",
+    "h1": "No entry until today's check is done",
+    "lead": "Each excavation shows entry OK or no entry. Entry stays closed until today's competent-person check passes, and design problems such as missing protection or a missing engineer's design are listed. A permit to dig covers buried services and overhead lines.",
+    "benefits": [
+      {
+        "title": "Daily check",
+        "text": "No check today means no entry (OSHA 1926.651(k))."
+      },
+      {
+        "title": "Rules by depth",
+        "text": "Protection from 1.5 m / 5 ft unless in stable rock; engineer design or tabulated data over 6.1 m / 20 ft."
+      },
+      {
+        "title": "Services and power lines",
+        "text": "Permit to dig with drawings, cable locator scan, hand-dig zone and overhead line clearance by voltage."
+      }
+    ],
+    "capabilities": [
+      "Excavation register with depth, soil type, protection and egress",
+      "Daily competent-person checklist; failed check closes entry",
+      "Hazard events after the last check reopen the check",
+      "Air test before entry where a hazardous atmosphere could exist",
+      "Permit to dig with OSHA 1926.1408 Table A clearances for overhead lines",
+      "Plant near excavations flagged in the trade clash lookahead"
+    ],
+    "industries": [
+      "construction",
+      "mining",
+      "oil-and-gas"
+    ],
+    "related": [
+      "permit-to-work-software",
+      "trade-clash-lookahead-software",
+      "site-logistics-plan-software"
+    ],
+    "faqs": [
+      {
+        "q": "Which rules are used?",
+        "a": "OSHA 29 CFR 1926 Subpart P for excavations and 1926.1408 Table A for overhead line distances. Local rules may be stricter."
+      }
+    ],
+    "keywords": [
+      "excavation safety",
+      "trench safety app",
+      "excavation inspection checklist",
+      "permit to dig",
+      "trench shoring requirements",
+      "competent person excavation inspection",
+      "excavation permit",
+      "ground disturbance permit"
+    ]
+  },
+  {
+    "slug": "temporary-works-software",
+    "name": "Temporary Works",
+    "summary": "Temporary works register with design checks by category, permit to load and permit to strike.",
+    "title": "Temporary Works Register & Permit to Load Software | SafeTrack Pro",
+    "description": "Temporary works software: BS 5975 categories, independent design checks, permit to load, and permit to strike only when strength and age are reached.",
+    "h1": "Temporary works checked, loaded and struck in the right order",
+    "lead": "Register each temporary work, check the design by its category, issue the permit to load and strike only when the concrete has reached its strength and age, or the designer has approved it in writing.",
+    "benefits": [
+      {
+        "title": "Independent checks",
+        "text": "Category 2 checkers are not the designer; category 3 checkers come from another organisation."
+      },
+      {
+        "title": "Permit to load",
+        "text": "The person who put it up cannot issue its permit to load."
+      },
+      {
+        "title": "Safe striking",
+        "text": "Strike needs the required strength and minimum age, or the designer's written approval."
+      }
+    ],
+    "capabilities": [
+      "Temporary works register with BS 5975 categories",
+      "Design and check records with independence rules",
+      "Permit to load and permit to strike",
+      "Concrete test results recorded by anyone on site",
+      "Changes and removals recorded"
+    ],
+    "industries": [
+      "construction"
+    ],
+    "related": [
+      "construction-site-diary-software",
+      "permit-to-work-software",
+      "design-risk-register-software"
+    ],
+    "faqs": [
+      {
+        "q": "Which standard is followed?",
+        "a": "BS 5975 for the procedure. Your temporary works coordinator stays responsible."
+      }
+    ],
+    "keywords": [
+      "temporary works register",
+      "permit to load",
+      "permit to strike",
+      "temporary works software",
+      "BS 5975",
+      "falsework",
+      "formwork striking",
+      "temporary works coordinator"
+    ]
+  },
+  {
+    "slug": "asbestos-register-software",
+    "name": "Demolition & Asbestos Register",
+    "summary": "Demolition cannot start until surveys, asbestos removal with clearance, service isolations and the exclusion zone are recorded.",
+    "title": "Asbestos Register & Demolition Safety Software | SafeTrack Pro",
+    "description": "Demolition and asbestos register: engineering survey, asbestos items through to clearance, services isolated and an exclusion zone before work starts.",
+    "h1": "Demolition that cannot start until it is safe to start",
+    "lead": "Each demolition or refurbishment job has a start gate. It lists everything still open, such as the engineering survey, asbestos not yet cleared, a gas supply still live or a missing exclusion zone, and the job cannot be started until the list is empty.",
+    "benefits": [
+      {
+        "title": "Asbestos tracked to clearance",
+        "text": "Each item moves from suspected to confirmed, removed and cleared, with the contractor and certificate."
+      },
+      {
+        "title": "Services proved",
+        "text": "Electricity, gas, water, sewer and telecom recorded as isolated or not present, with who and when."
+      },
+      {
+        "title": "A gate, not a checklist",
+        "text": "Starting is refused while anything is open."
+      }
+    ],
+    "capabilities": [
+      "Engineering survey before demolition (OSHA 1926.850(a))",
+      "Asbestos survey and register: suspected, confirmed, removed, cleared",
+      "Clearance certificate and removal contractor required to clear an item",
+      "Service isolations recorded (1926.850(c))",
+      "Method statement reference and exclusion zone",
+      "Explosive demolition needs a named licensed specialist"
+    ],
+    "industries": [
+      "construction",
+      "manufacturing",
+      "chemical"
+    ],
+    "related": [
+      "construction-legal-checklist",
+      "permit-to-work-software",
+      "site-logistics-plan-software"
+    ],
+    "faqs": [
+      {
+        "q": "Does it replace an asbestos survey?",
+        "a": "No. It records the survey and tracks each item; the survey must be done by a competent surveyor."
+      }
+    ],
+    "keywords": [
+      "asbestos register software",
+      "demolition safety",
+      "asbestos management plan",
+      "pre demolition survey",
+      "asbestos clearance certificate",
+      "demolition checklist",
+      "refurbishment asbestos survey"
+    ]
+  },
+  {
+    "slug": "site-logistics-plan-software",
+    "name": "Live Site Plan",
+    "summary": "Upload the site drawing and pin openings, excavations, scaffolds, permits and muster points that show their live status.",
+    "title": "Live Site Logistics Plan with Status Pins | SafeTrack Pro",
+    "description": "Live site plan software: upload a drawing or PDF and pin openings, excavations, scaffolds, permits and muster points that change colour with their status.",
+    "h1": "A site plan that turns red where the problems are",
+    "lead": "Upload the site or floor drawing as an image or PDF and pin the things that matter. Each pin takes the live status of its record, so a failed scaffold check or an unprotected opening turns red on the plan straight away.",
+    "benefits": [
+      {
+        "title": "Live, not a snapshot",
+        "text": "Pins read the status of the opening, excavation, scaffold, permit or electrical board they point to."
+      },
+      {
+        "title": "Fixed points too",
+        "text": "First aid, AEDs, muster points, fire points, welfare, storage and exclusion zones."
+      },
+      {
+        "title": "Morning briefing ready",
+        "text": "A list of red and amber pins sits next to the plan."
+      }
+    ],
+    "capabilities": [
+      "Upload JPEG, PNG or PDF (page 1); up to 50 plans",
+      "Pins linked to openings, excavations, scaffolds, permits, permits to dig, electrical boards, demolition jobs, temporary works and dropped-object findings",
+      "Fixed points: first aid, muster point, fire point, welfare, crane zone, exclusion zone, traffic route, storage",
+      "Zone circles for exclusion and crane areas",
+      "Needs-attention list"
+    ],
+    "industries": [
+      "construction",
+      "oil-and-gas",
+      "manufacturing",
+      "mining"
+    ],
+    "related": [
+      "excavation-safety-software",
+      "scaffold-inspection-software",
+      "trade-clash-lookahead-software"
+    ],
+    "faqs": [
+      {
+        "q": "Can workers see the plan?",
+        "a": "Yes, everyone in the company can view it; only supervisors can add pins."
+      }
+    ],
+    "keywords": [
+      "site logistics plan",
+      "construction site plan app",
+      "site layout plan",
+      "hazard map",
+      "site map software",
+      "construction site logistics"
+    ]
+  },
+  {
+    "slug": "worker-accommodation-inspection-software",
+    "name": "Worker Accommodation & Welfare Inspections",
+    "summary": "Labour camp inspections with room occupancy limits, and daily welfare checks on site.",
+    "title": "Worker Accommodation & Labour Camp Inspection App | SafeTrack Pro",
+    "description": "Worker accommodation inspections: room occupancy and floor area against your limits, cooling, water, toilets, fire safety, complaints, and daily site welfare checks.",
+    "h1": "Decent housing and welfare for every worker, checked",
+    "lead": "Inspect each camp or housing block with a checklist and room-by-room occupancy. Overcrowded rooms and missing basics are listed with actions, supervisors are alerted and site welfare is checked every day.",
+    "benefits": [
+      {
+        "title": "Room limits checked",
+        "text": "Workers per room and floor area per worker against your limits."
+      },
+      {
+        "title": "The basics covered",
+        "text": "Cooling, beds, water, toilets, kitchen, fire safety, electrics, pests, laundry, storage and a way to complain."
+      },
+      {
+        "title": "Site welfare too",
+        "text": "Toilets, washing, drinking water, rest areas, changing and first aid."
+      }
+    ],
+    "capabilities": [
+      "Camp register with location, operator and capacity",
+      "Inspection checklist with 11 items",
+      "Rooms with workers and floor area; problems listed automatically",
+      "Default limits from Qatar Law No. 17 of 2005 (4 m2 per worker, 4 per room), editable for stricter client standards",
+      "Actions required when anything fails; supervisors alerted",
+      "Daily site welfare check"
+    ],
+    "industries": [
+      "construction",
+      "oil-and-gas",
+      "mining"
+    ],
+    "related": [
+      "heat-stress-management-software",
+      "psychosocial-risk-software",
+      "contractor-management-software"
+    ],
+    "faqs": [
+      {
+        "q": "Which limits are used?",
+        "a": "By default the Qatar permanent housing limits; set your own if your client or country requires more space."
+      }
+    ],
+    "keywords": [
+      "labour camp inspection",
+      "worker accommodation standards",
+      "worker welfare inspection",
+      "camp inspection checklist",
+      "migrant worker welfare",
+      "site welfare facilities"
+    ]
+  },
+  {
+    "slug": "trade-clash-lookahead-software",
+    "name": "Trade Clash & Lookahead",
+    "summary": "A two-week lookahead that flags trades working above each other, lifts over people and hot work near combustibles.",
+    "title": "Trade Clash Detection & 2-Week Lookahead | SafeTrack Pro",
+    "description": "Construction lookahead with trade clash checks: work overhead, lifts over people, hot work near combustibles and plant near trenches, by area and date.",
+    "h1": "See the clash before two trades meet",
+    "lead": "Each trade adds its work by area, level, dates and hazards. Overlapping work in the same area is checked straight away, stops and warnings are listed, and a supervisor records the agreed control.",
+    "benefits": [
+      {
+        "title": "Stops first",
+        "text": "Work above others, lifts over people, and hot work next to combustibles or confined space entry are stops."
+      },
+      {
+        "title": "Warnings too",
+        "text": "Plant near excavations or people, dust and noise reaching other trades, live electrical work."
+      },
+      {
+        "title": "Agreed and recorded",
+        "text": "Each clash keeps the control agreed, such as a protection deck or resequencing."
+      }
+    ],
+    "capabilities": [
+      "Activities with trade, area, level, dates, hazards and headcount",
+      "Lookahead of 7 to 42 days in a grid",
+      "Clash rules for 10 hazard types",
+      "Agreed controls recorded by supervisors",
+      "Unagreed stops for today and tomorrow on the Today board"
+    ],
+    "industries": [
+      "construction",
+      "oil-and-gas"
+    ],
+    "related": [
+      "simops-management-software",
+      "hot-work-permit-software",
+      "lift-planning-software"
+    ],
+    "faqs": [
+      {
+        "q": "Is this the same as SIMOPS?",
+        "a": "It is the construction version: simultaneous trades in the same area, checked day by day."
+      }
+    ],
+    "keywords": [
+      "construction lookahead",
+      "trade coordination",
+      "trade clash",
+      "SIMOPS construction",
+      "work area coordination",
+      "overhead work exclusion zone",
+      "look ahead schedule safety"
+    ]
+  },
+  {
+    "slug": "construction-legal-checklist",
+    "name": "Construction Legal Checklist by Country",
+    "summary": "The main legal documents a construction project needs in the UK, Australia, South Africa, Singapore, Brazil, India, Qatar and the US.",
+    "title": "Construction Legal Checklist by Country (CDM, WHS) | SafeTrack Pro",
+    "description": "Construction legal checklist by country: CDM 2015 F10 and construction phase plan, Australian WHS plan and SWMS, South African permit, Singapore DfS, NR-18 and more.",
+    "h1": "Know which legal documents your project needs",
+    "lead": "Enter the project facts, such as duration, workers, value and high-risk work, and choose the country. The checklist shows what applies, who is responsible and the law it comes from, and tracks each document to done with its reference.",
+    "benefits": [
+      {
+        "title": "Thresholds worked out",
+        "text": "For example the UK F10 notification, the Australian WHS plan at $250,000 or the South African construction work permit."
+      },
+      {
+        "title": "Who does what",
+        "text": "Each item names the duty holder: client, designer, principal contractor or employer."
+      },
+      {
+        "title": "Proof kept",
+        "text": "Done items need the document reference or where it is kept."
+      }
+    ],
+    "capabilities": [
+      "United Kingdom (CDM 2015)",
+      "Australia (model WHS laws)",
+      "South Africa (Construction Regulations 2014)",
+      "Singapore (WSH Act, Design for Safety)",
+      "Brazil (NR-18)",
+      "India (BOCW Act)",
+      "Qatar (heat stress, worker housing)",
+      "United States (OSHA 29 CFR 1926)"
+    ],
+    "industries": [
+      "construction"
+    ],
+    "related": [
+      "design-risk-register-software",
+      "compliance-management-software",
+      "swms-software"
+    ],
+    "faqs": [
+      {
+        "q": "Is this legal advice?",
+        "a": "No. It lists the main documents from the laws named. Laws change and local rules can add more; check with the regulator or an advisor."
+      }
+    ],
+    "keywords": [
+      "CDM 2015 checklist",
+      "F10 notification",
+      "construction phase plan",
+      "WHS management plan",
+      "construction work permit South Africa",
+      "design for safety Singapore",
+      "NR-18",
+      "construction compliance checklist"
+    ]
+  },
+  {
+    "slug": "design-risk-register-software",
+    "name": "Design Risk Register",
+    "summary": "Designers record the risks they could not design out and what the contractor needs to know, ready for the health and safety file.",
+    "title": "Design Risk Register for CDM & Design for Safety | SafeTrack Pro",
+    "description": "Design risk register: hazards by element and phase, what the design did, residual risks, information for contractors and an export for the H&S file.",
+    "h1": "Designers' risks passed on, not lost",
+    "lead": "Record each significant risk by element and life-cycle phase, what the design did about it and what risk is left. A residual risk cannot be passed on without information for the contractor, and the register exports for the health and safety file.",
+    "benefits": [
+      {
+        "title": "Every phase",
+        "text": "Construction, use, maintenance and cleaning, and demolition."
+      },
+      {
+        "title": "Nothing passed blind",
+        "text": "Passing a residual risk needs the information the contractor needs."
+      },
+      {
+        "title": "Ready for the file",
+        "text": "Mark items for the health and safety file and export the register as CSV."
+      }
+    ],
+    "capabilities": [
+      "Register by element, discipline and phase",
+      "Design action, eliminated flag and residual risk",
+      "Information for contractors, users and maintainers",
+      "Status: open, passed to the contractor, closed",
+      "CSV export for the health and safety file"
+    ],
+    "industries": [
+      "construction"
+    ],
+    "related": [
+      "construction-legal-checklist",
+      "temporary-works-software",
+      "ai-risk-assessment-software"
+    ],
+    "faqs": [
+      {
+        "q": "Which laws ask for this?",
+        "a": "UK CDM 2015 regulation 9 and Singapore's WSH (Design for Safety) Regulations, among others."
+      }
+    ],
+    "keywords": [
+      "design risk register",
+      "designer risk assessment",
+      "CDM designer duties",
+      "design for safety",
+      "DfS register",
+      "residual risk register",
+      "safety in design"
+    ]
+  },
+  {
+    "slug": "fatigue-management-software",
+    "name": "Fatigue Management",
+    "summary": "Long shifts, too many days in a row and short rest between shifts flagged from site sign-in times.",
+    "title": "Fatigue Management Software from Shift Hours | SafeTrack Pro",
+    "description": "Fatigue management from real sign-in times: long shifts, hours in seven days, days in a row and rest between shifts against your limits, shown on the Today board.",
+    "h1": "Tired workers found before they get hurt",
+    "lead": "Site sign-in already records when people arrive and leave. The fatigue view turns that into shift length, hours in the last seven days, days in a row and rest before each shift, and flags anyone over your limits.",
+    "benefits": [
+      {
+        "title": "No extra data entry",
+        "text": "Uses the sign-in and sign-out times you already have."
+      },
+      {
+        "title": "Your limits",
+        "text": "Longest shift, weekly hours, days in a row and minimum rest are company settings."
+      },
+      {
+        "title": "On the Today board",
+        "text": "Supervisors see who is over a limit before the shift starts."
+      }
+    ],
+    "capabilities": [
+      "Shifts from site sign-in (visits under 1 hour apart count as one shift)",
+      "Longest shift, hours in 7 days, days in a row, rest between shifts",
+      "Company limits; typical starting values 12 h, 60 h, 6 days, 10 h",
+      "Forgotten sign-outs not counted as 24-hour shifts",
+      "Today board entry for people over a limit"
+    ],
+    "industries": [
+      "construction",
+      "mining",
+      "oil-and-gas",
+      "manufacturing"
+    ],
+    "related": [
+      "fit-for-shift-assessment",
+      "visitor-sign-in-app",
+      "psychosocial-risk-software"
+    ],
+    "faqs": [
+      {
+        "q": "Are the limits legal limits?",
+        "a": "They are company settings with typical starting values. Local working time law may set other limits."
+      }
+    ],
+    "keywords": [
+      "fatigue management software",
+      "shift fatigue",
+      "working hours tracking",
+      "fatigue risk management",
+      "consecutive days worked",
+      "rest between shifts",
+      "fatigue app"
+    ]
+  },
+  {
+    "slug": "sds-management-software",
+    "name": "SDS Management",
+    "summary": "Safety data sheets in one register, read by QR code on any phone, in the worker's language, with GHS labels to print.",
+    "title": "SDS Management Software with QR Codes | SafeTrack Pro",
+    "description": "SDS management software: one register of safety data sheets with approval and review dates, a QR code per chemical for any phone, 41 languages, voice and GHS labels.",
+    "h1": "Safety data sheets every worker can read, in their language",
+    "lead": "Keep every safety data sheet in one register with approval and review dates. Each chemical gets a QR code: scan it on any phone, no login, and read the sheet in one of 41 languages or listen to it. Print GHS labels for secondary containers.",
+    "benefits": [
+      {
+        "title": "A QR code on the shelf",
+        "text": "Workers scan and read the current sheet; nothing to install, no account."
+      },
+      {
+        "title": "In their language",
+        "text": "African and international languages, with read-aloud for people who cannot read well."
+      },
+      {
+        "title": "Labels in minutes",
+        "text": "GHS labels with the UN pictograms and H and P statements, sized A4 down to small bottle labels."
+      }
+    ],
+    "capabilities": [
+      "SDS register with versions, approval and review dates",
+      "QR code per chemical for public phone access, plus an offline text QR",
+      "41 languages (machine translation) and read-aloud",
+      "Fill chemical details from a free chemical database by name or CAS number",
+      "GHS secondary container labels (A4, A5, A6, small) with the 9 UN pictograms",
+      "Chemical register with storage compatibility and exposure records"
+    ],
+    "industries": [
+      "chemical",
+      "manufacturing",
+      "healthcare",
+      "construction",
+      "oil-and-gas"
+    ],
+    "related": [
+      "chemical-safety-software",
+      "laboratory-safety-software",
+      "compliance-management-software"
+    ],
+    "faqs": [
+      {
+        "q": "Do workers need an account to read an SDS?",
+        "a": "No. The QR code opens the current sheet on any phone."
+      },
+      {
+        "q": "Are translations official?",
+        "a": "They are machine translations to help understanding. The supplier's sheet stays the reference."
+      }
+    ],
+    "keywords": [
+      "SDS management software",
+      "safety data sheet app",
+      "SDS binder online",
+      "MSDS management",
+      "SDS QR code",
+      "GHS label maker",
+      "chemical inventory software",
+      "SDS in other languages",
+      "HazCom compliance"
+    ]
+  },
+  {
+    "slug": "isolation-management-software",
+    "name": "Isolation Management",
+    "summary": "Isolations listed against the permit, verified by a second person, before the work can start.",
+    "title": "Isolation Management Software for Permits to Work | SafeTrack Pro",
+    "description": "Isolation management: isolation points on the permit, independent second-person verification, permit start blocked until verified, removal tracked.",
+    "h1": "No permit starts on an unverified isolation",
+    "lead": "List each isolation point for the job, have it verified by a second person and keep the permit from starting until every isolation is verified. Removal of isolations is tracked back to the permit.",
+    "benefits": [
+      {
+        "title": "Two people, not one",
+        "text": "The person who verifies is not the person who isolated."
+      },
+      {
+        "title": "Linked to the permit",
+        "text": "The permit to work gate checks isolations before work can start."
+      },
+      {
+        "title": "Clear removal",
+        "text": "De-isolation is recorded so equipment is not returned to service by mistake."
+      }
+    ],
+    "capabilities": [
+      "Isolation points with method and location",
+      "Second-person verification",
+      "Permit to work gate",
+      "De-isolation record",
+      "Bypasses of safety systems tracked with approvals"
+    ],
+    "industries": [
+      "oil-and-gas",
+      "chemical",
+      "mining",
+      "manufacturing"
+    ],
+    "related": [
+      "permit-to-work-software",
+      "lockout-tagout-software",
+      "gas-testing-software"
+    ],
+    "faqs": [
+      {
+        "q": "Is this the same as lockout tagout?",
+        "a": "Same idea at process plant scale. Machine-level LOTO procedures have their own page."
+      }
+    ],
+    "keywords": [
+      "isolation management software",
+      "isolation certificate",
+      "energy isolation",
+      "process isolation",
+      "permit to work isolation",
+      "isolation verification"
+    ]
+  },
+  {
+    "slug": "gas-testing-software",
+    "name": "Gas Testing Log",
+    "summary": "Gas tests recorded against the permit, with a check that the detector passed its bump test.",
+    "title": "Gas Testing Log & Bump Test Checks | SafeTrack Pro",
+    "description": "Gas testing log: oxygen, LEL, H2S and CO readings against limits, linked to the permit, with no test accepted from a detector that missed its bump test.",
+    "h1": "Gas tests you can trust, from detectors that were checked",
+    "lead": "Record each gas test against the permit. Readings are checked against the limits, and a test is not accepted from a detector that missed its bump test.",
+    "benefits": [
+      {
+        "title": "Bump test checked",
+        "text": "A detector that missed its bump test cannot be used for a test."
+      },
+      {
+        "title": "Limits applied",
+        "text": "Oxygen, flammable gas, H2S and CO checked against entry limits, with the reasons for a fail."
+      },
+      {
+        "title": "Linked to the work",
+        "text": "The permit shows the latest test and who did it."
+      }
+    ],
+    "capabilities": [
+      "Gas test readings per permit",
+      "Detectors from the equipment register; a passing bump test or calibration in the last 24 hours is needed",
+      "Readings checked against entry limits; pass or fail with the reasons",
+      "Free confined space gas test checker on the website",
+      "Fixed detector readings from connected sensors"
+    ],
+    "industries": [
+      "oil-and-gas",
+      "chemical",
+      "maritime",
+      "mining"
+    ],
+    "related": [
+      "isolation-management-software",
+      "enclosed-space-entry-software",
+      "permit-to-work-software"
+    ],
+    "faqs": [
+      {
+        "q": "Is there a free version?",
+        "a": "Yes, the free confined space gas test checker on our free tools page checks readings against entry limits."
+      }
+    ],
+    "keywords": [
+      "gas testing log",
+      "gas test record",
+      "bump test log",
+      "LEL test",
+      "H2S monitoring",
+      "confined space gas test",
+      "atmospheric testing"
+    ]
+  },
+  {
+    "slug": "dropped-objects-software",
+    "name": "Dropped Objects (DROPS)",
+    "summary": "Dropped object surveys at height, findings ranked by fall energy and people below, fixed before anyone works underneath.",
+    "title": "Dropped Objects Survey Software (DROPS) | SafeTrack Pro",
+    "description": "Dropped objects software: surveys of items at height, fall energy from mass and height, people below, area coverage and fix tracking for DROPS.",
+    "h1": "Things at height found and fixed before they fall",
+    "lead": "Survey each area for items that could fall: no secondary retention, loose fixings, corrosion, untethered tools or materials near an open edge. Each finding shows its fall energy and priority, and areas not surveyed recently are flagged.",
+    "benefits": [
+      {
+        "title": "Priority by consequence",
+        "text": "Fatal-potential findings with people below come first."
+      },
+      {
+        "title": "Fall energy shown",
+        "text": "Mass and height give the energy in joules."
+      },
+      {
+        "title": "Coverage tracked",
+        "text": "Areas not surveyed for too long are listed."
+      }
+    ],
+    "capabilities": [
+      "Surveys by area with findings",
+      "Issues including no secondary retention, loose fixings, corrosion, untethered tools, materials at open edges, no toe boards or debris nets, no exclusion zone below",
+      "Energy from mass and height; consequence from the DROPS calculator",
+      "Fix tracking with notes",
+      "Used by oil and gas and construction"
+    ],
+    "industries": [
+      "oil-and-gas",
+      "construction",
+      "maritime",
+      "mining"
+    ],
+    "related": [
+      "simops-management-software",
+      "site-check-software",
+      "trade-clash-lookahead-software"
+    ],
+    "faqs": [
+      {
+        "q": "What is DROPS?",
+        "a": "An industry programme for preventing dropped objects. The consequence is read from the DROPS calculator using mass and height."
+      }
+    ],
+    "keywords": [
+      "dropped objects",
+      "DROPS survey",
+      "dropped object prevention",
+      "tool tethering",
+      "objects at height",
+      "falling objects",
+      "DROPS calculator"
+    ]
+  },
+  {
+    "slug": "racking-inspection-software",
+    "name": "Racking Inspection",
+    "summary": "Pallet racking damage recorded with green, amber and red levels, offloading and repair deadlines.",
+    "title": "Pallet Racking Inspection Software | SafeTrack Pro",
+    "description": "Racking inspection software: damage graded green, amber or red; amber offloaded and repaired within 4 weeks or escalated; red offloaded and isolated.",
+    "h1": "Racking damage that cannot be ignored",
+    "lead": "Record damage to uprights and beams with its level. Amber damage means offload and repair within four weeks, or it becomes red; red means offload and isolate the bay now.",
+    "benefits": [
+      {
+        "title": "Traffic light levels",
+        "text": "Green, amber and red, with the action for each."
+      },
+      {
+        "title": "Deadlines enforced",
+        "text": "Amber not repaired in four weeks escalates to red."
+      },
+      {
+        "title": "Proof of repair",
+        "text": "Repairs recorded with date and who did them."
+      }
+    ],
+    "capabilities": [
+      "Damage reports by location and component",
+      "Green, amber, red with actions",
+      "Four-week amber repair deadline and escalation",
+      "Repair records",
+      "Forklift zone and near-miss links"
+    ],
+    "industries": [
+      "manufacturing",
+      "chemical"
+    ],
+    "related": [
+      "forklift-safety-software",
+      "safety-inspection-software",
+      "machine-guarding-software"
+    ],
+    "faqs": [
+      {
+        "q": "Is this SEMA?",
+        "a": "It uses a green, amber and red approach like common racking guidance. Your racking supplier's limits come first."
+      }
+    ],
+    "keywords": [
+      "racking inspection software",
+      "pallet racking inspection",
+      "rack damage",
+      "SEMA racking inspection",
+      "warehouse racking safety",
+      "racking inspection checklist"
+    ]
+  },
+  {
+    "slug": "forklift-safety-software",
+    "name": "Forklift & Pedestrian Safety",
+    "summary": "Forklift zones, near misses between people and trucks, and whether the controls you added are working.",
+    "title": "Forklift Safety & Pedestrian Separation Software | SafeTrack Pro",
+    "description": "Forklift safety software: zones and blind corners, near misses between people and trucks, control effect before and after, and proximity alerts.",
+    "h1": "Keep people and forklifts apart, and prove it works",
+    "lead": "Record forklift zones, blind corners and crossings, and log near misses between people and trucks. After a control is added, the events before and after show whether it worked.",
+    "benefits": [
+      {
+        "title": "Controls proven",
+        "text": "Compare events in the 30 days before and after a control."
+      },
+      {
+        "title": "Advice where needed",
+        "text": "Blind corners get separation advice such as mirrors, warning lights and stop-and-sound rules."
+      },
+      {
+        "title": "Connected alerts",
+        "text": "Proximity and collision-avoidance systems can send events automatically."
+      }
+    ],
+    "capabilities": [
+      "Forklift zones and hazard points",
+      "Near-miss log between people and trucks",
+      "Control effect before and after",
+      "Separation advice for blind corners",
+      "Proximity system events (forklifts, telehandlers, dumpers and more)"
+    ],
+    "industries": [
+      "manufacturing",
+      "chemical",
+      "construction"
+    ],
+    "related": [
+      "racking-inspection-software",
+      "machine-guarding-software",
+      "ai-camera-monitoring"
+    ],
+    "faqs": [
+      {
+        "q": "Can cameras help?",
+        "a": "Yes. AI camera monitoring can detect forklifts and people; see the camera page."
+      }
+    ],
+    "keywords": [
+      "forklift safety software",
+      "pedestrian forklift separation",
+      "forklift near miss",
+      "warehouse traffic management",
+      "forklift pre start checklist",
+      "forklift proximity warning"
+    ]
+  },
+  {
+    "slug": "machine-guarding-software",
+    "name": "Machine Guarding",
+    "summary": "Guards registered per machine, bypassed guards flagged as critical, and machine-specific lockout procedures.",
+    "title": "Machine Guarding Register & Inspection Software | SafeTrack Pro",
+    "description": "Machine guarding software: guards per machine, deficient guarding recorded, critical alerts for bypassed point-of-operation guards and machine lockout procedures.",
+    "h1": "Every guard in place, every bypass found",
+    "lead": "Register the guards on each machine and record checks. A bypassed guard needs a note, and a bypassed point-of-operation guard raises a critical alert straight away.",
+    "benefits": [
+      {
+        "title": "Critical alerts",
+        "text": "A bypassed point-of-operation guard is a critical alert."
+      },
+      {
+        "title": "Bypasses explained",
+        "text": "Every bypass needs a reason recorded."
+      },
+      {
+        "title": "Linked to LOTO",
+        "text": "Machine-specific lockout procedures sit with the machine."
+      }
+    ],
+    "capabilities": [
+      "Guard register per machine",
+      "Guard checks with deficient and bypassed states",
+      "Critical alert for bypassed point-of-operation guards",
+      "Machine lockout procedures",
+      "NIOSH lifting equation for manual tasks at the machine"
+    ],
+    "industries": [
+      "manufacturing",
+      "chemical"
+    ],
+    "related": [
+      "lockout-tagout-software",
+      "safety-inspection-software",
+      "forklift-safety-software"
+    ],
+    "faqs": [
+      {
+        "q": "Which standard?",
+        "a": "Point-of-operation guarding as in OSHA 1910.212. Your machine maker's manual and local law apply."
+      }
+    ],
+    "keywords": [
+      "machine guarding",
+      "machine guarding inspection",
+      "guard bypass",
+      "machine safety software",
+      "point of operation guarding",
+      "machine safeguarding checklist"
+    ]
+  },
+  {
+    "slug": "flood-risk-planning-software",
+    "name": "Flood Risk Planning",
+    "summary": "Flood risk for each site from the rain forecast, permits held on high days and rain questions in pre-task checks.",
+    "title": "Flood Risk Planning for Sites & Projects | SafeTrack Pro",
+    "description": "Flood risk planning: forecast flood level for each site, high-risk days that hold permits for excavations and low areas, and rain checks before work.",
+    "h1": "Know which sites flood before the rain comes",
+    "lead": "Add your sites and places at risk. The rain forecast gives each place a flood level for the coming days, permits for work in low areas or excavations are held on high days, and pre-task checks ask the rain questions.",
+    "benefits": [
+      {
+        "title": "Level per place",
+        "text": "High, medium or low for each day, with the rain amount."
+      },
+      {
+        "title": "Work stopped in time",
+        "text": "Permits on high days need a supervisor's reason before they start."
+      },
+      {
+        "title": "Crews prepared",
+        "text": "Rain questions in Ready Check and flood topics in toolbox talks."
+      }
+    ],
+    "capabilities": [
+      "Places with flood risk notes",
+      "Daily flood level from the rain forecast",
+      "Permit gate on high and medium days",
+      "Ready Check rain questions",
+      "Today board entries and flood analysis charts"
+    ],
+    "industries": [
+      "construction",
+      "mining",
+      "oil-and-gas"
+    ],
+    "related": [
+      "weather-safety-alerts",
+      "satellite-environmental-monitoring",
+      "permit-to-work-software"
+    ],
+    "faqs": [
+      {
+        "q": "Where does the forecast come from?",
+        "a": "From a weather forecast service for each place. It is a forecast, not a guarantee; follow local warnings."
+      }
+    ],
+    "keywords": [
+      "flood risk assessment",
+      "flood planning construction",
+      "flood emergency plan",
+      "rain forecast site",
+      "flood risk software",
+      "heavy rain safety"
+    ]
+  },
+  {
+    "slug": "weather-safety-alerts",
+    "name": "Weather Safety Alerts",
+    "summary": "Heat, cold, wind, storms and air quality turned into actions for outdoor work, with an AI briefing for the crew.",
+    "title": "Weather Safety Alerts for Outdoor Work & Lifting | SafeTrack Pro",
+    "description": "Weather safety for outdoor work: heat index and WBGT estimate, Gulf midday bans, wind chill, gusts against today's lifts, storms and air quality.",
+    "h1": "The weather, turned into what the crew must do today",
+    "lead": "See the risk from heat, cold, wind, storms and air quality for your site today and tomorrow, with the measures to take. Approved lifts for today are checked against their wind limits.",
+    "benefits": [
+      {
+        "title": "Heat and cold",
+        "text": "Heat index, a WBGT estimate, midday bans in the Gulf and wind chill bands."
+      },
+      {
+        "title": "Lifts and wind",
+        "text": "Gusts compared with each approved lift's wind limit."
+      },
+      {
+        "title": "A briefing in seconds",
+        "text": "An AI briefing with toolbox points and supervisor actions."
+      }
+    ],
+    "capabilities": [
+      "Heat index and OSHA heat risk levels",
+      "WBGT estimate for shade",
+      "Midday outdoor-work bans for Qatar, UAE, Saudi Arabia, Kuwait and Oman",
+      "Wind chill and frostbite bands",
+      "Gusts against today's lift plans",
+      "Air quality index",
+      "AI briefing for the toolbox talk"
+    ],
+    "industries": [
+      "construction",
+      "oil-and-gas",
+      "mining",
+      "maritime"
+    ],
+    "related": [
+      "heat-stress-management-software",
+      "flood-risk-planning-software",
+      "lift-planning-software"
+    ],
+    "faqs": [
+      {
+        "q": "Is the WBGT measured?",
+        "a": "The weather page gives an estimate for shade. Use the heat stress page with a WBGT meter for decisions near a limit."
+      }
+    ],
+    "keywords": [
+      "weather alerts construction",
+      "weather safety app",
+      "wind speed crane",
+      "heat index work",
+      "outdoor work weather",
+      "storm safety work",
+      "air quality alerts work"
+    ]
+  },
+  {
+    "slug": "environmental-management-software",
+    "name": "Environmental Management",
+    "summary": "Monitoring schedules with missed samples flagged, dust deposition, community complaints and environmental incidents.",
+    "title": "Environmental Management Software | SafeTrack Pro",
+    "description": "Environmental management software: monitoring schedules with missed samples, dust deposition, community complaints, incidents and ISO 14001 reports.",
+    "h1": "Environmental duties kept on schedule",
+    "lead": "Plan every sample and reading your permits ask for and see which ones were missed. Track dust deposition, log community complaints and their responses, record environmental incidents and build ISO 14001 reports from the same data.",
+    "benefits": [
+      {
+        "title": "No missed samples",
+        "text": "The schedule shows what is due and what was missed."
+      },
+      {
+        "title": "Dust and neighbours",
+        "text": "Dust deposition gauges and community complaints in one place."
+      },
+      {
+        "title": "Reports from real data",
+        "text": "ISO 14001 and environmental reports use the records you keep."
+      }
+    ],
+    "capabilities": [
+      "Monitoring schedule with due and missed samples",
+      "Dust deposition (dustfall) gauges",
+      "Community complaints with response tracking",
+      "Environmental incidents and spills",
+      "Air and water quality records and analysis",
+      "ISO 14001 and EIA-style reports",
+      "Satellite monitoring and ESG reporting modules"
+    ],
+    "industries": [
+      "mining",
+      "construction",
+      "oil-and-gas",
+      "chemical",
+      "manufacturing"
+    ],
+    "related": [
+      "air-water-quality-monitoring-software",
+      "satellite-environmental-monitoring",
+      "esg-reporting-software"
+    ],
+    "faqs": [
+      {
+        "q": "Does it connect to sensors?",
+        "a": "Yes, sensor readings can be recorded alongside manual samples; see air and water quality monitoring."
+      }
+    ],
+    "keywords": [
+      "environmental management software",
+      "environmental monitoring schedule",
+      "dust monitoring",
+      "community complaints register",
+      "environmental compliance software",
+      "ISO 14001 software",
+      "environmental incident reporting",
+      "EMS software"
+    ]
+  },
+  {
+    "slug": "lifting-equipment-inspection-software",
+    "name": "Lifting Equipment & Rigging Inspection",
+    "summary": "Slings, shackles, spreaders and hooks registered with inspection dates, checked in the lift plan, and taken out of service when defective.",
+    "title": "Lifting Equipment & Rigging Inspection Software | SafeTrack Pro",
+    "description": "Lifting equipment and rigging inspection: accessories with due dates and QR tags, checks in the 3D lift plan, defective gear taken out of service.",
+    "h1": "Rigging checked before every lift",
+    "lead": "Keep slings, shackles, spreader beams and hooks in the equipment register with their inspection dates and QR tags. Before the lift, the rigging is checked part by part in the 3D lift plan; a defect is linked to the register item and can take it out of service.",
+    "benefits": [
+      {
+        "title": "Registered and tagged",
+        "text": "Each accessory has a QR tag and its inspection status."
+      },
+      {
+        "title": "Checked in the plan",
+        "text": "Hook, slings, spreader and load checked in the 3D model, saved with the lift plan."
+      },
+      {
+        "title": "Out of service in one step",
+        "text": "A supervisor can take defective gear out of service from the lift plan."
+      }
+    ],
+    "capabilities": [
+      "Lifting accessories in the equipment register with inspection due dates",
+      "QR tags; status from the last inspection",
+      "Rigging checks in the 3D lift plan: checked, defect, fixed",
+      "Defects linked to register items; supervisors alerted",
+      "Practice runs recorded and replayed for briefings"
+    ],
+    "industries": [
+      "construction",
+      "oil-and-gas",
+      "manufacturing",
+      "maritime",
+      "mining"
+    ],
+    "related": [
+      "lift-planning-software",
+      "crane-load-chart-software",
+      "scan-before-use-equipment-verification"
+    ],
+    "faqs": [
+      {
+        "q": "Does it set inspection intervals?",
+        "a": "You set the interval per item in the equipment register, following your local rules (for example LOLER in the UK)."
+      }
+    ],
+    "keywords": [
+      "lifting equipment inspection",
+      "rigging inspection checklist",
+      "sling inspection",
+      "LOLER inspection software",
+      "lifting gear register",
+      "shackle inspection",
+      "crane rigging check"
+    ]
   }
 ];
 
@@ -1990,7 +3856,9 @@ export const INDUSTRIES = [
       "incident-reporting-software",
       "safety-inspection-software",
       "capa-software",
-      "document-control-software"
+      "document-control-software",
+      "sds-management-software",
+      "psychosocial-risk-software"
     ],
     "compliance": [
       "hipaa"
@@ -2027,7 +3895,21 @@ export const INDUSTRIES = [
       "SIMOPS, management of change with PSSR, bypassed devices",
       "Dropped objects surveys with energy and DROPS consequence"
     ],
-    "modules": ["permit-to-work-software", "lockout-tagout-software", "enclosed-space-entry-software", "capa-software", "safety-inspection-software", "chemical-safety-software", "simops-management-software", "management-of-change-software"],
+    "modules": [
+      "permit-to-work-software",
+      "lockout-tagout-software",
+      "enclosed-space-entry-software",
+      "capa-software",
+      "safety-inspection-software",
+      "chemical-safety-software",
+      "simops-management-software",
+      "management-of-change-software",
+      "isolation-management-software",
+      "gas-testing-software",
+      "dropped-objects-software",
+      "hot-work-permit-software",
+      "heat-stress-management-software"
+    ],
     "compliance": [
       "osha"
     ],
@@ -2066,7 +3948,24 @@ export const INDUSTRIES = [
       "Contractor approval and gate check",
       "Permits, toolbox talks and AI camera PPE checks"
     ],
-    "modules": ["safety-inspection-software", "permit-to-work-software", "capa-software", "ai-camera-monitoring", "incident-reporting-software", "toolbox-talk-generator", "ready-check-software", "scan-before-use-equipment-verification"],
+    "modules": [
+      "safety-inspection-software",
+      "permit-to-work-software",
+      "capa-software",
+      "ai-camera-monitoring",
+      "incident-reporting-software",
+      "toolbox-talk-generator",
+      "ready-check-software",
+      "scan-before-use-equipment-verification",
+      "site-induction-software",
+      "swms-software",
+      "heat-stress-management-software",
+      "scaffold-inspection-software",
+      "excavation-safety-software",
+      "hot-work-permit-software",
+      "test-and-tag-software",
+      "visitor-sign-in-app"
+    ],
     "compliance": [
       "osha"
     ],
@@ -2103,7 +4002,18 @@ export const INDUSTRIES = [
       "Forklift traffic zones and controls",
       "Inspections and equipment QR tags"
     ],
-    "modules": ["lockout-tagout-software", "safety-inspection-software", "capa-software", "incident-reporting-software", "scan-before-use-equipment-verification"],
+    "modules": [
+      "lockout-tagout-software",
+      "safety-inspection-software",
+      "capa-software",
+      "incident-reporting-software",
+      "scan-before-use-equipment-verification",
+      "machine-guarding-software",
+      "forklift-safety-software",
+      "racking-inspection-software",
+      "test-and-tag-software",
+      "training-matrix-software"
+    ],
     "compliance": [
       "iso-45001"
     ],
@@ -2140,7 +4050,10 @@ export const INDUSTRIES = [
       "enclosed-space-entry-software",
       "safety-inspection-software",
       "capa-software",
-      "incident-reporting-software"
+      "incident-reporting-software",
+      "gas-testing-software",
+      "dropped-objects-software",
+      "hot-work-permit-software"
     ],
     "compliance": [],
     "keywords": [
@@ -2208,7 +4121,19 @@ export const INDUSTRIES = [
       "Fleet pre-start through the equipment register",
       "Slope and tailings readings with inverse-velocity failure estimate"
     ],
-    "modules": ["capa-software", "safety-inspection-software", "lockout-tagout-software", "incident-reporting-software", "mining-critical-controls", "ground-tarp-software", "fit-for-shift-assessment"],
+    "modules": [
+      "capa-software",
+      "safety-inspection-software",
+      "lockout-tagout-software",
+      "incident-reporting-software",
+      "mining-critical-controls",
+      "ground-tarp-software",
+      "fit-for-shift-assessment",
+      "fatigue-management-software",
+      "visitor-sign-in-app",
+      "emergency-roll-call-app",
+      "environmental-management-software"
+    ],
     "compliance": [],
     "keywords": [
       "mining safety software",
@@ -2249,7 +4174,10 @@ export const INDUSTRIES = [
       "laboratory-safety-software",
       "lockout-tagout-software",
       "capa-software",
-      "safety-inspection-software"
+      "safety-inspection-software",
+      "sds-management-software",
+      "gas-testing-software",
+      "isolation-management-software"
     ],
     "compliance": [
       "iso-14001"
@@ -2480,5 +4408,6 @@ export const ALL_MARKETING_PATHS = [
   ...INDUSTRIES.map((p) => industryPath(p.slug)),
   ...COMPLIANCE_PAGES.map((p) => compliancePath(p.slug)),
   '/trust',
-  '/demo'
+  '/demo',
+  '/products'
 ];

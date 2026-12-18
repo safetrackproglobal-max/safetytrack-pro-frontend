@@ -28,8 +28,14 @@ export const MODULE_GROUPS = [
   ['Stop unsafe work', ['ready-check-software', 'scan-before-use-equipment-verification', 'simops-management-software', 'management-of-change-software', 'mining-critical-controls', 'ground-tarp-software', 'fit-for-shift-assessment']],
   ['Process safety & environment', ['bow-tie-software', 'hazop-pha-software', 'methane-ldar-flaring-software', 'esg-reporting-software', 'satellite-environmental-monitoring', 'air-water-quality-monitoring-software']],
   ['Sites & people', ['construction-site-diary-software', 'first-aid-management-software', 'site-check-software']],
-  ['High-risk work', ['lift-planning-software', 'crane-load-chart-software', 'lockout-tagout-software', 'chemical-safety-software', 'laboratory-safety-software', 'enclosed-space-entry-software', 'hse-project-management-software']]
+  ['High-risk work', ['lift-planning-software', 'crane-load-chart-software', 'lockout-tagout-software', 'chemical-safety-software', 'laboratory-safety-software', 'enclosed-space-entry-software', 'hse-project-management-software']],
+  ['Construction site control', ['site-induction-software', 'swms-software', 'trade-clash-lookahead-software', 'site-logistics-plan-software', 'scaffold-inspection-software', 'excavation-safety-software', 'temporary-works-software', 'asbestos-register-software', 'test-and-tag-software', 'hot-work-permit-software', 'construction-legal-checklist', 'design-risk-register-software']],
+  ['People, health and welfare', ['visitor-sign-in-app', 'contractor-management-software', 'training-matrix-software', 'emergency-roll-call-app', 'heat-stress-management-software', 'fatigue-management-software', 'psychosocial-risk-software', 'worker-accommodation-inspection-software', 'osha-300-log-software', 'sif-prevention-software']],
+  ['Plant, process and warehouse', ['isolation-management-software', 'gas-testing-software', 'dropped-objects-software', 'lifting-equipment-inspection-software', 'sds-management-software', 'racking-inspection-software', 'forklift-safety-software', 'machine-guarding-software']],
+  ['Weather and environment', ['environmental-management-software', 'flood-risk-planning-software', 'weather-safety-alerts']]
 ];
+// the header menu shows the first groups; every product is on /products
+export const HEADER_GROUP_COUNT = 7;
 
 // Tools built for each high-risk industry (home page section and prerendered text)
 export const INDUSTRY_TOOLS = [

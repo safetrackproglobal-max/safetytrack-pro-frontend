@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import LanguageSelector from './LanguageSelector';
 import HoverNav, { NavList } from './nav/HoverNav';
 import { SOLUTIONS_BY_SLUG, INDUSTRIES, COMPLIANCE_PAGES } from '../data/marketingPages';
-import { MODULE_GROUPS } from '../data/homeContent';
+import { MODULE_GROUPS, HEADER_GROUP_COUNT } from '../data/homeContent';
 import { TRUST_PAGES } from '../data/trustPages';
 import './PublicHeader.css';
 import logoImage from '../assets/images/safetrack-logo.jpeg';
@@ -46,7 +46,8 @@ function PublicHeader() {
   const guide = (path) => TRUST_PAGES.find((p) => p.path === path);
   const groups = [
     { key: 'products', label: tr('products', 'Products'), items: [
-      ...MODULE_GROUPS.flatMap(([, slugs]) => slugs).map((slug) => SOLUTIONS_BY_SLUG[slug]).filter(Boolean).map((m) => page(m.name, `/${m.slug}`)),
+      ...MODULE_GROUPS.slice(0, HEADER_GROUP_COUNT).flatMap(([, slugs]) => slugs).map((slug) => SOLUTIONS_BY_SLUG[slug]).filter(Boolean).map((m) => page(m.name, `/${m.slug}`)),
+      page(tr('allProducts', 'All products'), '/products'),
       page(tr('features', 'Features'), '/features'),
     ] },
     { key: 'industries', label: tr('industries', 'Industries'), items: [

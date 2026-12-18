@@ -22,7 +22,7 @@ const JSON_LD = {
   mainEntity: HOME_FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
 };
 const directory = [
-  ['Products', SOLUTIONS.map((s) => [s.name, `/${s.slug}`])],
+  ['Products', [['All products', '/products'], ...SOLUTIONS.map((s) => [s.name, `/${s.slug}`])]],
   ['Industries', INDUSTRIES.map((i) => [i.name, `/industries/${i.slug}`])],
   ['Standards', COMPLIANCE_PAGES.map((c) => [c.code, `/compliance/${c.slug}`])],
   ['How it works', TRUST_PAGES.filter((p) => p.group !== 'Trust').map((p) => [p.nav, p.path])],
