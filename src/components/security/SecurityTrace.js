@@ -3,6 +3,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Alert, Button, Card, Col, Empty, Input, List, Popconfirm, Row, Select, Space, Statistic, Table, Tabs, Tag, Typography, message } from 'antd';
 import { AimOutlined, SearchOutlined, StopOutlined, LogoutOutlined } from '@ant-design/icons';
 import { apiGet, apiPost } from '../../services/api';
+import IpGeo, { GeoTag, IP_DATA_CREDIT } from './IpGeo';
+import AccountGuard from './AccountGuard';
 
 const { Text, Paragraph } = Typography;
 const SEV = { critical: 'red', high: 'volcano', medium: 'orange', low: 'default' };
@@ -46,6 +48,7 @@ export default function SecurityTrace({ onChange }) {
   };
   const fs = f && !f.error ? f.findings : [];
   return (
+    <>
     <Card size="small" title={<Space><AimOutlined /> Findings and trace</Space>}
       extra={<Select size="small" value={hours} onChange={setHours} style={{ width: 130 }} options={[{ value: 24, label: 'Last 24 h' }, { value: 168, label: 'Last 7 days' }, { value: 720, label: 'Last 30 days' }]} />}>
       {f?.error && <Alert type="error" showIcon message={f.error} />}
@@ -56,7 +59,7 @@ export default function SecurityTrace({ onChange }) {
             renderItem={(x) => (
               <List.Item actions={[act(x.action)].filter(Boolean)}>
                 <List.Item.Meta title={<Space wrap><Tag color={SEV[x.severity]}>{x.severity}</Tag><Text strong>{x.title}</Text></Space>}
-                  description={<div style={{ fontSize: 12 }}><div>{x.evidence}</div><div style={{ color: '#1d4ed8' }}>Advice: {x.advice}</div></div>} />
+                  description={<div style={{ fontSize: 12 }}><div>{x.evidence}</div>{x.action?.geo && <div><GeoTag geo={x.action.geo} /></div>}<div style={{ color: '#1d4ed8' }}>Advice: {x.advice}</div></div>} />
               </List.Item>)} />
         </Col>
         <Col xs={24} xl={12}>
@@ -71,6 +74,7 @@ export default function SecurityTrace({ onChange }) {
                 <Col span={6}><Statistic title="IPs" value={t.stats.ips} /></Col>
                 <Col span={6}><Statistic title="Events" value={t.stats.events} /></Col>
               </Row>
+              {t.network && <div style={{ marginTop: 8 }}><Text type="secondary" style={{ fontSize: 12 }}>Network: </Text><GeoTag geo={t.network} />{t.network.asn ? <Text type="secondary" style={{ fontSize: 12 }}> · AS{t.network.asn}</Text> : null}</div>}
               {t.advice.map((a) => <Alert key={a} style={{ marginTop: 8 }} type="info" showIcon message={a} />)}
               <Tabs size="small" style={{ marginTop: 6 }} items={[
                 { key: 'acc', label: `Accounts (${t.users.length})`, children: (
@@ -80,21 +84,30 @@ export default function SecurityTrace({ onChange }) {
                     </List.Item>)} />) },
                 { key: 'ips', label: `IPs (${t.ips.length})`, children: (
                   <List size="small" dataSource={t.ips} renderItem={(x) => (
-                    <List.Item actions={[x.blocked_until ? <Tag key="b" color="red">blocked until {when(x.blocked_until)}</Tag> : <BlockBtn key="b" ip={x.ip} onDone={after} />, <Button key="t" size="small" onClick={() => trace(x.ip)}>Trace</Button>]}>{x.ip}</List.Item>)} />) },
+                    <List.Item actions={[x.blocked_until ? <Tag key="b" color="red">blocked until {when(x.blocked_until)}</Tag> : <BlockBtn key="b" ip={x.ip} onDone={after} />, <Button key="t" size="small" onClick={() => trace(x.ip)}>Trace</Button>]}><IpGeo ip={x.ip} geo={x.geo} /></List.Item>)} />) },
                 { key: 'log', label: `Logins (${t.logins.length})`, children: (
                   <Table size="small" rowKey={(r, i) => `${r.at}-${i}`} dataSource={t.logins} pagination={{ pageSize: 8, hideOnSinglePage: true }} scroll={{ x: 560 }}
                     columns={[{ title: 'When', dataIndex: 'at', render: when }, { title: 'Account', dataIndex: 'email' }, { title: 'Result', render: (_, r) => <Tag color={r.ok ? 'green' : 'red'}>{r.ok ? 'ok' : (r.reason || 'failed')}</Tag> },
-                      { title: 'IP', dataIndex: 'ip' }]} />) },
+                      { title: 'From', render: (_, r) => <IpGeo ip={r.ip} geo={r.geo} showOrg={false} /> }]} />) },
                 { key: 'ev', label: `Events (${t.events.length})`, children: (
                   <Table size="small" rowKey={(r, i) => `${r.at}-${i}`} dataSource={t.events} pagination={{ pageSize: 8, hideOnSinglePage: true }} scroll={{ x: 560 }}
                     columns={[{ title: 'When', dataIndex: 'at', render: when }, { title: 'Type', dataIndex: 'type' }, { title: 'Severity', dataIndex: 'severity', render: (s) => <Tag color={SEV[s]}>{s}</Tag> },
-                      { title: 'What', dataIndex: 'text', ellipsis: true }]} />) },
+                      { title: 'What', dataIndex: 'text', ellipsis: true }, { title: 'From', render: (_, r) => <IpGeo ip={r.ip} geo={r.geo} showOrg={false} /> }]} />) },
+                ...((t.related_ips || []).length ? [{ key: 'rel', label: `Same network (${t.related_ips.length})`, children: (
+                  <List size="small" dataSource={t.related_ips} renderItem={(x) => <List.Item actions={[<Button key="t" size="small" onClick={() => trace(x.ip)}>Trace</Button>]}><IpGeo ip={x.ip} geo={x.geo} showOrg={false} /></List.Item>} />) }] : []),
+                ...((t.countries || []).length ? [{ key: 'cty', label: `Countries (${t.countries.length})`, children: (
+                  <List size="small" dataSource={t.countries} renderItem={(c) => <List.Item>{c.country} · {c.count}</List.Item>} />) }] : []),
+                ...((t.devices || []).length ? [{ key: 'dev', label: `Devices (${t.devices.length})`, children: (
+                  <List size="small" dataSource={t.devices} renderItem={(x) => <List.Item><List.Item.Meta title={<Text style={{ fontSize: 12 }}>{x.agent}</Text>} description={`${x.count} sign-in attempt(s) from ${x.ips} IP(s)`} /></List.Item>} />) }] : []),
                 ...(t.emails_tried.length ? [{ key: 'tried', label: `Accounts tried (${t.emails_tried.length})`, children: <Paragraph style={{ fontSize: 12 }}>{t.emails_tried.join(', ')}</Paragraph> }] : []),
               ]} />
             </div>
           )}
         </Col>
       </Row>
+      <Text type="secondary" style={{ fontSize: 11 }}>{IP_DATA_CREDIT}</Text>
     </Card>
+    <AccountGuard onTrace={(e) => trace(e)} />
+    </>
   );
 }

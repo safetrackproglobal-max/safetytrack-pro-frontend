@@ -5,6 +5,7 @@ import { Alert, Button, Card, Col, Drawer, Empty, Input, List, Modal, Row, Selec
 import { MailOutlined } from '@ant-design/icons';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip as RTooltip, XAxis, YAxis } from 'recharts';
 import { apiGet, apiPost } from '../../services/api';
+import IpGeo from '../security/IpGeo';
 
 const { Text, Paragraph } = Typography;
 const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
@@ -165,9 +166,9 @@ const UserTimeline = ({ uid, onClose }) => {
           <Tabs items={[
             { key: 'days', label: 'Daily activity', children: <List size="small" dataSource={d.days} locale={{ emptyText: 'No page views in 30 days' }} renderItem={(x) => <List.Item><List.Item.Meta title={`${x.day} · ${x.views} page views`} description={x.pages.join(', ')} /></List.Item>} /> },
             { key: 'logins', label: `Logins (${d.logins.length})`, children: <Table size="small" rowKey={(r, i) => `${r.at}${i}`} dataSource={d.logins} pagination={{ pageSize: 10, hideOnSinglePage: true }}
-              columns={[{ title: 'When', dataIndex: 'at', render: when }, { title: 'Result', render: (_, r) => <Tag color={r.ok ? 'green' : 'red'}>{r.ok ? 'ok' : (r.reason || 'failed')}</Tag> }, { title: 'IP', dataIndex: 'ip' }]} /> },
+              columns={[{ title: 'When', dataIndex: 'at', render: when }, { title: 'Result', render: (_, r) => <Tag color={r.ok ? 'green' : 'red'}>{r.ok ? 'ok' : (r.reason || 'failed')}</Tag> }, { title: 'From', render: (_, r) => <IpGeo ip={r.ip} geo={r.geo} showOrg={false} /> }]} /> },
             { key: 'actions', label: `Actions (${d.actions.length})`, children: <List size="small" dataSource={d.actions} renderItem={(a) => <List.Item>{when(a.at)} · {a.type} · {a.text}</List.Item>} /> },
-            { key: 'sessions', label: 'Sessions', children: <List size="small" dataSource={d.sessions} renderItem={(s) => <List.Item>{when(s.at)} · {s.ip} · {s.active ? <Tag color="green">active</Tag> : <Tag>ended</Tag>}</List.Item>} /> },
+            { key: 'sessions', label: 'Sessions', children: <List size="small" dataSource={d.sessions} renderItem={(s) => <List.Item>{when(s.at)} · <IpGeo ip={s.ip} geo={s.geo} showOrg={false} /> · {s.active ? <Tag color="green">active</Tag> : <Tag>ended</Tag>}</List.Item>} /> },
             { key: 'controls', label: 'Suspend / block history', children: <List size="small" dataSource={d.controls} locale={{ emptyText: 'None' }} renderItem={(c) => <List.Item>{when(c.at)} · {c.action} by {c.by}{c.reason ? ` · ${c.reason}` : ''}</List.Item>} /> },
           ]} />
         </>)}

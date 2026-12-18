@@ -7,6 +7,7 @@ import {
 } from '@ant-design/icons';
 import SafetyProService from '../../services/safetyproservice';
 import SecurityTrace from './SecurityTrace';
+import { GeoTag } from './IpGeo';
 
 const { Text } = Typography;
 const SEV_COLOR = { critical: 'red', high: 'volcano', medium: 'orange', low: 'default' };
@@ -122,7 +123,7 @@ const SecurityCenter = () => {
           <Card size="small" title="Top source IPs (7d)">
             <Table size="small" rowKey="ip" pagination={false} dataSource={data?.top_ips || []} loading={loading}
                    columns={[
-                     { title: 'IP', dataIndex: 'ip', render: (ip) => <Space>{ip}{blockedSet.has(ip) && <Tag color="red">blocked</Tag>}</Space> },
+                     { title: 'IP', dataIndex: 'ip', render: (ip, r) => <Space direction="vertical" size={0}><Space>{ip}{blockedSet.has(ip) && <Tag color="red">blocked</Tag>}</Space><GeoTag geo={r.geo} showOrg={false} /></Space> },
                      { title: 'Events', dataIndex: 'events', width: 70 },
                      { title: '', key: 'a', width: 50, render: (_, r) => (blockedSet.has(r.ip)
                        ? <Tooltip title="Unblock"><Button size="small" type="text" icon={<UnlockOutlined />} onClick={() => setBlock(r.ip, 'unblock')} /></Tooltip>
@@ -142,7 +143,7 @@ const SecurityCenter = () => {
             </Space.Compact>
             {(data?.blocked_ips || []).length ? (data.blocked_ips.map((b) => (
               <div key={b.ip} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 0' }}>
-                <span><Badge status="error" /> {b.ip} <Text type="secondary" style={{ fontSize: 11 }}>until {new Date(b.until).getFullYear() > new Date().getFullYear() + 5 ? 'permanent' : new Date(b.until).toLocaleString()}</Text></span>
+                <span><Badge status="error" /> {b.ip} <GeoTag geo={b.geo} showOrg={false} /> <Text type="secondary" style={{ fontSize: 11 }}>until {new Date(b.until).getFullYear() > new Date().getFullYear() + 5 ? 'permanent' : new Date(b.until).toLocaleString()}</Text></span>
                 <Button size="small" icon={<UnlockOutlined />} onClick={() => setBlock(b.ip, 'unblock')}>Unblock</Button>
               </div>
             ))) : <Text type="secondary">No IP is blocked right now</Text>}
