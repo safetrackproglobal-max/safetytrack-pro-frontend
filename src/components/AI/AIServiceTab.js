@@ -1943,7 +1943,7 @@ const CameraMonitoringBox = () => {
                 <Tag color="green">{cameraConfig.frame_rate || '30 FPS'}</Tag>
               </Descriptions.Item>
               <Descriptions.Item label="AI Model">
-                <Tag color="purple">{cameraConfig.ai_model || 'YOLOv5'}</Tag>
+                <Tag color="purple">{cameraConfig.ai_model || 'SafeTrack detector'}</Tag>
               </Descriptions.Item>
               <Descriptions.Item label="Status">
                 <Tag color={cameraConfig.status === 'active' ? 'success' : 'error'}>

@@ -465,7 +465,7 @@ const EnvironmentalCameraMonitoringPage = () => {
                 risk_score: analysisResponse.analysis.risk_score,
                 camera_id: selectedCamera,
                 analysis_type: analysisType,
-                ai_model: analysisResponse.analysis.analysis_method || 'yolov8_19class_safety',
+                ai_model: analysisResponse.analysis.analysis_method || 'safetrack_v71_rules',
                 acknowledged: false
               });
 
@@ -595,12 +595,11 @@ const EnvironmentalCameraMonitoringPage = () => {
     newSocket.on('frame_analysis', (data) => {
       const socketAnalysis = {
         risk_level: data.ppe_violations > 0 ? 'HIGH' : 'LOW',
-        risk_score: data.ppe_violations > 0 ? 65 : 25,
+        risk_score: null,                                  // the live feed sends counts only, no score
         objects_detected: data.hazards_count || 0,
         ppe_violations: data.ppe_violations || 0,
         detected_classes: data.detected_classes || [],
-        analysis_method: 'yolov8_19class_safety',
-        processing_time_ms: 150,
+        analysis_method: 'safetrack_v71_rules',
         ai_detections: data.hazards_count || 0,
         color_system_enabled: data.color_system || true
       };
@@ -622,14 +621,14 @@ const EnvironmentalCameraMonitoringPage = () => {
           violations: [{
             type: 'ppe_violation',
             severity: 'high',
-            confidence: 0.85,
-            description: 'PPE violation detected via YOLOv8'
+            confidence: null,                              // not sent by the live feed
+            description: (data.detected_classes || []).length ? `Missing PPE seen: ${data.detected_classes.join(', ')}` : 'Missing PPE seen'
           }],
           risk_level: 'high',
-          risk_score: 65,
+          risk_score: null,
           camera_id: selectedCamera,
           analysis_type: analysisType,
-          ai_model: 'yolov8_19class_safety',
+          ai_model: 'safetrack_v71_rules',
           acknowledged: false
         });
 
@@ -1334,7 +1333,7 @@ const EnvironmentalCameraMonitoringPage = () => {
                     message={`AI ${analysisType.replace('_', ' ').toUpperCase()} Analysis`}
                     description={
                       <Space direction="vertical">
-                        <div>Risk Level: {analysis.risk_level} | Score: {analysis.risk_score}</div>
+                        <div>Risk Level: {analysis.risk_level} | Score: {analysis.risk_score ?? '—'}</div>
                         <div>Objects: {analysis.objects_detected} | Violations: {analysis.violations_detected}</div>
                         {analysis.ai_detections > 0 && (
                           <div style={{ color: '#ff4d4f' }}>
@@ -1377,7 +1376,7 @@ const EnvironmentalCameraMonitoringPage = () => {
                                 <Space>
                                   <Tag color="red">VIOLATION</Tag>
                                   <span>{violation.recommendation}</span>
-                                  <span>(Confidence: {(violation.confidence * 100).toFixed(1)}%)</span>
+                                  {typeof violation.confidence === 'number' && <span>(Confidence: {(violation.confidence * 100).toFixed(1)}%)</span>}
                                   {violation.color && (
                                     <div style={{
                                       width: '12px',
@@ -1415,12 +1414,12 @@ const EnvironmentalCameraMonitoringPage = () => {
                 <Space direction="vertical" style={{ width: '100%' }}>
                   <Statistic
                     title="Current Risk Score"
-                    value={analysis.risk_score || analysis.confidence_score * 100}
+                    value={analysis.risk_score ?? (typeof analysis.confidence_score === 'number' ? Math.round(analysis.confidence_score * 100) : '—')}
                     suffix="/100"
                     valueStyle={{ color: getRiskColor(analysis.risk_level) }}
                   />
                   <Progress
-                    percent={analysis.risk_score || analysis.confidence_score * 100}
+                    percent={analysis.risk_score ?? (typeof analysis.confidence_score === 'number' ? analysis.confidence_score * 100 : 0)}
                     strokeColor={getRiskColor(analysis.risk_level)}
                     showInfo={false}
                   />

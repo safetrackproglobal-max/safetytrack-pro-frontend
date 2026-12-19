@@ -706,7 +706,7 @@ export const environmentalAIService = {
   },
 
   testYOLOv8Connection: async () => {
-    console.log('🔌 Testing YOLOv8 connection...');
+    console.log('🔌 Testing camera detector connection...');
     
     const canvas = document.createElement('canvas');
     canvas.width = 640;
