@@ -13,6 +13,7 @@ import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useTranslation } from 'react-i18next';
 import dashboardService from '../services/dashboardService';
+import MySignIns from '../components/account/MySignIns';
 
 const { Text, Title, Paragraph } = Typography;
 const TABS = ['general', 'security', 'notifications'];
@@ -317,6 +318,8 @@ function SettingsPage() {
               </Space>
             )}
           </Card>
+
+          <MySignIns />
 
           <Card title={<Space><LaptopOutlined /> Where you're signed in</Space>}
                 extra={<Button danger icon={<LogoutOutlined />} onClick={signOutEverywhere}>Sign out everywhere</Button>}>

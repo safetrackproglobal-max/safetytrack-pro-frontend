@@ -34,6 +34,7 @@ import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
 import BillingBanner from './components/BillingBanner';
+import AdminMfaBanner from './components/account/AdminMfaBanner';
 
 // ✅ SEO marketing pages (solutions, industries, compliance guides, trust, demo)
 import { marketingRoutes } from './pages/marketing/marketingRoutes';
@@ -364,7 +365,7 @@ const DashboardLayoutWrapper = ({ children }) => {
   console.log('🔍 [Layout] Path:', location.pathname, '| Full-page?', isFullPageRoute);
 
   if (isFullPageRoute) {
-    return <><AiWarningBar /><PageArea>{children}</PageArea></>;
+    return <><AdminMfaBanner /><AiWarningBar /><PageArea>{children}</PageArea></>;
   }
 
   const handleToggleSidebar = () => {
@@ -377,6 +378,7 @@ const DashboardLayoutWrapper = ({ children }) => {
       onToggleSidebar={handleToggleSidebar}
     >
       <BillingBanner />
+      <AdminMfaBanner />
       <AiWarningBar />
       <PageArea>{children}</PageArea>
     </DashboardLayout>
