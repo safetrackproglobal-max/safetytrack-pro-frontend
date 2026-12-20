@@ -903,6 +903,8 @@ function PricingPage(props) {
       const staticData = PaymentService.getStaticPricing(selectedCountry);
       setPricingData(staticData);
     }
+    // prices are ready: stop the button spinners before the (slower) payment-method lookup
+    setLoading(false);
 
     try {
       const methods = await PaymentService.getPaymentMethods(selectedCountry);
@@ -917,7 +919,6 @@ function PricingPage(props) {
       const defaultMethods = PaymentService.getDefaultPaymentMethods(selectedCountry);
       setPaymentMethods(defaultMethods);
     }
-    setLoading(false);
   };
 
   const loadUsageData = async () => {
@@ -1200,7 +1201,8 @@ function PricingPage(props) {
               {['free', 'basic', 'pro'].map((planId) => {
                 const pricing = countryPricing?.[planId];
                 const planInfo = planDefinitions[planId];
-                const isCurrentPlan = planId === currentPlanName.toLowerCase();
+                // only a signed-in user has a current plan; visitors see 'Get Started Free'
+                const isCurrentPlan = !!user && planId === currentPlanName.toLowerCase();
 
                 if (!pricing) return null;
 

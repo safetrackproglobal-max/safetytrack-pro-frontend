@@ -62,9 +62,24 @@ const list = (a) => (a && a.length ? `<ul>${a.map((x) => `<li>${x}</li>`).join('
 const faq = (f) => (f || []).map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join('');
 const L = '/free-safety-documents';
 
+// industry and standards pages: the same data their React pages show (highlights, tools, key areas, how we support it)
+const extra = (p) => {
+  const sol = (slugs) => (slugs || []).map((s) => SOLUTIONS.find((x) => x.slug === s)).filter(Boolean);
+  const comp = (slugs) => (slugs || []).map((s) => COMPLIANCE_PAGES.find((x) => x.slug === s)).filter(Boolean);
+  const ind = (slugs) => (slugs || []).map((s) => INDUSTRIES.find((x) => x.slug === s)).filter(Boolean);
+  let h = '';
+  if (p.about) h += `<h2>About ${esc(p.code || p.name)}</h2><p>${esc(p.about)}</p>`;
+  if (p.keyAreas && p.keyAreas.length) h += `<h2>Key areas</h2>${list(p.keyAreas.map(esc))}`;
+  if (p.supports && p.supports.length) h += `<h2>How SafeTrack Pro supports it</h2>${list(p.supports.map((s) => `<strong>${esc(s.title)}</strong> - ${esc(s.text)}`))}`;
+  if (p.highlights && p.highlights.length) h += `<h2>Highlights</h2>${list(p.highlights.map(esc))}`;
+  if (sol(p.modules).length) h += `<h2>Tools for ${esc(p.name)}</h2>${list(sol(p.modules).map((s) => `<a href="/${s.slug}">${esc(s.name)}</a> - ${esc(s.summary)}`))}`;
+  if (comp(p.compliance).length) h += `<h2>Standards</h2>${list(comp(p.compliance).map((c) => `<a href="/compliance/${c.slug}">${esc(c.name || c.code)}</a>`))}`;
+  if (ind(p.industries).length) h += `<h2>Industries</h2>${list(ind(p.industries).map((i) => `<a href="/industries/${i.slug}">${esc(i.name)}</a>`))}`;
+  return h;
+};
 const marketing = (p, prefix, group) => page({ faqs: p.faqs, keywords: p.keywords,
   url: `${prefix}${p.slug}`, title: p.title, description: p.description, crumbs: [['Home', '/'], [group, `${prefix}${p.slug}`]],
-  body: `<h1>${esc(p.h1 || p.name)}</h1><p>${esc(p.lead || p.description)}</p>${list((p.benefits || []).map((b) => `<strong>${esc(b.title)}</strong> - ${esc(b.text)}`))}${list((p.capabilities || []).map(esc))}${p.note ? `<p>${esc(p.note)}</p>` : ''}${faq(p.faqs)}<p><a href="${L}">Free safety documents</a> <a href="/data-use">How we use your data</a> <a href="/ai-transparency">AI transparency</a> <a href="/">Home</a></p>`,
+  body: `<h1>${esc(p.h1 || p.name)}</h1><p>${esc(p.lead || p.description)}</p>${list((p.benefits || []).map((b) => `<strong>${esc(b.title)}</strong> - ${esc(b.text)}`))}${list((p.capabilities || []).map(esc))}${extra(p)}${p.note ? `<p>${esc(p.note)}</p>` : ''}${faq(p.faqs)}<p><a href="${L}">Free safety documents</a> <a href="/data-use">How we use your data</a> <a href="/ai-transparency">AI transparency</a> <a href="/">Home</a></p>`,
 });
 SOLUTIONS.forEach((p) => marketing(p, '/', p.name));
 // free public safety tools (the calculator runs in the browser; the prerendered text explains it)
@@ -113,7 +128,11 @@ page({ url: '/products', title: 'All Safety Software Products | SafeTrack Pro', 
   crumbs: [['Home', '/'], ['All products', '/products']],
   body: `<h1>Every SafeTrack Pro product</h1>${H.MODULE_GROUPS.map(([g, slugs]) => `<h2>${esc(g)}</h2>${list(slugs.map((sl) => SOLUTIONS.find((x) => x.slug === sl)).filter(Boolean).map((p) => `<a href="/${p.slug}">${esc(p.name)}</a> - ${esc(p.summary)}`))}`).join('')}<p><a href="/free-safety-tools">Free safety tools</a> <a href="/">Home</a></p>` });
 simple('/features', 'HSE Software Features | SafeTrack Pro Global', 'Every SafeTrack Pro feature: incidents, permits, toolbox talks, worker reporting, documents, AI cameras, environment, compliance and analytics.', 'Features', 'All SafeTrack Pro tools, with a page for each.', solutionLinks);
-simple('/pricing', 'Pricing and Plans | SafeTrack Pro Global', 'SafeTrack Pro plans and prices by country, from the free plan to Pro and Enterprise. See what each plan adds: users, AI limits, certificates and support.', 'Pricing', 'Start free. Paid plans add users, AI limits and certificates. Prices depend on your country.', [['Contact', '/contact'], ['Create a free account', '/signup']]);
+// pricing: plan facts come from the maintained help articles (plan cards live in PricingPage.js and depend on the user)
+{ const arts = ['plans-prices', 'promo-code'].map((id) => HD.HELP_ARTICLES.find((a) => a.id === id)).filter(Boolean);
+  page({ url: '/pricing', title: 'Pricing and Plans | SafeTrack Pro Global', description: 'SafeTrack Pro plans and prices by country, from the free plan to Pro and Enterprise. See what each plan adds: users, AI limits, certificates and support.',
+    crumbs: [['Home', '/'], ['Pricing', '/pricing']], faqs: arts.map((a) => ({ q: a.title, a: `${a.summary} ${a.steps.join(' ')}` })),
+    body: `<h1>Pricing</h1><p>Start free. Paid plans add users, AI limits and certificates. Prices depend on your country.</p>${arts.map((a) => `<h2>${esc(a.title)}</h2><p>${esc(a.summary)}</p><ol>${a.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>${(a.notes || []).map((x) => `<p>${esc(x)}</p>`).join('')}`).join('')}${links([['Contact', '/contact'], ['Create a free account', '/signup'], ['Help centre', HD.HELP_PATH], ['Home', '/']])}` }); }
 simple('/contact', 'Contact SafeTrack Pro Global | Doha, Qatar', 'Contact SafeTrack Pro Global in Doha, Qatar: email info@safetrackproglobal.com or call +974 3325 1705 for sales, demos, support and partnership questions.', 'Contact', 'Email info@safetrackproglobal.com or call +974 3325 1705. Doha, Qatar.', [['Request a demo', '/demo'], ['Company facts', '/facts']]);
 simple('/about', 'About SafeTrack Pro Global', 'Who we are: web-based HSE software from Doha, Qatar, for construction, oil and gas, mining, manufacturing, healthcare and more, built with safety professionals.', 'About SafeTrack Pro Global', 'SafeTrack Pro Global is web-based HSE software based in Doha, Qatar.', [['Company facts', '/facts'], ['Trust centre', '/trust']]);
 simple('/terms', 'Terms and Conditions | SafeTrack Pro Global', 'Terms for using SafeTrack Pro Global, including accounts and plans, AI limits and the checks users must make, user responsibilities, data use and governing law.', 'Terms and conditions', 'AI results must be checked by a competent person before use. SafeTrack Pro assists safety professionals and does not replace them.', [['Privacy policy', '/privacy'], ['How we use your data', '/data-use']]);
