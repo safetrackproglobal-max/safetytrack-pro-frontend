@@ -82,6 +82,21 @@ function Footer() {
               </a>
             </div>
 
+            {/* ✅ Launch Ranking Badge */}
+            <div className="footer-launch-badge" style={{ marginBottom: '20px' }}>
+              <a 
+                href="https://launchranking.com/projects/safetrack-pro-global?utm_source=badge" 
+                target="_blank" 
+                rel="noopener noreferrer"
+              >
+                <img 
+                  src="https://launchranking.com/launchranking/images/badges/featured-on-light.svg" 
+                  alt="Featured on Launch Ranking" 
+                  style={{ height: '44px', width: 'auto', borderRadius: '8px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}
+                />
+              </a>
+            </div>
+
             {/* Social */}
             <div className="footer-social">
               <a href="https://linkedin.com/company/safetrackproglobal" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
