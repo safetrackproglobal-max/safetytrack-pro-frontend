@@ -14,6 +14,12 @@ import { useLanguage } from '../context/LanguageContext';
 import { useTranslation } from 'react-i18next';
 import dashboardService from '../services/dashboardService';
 import MySignIns from '../components/account/MySignIns';
+import EnterpriseSSO from '../components/enterprise/EnterpriseSSO';
+import AuditTrail from '../components/enterprise/AuditTrail';
+import CompanyRoles from '../components/enterprise/CompanyRoles';
+import OrgStructure from '../components/enterprise/OrgStructure';
+import BulkImport from '../components/enterprise/BulkImport';
+import ApiAndWebhooks from '../components/enterprise/ApiAndWebhooks';
 
 const { Text, Title, Paragraph } = Typography;
 const TABS = ['general', 'security', 'notifications'];
@@ -45,7 +51,8 @@ function SettingsPage() {
   const { currentLanguage, changeLanguage, availableLanguages, isLoading: languageLoading, isRTL } = useLanguage();
   const history = useHistory();
   const { tab } = useParams();
-  const activeTab = TABS.includes(tab) ? tab : 'general';
+  const isCompanyAdmin = user?.user_type === 'admin' && !!(user?.company_id || user?.company_name);
+  const activeTab = TABS.includes(tab) || (['enterprise', 'roles', 'sites', 'import', 'api', 'audit'].includes(tab) && isCompanyAdmin) ? tab : 'general';
   const [generalForm] = Form.useForm();
   const [passwordForm] = Form.useForm();
   const [savingGeneral, setSavingGeneral] = useState(false);
@@ -381,6 +388,25 @@ function SettingsPage() {
         </Card>
       ),
     },
+    ...(isCompanyAdmin ? [{
+      key: 'enterprise', label: <span><SafetyOutlined /> Enterprise</span>,
+      children: <EnterpriseSSO />,
+    }, {
+      key: 'roles', label: <span><KeyOutlined /> Roles</span>,
+      children: <CompanyRoles />,
+    }, {
+      key: 'sites', label: <span><GlobalOutlined /> Sites &amp; structure</span>,
+      children: <OrgStructure />,
+    }, {
+      key: 'import', label: <span><SaveOutlined /> Import</span>,
+      children: <BulkImport />,
+    }, {
+      key: 'api', label: <span><KeyOutlined /> API &amp; webhooks</span>,
+      children: <ApiAndWebhooks />,
+    }, {
+      key: 'audit', label: <span><SafetyOutlined /> Audit trail</span>,
+      children: <AuditTrail />,
+    }] : []),
   ];
 
   return (

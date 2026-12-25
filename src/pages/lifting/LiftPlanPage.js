@@ -22,6 +22,7 @@ import './lifting.css';
 import { errData } from './errors';
 import { MatPicker } from './LiftExtras';
 import { PickSchedule } from './LiftRigging';
+import SitePicker from '../../components/enterprise/SitePicker';
 
 export const STATUS = {
   draft: ['Draft', 'default'], submitted: ['Waiting for approval', 'gold'], approved: ['Approved', 'blue'], in_progress: ['In progress', 'processing'],
@@ -319,7 +320,7 @@ export default function LiftPlanPage() {
               <Section id="lp-details" title="1. Lift details">
                 <div className="lp-row">
                   <label className="lp-f lp-wide"><span>Title</span><Input value={form.title} disabled={dis} onChange={(e) => update({ title: e.target.value })} /></label>
-                  <label className="lp-f"><span>Site / location</span><Input value={form.site} disabled={dis} onChange={(e) => update({ site: e.target.value })} /></label>
+                  <label className="lp-f"><span>Site / location</span><SitePicker value={form.site} disabled={dis} onChange={(v) => update({ site: v })} aria-label="Site" /></label>
                   <label className="lp-f"><span>Industry</span>
                     <Select value={form.industry} disabled={dis} allowClear placeholder="Choose" options={meta.industries.map((x) => ({ value: x.key, label: x.label }))} onChange={(v) => update({ industry: v })} /></label>
                 </div>

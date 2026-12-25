@@ -49,7 +49,8 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import VerificationModal from '../components/VerificationModal';
-import SocialSignIn, { SOCIAL_ERRORS, SOCIAL_SIGNUP_KEY } from '../components/SocialSignIn';
+import SocialSignIn, { SOCIAL_SIGNUP_KEY, socialError } from '../components/SocialSignIn';
+import CompanySSOButton from '../components/CompanySSOButton';
 import ManualPaymentModal from '../components/ManualPaymentModal';
 import PaymentService from '../services/paymentService';
 import {
@@ -195,6 +196,12 @@ function LoginPage() {
     }
 
     if (!result.success) {
+      if (result.sso_required && result.sso_start_url) {
+        setError(result.error || 'Your company signs in with single sign-on.');
+        message.info('Your company uses single sign-on. Taking you to your company sign-in...');
+        setTimeout(() => { window.location.href = `${result.sso_start_url}&origin=${encodeURIComponent(window.location.origin)}`; }, 1200);
+        return;
+      }
       if (result.needsVerification || result.requires_verification) {
         setVerifyEmail(result.email || email);
         setShowVerification(true);
@@ -243,12 +250,12 @@ function LoginPage() {
   useEffect(() => {
     const h = new URLSearchParams((location.hash || '').replace(/^#/, ''));
     const ticket = h.get('social');
-    const socialError = h.get('social_error');
-    if ((!ticket && !socialError) || socialHandled.current === location.hash) return;
+    const socialErr = h.get('social_error');
+    if ((!ticket && !socialErr) || socialHandled.current === location.hash) return;
     socialHandled.current = location.hash;
     history.replace('/login'); // take the ticket out of the address bar and history
-    if (socialError) {
-      setError(SOCIAL_ERRORS[socialError] || SOCIAL_ERRORS.default);
+    if (socialErr) {
+      setError(socialError(socialErr));
       return;
     }
     (async () => {
@@ -507,6 +514,7 @@ function LoginPage() {
           ) : (
             <>
             <SocialSignIn disabled={loading} divider="or sign in with email" />
+            <CompanySSOButton disabled={loading} defaultEmail={form.getFieldValue && form.getFieldValue('email')} />
             <Form
               form={form}
               name="login"

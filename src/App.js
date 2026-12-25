@@ -247,6 +247,7 @@ const VerifyCertificatePage = lazyPage(() => import('./pages/VerifyCertificatePa
 const FreeToolsPage = lazyPage(() => import('./pages/tools/FreeToolsPage'));
 const SharedRecordPage = lazyPage(() => import('./pages/SharedRecordPage'));
 const LiftSharePage = lazyPage(() => import('./pages/LiftSharePage'));
+const StatusPage = lazyPage(() => import('./pages/StatusPage'));
 const NotificationsPage = lazyPage(() => import('./pages/NotificationsPage'));
 const AnalyticsPage = lazyPage(() => import('./pages/AnalyticsPage'));
 const TeamManagementPage = lazyPage(() => import('./pages/TeamManagementPage'));
@@ -585,6 +586,7 @@ const AppContent = () => {
           <Route path="/verify/:id"><VerifyCertificatePage /></Route>
           <Route path="/shared/:token"><SharedRecordPage /></Route>
           <Route path="/lift/:token"><LiftSharePage /></Route>
+          <Route exact path="/status"><MainLayoutWrapper><StatusPage /></MainLayoutWrapper></Route>
           <Route path="/survey/:token"><SurveyPublicPage /></Route>
           <Route path="/emergency/:token"><EmergencyCardPage /></Route>
 

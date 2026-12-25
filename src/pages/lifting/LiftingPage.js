@@ -14,6 +14,7 @@ import { CardsRegister, TemplatesPage } from './LiftAdmin';
 import QuickStart from './QuickStart';
 import { WeightTool, RiggingTool, GroundTool, WindTool, PowerTool, CapacityTool, normalizeMeta } from './LiftTools';
 import { OffCentreTool, SpreaderTool, PickScheduleTool, TailingTool } from './LiftRigging';
+import SitePicker from '../../components/enterprise/SitePicker';
 import '../Modules/environmentalShell.css';
 import './lifting.css';
 import { errData } from './errors';
@@ -187,7 +188,7 @@ function NewPlan({ open, meta, template, onClose, onCreated }) {
         <label className="lp-f"><span>Lift method</span><Select value={v.lift_method} onChange={(x) => setV({ ...v, lift_method: x })}
           options={[{ value: 'single', label: 'Single crane / machine' }, { value: 'tandem', label: 'Tandem (two cranes)' }, { value: 'personnel', label: 'Lifting people (basket)' }]} /></label>
         <div className="lp-row">
-          <label className="lp-f"><span>Site</span><Input value={v.site} onChange={(e) => setV({ ...v, site: e.target.value })} /></label>
+          <label className="lp-f"><span>Site</span><SitePicker value={v.site} onChange={(x) => setV({ ...v, site: x })} aria-label="Site" /></label>
           <label className="lp-f"><span>Industry</span><Select allowClear placeholder="Choose" value={v.industry} onChange={(x) => setV({ ...v, industry: x })}
             options={(meta?.industries || []).map((x) => ({ value: x.key, label: x.label }))} /></label>
         </div>

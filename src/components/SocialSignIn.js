@@ -42,7 +42,22 @@ export const SOCIAL_ERRORS = {
   unavailable: "That sign-in option isn't available right now.",
   ticket_invalid: 'That sign-in link has expired. Please try again.',
   default: "We couldn't sign you in with that account. Please try again.",
+  // company single sign-on
+  sso_unavailable: "Single sign-on isn't set up for that email address. Sign in with your email and password, or ask your administrator.",
+  sso_domain_not_allowed: "That email isn't on one of your company's verified domains. Ask your administrator.",
+  sso_account_elsewhere: 'This email already belongs to an account outside your company, so single sign-on cannot use it. Contact support.',
+  sso_not_provisioned: "You don't have an account yet. Ask your administrator to add you.",
+  sso_deactivated: 'Your account has been switched off by your company. Ask your administrator.',
+  sso_bad_signature: "Your company's sign-in reply could not be verified. Ask your administrator to check the SSO certificate.",
+  sso_expired: 'That took too long. Please try again.',
+  sso_bad_state: 'Please start the sign-in again from this page.',
+  sso_replay: 'Please start the sign-in again from this page.',
+  sso_idp_refused: 'Your company sign-in was not completed.',
+  sso_encrypted: 'Your company sends encrypted sign-in replies, which are not supported yet. Ask your administrator to turn assertion encryption off.',
+  sso_test_expired: 'The test link expired. Run the test again.',
+  sso_default: "Company single sign-on didn't work. Please try again or ask your administrator.",
 };
+export const socialError = (code) => SOCIAL_ERRORS[code] || (String(code || '').startsWith('sso_') ? SOCIAL_ERRORS.sso_default : SOCIAL_ERRORS.default);
 
 export const SOCIAL_SIGNUP_KEY = 'socialSignup';
 

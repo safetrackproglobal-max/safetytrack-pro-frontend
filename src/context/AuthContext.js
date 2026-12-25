@@ -563,6 +563,11 @@ export const AuthProvider = ({ children }) => {
         };
       }
 
+      // ---------- 403: the company signs in with single sign-on ----------
+      if (status === 403 && res?.code === 'sso_required') {
+        return { success: false, sso_required: true, sso_start_url: res.sso_start_url, error: res.error };
+      }
+
       // ---------- 401: invalid credentials ----------
       if (status === 401) {
         return {

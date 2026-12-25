@@ -1,0 +1,76 @@
+// Public status page (/status): current state of each part of the service and 90 days of daily uptime, from
+// the service's own once-a-minute heartbeat (/api/public/status). States always pair colour with an icon and a word.
+import React, { useEffect, useState } from 'react';
+import { Button, Card, Skeleton, Table, Tooltip, Typography } from 'antd';
+import { CheckCircleFilled, ExclamationCircleFilled, CloseCircleFilled, QuestionCircleFilled } from '@ant-design/icons';
+import SEO from '../components/SEO';
+import api from '../services/api';
+
+const { Title, Text, Paragraph } = Typography;
+const STATUS = { good: '#0aac23', warning: '#fbb315', serious: '#f18a59', critical: '#dc3c3d', none: '#e5e7eb' };
+const STATE = {
+  operational: { icon: <CheckCircleFilled style={{ color: STATUS.good }} />, word: 'Working' },
+  degraded: { icon: <ExclamationCircleFilled style={{ color: STATUS.warning }} />, word: 'Slow or partly working' },
+  down: { icon: <CloseCircleFilled style={{ color: STATUS.critical }} />, word: 'Not working' },
+  unknown: { icon: <QuestionCircleFilled style={{ color: '#9ca3af' }} />, word: 'No recent check' },
+};
+const band = (p) => (p == null ? 'none' : p >= 99.9 ? 'good' : p >= 99 ? 'warning' : p >= 95 ? 'serious' : 'critical');
+
+export default function StatusPage() {
+  const [d, setD] = useState(null);
+  const [err, setErr] = useState(false);
+  const [table, setTable] = useState(false);
+  useEffect(() => {
+    let on = true;
+    const load = () => api.get('/public/status').then((r) => { if (on) { setD(r.data); setErr(false); } }).catch(() => on && setErr(true));
+    load();
+    const t = setInterval(load, 60000);
+    return () => { on = false; clearInterval(t); };
+  }, []);
+  const all = d && d.components.every((c) => c.state === 'operational');
+  return (
+    <div style={{ maxWidth: 900, margin: '0 auto', padding: '32px 16px' }}>
+      <SEO title="Service status | SafeTrack Pro Global" description="Live status of the SafeTrack Pro Global app, database and background jobs, with 90 days of uptime." canonical="/status" />
+      <Title level={1} style={{ fontSize: 30 }}>Service status</Title>
+      {err && !d && <Card><Text>We could not reach the service to check its status. If this lasts, the service may be down; e-mail info@safetrackproglobal.com.</Text></Card>}
+      {!d && !err && <Skeleton active />}
+      {d && (
+        <>
+          <Card style={{ marginBottom: 16, borderColor: all ? STATUS.good : STATUS.warning }}>
+            <Title level={4} style={{ margin: 0 }}>{all ? STATE.operational.icon : STATE.degraded.icon} {all ? 'Everything is working' : 'Some parts need attention'}</Title>
+            <Text type="secondary">Checked {new Date(d.checked_at).toLocaleString()}</Text>
+          </Card>
+          <Card title="Parts of the service" style={{ marginBottom: 16 }}>
+            {d.components.map((c) => (
+              <div key={c.key} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid #f0f0f0' }}>
+                <Text>{c.label}</Text>
+                <span>{(STATE[c.state] || STATE.unknown).icon} <Text>{(STATE[c.state] || STATE.unknown).word}</Text>{c.latency_ms != null ? <Text type="secondary"> · {c.latency_ms} ms</Text> : null}</span>
+              </div>
+            ))}
+          </Card>
+          <Card title={`Uptime, last 90 days${d.uptime_pct != null ? `: ${d.uptime_pct}%` : ''}`} extra={<Button size="small" onClick={() => setTable(!table)}>{table ? 'Show as bars' : 'Show as a table'}</Button>}>
+            {!table ? (
+              <div role="img" aria-label={`Daily uptime for the last 90 days${d.uptime_pct != null ? `, average ${d.uptime_pct} percent` : ''}`} style={{ display: 'flex', gap: 2, height: 36, alignItems: 'stretch' }}>
+                {d.days.map((x) => (
+                  <Tooltip key={x.day} title={`${x.day}: ${x.uptime_pct == null ? 'not measured yet' : `${x.uptime_pct}% up`}`}>
+                    <div style={{ flex: 1, minWidth: 3, borderRadius: 2, background: STATUS[band(x.uptime_pct)] }} />
+                  </Tooltip>
+                ))}
+              </div>
+            ) : (
+              <Table size="small" rowKey="day" pagination={{ pageSize: 15 }} dataSource={[...d.days].reverse()}
+                columns={[{ title: 'Day', dataIndex: 'day' }, { title: 'Uptime', key: 'u', render: (_, x) => (x.uptime_pct == null ? 'not measured yet' : `${x.uptime_pct}%`) }]} />
+            )}
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6 }}><Text type="secondary" style={{ fontSize: 12 }}>90 days ago</Text><Text type="secondary" style={{ fontSize: 12 }}>Today</Text></div>
+            <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 10, fontSize: 12 }}>
+              {[['good', '99.9% or more'], ['warning', '99% to 99.9%'], ['serious', '95% to 99%'], ['critical', 'under 95%'], ['none', 'not measured yet']].map(([k, l]) => (
+                <span key={k}><span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 2, background: STATUS[k], marginRight: 5, verticalAlign: 'middle' }} />{l}</span>
+              ))}
+            </div>
+            <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 12 }}>{d.method}{d.measured_since ? ` Measured since ${new Date(d.measured_since).toLocaleDateString()}.` : ''}</Paragraph>
+          </Card>
+        </>
+      )}
+    </div>
+  );
+}

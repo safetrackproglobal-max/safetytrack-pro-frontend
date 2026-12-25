@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { message as antdMessage } from 'antd';
 
 // ============================================================
 // DEBUGGING - Non-intrusive
@@ -1121,6 +1122,20 @@ const setupInterceptors = () => {
         }
       } else if (status === 403) {
         console.warn('Access forbidden - insufficient permissions');
+        if (errorData?.code === 'IP_NOT_ALLOWED') {
+          window.__ipDeniedShown = window.__ipDeniedShown || 0;
+          if (Date.now() - window.__ipDeniedShown > 15000) { window.__ipDeniedShown = Date.now(); antdMessage.warning(errorData.error, 8); }
+        }
+        if (errorData?.code === 'ROLE_DENIED') {
+          // company role limits this area: one plain message per area, not one per failed request
+          const k = `role:${errorData.area}`;
+          const now = Date.now();
+          window.__roleDeniedShown = window.__roleDeniedShown || {};
+          if (!window.__roleDeniedShown[k] || now - window.__roleDeniedShown[k] > 15000) {
+            window.__roleDeniedShown[k] = now;
+            antdMessage.warning(errorData.error || 'Your role does not allow this. Ask your administrator.', 6);
+          }
+        }
         
         if (errorData?.code === 'INSUFFICIENT_PLAN' && !superAdmin) {
           showUpgradeModal({
