@@ -12,7 +12,7 @@ import { buildReal, craneMaterials, hookBlock, liveRod, rodMesh, rbox, setRod, s
 import { STATUS as UST, utilStatus } from './CraneCharts';
 import { OperatePanel, liveState, partKey, partLabel, liveClash, tandemState, TandemPanel } from './LiftOperate';
 import api from '../../services/api';
-import { Button, Segmented, Slider, Switch, Tag, Tooltip, message } from 'antd';
+import { Button, Modal, Segmented, Slider, Switch, Tag, Tooltip, message } from 'antd';
 import {
   CameraOutlined, ReloadOutlined, ArrowLeftOutlined, ArrowRightOutlined, ArrowUpOutlined, ArrowDownOutlined, SyncOutlined,
   CaretRightOutlined, PauseOutlined, StepBackwardOutlined, WarningFilled, CloseCircleFilled, CheckCircleFilled,
@@ -811,6 +811,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
 
   // augmented reality: Android (WebXR immersive-ar, place on a surface) or iPhone / iPad (Quick Look with a USDZ export)
   const [arBusy, setArBusy] = useState(false);
+  const [arLink, setArLink] = useState(null);   // iPhone / iPad: AR Quick Look opens only from a direct tap, so the file is made first
   const arSupport = useRef(null);
   useEffect(() => {
     if (navigator.xr && navigator.xr.isSessionSupported) navigator.xr.isSessionSupported('immersive-ar').then((ok) => { arSupport.current = ok ? 'webxr' : null; }).catch(() => {});
@@ -931,7 +932,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
     const s = st.current; const m = s.model; if (!m) return;
     let ok = false;
     try { ok = !!(navigator.xr && await navigator.xr.isSessionSupported('immersive-vr')); } catch (e) { ok = false; }
-    if (!ok) { message.info('VR needs a VR headset browser (for example on a standalone headset) or a PC browser with a connected headset.'); return; }
+    if (!ok) { message.info('VR needs a VR headset browser (for example on a standalone headset), Chrome on an Android phone in a phone VR viewer, or a PC browser with a connected headset. iPhone Safari does not offer VR.'); return; }
     const r = s.renderer; r.xr.enabled = true;
     let session;
     try { session = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'bounded-floor'] }); }
@@ -954,8 +955,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
         if (scaleMode === 'table') root.scale.setScalar(0.02);
         const data = await new USDZExporter().parseAsync(root);
         const url = URL.createObjectURL(new Blob([data], { type: 'model/vnd.usdz+zip' }));
-        const a = document.createElement('a'); a.rel = 'ar'; a.href = url; a.appendChild(document.createElement('img')); a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        setArLink((old) => { if (old) URL.revokeObjectURL(old.url); return { url, table: scaleMode === 'table' }; });
       } catch (e) { message.error('Could not prepare the AR view on this device.'); }
       setArBusy(false);
       return;
@@ -963,8 +963,22 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
     if (arSupport.current !== 'webxr') { message.info('AR needs Chrome on an Android phone with ARCore, or Safari on an iPhone / iPad.'); return; }
     const r = s.renderer; r.xr.enabled = true;
     let session;
-    try { session = await navigator.xr.requestSession('immersive-ar', { requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay'], domOverlay: { root: document.body } }); }
-    catch (e) { r.xr.enabled = false; message.error('The AR session could not start on this device.'); return; }
+    // own small overlay (the whole page as overlay would cover the camera): a hint and an exit button
+    const ov = document.createElement('div');
+    ov.setAttribute('style', 'position:fixed;inset:0;pointer-events:none;font:15px system-ui,sans-serif;color:#fff');
+    const hint = document.createElement('div');
+    hint.setAttribute('style', 'position:absolute;top:16px;left:12px;right:12px;text-align:center;background:rgba(0,0,0,.55);padding:10px 12px;border-radius:10px');
+    hint.textContent = scaleMode === 'table' ? 'Move the phone slowly over a table. Tap the green ring to put the 1:50 model there.'
+      : 'Move the phone slowly over the ground. Tap the green ring where the crane will stand (full size).';
+    const exit = document.createElement('button');
+    exit.type = 'button'; exit.textContent = 'Exit AR';
+    exit.setAttribute('style', 'position:absolute;bottom:28px;left:50%;transform:translateX(-50%);pointer-events:auto;padding:12px 28px;font-size:16px;border:0;border-radius:24px;background:#fff;color:#111');
+    exit.addEventListener('beforexrselect', (e) => e.preventDefault());
+    ov.appendChild(hint); ov.appendChild(exit);
+    document.body.appendChild(ov);
+    try { session = await navigator.xr.requestSession('immersive-ar', { requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay'], domOverlay: { root: ov } }); }
+    catch (e) { ov.remove(); r.xr.enabled = false; message.error('The AR session could not start on this device.'); return; }
+    exit.addEventListener('click', () => session.end());
     const arScene = new THREE.Scene(); arScene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.4));
     const placed = m.root.clone(true); placed.visible = false;
     placed.traverse((o) => { if (o.isSprite || (o.userData && o.userData.siteGround)) o.visible = false; });
@@ -976,8 +990,12 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
     await r.xr.setSession(session);
     const ref = await session.requestReferenceSpace('viewer');
     const hitSrc = await session.requestHitTestSource({ space: ref });
-    session.addEventListener('select', () => { if (reticle.visible) { placed.position.setFromMatrixPosition(reticle.matrix); placed.visible = true; } });
-    session.addEventListener('end', () => { r.setAnimationLoop(null); r.xr.enabled = false; });
+    session.addEventListener('select', () => {
+      if (!reticle.visible) return;
+      placed.position.setFromMatrixPosition(reticle.matrix); placed.visible = true;
+      hint.textContent = 'Placed. Walk around it; tap another spot to move it.';
+    });
+    session.addEventListener('end', () => { r.setAnimationLoop(null); r.xr.enabled = false; ov.remove(); });
     r.setAnimationLoop((t, frame) => {
       if (frame) {
         const hits = frame.getHitTestResults(hitSrc);
@@ -1435,6 +1453,16 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
         <Button size="small" loading={arBusy} onClick={() => startAR('real')} aria-label="View on site in AR">AR on site</Button>
         <Button size="small" loading={arBusy} onClick={() => startAR('table')} aria-label="View on a table in AR">AR on a table</Button>
         <Button size="small" onClick={startVR} aria-label="View in VR">VR</Button>
+        <Modal open={!!arLink} onCancel={() => setArLink(null)} footer={null} title="View in AR" width={360}>
+          {arLink && (
+            <div style={{ textAlign: 'center' }}>
+              <p>{arLink.table ? 'The 1:50 model is ready. Tap below, then point the camera at a table.' : 'The full-size model is ready. Tap below, then point the camera at the ground where the crane will stand.'}</p>
+              <a rel="ar" href={arLink.url} data-testid="ar-quicklook" style={{ display: 'inline-block', padding: '10px 22px', background: '#1677ff', color: '#fff', borderRadius: 20 }}>
+                <img alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />Open in AR
+              </a>
+            </div>
+          )}
+        </Modal>
         {site && site.models && site.models.length > 0 && site.onModelMove && <span className="rd-tog"><Tooltip title="Drag a model; R = turn, Tab = next model."><Switch size="small" checked={moveModels} onChange={setMoveModels} aria-label="Move models" /> Move models</Tooltip></span>}
         <span className="rd-tog"><Switch size="small" checked={measuring} onChange={(v) => { setMeasuring(v); setMeas(null); }} aria-label="Measure" /> Measure</span>
         {meas && <Tag color="orange" data-testid="l3d-meas">{meas.d3} m (across {meas.dh}, up {meas.dv})</Tag>}
