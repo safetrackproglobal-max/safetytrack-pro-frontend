@@ -8,6 +8,7 @@ import { Alert, Button, Card, Col, Empty, Row, Segmented, Select, Skeleton, Spac
 import { FallOutlined, LineChartOutlined, RiseOutlined } from '@ant-design/icons';
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { apiGet } from '../services/api';
+import RiskForecastCard from '../components/siteIndex/RiskForecastCard';
 
 const { Title, Text, Paragraph } = Typography;
 const OI = ['#0072B2', '#009E73', '#E69F00', '#56B4E9', '#CC79A7', '#F0E442', '#000000'];
@@ -126,6 +127,7 @@ export default function SiteSafetyIndexPage() {
             {[['#009E73', '85 and over'], ['#56B4E9', '70-84'], ['#E69F00', '50-69'], ['#D55E00', 'under 50'], ['#eef2f6', 'no data']].map(([c, l]) => <span key={l}><span style={{ display: 'inline-block', width: 12, height: 12, background: c, borderRadius: 2, marginRight: 4, verticalAlign: -2 }} />{l}</span>)}
           </Space>
         </Card>
+        <RiskForecastCard style={card} />
         <Card style={card} title="How the index is worked out">
           <Table size="small" pagination={false} rowKey="key" dataSource={d.parts}
             columns={[{ title: 'Part', dataIndex: 'name' }, { title: 'Weight', dataIndex: 'weight', width: 80 }, { title: 'Rule (0-100, higher is better)', key: 'r', render: (_, p) => d.rules[p.key] },

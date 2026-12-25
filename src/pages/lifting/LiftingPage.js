@@ -4,8 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 import { Alert, Button, Drawer, Empty, Input, Modal, Select, Spin, Tag } from 'antd';
 import {
-  AppstoreOutlined, CalculatorOutlined, MenuOutlined, PlusOutlined, DashboardOutlined, GoldOutlined, LinkOutlined,
-  ColumnHeightOutlined, CloudOutlined, ThunderboltOutlined, ToolOutlined, DatabaseOutlined, IdcardOutlined, FileAddOutlined, SearchOutlined, SafetyCertificateOutlined, FileProtectOutlined, FilePdfOutlined
+  AppstoreOutlined, CalculatorOutlined, MenuOutlined, PlusOutlined, DashboardOutlined, GoldOutlined, LinkOutlined, ColumnHeightOutlined, CloudOutlined, ThunderboltOutlined, ToolOutlined, DatabaseOutlined, IdcardOutlined, FileAddOutlined, SearchOutlined, SafetyCertificateOutlined, FileProtectOutlined, FilePdfOutlined, NodeIndexOutlined, ApartmentOutlined, OrderedListOutlined, RotateRightOutlined,
 } from '@ant-design/icons';
 import HoverNav, { NavList } from '../../components/nav/HoverNav';
 import api from '../../services/api';
@@ -14,6 +13,7 @@ import CraneLibrary from './CraneLibrary';
 import { CardsRegister, TemplatesPage } from './LiftAdmin';
 import QuickStart from './QuickStart';
 import { WeightTool, RiggingTool, GroundTool, WindTool, PowerTool, CapacityTool, normalizeMeta } from './LiftTools';
+import { OffCentreTool, SpreaderTool, PickScheduleTool, TailingTool } from './LiftRigging';
 import '../Modules/environmentalShell.css';
 import './lifting.css';
 import { errData } from './errors';
@@ -25,6 +25,10 @@ const GROUPS = [
       { key: 'capacity', label: 'Capacity check', hint: 'Load, hook block and rigging against the chart', icon: <DashboardOutlined /> },
       { key: 'weight', label: 'Weight and centre of gravity', hint: 'From material and shape', icon: <GoldOutlined /> },
       { key: 'rigging', label: 'Slings and rigging', hint: 'Sling angles and assembly rating', icon: <LinkOutlined /> },
+      { key: 'offcentre', label: 'Off-centre load', hint: 'Leg loads and sling lengths when the CoG is off centre', icon: <NodeIndexOutlined /> },
+      { key: 'spreader', label: 'Spreader / lifting beam', hint: 'End loads, top slings, compression or bending', icon: <ApartmentOutlined /> },
+      { key: 'picks', label: 'Pick schedule', hint: 'Many picks with one crane set-up', icon: <OrderedListOutlined /> },
+      { key: 'tailing', label: 'Tailing / upending', hint: 'Two cranes turning a vessel or column upright', icon: <RotateRightOutlined /> },
       { key: 'ground', label: 'Ground bearing pressure', hint: 'Outrigger mats against the ground', icon: <ColumnHeightOutlined /> },
       { key: 'wind', label: 'Wind on the load', hint: 'Lower wind limit for big, light loads', icon: <CloudOutlined /> },
       { key: 'power', label: 'Power line distances', hint: 'Minimum clearance by voltage', icon: <ThunderboltOutlined /> },
@@ -139,7 +143,7 @@ function Templates({ meta }) {
     </div>
   );
 }
-const TOOLS = { capacity: CapacityTool, weight: WeightTool, rigging: RiggingTool, ground: GroundTool, wind: WindTool, power: PowerTool,
+const TOOLS = { capacity: CapacityTool, weight: WeightTool, rigging: RiggingTool, offcentre: OffCentreTool, spreader: SpreaderTool, picks: PickScheduleTool, tailing: TailingTool, ground: GroundTool, wind: WindTool, power: PowerTool,
   permits: PermitRegister, safety: SafetyInstructions, templates: Templates, cranes: CraneLibrary, cards: CardsRegister, 'plan-templates': TemplatesPage };
 const tabOf = (search) => { const t = new URLSearchParams(search).get('tab'); return TOOLS[t] ? t : 'plans'; };
 // planned_start is the site's local time as typed (no timezone), so show it as it is.

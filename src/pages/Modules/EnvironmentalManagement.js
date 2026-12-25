@@ -26,6 +26,7 @@ import SatellitePage from '../SatellitePage';
 import SatelliteAnalytics from '../../components/satellite/SatelliteAnalytics';
 import LocationCheck from '../../components/environmental/LocationCheck';
 import FloodPlanning from '../../components/flood/FloodPlanning';
+import LiveSensors from '../../components/environmental/LiveSensors';
 import MonitoringPlan from '../../components/environmental/MonitoringPlan';
 import CommunityComplaints from '../../components/environmental/CommunityComplaints';
 
@@ -78,6 +79,7 @@ const ENV_GROUPS = [
   {
     key: 'e-monitor', label: 'Monitor', icon: <GlobalOutlined />, items: [
       { key: 'live-monitoring', label: 'Live map', hint: 'Sites, detections and cameras', icon: <GlobalOutlined /> },
+      { key: 'live-sensors', label: 'Live sensors', hint: 'Readings pushed by connected sensors, limits and exceedance alerts', icon: <CloudOutlined /> },
       { key: 'monitoring-plan', label: 'Monitoring plan', hint: 'Sampling points, schedule, permit limits, missed samples', icon: <ScheduleOutlined /> },
       { key: 'flood-plan', label: 'Rain and flood planning', hint: 'Flood level per place and day for permits, Ready Checks and briefings', icon: <CloudOutlined /> },
       { key: 'location-check', label: 'Location check', hint: 'Water and air quality, forecast and field tests at any point', icon: <EnvironmentOutlined /> },
@@ -474,10 +476,11 @@ function EnvironmentalManagement() {
       {activeTab === 'satellite' && <div className="ev-section"><SatellitePage embedded /></div>}
       {activeTab === 'location-check' && <div className="ev-section"><LocationCheck /></div>}
       {activeTab === 'flood-plan' && <div className="ev-section"><FloodPlanning /></div>}
+      {activeTab === 'live-sensors' && <div className="ev-section"><LiveSensors /></div>}
       {activeTab === 'monitoring-plan' && <div className="ev-section"><MonitoringPlan /></div>}
       {activeTab === 'complaints' && <div className="ev-section"><CommunityComplaints /></div>}
       {SAT_VIEWS[activeTab] && <div className="ev-section"><SatelliteAnalytics view={SAT_VIEWS[activeTab]} /></div>}
-      {!['overview', 'ai-services', 'ghg', 'satellite', 'location-check', 'flood-plan', 'monitoring-plan', 'complaints'].includes(activeTab) && !SAT_VIEWS[activeTab] && !REPORT_KIND[activeTab] && (
+      {!['overview', 'ai-services', 'ghg', 'satellite', 'location-check', 'flood-plan', 'live-sensors', 'monitoring-plan', 'complaints'].includes(activeTab) && !SAT_VIEWS[activeTab] && !REPORT_KIND[activeTab] && (
         <div className="ev-section"><AdvancedEnvironmentalDashboard key={dataVersion} section={activeTab} /></div>
       )}
 

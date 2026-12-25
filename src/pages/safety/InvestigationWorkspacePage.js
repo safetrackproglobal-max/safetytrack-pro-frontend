@@ -9,6 +9,7 @@ import IncidentComments from '../../components/incident/IncidentComments';
 import InvestigationAssignment from '../../components/incident/InvestigationAssignment';
 import WitnessStatementForm from '../../components/incident/WitnessStatementForm';
 import AuditTrailViewer from '../../components/incident/AuditTrailViewer';
+import IncidentTriagePanel from '../../components/incident/IncidentTriagePanel';
 import notificationService from '../../services/notificationService';
 import { useAuth } from '../../context/AuthContext';
 import SendToDocumentControl, { incidentToDocument } from '../../components/submissions/SendToDocumentControl';
@@ -57,6 +58,7 @@ const InvestigationWorkspacePage = () => {
           <SendToDocumentControl save={() => incidentToDocument(incident.id)} title={`Incident Report ${incident.incident_number || incident.id}`} />
         )}
       >
+        <IncidentTriagePanel incidentId={incident.id} onSeverityChange={(severity) => setIncident({ ...incident, severity })} />
         <Tabs defaultActiveKey="timeline" type="card">
           <TabPane tab="Timeline" key="timeline">
             <IncidentTimeline incident={incident} />

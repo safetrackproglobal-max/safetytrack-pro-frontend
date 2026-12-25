@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "antd/dist/reset.css";
+import "leaflet/dist/leaflet.css";
 import "./styles/main.css";
 import "./i18n";
 

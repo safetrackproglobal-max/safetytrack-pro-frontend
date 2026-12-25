@@ -1,7 +1,7 @@
 // Crane library: the company's cranes with their load charts, pasted from the maker's chart (Excel, CSV or PDF table).
 // Plans pick a crane + configuration + boom length; the server reads the chart with conservative rules.
 import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, Button, Drawer, Empty, Input, InputNumber, Modal, Popconfirm, Segmented, Select, Spin, Tabs, Tag, message } from 'antd';
+import { Alert, Button, Drawer, Empty, Input, InputNumber, Modal, Popconfirm, Segmented, Select, Spin, Tabs, Tag, Upload, message } from 'antd';
 import { PlusOutlined, CheckCircleFilled, ExperimentOutlined, DeleteOutlined, SafetyCertificateOutlined } from '@ant-design/icons';
 import api from '../../services/api';
 import { ChartHeat, CapacityCurves } from './CraneCharts';
@@ -25,6 +25,15 @@ function ZoneEditor({ cfg, setCfg, zone, disabled }) {
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [probs, setProbs] = useState([]);
+  const [ai, setAi] = useState(null);       // AI reading of a PDF chart page: shown for checking, put in the box only on request
+  const [page, setPage] = useState(1);
+  const fromPdf = async (file) => {
+    setBusy(true); setProbs([]); setAi(null);
+    const fd = new FormData(); fd.append('file', file); fd.append('page', String(page || 1));
+    try { const r = await api.post('/lifting/charts/from-pdf', fd); setAi(r.data.data); }
+    catch (e) { setProbs([errData(e).error || 'Could not read the PDF']); } finally { setBusy(false); }
+    return false;
+  };
   const read = async () => {
     setBusy(true); setProbs([]);
     try {
@@ -61,6 +70,24 @@ function ZoneEditor({ cfg, setCfg, zone, disabled }) {
             <Input.TextArea rows={5} value={text} onChange={(e) => setText(e.target.value)} spellCheck={false}
               placeholder={'Radius\t11.0\t15.2\t19.4\n3.0\t60\t52\t\n4.0\t50\t46\t38\n5.0\t42\t40\t34\n\nFirst row: boom lengths (m). First column: radius (m). Blank or "-" = not allowed.'} /></label>
           <Button onClick={read} loading={busy} disabled={!text.trim()}>Read the pasted chart</Button>
+          <div className="lp-row" style={{ marginTop: 8, alignItems: 'center', gap: 8 }}>
+            <span className="lp-muted">Or read it from the maker&apos;s PDF with AI, page</span>
+            <InputNumber size="small" min={1} max={500} value={page} onChange={setPage} aria-label="PDF page" style={{ width: 70 }} />
+            <Upload accept=".pdf" showUploadList={false} beforeUpload={fromPdf}><Button size="small" loading={busy}>Choose the PDF</Button></Upload>
+          </div>
+          {ai && (
+            <Alert style={{ marginTop: 8 }} type="info" showIcon message={`AI read ${ai.booms.length} boom lengths, ${ai.radii.length} radii, ${ai.cells} capacities from page ${ai.page} of ${ai.pages}.`}
+              description={(
+                <div>
+                  {ai.configuration && <div>Configuration on the page: <b>{ai.configuration}</b></div>}
+                  {ai.units_note && <div>Units: {ai.units_note}</div>}
+                  {[...ai.warnings, ...ai.problems].map((w) => <div key={w} style={{ color: '#b45309' }}>{w}</div>)}
+                  <pre style={{ maxHeight: 160, overflow: 'auto', fontSize: 11, background: '#f8fafc', padding: 6 }}>{ai.grid}</pre>
+                  <p className="lp-muted">{ai.note}</p>
+                  <Button size="small" type="primary" onClick={() => { setText(ai.grid); setAi(null); }}>Put it in the box to check</Button>
+                </div>
+              )} />
+          )}
         </div>
       )}
       {probs.length > 0 && <Alert type="warning" showIcon message="Check the pasted chart" description={<ul className="lp-list">{probs.map((p) => <li key={p}>{p}</li>)}</ul>} />}

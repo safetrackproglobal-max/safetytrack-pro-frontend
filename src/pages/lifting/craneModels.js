@@ -5,6 +5,7 @@
 //   anim.onBoom = [fn(th)]               (luffing cylinders, pendants, topping lifts that follow the boom angle)
 //   anim.trolley                         (object whose position.x is the hook radius), anim.maxR (largest radius)
 import * as THREE from 'three';
+import { boomHead, carrierDetails, stripeBeamEnd } from './craneDetail';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
@@ -281,6 +282,7 @@ function wheeled(sc, fixed, upper, M, anim, loader, info = {}) {
   const axles = loader ? [-4.6, -3.2, 3.6] : [-4.8, -3.3, 0.9, 2.4, 3.9];
   const tr = loader ? 0.52 : 0.62;
   axles.forEach((x) => [1.0, -1.0].forEach((z) => tyre(fixed, M, x, z, tr, 0.5)));
+  if (!loader && !info.lite) carrierDetails(fixed, upper, M, axles, tr);
   const setup = info.outriggers || 'full';
   const onTyres = setup === 'on_tyres';
   const spread = info.spread_m || sc.outrigger_spread_m || (loader ? 5.5 : 7) * (setup === 'partial' ? 0.75 : 1);
@@ -292,6 +294,7 @@ function wheeled(sc, fixed, upper, M, anim, loader, info = {}) {
     [1, -1].forEach((s) => {
       const bl = Math.max(0.2, sp - 1.25);
       if (!onTyres) fixed.add(rbox(M.paint, 0.4, 0.32, bl, x, 1.15, s * (1.25 + bl / 2), 0.03));
+      if (!onTyres && !info.lite && bl > 0.6) stripeBeamEnd(fixed, x, 1.25, bl, s);
       fixed.add(cylY(M.paint, 0.16, 0.6, x, 0.75, s * sp, 16));
       if (onTyres) return;                                                                   // jacks up, carrier on its tyres
       fixed.add(cylY(M.chrome, 0.1, 0.5, x, 0.28, s * sp, 12));
@@ -320,7 +323,8 @@ function wheeled(sc, fixed, upper, M, anim, loader, info = {}) {
     const v = sc.values || {}; const L0 = v.boom_m || Math.hypot(tip[0] - base[0], tip[1] - base[1]);
     const W = loader ? 0.38 : clamp(L0 / 45, 0.55, 1.1); const H = W * 1.25;
     const n = loader ? 4 : clamp(Math.round(L0 / 10) + 1, 3, 6);
-    upper.add(makePivot(base, tip, anim, (g, L) => teleBoom(g, M, L, W, H, n)));
+    const kh = 1 - 0.09 * (n - 1);
+    upper.add(makePivot(base, tip, anim, (g, L) => { teleBoom(g, M, L, W, H, n); if (!loader && !info.lite) boomHead(g, L, W * kh, H * kh, info.parts || 2); }));
     const hy = hydro(M, (loader ? 0.11 : 0.2) * (W / 0.8 + 0.4)); upper.add(hy);
     const A = loader ? [0.55, 2.4, 0] : [1.15, 2.35, 0]; const s = Math.min(anim.boom.L * 0.38, loader ? 2.2 : 8);
     anim.onBoom.push((th) => hy.userData.set(A, boomPt(base, th, s, H / 2)));

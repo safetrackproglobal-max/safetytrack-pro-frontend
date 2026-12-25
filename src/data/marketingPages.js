@@ -75,155 +75,352 @@ export const SOLUTIONS = [
     ]
   },
   {
-    slug: 'ai-camera-monitoring',
-    name: 'AI Camera Monitoring',
-    summary: 'Real-time PPE, unsafe behavior, and hazard detection on your existing IP cameras.',
-    title: 'AI Camera PPE Monitoring Software | SafeTrack Pro Global',
-    description:
-      'AI camera monitoring that detects missing PPE, unsafe behavior, and hazards in real time, with instant alerts on your existing IP cameras.',
-    h1: 'AI Camera Monitoring for PPE and Hazard Detection',
-    lead:
-      'Our AI-powered camera system detects PPE compliance, unsafe behavior, and hazardous conditions in real time, across every site, shift, and zone.',
-    benefits: [
+    "slug": "ai-camera-monitoring",
+    "name": "AI Camera Monitoring",
+    "summary": "Real-time PPE, unsafe behavior, and hazard detection on your existing IP cameras.",
+    "title": "AI Camera PPE Monitoring Software | SafeTrack Pro Global",
+    "description": "AI camera monitoring that detects missing PPE, unsafe behavior, and hazards in real time, with instant alerts on your existing IP cameras.",
+    "h1": "AI Camera Monitoring for PPE and Hazard Detection",
+    "lead": "Our AI checks camera feeds and site photos for missing PPE, people at height without a harness and other hazards, and sends alerts for a trained person to check and act on.",
+    "benefits": [
       {
-        title: 'More eyes between inspections',
-        text: 'Monitoring runs while a camera session is on, adding to your inspections. It does not replace them, and it can miss hazards.'
+        "title": "More eyes between inspections",
+        "text": "Monitoring runs while a camera session is on, adding to your inspections. It does not replace them, and it can miss hazards."
       },
       {
-        title: 'Instant alerts',
-        text: 'Detected issues raise alerts for a trained person to check and act on.'
+        "title": "Instant alerts",
+        "text": "Detected issues raise alerts for a trained person to check and act on."
       },
       {
-        title: 'Use the cameras you have',
-        text: 'AI camera monitoring works with your existing IP cameras, so there is no need to replace your current setup.'
+        "title": "Use the cameras you have",
+        "text": "AI camera monitoring works with your existing IP cameras, so there is no need to replace your current setup."
       }
     ],
-    capabilities: [
-      'Automatic PPE detection (helmets, vests, goggles, gloves)',
-      'Unsafe behavior recognition and instant alerts',
-      'Restricted zone and hazard area enforcement',
-      'Fire, smoke, and spill detection',
-      'Works with your existing IP cameras',
-      'Results and history for review by your team'
+    "capabilities": [
+      "PPE checks: hard hats, high-visibility vests, goggles, gloves and masks",
+      "Hazards such as fire, smoke, spills and unprotected work at height",
+      "Phone photo site check with a fix list, an after photo and a readiness report",
+      "Restricted zone and hazard area rules",
+      "Works with your existing IP cameras",
+      "Alerts only for problems, and results and history for review by your team"
     ],
-    industries: ['construction', 'manufacturing', 'oil-and-gas', 'mining'],
-    related: ['incident-reporting-software', 'ai-risk-assessment-software', 'hse-dashboard-software'],
-    faqs: [
+    "industries": [
+      "construction",
+      "manufacturing",
+      "oil-and-gas",
+      "mining"
+    ],
+    "related": [
+      "incident-reporting-software",
+      "ai-risk-assessment-software",
+      "hse-dashboard-software"
+    ],
+    "faqs": [
       {
-        q: 'Does AI camera monitoring work with existing cameras?',
-        a: 'Yes. It works with your existing IP cameras to detect PPE compliance, unsafe behavior, and hazards, and sends instant alerts to your team.'
+        "q": "Does AI camera monitoring work with existing cameras?",
+        "a": "Yes. It works with your existing IP cameras and sends alerts to your team when it sees a problem."
       },
       {
-        q: 'What can the AI detect?',
-        a: 'It detects PPE such as helmets, vests, goggles, and gloves, unsafe behavior, entry into restricted zones and hazard areas, and fire, smoke, and spills.'
+        "q": "What can the AI detect?",
+        "a": "Missing PPE such as hard hats, vests, goggles, gloves and masks, people at height without a harness, fire, smoke, spills and other hazards, and entry into restricted zones."
+      },
+      {
+        "q": "Can it check a photo from a phone?",
+        "a": "Yes. The site check takes a phone photo, marks only the problems, and gives a fix list. An after photo shows the fix."
+      },
+      {
+        "q": "Is it always right?",
+        "a": "No AI is. It can miss hazards and can raise false alerts, so every alert goes to a person to check. We test each detector version for false alarms before it goes live."
       }
+    ],
+    "keywords": [
+      "AI camera monitoring",
+      "PPE detection software",
+      "AI CCTV monitoring",
+      "hard hat detection",
+      "safety vest detection",
+      "computer vision safety monitoring",
+      "workplace safety camera software",
+      "AI site safety check"
     ]
   },
   {
-    slug: 'incident-reporting-software',
-    name: 'Incident Reporting',
-    summary: 'Report from any device, classify severity with AI, and track actions to closure.',
-    title: 'Incident Reporting Software | SafeTrack Pro Global',
-    description:
-      'Report incidents from any device with photo capture, AI severity scoring, witness tracking, and instant manager alerts. Track actions to closure.',
-    h1: 'Incident Reporting Software: From Incident to Insight',
-    lead:
-      'Report, analyze, and resolve incidents with no paperwork, no delays, and no missed details.',
-    benefits: [
+    "slug": "ehs-software",
+    "name": "EHS Software",
+    "summary": "One EHS and HSE system for incidents, permits, inspections, risk, documents, CAPA, environment and ESG.",
+    "title": "EHS Software for Safety, Health & Environment | SafeTrack Pro",
+    "description": "EHS software that connects incidents, permits, inspections, risk assessments, documents, CAPA, environment and ESG, with AI help and a phone app for site teams.",
+    "h1": "EHS and HSE management software for the whole site",
+    "lead": "SafeTrack Pro brings environment, health and safety work into one system: report and investigate incidents, control permits and isolations, inspect from a phone, assess risk, keep documents under control, prove every corrective action worked, and report environmental and ESG data, with AI help that a competent person checks.",
+    "benefits": [
       {
-        title: 'Report from any device',
-        text: 'Workers can report incidents from a phone or computer, with photos captured at the scene.'
+        "title": "One system, not ten spreadsheets",
+        "text": "Incidents, permits, inspections, risk assessments, documents, CAPA, training, contractors and environment share the same people, sites and records."
       },
       {
-        title: 'AI-assisted classification',
-        text: 'AI scores severity and categorizes each report, then notifies managers and responders immediately.'
+        "title": "Stops unsafe work, not only records it",
+        "text": "Permits are blocked by missing gas tests or isolations, Ready Check gives a fixed GO / STOP, and the Today board shows what needs action now."
       },
       {
-        title: 'Closed-loop follow-up',
-        text: 'Corrective actions are tracked through to closure, and reports are generated automatically.'
+        "title": "Ready for the auditor",
+        "text": "Every change is logged, CAPAs need an effectiveness check by someone else, and the audit pack exports the records in one click."
       }
     ],
-    capabilities: [
-      'Mobile reporting from any device with auto-capture',
-      'AI severity scoring and categorization',
-      'Witness tracking',
-      'Immediate manager and responder notification',
-      'Auto-generated incident reports',
-      'Corrective action tracking to closure',
-      'Accident logging with photos, witnesses, and root cause analysis',
-      'Injury case management with OSHA 300 log generation',
-      'Behavior-based safety observations'
+    "capabilities": [
+      "Incident and near-miss reporting with investigation and root cause tools",
+      "Permit to work with gas tests, isolations and SIMOPS checks",
+      "Phone inspections and checklists with actions and QR equipment tags",
+      "Risk assessments on a 5 x 5 matrix with an AI review",
+      "Document control with e-signatures, read and acknowledge and controlled copies",
+      "CAPA with effectiveness checks and an audit pack",
+      "Daily AI toolbox talks and anonymous worker reporting",
+      "Training matrix, contractors, site sign-in and roll call",
+      "Environmental management, GHG and ESG reporting",
+      "AI camera and phone photo site checks for PPE and hazards"
     ],
-    steps: [
-      { title: 'Report', text: 'From any device' },
-      { title: 'AI Classify', text: 'Severity and category' },
-      { title: 'Notify', text: 'Managers and responders' },
-      { title: 'Document', text: 'Auto-generated report' },
-      { title: 'Resolve', text: 'Track to closure' },
-      { title: 'Learn', text: 'Trends and prevention' }
+    "industries": [
+      "construction",
+      "oil-and-gas",
+      "mining",
+      "manufacturing",
+      "chemical",
+      "maritime"
     ],
-    industries: ['healthcare', 'construction', 'education', 'manufacturing'],
-    related: ['ai-camera-monitoring', 'hse-analytics-software', 'permit-to-work-software'],
-    faqs: [
+    "related": [
+      "incident-reporting-software",
+      "permit-to-work-software",
+      "safety-inspection-software"
+    ],
+    "faqs": [
       {
-        q: 'Can workers report incidents from a phone?',
-        a: 'Yes. Incidents can be reported from any device, with photos captured as part of the report.'
+        "q": "What is EHS software?",
+        "a": "EHS (environment, health and safety) software is one system for the work a safety team does every day: incidents, permits, inspections, risk assessments, documents, corrective actions, training and environmental records."
       },
       {
-        q: 'Does it generate investigation reports?',
-        a: 'Yes. Reports are generated automatically, and accident records support photos, witnesses, and root cause analysis.'
+        "q": "What is the difference between EHS, HSE and HSEQ software?",
+        "a": "They mean the same kind of system; the letters change by region and company. HSEQ adds quality. SafeTrack Pro covers health, safety and environment, with CAPA and document control for quality work."
+      },
+      {
+        "q": "Is there a free plan?",
+        "a": "Yes. You can start on the free plan and add users and features when your team needs them."
+      },
+      {
+        "q": "Does it work on phones on site?",
+        "a": "Yes. Reporting, inspections, permits, Ready Check and site sign-in all work from a phone browser."
       }
+    ],
+    "keywords": [
+      "EHS software",
+      "HSE software",
+      "HSEQ software",
+      "safety management software",
+      "EHS management software",
+      "health and safety software",
+      "HSE management system software",
+      "safety management system software"
     ]
   },
   {
-    slug: 'permit-to-work-software',
-    name: 'Permit to Work',
-    summary: 'Create, approve, and manage work permits with audit trails and integrated risk assessments.',
-    title: 'Permit to Work Software | SafeTrack Pro Global',
-    description:
-      'Permit to work software to create, approve and manage work permits with risk assessments, start-of-work checks, a rain and flood check for the permit dates and a full audit trail.',
-    h1: 'Permit to Work Software with Built-In Risk Assessment',
-    lead:
-      'Create, approve, and manage work permits with complete audit trails and integrated risk assessments, for oil and gas, construction, and other high-risk operations.',
-    benefits: [
+    "slug": "incident-reporting-software",
+    "name": "Incident Reporting",
+    "summary": "Report incidents and near misses from a phone, investigate with witnesses and root cause tools, and prove every fix worked.",
+    "title": "Incident Reporting Software for Safety Teams | SafeTrack Pro",
+    "description": "Incident reporting software for any phone: photos, witnesses, an AI investigation assistant, fishbone root cause, corrective actions and the OSHA 300 log.",
+    "h1": "Incident reporting software from first report to proven fix",
+    "lead": "Workers report an incident or near miss from a phone in a minute. The safety team investigates with witness statements, an investigation team, an AI assistant and a fishbone diagram, then closes it with corrective actions that someone else checks for effectiveness.",
+    "benefits": [
       {
-        title: 'Risk assessed before work starts',
-        text: 'Risk assessments are integrated into the permit, so hazards are reviewed as part of the request.'
+        "title": "Report in a minute",
+        "text": "Photos, location, people involved and witnesses from any phone or computer. Workers without an account can raise a concern anonymously through Workplace Voice."
       },
       {
-        title: 'Clear approvals',
-        text: 'Permits move through an approval workflow, so everyone knows who authorized the work.'
+        "title": "Investigate properly",
+        "text": "An AI severity suggestion with the worst credible outcome, witness statements, an investigation team, staff-only notes, an AI investigation assistant and a fishbone diagram saved with versions."
       },
       {
-        title: 'Full audit trail',
-        text: 'Every permit keeps a complete record from request to close-out, ready for audits.'
+        "title": "Prove the fix worked",
+        "text": "Corrective actions go into CAPA with a root cause, a preventive action and an effectiveness check by a different person. Repeat problems are flagged."
       }
     ],
-    capabilities: [
-      'Rain and flood check for every permit: the Low / Medium / High level for its own days, the rain controls for its type, and a supervisor\'s reason needed to start excavation, confined space, height, scaffold, lifting or diving work on a High day',
-      'Create and manage work permits',
-      'Approval workflows',
-      'Integrated risk assessments',
-      'Complete audit trails',
-      'Expiry tracking so permits do not lapse unnoticed'
+    "capabilities": [
+      "Incident and near-miss reporting from any phone or computer, with photos",
+      "AI severity suggestion on every report: severity, worst credible outcome, category and serious-injury potential with its reasons; a supervisor accepts or changes it",
+      "Witness statements and an investigation team with roles",
+      "Discussion with @mentions and staff-only internal notes",
+      "AI investigation assistant for each incident; a competent person checks its output",
+      "Fishbone (Ishikawa) root cause diagram with AI suggestions and saved versions",
+      "Corrective actions linked to CAPA, with 5 whys for high and critical events and an independent effectiveness check",
+      "Serious injury and fatality (SIF) potential review",
+      "Injury and illness cases with the OSHA 300 / 300A log and OSHA and RIDDOR reporting clocks",
+      "Direct and indirect incident costs",
+      "Audit log of every change, plus trends by type and location"
     ],
-    steps: [
-      { title: 'Request', text: 'Create the work permit' },
-      { title: 'Assess Risk', text: 'Integrated risk assessment' },
-      { title: 'Approve', text: 'Approval workflow' },
-      { title: 'Close Out', text: 'Full audit trail' }
-    ],
-    industries: ['oil-and-gas', 'construction', 'mining', 'chemical'],
-    related: ['ai-risk-assessment-software', 'incident-reporting-software', 'compliance-management-software'],
-    faqs: [
+    "steps": [
       {
-        q: 'What is a permit to work system?',
-        a: 'A permit to work (PTW) system is a formal process for authorizing and controlling high-risk work, such as maintenance in hazardous areas. It makes sure risks are assessed and precautions are agreed before work begins.'
+        "title": "Report",
+        "text": "From any phone"
       },
       {
-        q: 'Which industries use permit to work?',
-        a: 'PTW is widely used in oil and gas, construction, mining, chemical, and manufacturing, wherever work can expose people to serious hazards.'
+        "title": "Investigate",
+        "text": "Witnesses, team, AI assistant"
+      },
+      {
+        "title": "Root cause",
+        "text": "Fishbone and 5 whys"
+      },
+      {
+        "title": "Act",
+        "text": "Corrective actions in CAPA"
+      },
+      {
+        "title": "Check",
+        "text": "Effectiveness by someone else"
+      },
+      {
+        "title": "Learn",
+        "text": "Repeat problems and trends"
       }
+    ],
+    "industries": [
+      "healthcare",
+      "construction",
+      "education",
+      "manufacturing"
+    ],
+    "related": [
+      "ai-camera-monitoring",
+      "hse-analytics-software",
+      "permit-to-work-software"
+    ],
+    "faqs": [
+      {
+        "q": "What is incident reporting software?",
+        "a": "Software that lets workers report incidents and near misses quickly and lets the safety team investigate, find the root cause and track corrective actions to closure, with a record ready for audits."
+      },
+      {
+        "q": "Can workers report incidents from a phone?",
+        "a": "Yes. Incidents can be reported from any phone or computer, with photos, location, the people involved and witnesses."
+      },
+      {
+        "q": "Can workers report a concern anonymously?",
+        "a": "Yes, through Workplace Voice: a QR code or web link lets a worker report by voice, photo, video or text, anonymously, protected or named, without an account."
+      },
+      {
+        "q": "Does it produce the OSHA 300 log?",
+        "a": "Yes. Injury and illness cases build the OSHA 300 and 300A log from the case records, and reporting clocks remind you of the OSHA 8 and 24 hour and the RIDDOR deadlines."
+      },
+      {
+        "q": "Does the AI decide the root cause?",
+        "a": "No. The AI suggests a severity and the worst credible outcome, and the assistant and fishbone suggestions help the team think it through. A supervisor accepts or changes the severity, and people decide the root cause and the actions."
+      }
+    ],
+    "keywords": [
+      "incident reporting software",
+      "incident management software",
+      "safety incident reporting software",
+      "near miss reporting software",
+      "incident reporting app",
+      "accident reporting software",
+      "incident investigation software",
+      "root cause analysis software",
+      "OSHA 300 log software"
+    ]
+  },
+  {
+    "slug": "permit-to-work-software",
+    "name": "Permit to Work",
+    "summary": "Electronic permits to work with gas tests and isolations that block unsafe starts, SIMOPS checks, approvals and a full audit trail.",
+    "title": "Permit to Work Software (PTW) with Isolations | SafeTrack Pro",
+    "description": "Electronic permit to work software: 12 permit types, gas tests and isolations that block unsafe starts, SIMOPS checks, approvals and a full audit trail.",
+    "h1": "Permit to work software that stops unsafe work from starting",
+    "lead": "Raise hot work, confined space, work at height, excavation, electrical, lifting and other permits from a phone or computer. A permit cannot go live while its gas test is missing, failed or out of date, an isolation is unverified or a conflicting job is active at the same place.",
+    "benefits": [
+      {
+        "title": "Checks that block, not just record",
+        "text": "Missing or failed gas tests, tests older than 120 minutes, unverified isolations and SIMOPS conflicts stop activation. A staff override needs a written reason, is logged and is e-mailed to supervisors."
+      },
+      {
+        "title": "Every common permit type",
+        "text": "12 standard permit types, each with its own checklist, risk assessment, attachments and a printable PDF."
+      },
+      {
+        "title": "Approvals and close-out you can audit",
+        "text": "Ordered approvals and signatures, expiry tracking and a full history. Close-out is refused while isolations are still in place unless they are handed over."
+      }
+    ],
+    "capabilities": [
+      "12 permit types: general / cold work, hot work, confined space entry, working at height, electrical, isolation and lockout / tagout, excavation and ground disturbance, lifting, line breaking, radiography, scaffolding and diving",
+      "Gas tests with results and times; the permit is blocked when the last passing test is more than 120 minutes old",
+      "Isolations that must be verified before work and handed over before close-out",
+      "SIMOPS: a stop on one job blocks conflicting permits at the same location",
+      "Bypasses with compensating measures and a planned end; management of change with a pre-start safety review",
+      "Life-saving rules shown on the permit",
+      "Rain and flood check for every permit: the Low / Medium / High level for its own days, the rain controls for its type, and a supervisor's reason needed to start excavation, confined space, height, scaffold, lifting or diving work on a High day",
+      "Integrated risk assessment, approval workflow with ordered signers and a complete audit trail",
+      "Expiry tracking so permits do not lapse unnoticed"
+    ],
+    "steps": [
+      {
+        "title": "Request",
+        "text": "Create the work permit"
+      },
+      {
+        "title": "Assess Risk",
+        "text": "Integrated risk assessment"
+      },
+      {
+        "title": "Approve",
+        "text": "Approval workflow"
+      },
+      {
+        "title": "Close Out",
+        "text": "Full audit trail"
+      }
+    ],
+    "industries": [
+      "oil-and-gas",
+      "construction",
+      "mining",
+      "chemical"
+    ],
+    "related": [
+      "ai-risk-assessment-software",
+      "incident-reporting-software",
+      "compliance-management-software"
+    ],
+    "faqs": [
+      {
+        "q": "What is a permit to work system?",
+        "a": "A permit to work (PTW) system is a formal process for authorizing and controlling high-risk work, such as maintenance in hazardous areas. It makes sure risks are assessed and precautions are agreed before work begins."
+      },
+      {
+        "q": "What is electronic permit to work software?",
+        "a": "It replaces paper permit books: permits are raised, approved, activated and closed in the software, the checks run automatically and every step is recorded for audits."
+      },
+      {
+        "q": "Can a permit start without a gas test?",
+        "a": "No. Permit types that need a gas test are blocked until a passing test less than 120 minutes old is recorded. A staff member can override only with a written reason, which is logged and e-mailed to supervisors."
+      },
+      {
+        "q": "Which permit types are included?",
+        "a": "General / cold work, hot work, confined space entry, working at height, electrical, isolation and lockout / tagout, excavation, lifting, line breaking, radiography, scaffolding and diving."
+      },
+      {
+        "q": "Which industries use permit to work?",
+        "a": "PTW is widely used in oil and gas, construction, mining, chemical, and manufacturing, wherever work can expose people to serious hazards."
+      }
+    ],
+    "keywords": [
+      "permit to work software",
+      "electronic permit to work",
+      "ePTW software",
+      "PTW software",
+      "work permit software",
+      "hot work permit software",
+      "confined space permit software",
+      "permit to work system",
+      "isolation management software",
+      "SIMOPS software"
     ]
   },
   {
@@ -272,106 +469,180 @@ export const SOLUTIONS = [
     ]
   },
   {
-    slug: 'document-control-software',
-    name: 'Document Control',
-    summary: 'Create, sign, version, and archive every safety document with a full audit trail.',
-    title: 'HSE Document Control Software | SafeTrack Pro Global',
-    description:
-      'Control the complete HSE document lifecycle: auto-create, modify, submit, digitally sign, download, and archive with version control and audit trails.',
-    h1: 'Document Control Software: Complete Lifecycle in One Flow',
-    lead:
-      'From creation to archive, every safety document is automated, traceable, and audit-ready.',
-    benefits: [
+    "slug": "document-control-software",
+    "name": "Document Control",
+    "summary": "Version control, ordered e-signatures, read and acknowledge, controlled copies and QR point-of-use for every safety document.",
+    "title": "Document Control Software for HSE & ISO | SafeTrack Pro",
+    "description": "Document control software for HSE and ISO: version control, ordered e-signatures, read and acknowledge, controlled copies, QR point-of-use and audit trail.",
+    "h1": "Document control software for safety and ISO documents",
+    "lead": "Keep every procedure, permit, risk assessment and plan under control: one current version, ordered approvals and e-signatures, read and acknowledge for the people who must follow it, and a QR code at the point of use that always opens the current copy.",
+    "benefits": [
       {
-        title: 'One flow, six stages',
-        text: 'Auto-create, modify, submit, sign, download, and archive without leaving the platform.'
+        "title": "One current version",
+        "text": "Every change, signature or stamp creates a new version, and review and expiry dates remind document owners."
       },
       {
-        title: 'Always the right version',
-        text: 'Version control and AI classification keep documents organized and current.'
+        "title": "Approvals that hold up",
+        "text": "Ordered signers (up to 10), invited client reviewers who do not use team seats, and a certificate page added on final approval."
       },
       {
-        title: 'Audit-ready records',
-        text: 'Expiry tracking and a full audit trail show who changed and approved what, and when.'
+        "title": "People use the right copy",
+        "text": "Read and acknowledge, controlled copies, QR codes at the point of use and change requests keep the workforce on the current version."
       }
     ],
-    capabilities: [
-      'Auto-create, modify, submit, digitally sign, download, and archive',
-      'AI classification of documents',
-      'Version control',
-      'Expiry tracking',
-      'Full compliance audit trails',
-      'Approval workflows'
+    "capabilities": [
+      "Create, edit, submit, sign, download and archive in one flow",
+      "Version history: every change, signature or stamp is a new version",
+      "Ordered approval and e-signature (up to 10 signers) with a certificate page on final approval",
+      "Invited client reviewers who review and sign without a paid seat",
+      "Read and acknowledge with tracking of who has read what",
+      "Controlled copies and QR codes at the point of use",
+      "Change requests with review and acceptance",
+      "Review and expiry dates with reminders",
+      "Document intake that suggests the type from keyword rules and text recognition",
+      "Search and an assistant that answers from your own documents",
+      "Audit log of views, downloads and changes, and webhook connectors"
     ],
-    steps: [
-      { title: 'Auto-Create', text: '' },
-      { title: 'Modify', text: '' },
-      { title: 'Submit', text: '' },
-      { title: 'Sign', text: '' },
-      { title: 'Download', text: '' },
-      { title: 'Archive', text: '' }
-    ],
-    industries: ['healthcare', 'maritime', 'aviation', 'manufacturing'],
-    related: ['ai-hse-document-generator', 'compliance-management-software', 'permit-to-work-software'],
-    faqs: [
+    "steps": [
       {
-        q: 'What is document control in HSE?',
-        a: 'Document control is how an organization creates, reviews, approves, distributes, and archives its safety documents so that people always work from the current, approved version.'
+        "title": "Create",
+        "text": "From a template, upload or the AI generator"
       },
       {
-        q: 'Can documents be signed digitally?',
-        a: 'Yes. Documents can be digitally signed as part of the lifecycle, and every step is recorded in the audit trail.'
+        "title": "Review",
+        "text": "Change requests and comments"
+      },
+      {
+        "title": "Approve",
+        "text": "Ordered e-signatures"
+      },
+      {
+        "title": "Publish",
+        "text": "Read and acknowledge"
+      },
+      {
+        "title": "Use",
+        "text": "Controlled copies and QR"
+      },
+      {
+        "title": "Archive",
+        "text": "Full version history"
       }
+    ],
+    "industries": [
+      "healthcare",
+      "maritime",
+      "aviation",
+      "manufacturing"
+    ],
+    "related": [
+      "ai-hse-document-generator",
+      "compliance-management-software",
+      "permit-to-work-software"
+    ],
+    "faqs": [
+      {
+        "q": "What is document control in HSE?",
+        "a": "Document control is how an organization creates, reviews, approves, distributes, and archives its safety documents so that people always work from the current, approved version."
+      },
+      {
+        "q": "Can documents be signed digitally?",
+        "a": "Yes. Signers sign in a set order, every signature or stamp creates a new version, and a certificate page is added when the last approval is given."
+      },
+      {
+        "q": "Can clients or contractors sign our documents?",
+        "a": "Yes. Invite client reviewers by e-mail. They review and sign without taking a paid team seat."
+      },
+      {
+        "q": "Does it help with ISO 45001 and ISO 14001 documented information?",
+        "a": "It keeps versions, approvals, distribution and records in one place, which those standards ask for. Certification itself is done by your certification body."
+      },
+      {
+        "q": "What is a controlled copy?",
+        "a": "A copy that is tracked and kept current. QR codes on posted copies open the latest approved version, so people on site do not follow an old one."
+      }
+    ],
+    "keywords": [
+      "document control software",
+      "HSE document control",
+      "ISO document control software",
+      "document control system",
+      "controlled document software",
+      "document approval workflow software",
+      "read and acknowledge software",
+      "safety document management",
+      "electronic signature for safety documents"
     ]
   },
   {
-    slug: 'environmental-monitoring-software',
-    name: 'Environmental Monitoring',
-    summary: 'Track air, water, emissions, biodiversity, and carbon with AI predictions and ESG reporting.',
-    title: 'Environmental Monitoring & ESG Software | SafeTrack Pro',
-    description:
-      'Track air quality, water quality, emissions, biodiversity, and carbon footprint in real time with AI predictions, ESG reporting, and regulatory alerts.',
-    h1: 'Environmental Monitoring Software with ESG Reporting',
-    lead:
-      'Track air quality, water quality, emissions, biodiversity, and carbon footprint in real time, with AI predictions, ESG reporting, and instant regulatory alerts.',
-    benefits: [
+    "slug": "environmental-monitoring-software",
+    "name": "Environmental Monitoring",
+    "summary": "Track air, water, emissions, biodiversity, and carbon with AI predictions and ESG reporting.",
+    "title": "Environmental Monitoring & ESG Software | SafeTrack Pro",
+    "description": "Track air quality, water quality, emissions, biodiversity and carbon with monitoring plans, dust and noise limits, complaints, AI analysis and ESG reporting.",
+    "h1": "Environmental Monitoring Software with ESG Reporting",
+    "lead": "Track air quality, water quality, emissions, biodiversity and carbon footprint in real time: connected sensors push readings every few seconds, each reading is checked against your permit limits and an exceedance alerts supervisors at once.",
+    "benefits": [
       {
-        title: 'Live environmental data',
-        text: 'Follow air, water, emissions and carbon records as your team enters or connects them, with area weather and air quality.'
+        "title": "Live environmental data",
+        "text": "Follow air, water, emissions and carbon records as your team enters or connects them, with area weather and air quality."
       },
       {
-        title: 'Predictions, not just readings',
-        text: 'AI predictions help you spot environmental issues early.'
+        "title": "Predictions, not just readings",
+        "text": "AI predictions help you spot environmental issues early."
       },
       {
-        title: 'ESG reporting',
-        text: 'Automated ESG reporting turns environmental data into reports for stakeholders and regulators.'
+        "title": "ESG reporting",
+        "text": "Automated ESG reporting turns environmental data into reports for stakeholders and regulators."
       }
     ],
-    capabilities: [
-      'Air quality and water quality monitoring',
-      'Emissions tracking',
-      'Biodiversity and carbon footprint tracking',
-      'Environmental health and sustainability index',
-      'Readings you enter, import or connect',
-      'AI predictions',
-      'Automated ESG reporting',
-      'Instant regulatory alerts',
-      'Monitoring plan: sampling points with frequency and permit limits, reminders, overdue alerts, missed samples and 12-month baselines',
-      'Dust fallout and noise monitoring against published guideline values you can replace with your permit limits',
-      'Community complaints register with wind at the time, response deadlines, outcome and CAPA'
+    "capabilities": [
+      "Air quality and water quality monitoring",
+      "Emissions tracking",
+      "Biodiversity and carbon footprint tracking",
+      "Environmental health and sustainability index",
+      "Readings you enter, import or connect",
+      "AI predictions",
+      "Automated ESG reporting",
+      "Instant regulatory alerts",
+      "Monitoring plan: sampling points with frequency and permit limits, reminders, overdue alerts, missed samples and 12-month baselines",
+      "Dust fallout and noise monitoring against published guideline values you can replace with your permit limits",
+      "Community complaints register with wind at the time, response deadlines, outcome and CAPA"
     ],
-    industries: ['oil-and-gas', 'mining', 'chemical', 'manufacturing'],
-    related: ['compliance-management-software', 'hse-analytics-software', 'hse-dashboard-software'],
-    faqs: [
+    "industries": [
+      "oil-and-gas",
+      "mining",
+      "chemical",
+      "manufacturing"
+    ],
+    "related": [
+      "compliance-management-software",
+      "hse-analytics-software",
+      "hse-dashboard-software"
+    ],
+    "faqs": [
       {
-        q: 'What does environmental monitoring track?',
-        a: 'SafeTrack Pro tracks air quality, water quality, emissions, biodiversity, and carbon footprint.'
+        "q": "What does environmental monitoring track?",
+        "a": "SafeTrack Pro tracks air quality, water quality, emissions, dust, noise, biodiversity and carbon footprint, from readings you enter, import or connect."
       },
       {
-        q: 'Does it support ESG reporting?',
-        a: 'Yes. It includes automated ESG reporting based on your environmental data.'
+        "q": "Is it real-time?",
+        "a": "Yes for connected sensors: each sensor gets its own device key and pushes readings directly, the live view refreshes every 15 seconds and a reading over your permit limit (or the WHO guideline value until you set one) alerts supervisors at once."
+      },
+      {
+        "q": "Does it support ESG reporting?",
+        "a": "Yes. It includes automated ESG reporting based on your environmental data."
       }
+    ],
+    "keywords": [
+      "environmental monitoring software",
+      "environmental monitoring tools",
+      "air quality monitoring software",
+      "water quality monitoring software",
+      "emissions tracking software",
+      "carbon tracking software",
+      "dust and noise monitoring",
+      "environmental data management software"
     ]
   },
   {
@@ -421,46 +692,79 @@ export const SOLUTIONS = [
     ]
   },
   {
-    slug: 'ai-risk-assessment-software',
-    name: 'AI Risk Assessment',
-    summary: 'Predictive analytics that help identify hazards before they become incidents.',
-    title: 'AI Risk Assessment Software | SafeTrack Pro Global',
-    description:
-      'AI risk assessment software with predictive analytics that help identify hazards before they become incidents, integrated with permit to work.',
-    h1: 'AI Risk Assessment Software for Safer Operations',
-    lead:
-      'Predictive analytics that help identify hazards before they become incidents.',
-    benefits: [
+    "slug": "ai-risk-assessment-software",
+    "name": "AI Risk Assessment",
+    "summary": "Risk assessments on a 5 x 5 matrix with templates, actions and exports, plus an AI review that lists hazards and controls you may have missed.",
+    "title": "Risk Assessment Software with AI Review | SafeTrack Pro",
+    "description": "Risk assessment software with templates, a 5 x 5 risk matrix, actions with owners and due dates, PDF and Excel export, and an AI review of hazards and controls.",
+    "h1": "Risk assessment software with an AI second opinion",
+    "lead": "Write risk assessments from templates, score each hazard on a likelihood and severity matrix, record existing controls and the actions still needed, and export to PDF or Excel. The AI reviews a task or site you describe and lists hazards and controls you may have missed, with a confidence that drops when detail is missing.",
+    "benefits": [
       {
-        title: 'Look ahead, not back',
-        text: 'Predictive analytics help you spot hazards early instead of reacting after an incident.'
+        "title": "A matrix everyone reads the same way",
+        "text": "Likelihood from rare to almost certain and severity from insignificant to catastrophic give a low, medium, high or extreme rating for each hazard."
       },
       {
-        title: 'Built into permits',
-        text: 'Risk assessments are integrated into the permit to work process.'
+        "title": "AI that shows its working",
+        "text": "The AI returns a risk level, the specific hazards it found in your description, recommended controls and how sure it is. A competent person decides."
       },
       {
-        title: 'Documented consistently',
-        text: 'Generate risk assessment documents such as JHAs with the AI document generator.'
+        "title": "Connected to the work and the future",
+        "text": "Risk is assessed inside every permit to work, JHAs and JSAs come from the AI document generator, and a per-site forecast shows where risk is rising before incidents happen."
       }
     ],
-    capabilities: [
-      'Predictive hazard identification',
-      'Risk assessments integrated with permit to work',
-      'JHAs and risk documents through the AI document generator',
-      'Incident data to inform risk reviews'
+    "capabilities": [
+      "Risk assessment register with templates",
+      "5 x 5 likelihood and severity matrix with low, medium, high and extreme ratings",
+      "Existing controls and recommended actions with a responsible person and due date",
+      "Status workflow, comments, history and attachments",
+      "PDF and Excel export, one assessment or all of them",
+      "Next review date for every assessment",
+      "AI risk review of a described task or site: risk level, hazards, controls and confidence",
+      "JHAs, JSAs and method statements from the AI document generator",
+      "Risk assessed inside every permit to work",
+      "Risk forecast per site for the next 2 weeks, learned from your own records and checked against a simple average",
+      "Free online risk matrix calculator"
     ],
-    industries: ['oil-and-gas', 'manufacturing', 'chemical', 'construction'],
-    related: ['permit-to-work-software', 'ai-hse-document-generator', 'hse-analytics-software'],
-    faqs: [
+    "industries": [
+      "oil-and-gas",
+      "manufacturing",
+      "chemical",
+      "construction"
+    ],
+    "related": [
+      "permit-to-work-software",
+      "ai-hse-document-generator",
+      "hse-analytics-software"
+    ],
+    "faqs": [
       {
-        q: 'What is AI risk assessment?',
-        a: 'AI risk assessment uses predictive analytics on your safety data to help highlight hazards before they lead to incidents. It supports, but does not replace, assessments carried out by competent people.'
+        "q": "What is risk assessment software?",
+        "a": "Software for recording hazards, rating their risk, agreeing controls and tracking the actions, so assessments are consistent, reviewed on time and ready for audits."
       },
       {
-        q: 'How does it connect to permit to work?',
-        a: 'Risk assessments are integrated into the permit to work process, so hazards are reviewed as part of each permit request.'
+        "q": "Does the AI replace a competent assessor?",
+        "a": "No. It is a second opinion: it lists hazards and controls from what you describe and says how confident it is. A competent person makes and signs the assessment."
+      },
+      {
+        "q": "Can I export risk assessments?",
+        "a": "Yes, to PDF or Excel, one assessment at a time or all of them together."
+      },
+      {
+        "q": "How does it connect to permit to work?",
+        "a": "Risk assessments are integrated into the permit to work process, so hazards are reviewed as part of each permit request."
       }
+    ],
+    "keywords": [
+      "risk assessment software",
+      "AI risk assessment",
+      "risk assessment tool",
+      "JSA software",
+      "job safety analysis software",
+      "JHA software",
+      "hazard identification software",
+      "risk matrix software",
+      "safety risk assessment software"
     ]
   },
   {
@@ -1527,50 +1831,115 @@ export const SOLUTIONS = [
     keywords: ['AI site safety inspection', 'PPE detection software', 'construction safety camera AI', 'site inspection app', 'hazard detection from photos', 'inspection readiness', 'CCTV safety monitoring', 'fire hazard detection', 'safety violation detection', 'corrective action tracking']
   },
   {
-    video: { id: 'UPaHF7f334w', title: 'How to plan a crane lift in SafeTrackPro Global, start to finish', note: "Recorded in the live app. The checks use the numbers you enter; they do not replace the crane maker's load chart or a competent person." },
-    slug: 'lift-planning-software',
-    name: 'Lift Planning & 3D Rigging',
-    summary: 'Lift plans with 2D CAD and 3D rigging drawings, capacity checks along the slew, clash checks, permits and a phone screen for the lift day.',
-    title: 'Lift Planning Software with 3D Rigging | SafeTrack Pro',
-    description:
-      'Crane lift planning software: 2D CAD and 3D rigging drawings, load chart checks along the slew, clash and ground checks, lifting permits and a lift-day phone app.',
-    h1: 'Lift planning software with 3D rigging diagrams and clash checks',
-    lead:
-      'Plan every crane and lifting operation in one place: the load, the crane and its chart, the rigging, the ground and the site. The plan is drawn to scale in 2D and 3D, checked as you type, approved with a revision number and run on the day from a phone.',
-    benefits: [
-      { title: 'See the lift before it happens', text: 'Side view CAD drawing, plan view and a 3D model you can rotate all the way round and play from pick to set-down, with clashes shown in red.' },
-      { title: 'Checks you can follow', text: 'Capacity, slings, ground, wind and power line distances are checked with the rule and source shown, and a stop is shown when a limit is passed.' },
-      { title: 'From plan to lift day', text: 'Permits, competence cards, approval with revisions, a QR code on the printed plan and a phone screen with a big STOP button that works with poor signal.' }
+    "video": {
+      "id": "UPaHF7f334w",
+      "title": "How to plan a crane lift in SafeTrackPro Global, start to finish",
+      "note": "Recorded in the live app. The checks use the numbers you enter; they do not replace the crane maker's load chart or a competent person."
+    },
+    "slug": "lift-planning-software",
+    "name": "Lift Planning & 3D Rigging",
+    "summary": "Lift plans with 2D CAD and 3D rigging drawings, capacity checks along the slew, clash checks, permits and a phone screen for the lift day.",
+    "title": "3D Lift Plan & Lift Planning Software | SafeTrack Pro",
+    "description": "Crane lift planning software: 2D CAD and 3D rigging drawings, load chart checks along the slew, clash and ground checks, lifting permits and a lift-day phone app.",
+    "h1": "Lift planning software with 3D lift plans, rigging and clash checks",
+    "lead": "Plan every crane and lifting operation in one place: the load, the crane and its chart, the rigging, the ground and the site. The plan is drawn to scale in 2D and 3D, checked as you type, approved with a revision number and run on the day from a phone.",
+    "benefits": [
+      {
+        "title": "See the lift before it happens",
+        "text": "Side view CAD drawing, plan view and a 3D model you can rotate all the way round and play from pick to set-down, with clashes shown in red."
+      },
+      {
+        "title": "Checks you can follow",
+        "text": "Capacity, slings, ground, wind and power line distances are checked with the rule and source shown, and a stop is shown when a limit is passed."
+      },
+      {
+        "title": "From plan to lift day",
+        "text": "Permits, competence cards, approval with revisions, a QR code on the printed plan and a phone screen with a big STOP button that works with poor signal."
+      }
     ],
-    capabilities: [
-      '20 machine types: mobile, crawler, tower (hammerhead, luffing, self-erecting), pick-and-carry, spider, derrick, floating, gantry, telehandler, forklift, hoists and more',
-      'Crane library: paste the maker\'s load chart; radius and boom length read the conservative way; front, side and rear charts',
-      'Capacity checked every 2 degrees of the slew, with a boom deflection allowance',
-      'Animated lift path with clash checks against obstacles, power lines, other cranes and the barriered area',
-      'Outrigger pad load and crawler track pressure estimates, mat sizing and the 45 degree rule for drains and voids',
-      'Sling angle factors, rigging and shackle checks, wind on large loads, power line minimum approach distances',
-      'Lifting permits of every type, document templates, hazards with a risk matrix and 12 starting templates',
-      'Lift day on a phone: checklist, wind and load-cell readings, connected devices, STOP and resume, offline queue',
-      'Drawing set PDF (A4 / A3) with title block, revision and QR code to the live plan'
+    "capabilities": [
+      "20 machine types: mobile, crawler, tower (hammerhead, luffing, self-erecting), pick-and-carry, spider, derrick, floating, gantry, telehandler, forklift, hoists and more",
+      "Crane library: paste the maker's load chart; radius and boom length read the conservative way; front, side and rear charts",
+      "Capacity checked every 2 degrees of the slew, with a boom deflection allowance",
+      "Animated lift path with clash checks against obstacles, power lines, other cranes and the barriered area",
+      "Outrigger pad load and crawler track pressure estimates, mat sizing and the 45 degree rule for drains and voids",
+      "Sling angle factors, rigging and shackle checks, wind on large loads, power line minimum approach distances",
+      "Lifting permits of every type, document templates, hazards with a risk matrix and 12 starting templates",
+      "Lift day on a phone: checklist, wind and load-cell readings, connected devices, STOP and resume, offline queue",
+      "Drawing set PDF (A4 / A3) with title block, revision and QR code to the live plan"
     ],
-    steps: [
-      { title: 'Plan', text: 'Five questions or a template start the plan' },
-      { title: 'Check', text: 'Capacity, path, ground and permits checked as you type' },
-      { title: 'Approve', text: 'Approval makes Rev A, B, C with a printable drawing set' },
-      { title: 'Lift', text: 'Run the day from a phone; anyone can stop the lift' }
+    "steps": [
+      {
+        "title": "Plan",
+        "text": "Five questions or a template start the plan"
+      },
+      {
+        "title": "Check",
+        "text": "Capacity, path, ground and permits checked as you type"
+      },
+      {
+        "title": "Approve",
+        "text": "Approval makes Rev A, B, C with a printable drawing set"
+      },
+      {
+        "title": "Lift",
+        "text": "Run the day from a phone; anyone can stop the lift"
+      }
     ],
-    industries: ['construction', 'oil-and-gas', 'mining', 'manufacturing', 'maritime', 'chemical'],
-    related: ['crane-load-chart-software', 'permit-to-work-software', 'ai-risk-assessment-software'],
-    note:
-      'Estimates and checks use the figures you enter. They do not replace the crane maker\'s load charts, outrigger loads or a competent person\'s judgement.',
-    cta: { label: 'How a lift plan works', to: '/lift-planning-software/how-it-works' },
-    faqs: [
-      { q: 'Does it include crane load charts?', a: 'You add your own cranes with the maker\'s load charts by pasting them from Excel, CSV or the maker\'s table, and a supervisor confirms each chart. We do not supply manufacturer charts; a made-up example crane is included for training only and cannot be used for an approved lift.' },
-      { q: 'Can I see the lift in 3D?', a: 'Yes. The 3D model is built from the same figures as the drawings. You can rotate it all the way round, look from below, play the lift from pick to set-down and jump to any clash.' },
-      { q: 'Does it work without signal on site?', a: 'The lift day phone screen keeps a copy of the plan on the phone. Readings, STOP and resume made without signal are saved with their time and sent when the connection is back. Starting and finishing the lift need a connection.' },
-      { q: 'Which standards does it refer to?', a: 'Each check names its basis, for example EN 13414-1 sling factors, EN 13000 wind on loads, OSHA 1926.1408 power line distances and the ASME B30 and BS 7121 parts for each machine. Your local law and the maker\'s manual come first.' }
+    "industries": [
+      "construction",
+      "oil-and-gas",
+      "mining",
+      "manufacturing",
+      "maritime",
+      "chemical"
     ],
-    keywords: ['lift planning software', 'crane lift plan software', 'rigging diagram software', '3D lift planning', 'critical lift plan', 'lift plan template', 'crane lift plan app', 'rigging plan', 'lifting operations software', 'lift study software', 'lift plan app', 'lifting plan template', 'critical lift checklist', 'rigging calculator', 'sling angle calculator', 'crane lift plan template']
+    "related": [
+      "crane-load-chart-software",
+      "permit-to-work-software",
+      "ai-risk-assessment-software"
+    ],
+    "note": "Estimates and checks use the figures you enter. They do not replace the crane maker's load charts, outrigger loads or a competent person's judgement.",
+    "cta": {
+      "label": "How a lift plan works",
+      "to": "/lift-planning-software/how-it-works"
+    },
+    "faqs": [
+      {
+        "q": "Does it include crane load charts?",
+        "a": "You add your own cranes with the maker's load charts by pasting them from Excel, CSV or the maker's table, and a supervisor confirms each chart. We do not supply manufacturer charts; a made-up example crane is included for training only and cannot be used for an approved lift."
+      },
+      {
+        "q": "Can I see the lift in 3D?",
+        "a": "Yes. The 3D model is built from the same figures as the drawings. You can rotate it all the way round, look from below, play the lift from pick to set-down and jump to any clash."
+      },
+      {
+        "q": "Does it work without signal on site?",
+        "a": "The lift day phone screen keeps a copy of the plan on the phone. Readings, STOP and resume made without signal are saved with their time and sent when the connection is back. Starting and finishing the lift need a connection."
+      },
+      {
+        "q": "Which standards does it refer to?",
+        "a": "Each check names its basis, for example EN 13414-1 sling factors, EN 13000 wind on loads, OSHA 1926.1408 power line distances and the ASME B30 and BS 7121 parts for each machine. Your local law and the maker's manual come first."
+      }
+    ],
+    "keywords": [
+      "lift planning software",
+      "crane lift plan software",
+      "rigging diagram software",
+      "3D lift planning",
+      "critical lift plan",
+      "lift plan template",
+      "crane lift plan app",
+      "rigging plan",
+      "lifting operations software",
+      "lift study software",
+      "lift plan app",
+      "lifting plan template",
+      "critical lift checklist",
+      "rigging calculator",
+      "sling angle calculator",
+      "crane lift plan template"
+    ]
   },
   {
     video: { id: 'UPaHF7f334w', title: 'How to plan a crane lift in SafeTrackPro Global, start to finish', note: "Recorded in the live app. The checks use the numbers you enter; they do not replace the crane maker's load chart or a competent person." },
@@ -3710,32 +4079,34 @@ export const SOLUTIONS = [
   {
     "slug": "environmental-management-software",
     "name": "Environmental Management",
-    "summary": "Monitoring schedules with missed samples flagged, dust deposition, community complaints and environmental incidents.",
-    "title": "Environmental Management Software | SafeTrack Pro",
-    "description": "Environmental management software: monitoring schedules with missed samples, dust deposition, community complaints, incidents and ISO 14001 reports.",
-    "h1": "Environmental duties kept on schedule",
-    "lead": "Plan every sample and reading your permits ask for and see which ones were missed. Track dust deposition, log community complaints and their responses, record environmental incidents and build ISO 14001 reports from the same data.",
+    "summary": "Run your environmental management system: monitoring schedules, dust and complaints, incidents, GHG, legal register and ISO 14001 reports.",
+    "title": "Environmental Management System (EMS) Software | SafeTrack Pro",
+    "description": "Environmental management system software for ISO 14001: sampling schedules, missed samples, dust, complaints, incidents, GHG, legal register and reports.",
+    "h1": "Environmental management system software for ISO 14001",
+    "lead": "Run your environmental management system in one place. Plan every sample and reading your permits ask for and see which were missed, track dust deposition and community complaints, record environmental incidents, keep the legal register and greenhouse gas inventory, and build ISO 14001 reports from the same data.",
     "benefits": [
       {
         "title": "No missed samples",
-        "text": "The schedule shows what is due and what was missed."
+        "text": "Sampling points with frequency and permit limits, reminders, overdue alerts, missed samples and 12-month baselines."
       },
       {
-        "title": "Dust and neighbours",
-        "text": "Dust deposition gauges and community complaints in one place."
+        "title": "Compliance you can show",
+        "text": "A legal register with evaluations where a gap raises a CAPA, and a greenhouse gas inventory using published emission factors."
       },
       {
         "title": "Reports from real data",
-        "text": "ISO 14001 and environmental reports use the records you keep."
+        "text": "ISO 14001, inspection and EIA-style reports as PDF, Word and Excel, built from the records you keep."
       }
     ],
     "capabilities": [
-      "Monitoring schedule with due and missed samples",
-      "Dust deposition (dustfall) gauges",
-      "Community complaints with response tracking",
-      "Environmental incidents and spills",
+      "Monitoring schedule with due and missed samples and permit limits",
+      "Dust deposition (dustfall) and noise monitoring",
+      "Community complaints with response deadlines and outcomes",
+      "Environmental incidents and spills, linked to CAPA",
       "Air and water quality records and analysis",
-      "ISO 14001 and EIA-style reports",
+      "Greenhouse gas inventory and targets with published emission factors",
+      "Legal register with compliance evaluations",
+      "ISO 14001 and EIA-style reports as PDF, Word and Excel",
       "Satellite monitoring and ESG reporting modules"
     ],
     "industries": [
@@ -3752,19 +4123,32 @@ export const SOLUTIONS = [
     ],
     "faqs": [
       {
+        "q": "What is an environmental management system (EMS)?",
+        "a": "An EMS is the way an organization plans, monitors and improves its environmental performance: its legal duties, monitoring, incidents, objectives and records. ISO 14001 is the best-known standard for it."
+      },
+      {
+        "q": "Does it support ISO 14001?",
+        "a": "It keeps the monitoring, legal register, incidents, actions and reports an ISO 14001 system needs. Certification itself is done by an accredited certification body."
+      },
+      {
+        "q": "Can I use my own permit limits?",
+        "a": "Yes. Each sampling point takes the limits from your permit, and readings are compared with them."
+      },
+      {
         "q": "Does it connect to sensors?",
         "a": "Yes, sensor readings can be recorded alongside manual samples; see air and water quality monitoring."
       }
     ],
     "keywords": [
-      "environmental management software",
-      "environmental monitoring schedule",
-      "dust monitoring",
-      "community complaints register",
-      "environmental compliance software",
+      "environmental management system",
+      "environmental management system software",
+      "EMS software",
       "ISO 14001 software",
-      "environmental incident reporting",
-      "EMS software"
+      "environmental management software",
+      "environmental compliance software",
+      "environmental monitoring schedule",
+      "community complaints register",
+      "environmental incident reporting"
     ]
   },
   {

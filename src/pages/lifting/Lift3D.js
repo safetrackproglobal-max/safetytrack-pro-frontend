@@ -3,13 +3,16 @@
 // Loaded on demand (React.lazy) so three.js is only downloaded when someone opens the 3D view.
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { addOutline, addGround, addCad, addModels, from3DToPlan, sunPosition, addPhotoPins } from './siteContext';
+import { ropeParts, fallOffsets, realHookBlock, masterLink, wireLeg, loadPackage, DM } from './craneDetail';
+import { TransformControls } from 'three/examples/jsm/controls/TransformControls.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { buildReal, craneMaterials, hookBlock, liveRod, rodMesh, rbox, setRod, skyTexture, groundTexture, TYPE_INFO, person, cabSide, blindSector, loadShape } from './craneModels';
 import { STATUS as UST, utilStatus } from './CraneCharts';
 import { OperatePanel, liveState, partKey, partLabel, liveClash, tandemState, TandemPanel } from './LiftOperate';
 import api from '../../services/api';
-import { Button, Segmented, Slider, Switch, Tooltip, message } from 'antd';
+import { Button, Segmented, Slider, Switch, Tag, Tooltip, message } from 'antd';
 import {
   CameraOutlined, ReloadOutlined, ArrowLeftOutlined, ArrowRightOutlined, ArrowUpOutlined, ArrowDownOutlined, SyncOutlined,
   CaretRightOutlined, PauseOutlined, StepBackwardOutlined, WarningFilled, CloseCircleFilled, CheckCircleFilled,
@@ -226,18 +229,22 @@ function buildRig(sc, upper, real, info = {}) {
   if (sc.tip && sc.hook_y != null) {
     if (real) {
       const rm = new THREE.MeshStandardMaterial({ color: 0x3b3b42, metalness: 0.7, roughness: 0.4 });
-      ropes = [0.08, -0.08].map((dz) => { const r = liveRod(rm, 0.025); upper.add(r); setRod(r, [x, sc.tip[1], dz], [x, sc.hook_y + (sc.block_h || 0), dz]); return [r, dz]; });
+      const offs = info.lite ? [0.08, -0.08] : fallOffsets(info.parts || 2, 1.4);         // reeved: one fall per part of line
+      ropes = offs.map((dz) => { const r = liveRod(info.lite ? rm : DM.wire, info.lite ? 0.025 : 0.016); upper.add(r); setRod(r, [x, sc.tip[1], dz], [x, sc.hook_y + (sc.block_h || 0), dz]); return [r, dz]; });
     } else { rope = line([[x, sc.tip[1], 0], [x, sc.hook_y + (sc.block_h || 0), 0]], COL.rope); upper.add(rope); }
   }
   if (sc.hook_y != null) {
-    hookObj = tagPart(real ? hookBlock(x, sc.hook_y, sc.block_h || 0.9) : box(0.7, sc.block_h || 0.9, 0.5, COL.block, x, sc.hook_y + (sc.block_h || 0.9) / 2, 0), 'hook');
+    hookObj = tagPart(real ? (info.lite ? hookBlock(x, sc.hook_y, sc.block_h || 0.9) : realHookBlock(x, sc.hook_y, sc.block_h || 0.9, info.parts || 2, sc.capacity_t))
+      : box(0.7, sc.block_h || 0.9, 0.5, COL.block, x, sc.hook_y + (sc.block_h || 0.9) / 2, 0), 'hook');
     grp.add(hookObj);
     const s = sc.slings || {};
     const a = (s.spread || 0) / 2;
     const zs = s.legs >= 4 ? [-(L.w || 1) * 0.4, (L.w || 1) * 0.4] : [0];
     const pts = s.legs <= 1 || a <= 0 ? [[0, 0]] : [[-a, 0], [a, 0]];
     const sm = real ? new THREE.MeshStandardMaterial({ color: COL.sling, roughness: 0.8 }) : null;
-    const sline0 = real ? (p) => rodMesh(sm, p[0], p[1], 0.035) : (p, c) => line(p, c);
+    const wire = real && !info.lite;
+    const sline0 = wire ? (p) => wireLeg(p[0], p[1], 0.02) : real ? (p) => rodMesh(sm, p[0], p[1], 0.035) : (p, c) => line(p, c);
+    if (wire) grp.add(tagPart(masterLink(x, sc.hook_y - 0.12), 'hook'));
     const sline = (p, c) => { const o = tagPart(sline0(p, c), 'sling', slings.length); slings.push(o); return o; };
     if (s.spreader && a > 0) {
       const sy = top + 1.2;
@@ -255,6 +262,13 @@ function buildRig(sc, upper, real, info = {}) {
   grp.add(ld);
   const edges = new THREE.LineSegments(new THREE.EdgesGeometry(ld.geometry), new THREE.LineBasicMaterial({ color: 0x1e3a8a }));
   edges.position.copy(ld.position); tagPart(edges, 'load'); grp.add(edges);
+  if (real && !info.lite && (!info.load_shape || info.load_shape === 'box')) {
+    // solid painted package with an edge frame and lifting lugs where the slings land (the box keeps its clash colour)
+    ld.material = DM.loadPaint.clone(); edges.visible = false;
+    const s2 = sc.slings || {}; const a2 = (s2.spread || 0) / 2; const zs2 = s2.legs >= 4 ? [-(L.w || 1) * 0.4, (L.w || 1) * 0.4] : [0];
+    const lugPts = []; (s2.legs <= 1 || a2 <= 0 ? [0] : [-a2, a2]).forEach((dx) => zs2.forEach((z) => lugPts.push([x + dx - lx, z])));
+    const pk = loadPackage(L.l || 2, L.h || 1, L.w || 1.5, lugPts, false); pk.position.copy(ld.position); tagPart(pk, 'load'); grp.add(pk);
+  }
   const shp = real && info.load_shape && info.load_shape !== 'box' ? loadShape(info.load_shape, L.l || 2, L.h || 1, L.w || 1.5, ld.material) : null;
   if (shp) {                    // the box stays (invisible) for tag lines, focus and clash colour; the shape shows instead
     ld.material.opacity = 1; ld.material.transparent = false; ld.visible = false; edges.visible = false;
@@ -300,6 +314,14 @@ function buildSite(path, fixed, labels, ug) {
     lb.position.set(c[0], 0.8, c[1]); labels.add(lb);
   });
   (path.obstacles || []).forEach((ob) => {
+    if (Array.isArray(ob.points) && ob.points.length >= 3) {       // map building / CAD outline / model footprint
+      const o2 = addOutline(fixed, path, ob.points, ob.height, ob.height != null ? (ob.source === 'osm' ? 0xa78bfa : 0x8b5cf6) : 0x9ca3af);
+      if (o2) {
+        const lb2 = label(`${ob.label}${ob.height != null ? ` · ${ob.height} m${ob.estimated ? ' (estimated)' : ''}` : ' · height not set'}`, '#ede9fe', 'rgba(76,29,149,.85)', 0.75);
+        lb2.position.set(o2.centre[0], o2.height + 0.9, o2.centre[1]); labels.add(lb2);
+      }
+      return;
+    }
     const pts = [[ob.x, ob.y], [ob.x + ob.w, ob.y], [ob.x + ob.w, ob.y + ob.h], [ob.x, ob.y + ob.h]].map(([x, y]) => planTo3D(path, x, y));
     const shape = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, z)));
     const h = ob.height != null ? ob.height : 0.3;
@@ -412,7 +434,8 @@ function buildScene(sc, opts) {
   grid.position.y = (sc.type === 'offshore_crane' ? -6 : 0) + 0.01; fixed.add(grid);
   if (real) { grid.material.transparent = true; grid.material.opacity = 0.22; }
   let anim;
-  if (real) anim = buildReal(sc, fixed, upper, craneMaterials(opts.dark), { ...(opts.info || {}), lite: opts.lite });
+  const parts = ropeParts((sc.load || {}).t, sc.family);
+  if (real) anim = buildReal(sc, fixed, upper, craneMaterials(opts.dark), { ...(opts.info || {}), lite: opts.lite, parts });
   else {
     if (sc.family === 'tower' && sc.type !== 'self_erecting_tower_crane') fixed.add(box(6, 1.5, 6, COL.concrete, 0, -0.74, 0));
     buildBase(sc, fixed);
@@ -420,7 +443,7 @@ function buildScene(sc, opts) {
     else if (['forklift', 'telehandler', 'hoist', 'jacking'].includes(sc.family)) buildSimple(sc, upper);
     anim = buildUpper(sc, upper) || {};
   }
-  Object.assign(anim, buildRig(sc, upper, real, opts.info || {}));
+  Object.assign(anim, buildRig(sc, upper, real, { ...(opts.info || {}), parts, lite: opts.lite }));
   if (opts.path) buildSite(opts.path, fixed, labels, opts.underground);
 
   // zones: slew/exclusion circle, tail swing and radius circle
@@ -617,13 +640,13 @@ const PHASE = { hoist: 'Hoisting at the pick', slew: 'Slewing', lower: 'Lowering
 
 const VIEWS = {
   iso: [1, 0.75, 1], close: [0.9, 0.45, 1], side: [0, 0.2, 1], back: [0, 0.2, -1], front: [1, 0.25, 0], rear: [-1, 0.25, 0],
-  top: [0.001, 1, 0.001], under: [0.001, -1, 0.001],
+  top: [0.001, 1, 0.001], under: [0.001, -1, 0.001], hook: [0.9, 0.3, 1], head: [0.7, 0.35, 1],
 };
 
 const LOOK_KEY = 'lift3d:look';
 const readLook = () => { try { return localStorage.getItem(LOOK_KEY) === 'diagram' ? 'diagram' : 'real'; } catch (e) { return 'real'; } };
 
-export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true, title = 'Lift', slewPath = null, liftPath = null, underground = null, typeLabel = null, info = null, live = null, planId = null }) {
+export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true, title = 'Lift', slewPath = null, liftPath = null, underground = null, typeLabel = null, info = null, live = null, planId = null, site = null }) {
   const host = useRef(null);
   const st = useRef({});
   const [view, setView] = useState('iso');
@@ -737,6 +760,233 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
     if (first) frame('iso');
   }, [sc, dark, slewPath, liftPath, underground, real, info]);
 
+  // real site: ground image, CAD lines and imported models, added on top of the plan scene (2026-12-25)
+  const [showSite, setShowSite] = useState(true);
+  const [siteNote, setSiteNote] = useState('');
+  const siteKey = site ? JSON.stringify([site.ground && site.ground.url, site.ground && site.ground.rect, (site.cad || []).length, site.models, site.photos]) : '';
+  useEffect(() => {
+    const s = st.current; const m = s.model; if (!m) return undefined;
+    if (m.site) { m.root.remove(m.site); m.site.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); m.site = null; }
+    if (!site || !showSite) { if (m.grid) m.grid.visible = true; return undefined; }
+    let alive = true;
+    const grp = new THREE.Group(); grp.name = 'site'; m.site = grp; m.root.add(grp);
+    const path = liftPath || { origin: [0, 0], pick_bearing: 0 };
+    if (site.ground && site.ground.url && site.ground.rect) {
+      new THREE.TextureLoader().load(site.ground.url, (tex) => {
+        if (!alive) { tex.dispose(); return; }
+        addGround(grp, path, tex, site.ground.rect, site.ground.opacity ?? 1);
+        if (m.grid) m.grid.visible = false;
+      });
+    }
+    addCad(grp, path, site.cad);
+    addPhotoPins(grp, path, site.photos, (t) => label(t, '#e0f2fe', 'rgba(3,105,161,.88)', 0.7));
+    if (site.models && site.models.length && site.loadModel) {
+      addModels(grp, path, site.models, site.loadModel).then((r) => {
+        if (!alive) return;
+        const bad = r.filter((x) => x.error);
+        setSiteNote(bad.length ? `${bad.length} model(s) could not be shown: ${bad[0].error}` : '');
+      });
+    }
+    return () => { alive = false; };
+  }, [siteKey, showSite, sc, dark, slewPath, liftPath, underground, real, info]); // eslint-disable-line
+
+  // live twin: the crane in 3D follows the pose sent by the crane's computer (slew, radius, hook height)
+  const [twin, setTwin] = useState(false);
+  const [twinPose, setPoseLive] = useState(null);
+  useEffect(() => {
+    if (!twin || !planId) return undefined;
+    let alive = true;
+    const tick = () => api.get(`/lifting/${planId}/pose`).then((r) => { if (alive) setPoseLive(r.data && r.data.data); }).catch(() => {});
+    tick(); const t = setInterval(tick, 2000);
+    return () => { alive = false; clearInterval(t); };
+  }, [twin, planId]);
+  useEffect(() => {
+    const m = st.current.model; if (!twin || !twinPose || !m || !m.anim) return;
+    const a = m.anim;
+    const o = twinPose.slew_deg != null ? twinPose.slew_deg - ((liftPath && liftPath.pick_bearing) || 0) : 0;
+    const r = twinPose.radius_m != null ? twinPose.radius_m : (sc.radius_m || 10);
+    const bottom = twinPose.hook_m != null && a.hook0 != null ? (a.bottom0 || 0) + twinPose.hook_m - (a.hook0 + (a.block || 0)) : (a.bottom0 || 0);
+    applyFrame(m, { o, r, bottom: Math.max(a.bottom0 || 0, bottom), clash: null }, liftPath);
+  }, [twin, twinPose]); // eslint-disable-line
+
+  // augmented reality: Android (WebXR immersive-ar, place on a surface) or iPhone / iPad (Quick Look with a USDZ export)
+  const [arBusy, setArBusy] = useState(false);
+  const arSupport = useRef(null);
+  useEffect(() => {
+    if (navigator.xr && navigator.xr.isSessionSupported) navigator.xr.isSessionSupported('immersive-ar').then((ok) => { arSupport.current = ok ? 'webxr' : null; }).catch(() => {});
+    const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const a = document.createElement('a');
+    if (iOS && a.relList && a.relList.supports && a.relList.supports('ar')) arSupport.current = arSupport.current || 'quicklook';
+  }, []);
+  // move / turn imported models with the mouse (writes x, y, rot_deg back to the plan through site.onModelMove)
+  const [moveModels, setMoveModels] = useState(false);
+  useEffect(() => {
+    const s = st.current; const m = s.model;
+    if (!moveModels || !m || !m.site || !site || !site.onModelMove) return undefined;
+    const holders = []; m.site.traverse((o) => { if (o.userData && o.userData.model) holders.push(o); });
+    if (!holders.length) { message.info('Add a 3D model in the Real site tab first.'); setMoveModels(false); return undefined; }
+    const tc = new TransformControls(s.camera, s.renderer.domElement);
+    tc.setMode('translate'); tc.showY = false;
+    const helper = tc.getHelper ? tc.getHelper() : tc; s.scene3.add(helper);
+    let cur = holders[0]; tc.attach(cur);
+    const path = liftPath || { origin: [0, 0], pick_bearing: 0 };
+    tc.addEventListener('dragging-changed', (e) => {
+      s.controls.enabled = !e.value;
+      if (!e.value && cur) {
+        const md = cur.userData.model; const [x, y] = from3DToPlan(path, cur.position.x, cur.position.z);
+        const rot = Math.round((-(cur.rotation.y * 180) / Math.PI + ((path && path.pick_bearing) || 0)) * 10) / 10;
+        site.onModelMove(md.file_id, { x, y, rot_deg: ((rot % 360) + 360) % 360 });
+      }
+    });
+    const onKey = (e) => {
+      if (e.key === 'r' || e.key === 'R') tc.setMode(tc.mode === 'rotate' ? 'translate' : 'rotate');
+      if (tc.mode === 'rotate') { tc.showX = false; tc.showZ = false; tc.showY = true; } else { tc.showX = true; tc.showZ = true; tc.showY = false; }
+      if (e.key === 'Tab') { e.preventDefault(); cur = holders[(holders.indexOf(cur) + 1) % holders.length]; tc.attach(cur); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => { window.removeEventListener('keydown', onKey); tc.detach(); s.scene3.remove(helper); tc.dispose(); s.controls.enabled = true; };
+  }, [moveModels, siteKey]); // eslint-disable-line
+
+  // measure: click two points on anything in the scene -> straight, horizontal and vertical distance
+  const [measuring, setMeasuring] = useState(false);
+  const [meas, setMeas] = useState(null);
+  useEffect(() => {
+    const s = st.current; if (!measuring || !s.renderer) return undefined;
+    const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2(); const pts = [];
+    let grp = new THREE.Group(); s.scene3.add(grp);
+    const onClick = (ev) => {
+      const r = s.renderer.domElement.getBoundingClientRect();
+      ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, s.camera);
+      const hit = ray.intersectObjects(s.model ? [s.model.root] : [], true).find((h) => h.object.isMesh && h.object.visible);
+      if (!hit) return;
+      if (pts.length === 2) { pts.length = 0; s.scene3.remove(grp); grp = new THREE.Group(); s.scene3.add(grp); }
+      pts.push(hit.point.clone());
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.25, 12, 12), new THREE.MeshBasicMaterial({ color: 0xf97316 })); dot.position.copy(hit.point); grp.add(dot);
+      if (pts.length === 2) {
+        grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xf97316 })));
+        const d3 = pts[0].distanceTo(pts[1]); const dh = Math.hypot(pts[0].x - pts[1].x, pts[0].z - pts[1].z); const dv = Math.abs(pts[0].y - pts[1].y);
+        const lb = label(`${d3.toFixed(2)} m (across ${dh.toFixed(2)}, up ${dv.toFixed(2)})`, '#fff7ed', 'rgba(154,52,18,.9)', 0.8);
+        lb.position.copy(pts[0].clone().add(pts[1]).multiplyScalar(0.5)).add(new THREE.Vector3(0, 0.8, 0)); grp.add(lb);
+        setMeas({ d3: +d3.toFixed(2), dh: +dh.toFixed(2), dv: +dv.toFixed(2) });
+      } else setMeas(null);
+    };
+    s.renderer.domElement.addEventListener('click', onClick);
+    return () => { s.renderer.domElement.removeEventListener('click', onClick); s.scene3.remove(grp); };
+  }, [measuring]); // eslint-disable-line
+
+  // sun at the site for a chosen date and time (needs the site location) -> real shadow direction
+  const [sunAt, setSunAt] = useState('');
+  useEffect(() => {
+    const s = st.current; if (!s.sun) return;
+    const geo = site && site.geo;
+    if (!sunAt || !geo || geo.lat == null) { s.sun.position.set(40, 80, 30); return; }
+    const sp = sunPosition(new Date(sunAt), geo.lat, geo.lon);
+    if (sp.elevation <= 0) { s.sun.intensity = 0.15; return; }
+    s.sun.intensity = real ? 2.2 : 1.6;
+    // azimuth is a true bearing; the 3D +X axis is the plan bearing of the pick
+    const b = sp.azimuth - (geo.north_deg || 0) - ((liftPath && liftPath.pick_bearing) || 0);
+    const el = (sp.elevation * Math.PI) / 180; const az = (b * Math.PI) / 180; const R = 120;
+    s.sun.position.set(R * Math.cos(el) * Math.cos(az), R * Math.sin(el), R * Math.cos(el) * Math.sin(az));
+  }, [sunAt, site && site.geo, liftPath, real]); // eslint-disable-line
+
+  // export the 3D scene as GLB (for clients, method statements, other 3D tools)
+  const exportGlb = async () => {
+    const m = st.current.model; if (!m) return;
+    try {
+      const { GLTFExporter } = await import('three/examples/jsm/exporters/GLTFExporter.js');
+      const root = m.root.clone(true); root.traverse((o) => { if (o.isSprite) o.visible = false; });
+      const glb = await new GLTFExporter().parseAsync(root, { binary: true, onlyVisible: true });
+      const url = URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' }));
+      const a = document.createElement('a'); a.href = url; a.download = `${(title || 'lift').replace(/[^A-Za-z0-9_-]+/g, '_')}.glb`; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    } catch (e) { message.error('Could not export the 3D model.'); }
+  };
+
+  // replay the real lift: the poses recorded from the crane on the day, with the alarms
+  const [replayDay, setReplayDay] = useState(null);     // {poses, alarms, i}
+  const loadDay = async () => {
+    try {
+      const r = await api.get(`/lifting/${planId}/poses`);
+      const d = r.data && r.data.data;
+      if (!d || !d.poses.length) { message.info('No crane movement recorded for this lift yet.'); return; }
+      setTwin(false); setFree(false); setReplayDay({ ...d, i: 0, play: false });
+    } catch (e) { message.error('Could not load the recorded lift.'); }
+  };
+  useEffect(() => {
+    if (!replayDay) return;
+    const m = st.current.model; const p = replayDay.poses[replayDay.i]; if (!m || !m.anim || !p) return;
+    const a = m.anim; const o = p.slew_deg != null ? p.slew_deg - ((liftPath && liftPath.pick_bearing) || 0) : 0;
+    const bottom = p.hook_m != null && a.hook0 != null ? (a.bottom0 || 0) + p.hook_m - (a.hook0 + (a.block || 0)) : (a.bottom0 || 0);
+    applyFrame(m, { o, r: p.radius_m != null ? p.radius_m : (sc.radius_m || 10), bottom: Math.max(a.bottom0 || 0, bottom), clash: null }, liftPath);
+  }, [replayDay && replayDay.i, replayDay && replayDay.poses]); // eslint-disable-line
+  useEffect(() => {
+    if (!replayDay || !replayDay.play) return undefined;
+    const t = setInterval(() => setReplayDay((r) => (r && r.i < r.poses.length - 1 ? { ...r, i: r.i + 1 } : { ...r, play: false })), 250);
+    return () => clearInterval(t);
+  }, [replayDay && replayDay.play]); // eslint-disable-line
+
+  // virtual reality: stand on site at full size in a VR headset browser (immersive-vr)
+  const startVR = async () => {
+    const s = st.current; const m = s.model; if (!m) return;
+    let ok = false;
+    try { ok = !!(navigator.xr && await navigator.xr.isSessionSupported('immersive-vr')); } catch (e) { ok = false; }
+    if (!ok) { message.info('VR needs a VR headset browser (for example on a standalone headset) or a PC browser with a connected headset.'); return; }
+    const r = s.renderer; r.xr.enabled = true;
+    let session;
+    try { session = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'bounded-floor'] }); }
+    catch (e) { r.xr.enabled = false; message.error('The VR session could not start.'); return; }
+    // stand 25 m from the crane, looking at the lift
+    const old = m.root.position.clone(); m.root.position.set(-(sc.radius_m || 10) * 0.5, 0, -25);
+    r.xr.setReferenceSpaceType('local-floor');
+    await r.xr.setSession(session);
+    session.addEventListener('end', () => { r.setAnimationLoop(null); r.xr.enabled = false; m.root.position.copy(old); });
+    r.setAnimationLoop(() => r.render(s.scene3, s.camera));
+  };
+  const startAR = async (scaleMode) => {
+    const s = st.current; const m = s.model; if (!m) return;
+    if (arSupport.current === 'quicklook') {
+      setArBusy(true);
+      try {
+        const { USDZExporter } = await import('three/examples/jsm/exporters/USDZExporter.js');
+        const root = m.root.clone(true);
+        root.traverse((o) => { if (o.isSprite || o.isLine || o.isLineSegments || (o.userData && o.userData.siteGround)) o.visible = false; });
+        if (scaleMode === 'table') root.scale.setScalar(0.02);
+        const data = await new USDZExporter().parseAsync(root);
+        const url = URL.createObjectURL(new Blob([data], { type: 'model/vnd.usdz+zip' }));
+        const a = document.createElement('a'); a.rel = 'ar'; a.href = url; a.appendChild(document.createElement('img')); a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      } catch (e) { message.error('Could not prepare the AR view on this device.'); }
+      setArBusy(false);
+      return;
+    }
+    if (arSupport.current !== 'webxr') { message.info('AR needs Chrome on an Android phone with ARCore, or Safari on an iPhone / iPad.'); return; }
+    const r = s.renderer; r.xr.enabled = true;
+    let session;
+    try { session = await navigator.xr.requestSession('immersive-ar', { requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay'], domOverlay: { root: document.body } }); }
+    catch (e) { r.xr.enabled = false; message.error('The AR session could not start on this device.'); return; }
+    const arScene = new THREE.Scene(); arScene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.4));
+    const placed = m.root.clone(true); placed.visible = false;
+    placed.traverse((o) => { if (o.isSprite || (o.userData && o.userData.siteGround)) o.visible = false; });
+    if (scaleMode === 'table') placed.scale.setScalar(0.02);
+    arScene.add(placed);
+    const reticle = new THREE.Mesh(new THREE.RingGeometry(0.08, 0.1, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
+    reticle.matrixAutoUpdate = false; reticle.visible = false; arScene.add(reticle);
+    const cam = new THREE.PerspectiveCamera();
+    await r.xr.setSession(session);
+    const ref = await session.requestReferenceSpace('viewer');
+    const hitSrc = await session.requestHitTestSource({ space: ref });
+    session.addEventListener('select', () => { if (reticle.visible) { placed.position.setFromMatrixPosition(reticle.matrix); placed.visible = true; } });
+    session.addEventListener('end', () => { r.setAnimationLoop(null); r.xr.enabled = false; });
+    r.setAnimationLoop((t, frame) => {
+      if (frame) {
+        const hits = frame.getHitTestResults(hitSrc);
+        if (hits.length) { const pz = hits[0].getPose(r.xr.getReferenceSpace()); reticle.visible = true; reticle.matrix.fromArray(pz.transform.matrix); } else reticle.visible = false;
+      }
+      r.render(arScene, cam);
+    });
+  };
+
   useEffect(() => {
     const m = st.current.model; if (!m || nF || free) return;
     m.upper.rotation.y = (slew * Math.PI) / 180;
@@ -746,7 +996,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
     updateTags(m);
   }, [slew, sc, dark, nF, free, real]);
   // lift path: pose for the current frame, and the player
-  useEffect(() => { const m = st.current.model; if (m && nF && !free) applyFrame(m, frames[Math.min(fi, nF - 1)], liftPath); }, [fi, sc, dark, slewPath, liftPath, free, real]); // eslint-disable-line
+  useEffect(() => { const m = st.current.model; if (m && nF && !free && !twin && !replayDay) applyFrame(m, frames[Math.min(fi, nF - 1)], liftPath); }, [fi, sc, dark, slewPath, liftPath, free, real, twin, replayDay]); // eslint-disable-line
   useEffect(() => {
     if (!playing || !nF) return undefined;
     const id = setInterval(() => setFi((i) => { if (i >= nF - 1) { setPlaying(false); return i; } return i + 1; }), 70 / speed);
@@ -1123,6 +1373,19 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
         const by = (sc.boom_base || [0, 2])[1]; target = new THREE.Vector3(0, Math.max(1.2, by * 0.7), 0); dist = ['spider_crane', 'forklift'].includes(sc.type) || sc.family === 'forklift' ? 9 : 18;
       }
     }
+    const m3 = s.model && s.model.anim;
+    if ((v === 'hook' || v === 'head') && m3) {               // close look at the hook, rigging and load, or at the boom head
+      const a = new THREE.Vector3(); const b = new THREE.Vector3();
+      if (m3.load) m3.load.getWorldPosition(a);
+      if (m3.hookObj) { m3.hookObj.updateWorldMatrix(true, true); new THREE.Box3().setFromObject(m3.hookObj).getCenter(b); } else b.copy(a);
+      if (v === 'hook') { target = a.clone().add(b).multiplyScalar(0.5); dist = Math.max(6, a.distanceTo(b) * 2.2 + 4); } else if (m3.boom) {
+        const { pivot, base, L, a0 } = m3.boom; const ang = a0 + pivot.rotation.z;
+        target = s.model.upper.localToWorld(new THREE.Vector3(base[0] + L * Math.cos(ang), base[1] + L * Math.sin(ang), 0)); dist = 9;
+      } else { target = b.clone().setY((sc.tip || [0, b.y])[1]); dist = 9; }
+      setShowLabels(false);
+    } else if (v === 'iso' || v === 'side') {
+      setShowLabels(true);
+    }
     const d = new THREE.Vector3(...VIEWS[v]).normalize().multiplyScalar(dist);
     s.camera.position.copy(target.clone().add(d)); s.controls.target.copy(target); s.controls.update();
     setView(v);
@@ -1145,7 +1408,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
     <div className="l3d">
       <div className="rd-bar">
         <Segmented size="small" value={view} onChange={frame}
-          options={[{ value: 'iso', label: '3D' }, { value: 'close', label: 'Close-up' }, { value: 'side', label: 'Side' }, { value: 'back', label: 'Other side' }, { value: 'front', label: 'Front' },
+          options={[{ value: 'iso', label: '3D' }, { value: 'close', label: 'Close-up' }, { value: 'hook', label: 'Hook & load' }, { value: 'head', label: 'Boom head' }, { value: 'side', label: 'Side' }, { value: 'back', label: 'Other side' }, { value: 'front', label: 'Front' },
             { value: 'rear', label: 'Rear' }, { value: 'top', label: 'Top' }, { value: 'under', label: 'Below' }]} />
         <span className="l3d-orbit" role="group" aria-label="Rotate the view">
           <Tooltip title="Rotate left (←)"><Button size="small" icon={<ArrowLeftOutlined />} aria-label="Rotate left" onClick={() => orbit(-15, 0)} /></Tooltip>
@@ -1167,6 +1430,30 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
         {real && <span className="rd-tog"><Switch size="small" checked={showPeople} onChange={setShowPeople} aria-label="Show people and tag lines" /> People</span>}
         {real && info && info.wind && info.wind.forecast_ms ? <span className="rd-tog"><Switch size="small" checked={showWind} onChange={setShowWind} aria-label="Show wind on the load" /> Wind</span> : null}
         <span className="rd-tog"><Switch size="small" checked={dark} onChange={setDark} /> Dark</span>
+        {site && <span className="rd-tog"><Switch size="small" checked={showSite} onChange={setShowSite} aria-label="Show the real site" /> Site</span>}
+        {planId && <span className="rd-tog"><Tooltip title="The 3D crane follows the slew, radius and hook height sent by the crane's computer on the lift day."><Switch size="small" checked={twin} onChange={(v) => { setTwin(v); if (v) setFree(false); }} aria-label="Live twin" /> Live twin</Tooltip></span>}
+        <Button size="small" loading={arBusy} onClick={() => startAR('real')} aria-label="View on site in AR">AR on site</Button>
+        <Button size="small" loading={arBusy} onClick={() => startAR('table')} aria-label="View on a table in AR">AR on a table</Button>
+        <Button size="small" onClick={startVR} aria-label="View in VR">VR</Button>
+        {site && site.models && site.models.length > 0 && site.onModelMove && <span className="rd-tog"><Tooltip title="Drag a model; R = turn, Tab = next model."><Switch size="small" checked={moveModels} onChange={setMoveModels} aria-label="Move models" /> Move models</Tooltip></span>}
+        <span className="rd-tog"><Switch size="small" checked={measuring} onChange={(v) => { setMeasuring(v); setMeas(null); }} aria-label="Measure" /> Measure</span>
+        {meas && <Tag color="orange" data-testid="l3d-meas">{meas.d3} m (across {meas.dh}, up {meas.dv})</Tag>}
+        {site && site.geo && site.geo.lat != null && <span className="rd-tog"><Tooltip title="Sun and shadows at the site for this date and time (site local time from your device clock)."><input type="datetime-local" value={sunAt} onChange={(e) => setSunAt(e.target.value)} aria-label="Sun date and time" style={{ fontSize: 12, border: '1px solid #d0d7de', borderRadius: 4, padding: '1px 4px' }} /></Tooltip></span>}
+        <Button size="small" onClick={exportGlb} aria-label="Export the 3D model as GLB">GLB</Button>
+        {planId && <Button size="small" onClick={loadDay} aria-label="Replay the real lift">Replay the lift day</Button>}
+        {replayDay && (
+          <div className="l3d-player" role="group" aria-label="Real lift replay" data-testid="l3d-dayreplay" style={{ width: '100%' }}>
+            <Button size="small" type="primary" onClick={() => setReplayDay({ ...replayDay, play: !replayDay.play, i: replayDay.i >= replayDay.poses.length - 1 ? 0 : replayDay.i })}>{replayDay.play ? 'Pause' : 'Play the real lift'}</Button>
+            <Slider style={{ flex: 1, minWidth: 200, margin: '0 12px', display: 'inline-block', width: '50%' }} min={0} max={replayDay.poses.length - 1} value={replayDay.i} onChange={(i) => setReplayDay({ ...replayDay, i, play: false })} aria-label="Replay time" />
+            <span style={{ fontSize: 12 }}>{new Date(replayDay.poses[replayDay.i].at).toLocaleTimeString()} · slew {Math.round(replayDay.poses[replayDay.i].slew_deg ?? 0)}° · radius {replayDay.poses[replayDay.i].radius_m ?? '-'} m · hook {replayDay.poses[replayDay.i].hook_m ?? '-'} m</span>
+            {replayDay.alarms.length > 0 && <span style={{ color: '#b91c1c', fontSize: 12, marginLeft: 8 }}>{replayDay.alarms.length} alarm(s) on the day: {replayDay.alarms[0].text}</span>}
+            <Button size="small" type="link" onClick={() => setReplayDay(null)}>Close</Button>
+          </div>
+        )}
+        {twin && twinPose && twinPose.alarm && <Tag color="red" data-testid="l3d-twin-alarm">STOP: {twinPose.alarm}</Tag>}
+        {twin && <Tag color={twinPose && twinPose.live ? 'green' : 'orange'} data-testid="l3d-twin">{twinPose ? (twinPose.live ? `Live: slew ${Math.round(twinPose.slew_deg ?? 0)}°, radius ${twinPose.radius_m ?? '-'} m, hook ${twinPose.hook_m ?? '-'} m` : `Last pose ${twinPose.age_seconds}s ago`) : 'Waiting for the crane'}</Tag>}
+        {site && site.attribution && showSite && <span className="lp-muted" style={{ fontSize: 11 }}>{site.attribution}</span>}
+        {siteNote && <span style={{ color: '#b45309', fontSize: 12 }}>{siteNote}</span>}
         <span className="ld-sp" />
         <Tooltip title="Reset view"><Button size="small" icon={<ReloadOutlined />} aria-label="Reset view" onClick={() => { setSlew(0); setSpin(false); frame('iso'); }} /></Tooltip>
         <Button size="small" icon={<CameraOutlined />} onClick={snapshot}>PNG</Button>

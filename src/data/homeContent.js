@@ -22,7 +22,7 @@ export const SPOTLIGHTS = [
 ];
 
 export const MODULE_GROUPS = [
-  ['Act on risk', ['incident-reporting-software', 'ai-risk-assessment-software', 'permit-to-work-software', 'ai-camera-monitoring', 'environmental-monitoring-software']],
+  ['Act on risk', ['ehs-software', 'incident-reporting-software', 'ai-risk-assessment-software', 'permit-to-work-software', 'ai-camera-monitoring', 'environmental-monitoring-software']],
   ['Involve people', ['anonymous-safety-reporting', 'toolbox-talk-generator', 'workforce-management-software', 'csp-practice-exam']],
   ['Control and prove', ['capa-software', 'safety-inspection-software', 'document-control-software', 'ai-hse-document-generator', 'compliance-management-software', 'hse-dashboard-software', 'hse-analytics-software']],
   ['Stop unsafe work', ['ready-check-software', 'scan-before-use-equipment-verification', 'simops-management-software', 'management-of-change-software', 'mining-critical-controls', 'ground-tarp-software', 'fit-for-shift-assessment']],

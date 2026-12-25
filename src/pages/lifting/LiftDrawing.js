@@ -225,6 +225,23 @@ export default function LiftDrawing({ value, onChange, readOnly = false, files =
   const poly = (pts) => pts.map((q) => { const s = S(q.x, q.y); return `${s.x},${s.y}`; }).join(' ');
   const renderShape = (s, isDraft) => {
     const on = s.id === sel && !isDraft;
+    if (s.type === 'obstacle' && Array.isArray(s.points) && s.points.length >= 3) {      // outline: map building, CAD, traced, 3D model
+      const c = s.points.reduce((acc, q) => ({ x: acc.x + q.x / s.points.length, y: acc.y + q.y / s.points.length }), { x: 0, y: 0 });
+      const lc = S(c.x, c.y);
+      return (
+        <g key={s.id}>
+          <polygon points={poly(s.points)} className={`ld-obstacle${on ? ' ld-on' : ''}`} />
+          <text x={lc.x} y={lc.y} className="ld-label" textAnchor="middle">{`${s.label || 'Outline'}${s.height_m != null ? ` · ${s.height_m} m${s.height_kind === 'estimated' ? ' est.' : ''}` : ' · height?'}`}</text>
+        </g>
+      );
+    }
+    if (s.type === 'cad' && Array.isArray(s.points)) {
+      return <polyline key={s.id} points={poly(s.closed ? [...s.points, s.points[0]] : s.points)} style={{ fill: 'none', stroke: '#38bdf8', strokeWidth: 1, opacity: 0.8 }} />;
+    }
+    if (s.type === 'cad_text') {
+      const a = S(s.x, s.y);
+      return <text key={s.id} x={a.x} y={a.y} style={{ fontSize: 10, fill: '#0369a1' }}>{s.text}</text>;
+    }
     if (s.type === 'obstacle' || s.type === 'exclusion' || s.type === 'underground') {
       const a = S(s.x, s.y);
       return (

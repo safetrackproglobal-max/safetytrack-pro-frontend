@@ -8,6 +8,8 @@ import {
 import api from '../../services/api';
 import { RiggingDiagram, LoadMeters } from './LiftEngineering';
 import LiftDrawing from './LiftDrawing';
+import LiftSitePanel from './LiftSitePanel';
+import { ShareButton, CraneFinderButton } from './LiftExtras';
 import { saveBlob, fileSafe } from './svgExport';
 import { padLevel } from './LiftGround';
 
@@ -145,15 +147,56 @@ export default function LiftWorkspace({ plan, form, res, set, update, disabled, 
         area_m2: Number(d.wind?.sail_area_m2) || null, cd: Number(d.wind?.drag_coef) || null, mass_t: Number(res.gross_t) || null } : null,
     };
   }, [info3dKey]); // eslint-disable-line
+  // real site for the 3D model: ground image (satellite / plan background), CAD lines, imported models
+  const [ground, setGround] = useState(null);
+  const s3 = d.site3d || {};
+  const geoKey = JSON.stringify([d.geo, s3.ground, s3.size_m, s3.photo, form.drawing && form.drawing.background, plan && plan.id]);
+  useEffect(() => {
+    let url = null; let alive = true;
+    const bg = form.drawing && form.drawing.background;
+    const done = (blob, rect, attribution) => { if (!alive) return; url = URL.createObjectURL(blob); setGround({ url, rect, attribution, opacity: 1 }); };
+    if (view !== '3d' || !plan || !plan.id) return undefined;
+    if (s3.ground === 'satellite' && d.geo && d.geo.lat != null) {
+      api.get(`/lifting/${plan.id}/site/imagery?size=${s3.size_m || 200}`, { responseType: 'blob' })
+        .then((r) => done(r.data, JSON.parse(r.headers['x-plan-rect'] || 'null'), r.headers['x-attribution'] || 'Imagery: Esri'))
+        .catch(() => { if (alive) { setGround(null); message.warning('Satellite ground not available: save the plan with the site location first.'); } });
+    } else if (s3.ground === 'photo' && s3.photo && s3.photo.corners) {
+      const f = (plan.files || []).find((x) => x.id === s3.photo.file_id);
+      if (f) api.get(`/lifting/files/${f.id}${f.has_preview ? '?preview=1' : ''}`, { responseType: 'blob' }).then((r) => done(r.data, { corners: s3.photo.corners }, 'Your site photo')).catch(() => setGround(null));
+    } else if (s3.ground === 'background' && bg && bg.file_id) {
+      const f = (plan.files || []).find((x) => x.id === bg.file_id);
+      if (f) {
+        api.get(`/lifting/files/${f.id}${f.has_preview ? '?preview=1' : ''}`, { responseType: 'blob' }).then((r) => {
+          const im = new Image(); const u = URL.createObjectURL(r.data);
+          im.onload = () => { URL.revokeObjectURL(u); done(r.data, { x: bg.x, y: bg.y, w: bg.w, h: bg.w * (im.naturalHeight / im.naturalWidth) }, ''); };
+          im.src = u;
+        }).catch(() => setGround(null));
+      }
+    } else setGround(null);
+    return () => { alive = false; if (url) URL.revokeObjectURL(url); };
+  }, [geoKey, view]); // eslint-disable-line
+  const loadModel = useCallback(async (fid) => {
+    const r = await api.get(`/lifting/files/${fid}`, { responseType: 'arraybuffer' });
+    const head = new TextDecoder().decode(new Uint8Array(r.data.slice(0, 2000)));
+    const ext = head.startsWith('glTF') ? 'glb' : head.startsWith('PK\u0003\u0004') ? 'objzip' : (head.trimStart().startsWith('ISO-10303-21;') ? 'ifc' : 'obj');
+    return { buf: r.data, ext };
+  }, []);
+  const cadShapes = React.useMemo(() => ((form.drawing && form.drawing.shapes) || []).filter((x) => x.type === 'cad'), [form.drawing]);
+  const onModelMove = useCallback((fid, patch) => set('models', (d.models || []).map((m) => (m.file_id === fid ? { ...m, ...patch } : m))), [d.models, set]);
+  const site3d = React.useMemo(() => ((ground || cadShapes.length || (d.models || []).length || (d.site_photos || []).length || (d.geo && d.geo.lat != null))
+    ? { ground, cad: cadShapes, models: d.models || [], loadModel, onModelMove, geo: d.geo || null, photos: d.site_photos || [], attribution: ground && ground.attribution } : null),
+  [ground, cadShapes, d.models, loadModel, onModelMove, d.geo, d.site_photos]);
   return (
     <ConfigProvider getPopupContainer={() => box.current || document.body}>
     <div ref={box} className={`ws${full ? ' ws-full' : ''}`}>
       <div className="ws-head">
         <Segmented value={view} onChange={setView} options={[
-          { value: 'side', label: 'Side view (CAD)' }, { value: '3d', label: '3D model' }, { value: 'plan', label: 'Plan view' },
+          { value: 'side', label: 'Side view (CAD)' }, { value: '3d', label: '3D model' }, { value: 'plan', label: 'Plan view' }, { value: 'site', label: 'Real site' },
         ]} />
         {full && <b className="ws-title">{title}</b>}
         <span className="ld-sp" />
+        <CraneFinderButton res={res} d={d} set={set} disabled={disabled} />
+        <ShareButton plan={plan} />
         {pdfMenu}
         {full && <Tooltip title={insp ? 'Hide figures' : 'Show figures'}><Button icon={insp ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />} onClick={() => setInsp(!insp)} aria-label="Show or hide the figures panel" /></Tooltip>}
         <Tooltip title={full ? 'Exit full screen (Esc)' : 'Full screen'}>
@@ -169,8 +212,13 @@ export default function LiftWorkspace({ plan, form, res, set, update, disabled, 
           {view === '3d' && (
             <Suspense fallback={<div className="ws-loading" style={{ height }}><Spin tip="Loading 3D" /></div>}>
               <Lift3D scene={scene} height={height} title={title} slewPath={res.slew} liftPath={res.lift_path} underground={ugShapes}
-                typeLabel={((meta && meta.equipment_types) || []).find((t) => t.key === form.equipment_type)?.label} info={info3d} live={res} planId={plan && plan.id} />
+                typeLabel={((meta && meta.equipment_types) || []).find((t) => t.key === form.equipment_type)?.label} info={info3d} live={res} planId={plan && plan.id} site={site3d} />
             </Suspense>
+          )}
+          {view === 'site' && (
+            <div className="ws-site" style={{ padding: 12, maxHeight: height, overflow: 'auto' }}>
+              <LiftSitePanel plan={plan} form={form} set={set} update={update} disabled={disabled} />
+            </div>
           )}
           {view === 'plan' && (
             <LiftDrawing value={form.drawing} readOnly={disabled} files={plan.files || []} planRadius={d.crane?.radius_m} height={height} title={title} slew={res.slew} liftPath={res.lift_path} presets={(meta && meta.obstacle_presets) || []} ugKinds={(meta && meta.underground_kinds) || []} pads={pads} padSize={padSize}

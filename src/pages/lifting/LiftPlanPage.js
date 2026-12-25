@@ -20,6 +20,8 @@ import { WeightParts, normalizeMeta } from './LiftTools';
 import { LoadMeters, OverloadPanel, LoadChartEditor, HazardsEditor, PermitsPanel, DocumentsPanel, AIReviewPanel, LiftWeatherPanel } from './LiftEngineering';
 import './lifting.css';
 import { errData } from './errors';
+import { MatPicker } from './LiftExtras';
+import { PickSchedule } from './LiftRigging';
 
 export const STATUS = {
   draft: ['Draft', 'default'], submitted: ['Waiting for approval', 'gold'], approved: ['Approved', 'blue'], in_progress: ['In progress', 'processing'],
@@ -489,6 +491,10 @@ export default function LiftPlanPage() {
                     <Num label="Mat length" unit="m" path="ground.mat_l_m" data={d} set={set} disabled={dis} step={0.1} />
                     <Num label="Mat width" unit="m" path="ground.mat_w_m" data={d} set={set} disabled={dis} step={0.1} />
                   </div>
+                  <div className="lp-row">
+                    <MatPicker ground={d.ground} setData={setData} disabled={dis} />
+                    <Num label="Mat rated load" unit="t" path="ground.mat_rated_t" data={d} set={set} disabled={dis} step={0.5} hint="Maker's rating for one mat" />
+                  </div>
                   <h4 className="cl-h4">Estimate the outrigger / track loads</h4>
                   <div className="lp-row">
                     <Num label="Crane mass without counterweight" unit="t" path="crane.crane_mass_t" data={d} set={set} disabled={dis} step={0.5} />
@@ -622,6 +628,9 @@ export default function LiftPlanPage() {
               <Section id="lp-capacity" title="Load against capacity" note="Every item that carries the load, checked against its own rating.">
                 <LoadMeters meters={res.meters} />
                 <OverloadPanel overload={res.overload} drop={res.drop} />
+              </Section>
+              <Section id="lp-picks" title="Pick schedule" note="Several picks with this crane set-up (steel, precast, plant items). Each pick is checked at the larger of its pick and set-down radius.">
+                <PickSchedule value={d.picks} onChange={(v) => set('picks', v)} crane={d.crane} disabled={dis} hookBlock={d.rigging?.hook_block_t} rigging={d.rigging?.rigging_t} />
               </Section>
               <Section id="lp-chart" title="Load chart">
                 <LoadChartEditor chart={d.crane?.chart} onChange={(c) => set('crane.chart', c)} disabled={dis} steps={res.steps} />

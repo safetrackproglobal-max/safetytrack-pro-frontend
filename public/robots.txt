@@ -22,6 +22,7 @@ Disallow: /password-reset
 Disallow: /profile
 Disallow: /settings
 Disallow: /shared/
+Disallow: /lift/
 Disallow: /_next
 Disallow: /cart
 Disallow: /checkout

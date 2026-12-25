@@ -180,8 +180,10 @@ The service is for workplaces. People under 18 need a parent or guardian’s con
 
 ## 11. Cookies, browser storage and visit counting
 We use browser storage needed for login, language, settings, drafts and accepted notices. We do not use advertising or tracking cookies. Some outside providers listed above receive your IP address when the page loads their fonts, maps or images.
-To understand how the site is used, our own server counts page visits and sign-up steps without cookies and without storing anything on your device. It records the page, the site you came from, the type of device, an approximate country from your browser time zone and, when you are signed in, your account. It does not keep IP addresses for this, and the visitor code changes every day. If your browser sends Do Not Track or Global Privacy Control, visits are not counted (signed-in use is still logged for security and support). These records are kept for up to 13 months.
+To understand how the site is used, our own server counts page visits and sign-up steps without cookies and without storing anything on your device. It records the page, the site you came from, the type of device, an approximate country (looked up on our own server from your network address, or taken from your browser time zone) and, when you are signed in, your account. It does not keep IP addresses for this, and the visitor code changes every day. If your browser sends Do Not Track or Global Privacy Control, visits are not counted (signed-in use is still logged for security and support). These records are kept for up to 13 months.
 If you start creating an account and do not finish, we may e-mail you up to three times to help. Each e-mail has a link to stop them.
+To protect accounts, each sign-in attempt is recorded with its network address, approximate country and network type (for example a home provider or a VPN). Countries are looked up on our own server; no outside service receives your address for this. After several wrong passwords, sign-in to that account is paused for a short time, the account owner may get an e-mail, and the owner can still sign in from a network they used before or by resetting the password.
+When you sign in, your browser keeps a random device number that we make up for this purpose (it is not built from your device's settings, and clearing the site data removes it). We use it, with the approximate country, to e-mail you when your account is used from a new device or from a place too far from your last sign-in to be you. Administrator accounts signing in through a VPN or hosting network they have not used before are asked for a code sent by e-mail, unless they use an authenticator app.
 
 ## 12. Changes
 We will change the date above and ask logged-in users to accept important changes.
@@ -280,7 +282,7 @@ Health and hospital tools | Health text or results you choose to enter | To help
 Practice exam and certificate | Name, email, answers, score | To grade the practice exam and issue a certificate | Database. A certificate can be checked by anyone who has its ID | Questions are AI-assisted; grading is done by our server
 Free documents and free test | The text, company name and logo you add | To make your PDF | Your draft stays in your browser. It is sent to our server only to build the PDF | No
 Contact and demo forms | Name, email, message | To answer you | Email and database | No
-Security logs | IP address, browser, time and action | To stop attacks and keep an audit trail | Database and hosting logs | No
+Security logs | IP address with approximate country and network type, browser, time and action | To stop attacks, protect accounts from password guessing and keep an audit trail | Database and hosting logs | No
 
 ## Photos and video
 - The browser asks before using your camera or microphone, and we show our own notice before the first use
