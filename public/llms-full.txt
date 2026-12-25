@@ -166,7 +166,7 @@ While your account or your company’s account is active. There is no automatic 
 ## 8. Security
 - Encrypted connections (HTTPS)
 - Passwords stored as hashes, not readable text
-- Optional multi-factor login
+- Optional multi-factor login, and company single sign-on for Enterprise customers
 - Role-based access and separation between companies
 - Login limits, attack detection and IP blocking
 - Activity logs
@@ -282,6 +282,8 @@ Health and hospital tools | Health text or results you choose to enter | To help
 Practice exam and certificate | Name, email, answers, score | To grade the practice exam and issue a certificate | Database. A certificate can be checked by anyone who has its ID | Questions are AI-assisted; grading is done by our server
 Free documents and free test | The text, company name and logo you add | To make your PDF | Your draft stays in your browser. It is sent to our server only to build the PDF | No
 Contact and demo forms | Name, email, message | To answer you | Email and database | No
+Company single sign-on and provisioning (Enterprise) | Name, e-mail, department and group names or IDs sent by your company identity provider or directory | To sign you in, keep your account up to date and give you the role your company chose | Database, linked to your account | No
+Company audit trail | Who made each change, when, from which address and browser, and what area and item it was (not what was typed) | So your company administrator can see who changed what | Database, kept unchanged for your company | No
 Security logs | IP address with approximate country and network type, browser, time and action | To stop attacks, protect accounts from password guessing and keep an audit trail | Database and hosting logs | No
 
 ## Photos and video

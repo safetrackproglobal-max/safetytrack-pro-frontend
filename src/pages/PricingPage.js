@@ -173,6 +173,9 @@ function PricingPage(props) {
       features: [
         'All Pro features',
         'Every company tool: permits, inspections, CAPA, site sign-in, roll call, first aid, competence',
+        'Company single sign-on (SAML / OpenID Connect) and SCIM user provisioning',
+        'Custom roles by area and a tamper-evident audit trail',
+        'API keys, signed webhooks and network (IP) rules',
         'Process safety: live bow-ties, safety-critical elements, HAZOP / PHA, methane and flaring',
         'ESG reporting with audit trail and ESRS XBRL, satellite site and tailings monitoring',
         'Unlimited document uploads',

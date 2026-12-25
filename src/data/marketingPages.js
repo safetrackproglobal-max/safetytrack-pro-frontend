@@ -4207,6 +4207,89 @@ export const SOLUTIONS = [
       "shackle inspection",
       "crane rigging check"
     ]
+  },
+  {
+    "slug": "enterprise-ehs-software",
+    "name": "Enterprise Security & Admin",
+    "summary": "Company single sign-on, automatic user provisioning, custom roles, a tamper-evident audit trail, API keys and webhooks.",
+    "title": "Enterprise EHS Software: SSO, SCIM, Audit Trail, API | SafeTrack",
+    "description": "Enterprise EHS software with company single sign-on (SAML and OpenID Connect), SCIM provisioning, custom roles, a tamper-evident audit trail and an API.",
+    "h1": "Enterprise EHS Software Your IT Team Can Approve",
+    "lead": "Sign-in with your company identity provider, people added and removed by your directory, access set area by area, every change recorded, and your own systems connected through keys and webhooks. All of it is set up by your company administrator in Settings, without a support ticket.",
+    "benefits": [
+      {
+        "title": "Sign-in your IT team controls",
+        "text": "Single sign-on with SAML 2.0 or OpenID Connect on email domains you prove you own. Make it required for your staff; administrators keep a password and two-factor code as the way back in."
+      },
+      {
+        "title": "Leavers lose access the same day",
+        "text": "SCIM 2.0 lets your directory create, update and switch off accounts. Switching someone off ends all their sessions at once."
+      },
+      {
+        "title": "Proof of who changed what",
+        "text": "Every change, refused action and data export is recorded with the person, time and address. Entries cannot be edited or deleted, and each one is chained to the one before."
+      }
+    ],
+    "capabilities": [
+      "Company single sign-on: SAML 2.0 or OpenID Connect, DNS-verified email domains, a test sign-in that changes nothing, and an option to make SSO required",
+      "Accounts created on first sign-in (optional) and identity-provider groups mapped to roles",
+      "SCIM 2.0 user provisioning: create, update, switch off; every session ends when someone is switched off",
+      "Custom roles: no access, view, add and change, or full access, set area by area and enforced on every request",
+      "Tamper-evident audit trail with filters, CSV export and a check that the chain is intact",
+      "One structure of regions, sites and areas, with open work rolled up per site across modules",
+      "Bulk import of people, sites, equipment and contractors from CSV or Excel, checked row by row before saving",
+      "API keys limited to the areas you choose, and signed webhooks with retries and a delivery log",
+      "Network rules: allow your staff and API keys only from your office or VPN addresses",
+      "Public service status page with 90 days of uptime"
+    ],
+    "industries": [
+      "construction",
+      "oil-and-gas",
+      "mining",
+      "manufacturing"
+    ],
+    "related": [
+      "ehs-software",
+      "compliance-management-software",
+      "document-control-software",
+      "contractor-management-software"
+    ],
+    "faqs": [
+      {
+        "q": "Which identity providers work with your single sign-on?",
+        "a": "Any identity provider that supports SAML 2.0 or OpenID Connect, which includes the common cloud directories. You prove your email domain with a DNS TXT record, connect the provider in Settings, run a test sign-in and then turn it on."
+      },
+      {
+        "q": "What happens if our identity provider has an outage?",
+        "a": "Company administrators can always sign in with their password and two-factor code, so they can turn single sign-on off or change it until the provider is back."
+      },
+      {
+        "q": "Do you support automatic user provisioning?",
+        "a": "Yes, through SCIM 2.0 from any directory that supports it. People are created, updated and switched off from your directory, and switching someone off ends all their sessions. Company administrators are managed in SafeTrack, not by SCIM."
+      },
+      {
+        "q": "Can we limit what a contractor supervisor or auditor can see?",
+        "a": "Yes. Custom roles give each area (incidents, documents, permits, lifting and more) a level from no access to full access. The server checks the role on every request, and ready-made starting points include a read-only auditor and a contractor supervisor."
+      },
+      {
+        "q": "Can we connect SafeTrack to our ERP, HR or BI systems?",
+        "a": "Yes. API keys reach only the areas you choose and every change made with one is in the audit trail. Webhooks send a signed notification when something changes, with retries and a delivery log."
+      },
+      {
+        "q": "Which plan includes these features?",
+        "a": "Company single sign-on, SCIM provisioning, custom roles, API keys, webhooks and network rules are part of the Enterprise plan. See the pricing page or contact us for a quote."
+      }
+    ],
+    "keywords": [
+      "enterprise EHS software",
+      "EHS software SSO",
+      "SAML single sign-on safety software",
+      "SCIM provisioning",
+      "safety software audit trail",
+      "role-based access EHS",
+      "EHS software API",
+      "HSE software webhooks"
+    ]
   }
 ];
 
