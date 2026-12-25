@@ -1,7 +1,7 @@
 // Home page text. Pure JS: used by HomePage.js and scripts/prerender.mjs.
 export const HOME_TITLE = 'SafeTrack Pro Global | HSE & Safety Management Software';
 export const HOME_DESCRIPTION =
-  'HSE software for incidents, permits, inspections, CAPA with an audit pack, lift planning with 3D rigging drawings, and tools for oil and gas, mining, chemical, construction, labs and ships. Free plan.';
+  'HSE software for incidents, permits, inspections, CAPA, ISO 14001 and 3D lift planning, with tools for oil and gas, mining, construction and labs. Free plan.';
 export const HOME_H1 = 'Safety management your workers and managers can trust';
 export const HOME_LEAD =
   'Report hazards, control permits and isolations, inspect from a phone, find root causes and prove every fix worked. When the auditor comes, download the audit pack in one click.';

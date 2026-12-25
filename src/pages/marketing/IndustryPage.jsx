@@ -32,7 +32,7 @@ export default function IndustryPage({ slug }) {
   ];
 
   // FAQs are generated from the page data so they always match the visible content.
-  const faqs = [
+  const faqs = page.faqs?.length ? page.faqs : [
     {
       q: `What does SafeTrack Pro include for ${page.name.toLowerCase()}?`,
       a: `For ${page.name.toLowerCase()}, SafeTrack Pro supports ${page.tags

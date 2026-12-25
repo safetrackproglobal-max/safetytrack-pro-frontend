@@ -191,6 +191,12 @@ const Shell = ({ lang, company, onLang, children }) => (
   </div>
 );
 
+// Inside a company's own website (/embed/voice/:slug) our other pages refuse to load in a frame, so links open a new tab.
+const inEmbed = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/embed/');
+const VLink = ({ to, children, ...rest }) => (inEmbed()
+  ? <a href={to} target="_blank" rel="noopener noreferrer" {...rest}>{children}</a>
+  : <Link to={to} {...rest}>{children}</Link>);
+
 // ------------------------------------------------------------------ /voice  (search + track)
 export const VoiceHome = () => {
   const history = useHistory();
@@ -361,7 +367,7 @@ export const VoiceReport = () => {
     return (
       <Shell lang={L}>
         <div className="wv-err">{loadError}</div>
-        <p className="wv-hint"><Link to="/voice">{t(L, 'findCompany')}</Link></p>
+        <p className="wv-hint"><VLink to="/voice">{t(L, 'findCompany')}</VLink></p>
       </Shell>
     );
   }
@@ -489,7 +495,7 @@ export const VoiceReport = () => {
         <div className="wv-hint">{t(L, 'saveCode')}</div>
         <div className="wv-row" style={{ marginTop: 10 }}>
           <button type="button" className="wv-btn" onClick={() => { try { navigator.clipboard.writeText(code); setCopied(true); } catch (e) { /* ignore */ } }}>📋 {copied ? t(L, 'copied') : t(L, 'copy')}</button>
-          <Link className="wv-btn" to={`/voice/track/${code}`} style={{ textDecoration: 'none' }}>🔎 {t(L, 'track')}</Link>
+          <VLink className="wv-btn" to={`/voice/track/${code}`} style={{ textDecoration: 'none' }}>🔎 {t(L, 'track')}</VLink>
         </div>
         {result.reward?.new && (
           <div className="wv-card" style={{ background: '#fffbe6', borderColor: '#faad14', textAlign: 'start' }}>
@@ -502,7 +508,7 @@ export const VoiceReport = () => {
         {result.reward && !result.reward.new && <div className="wv-hint">🏆 {t(L, 'rewardsLinked')}: {result.reward.alias}</div>}
         {result.reward_error && <div className="wv-err">{result.reward_error}</div>}
         {result.media_errors?.length > 0 && <div className="wv-err">{result.media_errors.join('. ')}</div>}
-        {savedReward?.reward_code && <Link className="wv-btn" style={{ textDecoration: 'none', marginTop: 10 }} to="/voice/rewards">🏆 {t(L, 'myPoints')}</Link>}
+        {savedReward?.reward_code && <VLink className="wv-btn" style={{ textDecoration: 'none', marginTop: 10 }} to="/voice/rewards">🏆 {t(L, 'myPoints')}</VLink>}
         <button type="button" className="wv-primary" onClick={restart}>➕ {t(L, 'another')}</button>
       </div>,
     );

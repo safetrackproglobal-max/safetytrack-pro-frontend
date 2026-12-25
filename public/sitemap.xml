@@ -36,6 +36,31 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.safetrackproglobal.com/demo</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.safetrackproglobal.com/signup</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.safetrackproglobal.com/info/support</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.safetrackproglobal.com/info/partners</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.safetrackproglobal.com/info/careers</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.safetrackproglobal.com/lift-planning-software/how-it-works</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
@@ -1386,6 +1411,21 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.safetrackproglobal.com/aviation-safety-management-system</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.safetrackproglobal.com/equipment-maintenance-tracking-software</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.safetrackproglobal.com/hearing-conservation-software</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.safetrackproglobal.com/industries/healthcare</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.7</priority>
@@ -1454,11 +1494,6 @@
     <loc>https://www.safetrackproglobal.com/trust</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.safetrackproglobal.com/demo</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.safetrackproglobal.com/products</loc>

@@ -2,12 +2,13 @@
 import React, { useEffect, useState, startTransition } from "react";
 import { Card, Button, List, Modal, Typography, Tag, Spin, Tabs, message, Space, Statistic, Row, Col, Badge, Form, Input, Select, DatePicker } from "antd";
 import { useHistory } from "react-router-dom";
-import { apiGet, apiPost, apiPut } from "../services/api";
+import { apiGet, apiPut } from "../services/api";
 import { PlusOutlined, WarningOutlined, CheckCircleOutlined, ClockCircleOutlined, FireOutlined, EyeOutlined } from '@ant-design/icons';
 import { hospitalService } from "../services/hospitalService";
 import BiohazardIncidentForm from "../components/hospital/BiohazardIncidentForm";
 import IncidentList from "../components/incident/IncidentList";
 import IncidentAnalytics from "../components/incident/IncidentAnalytics";
+import { reportIncident, flushIncidents, waiting } from "../services/incidentOutbox";
 
 const { TabPane } = Tabs;
 const { Title, Text } = Typography;
@@ -32,8 +33,9 @@ function CompanyIncidentForm({ onDone }) {
   const submit = async (v) => {
     setSaving(true);
     try {
-      await apiPost('/incidents', { ...v, date_occurred: v.date_occurred ? v.date_occurred.toISOString() : undefined });
-      message.success('Incident reported');
+      const r = await reportIncident({ ...v, date_occurred: v.date_occurred ? v.date_occurred.toISOString() : undefined });
+      if (r.queued) message.warning('No signal: the report is saved on this device and will be sent when you are back online.', 6);
+      else message.success('Incident reported');
       onDone();
     } catch (e) {
       message.error(e?.response?.data?.error || 'Could not report the incident');
@@ -106,6 +108,22 @@ export default function IncidentPage({ hospitalId }) {
     // eslint-disable-next-line
   }, [hospitalId]);
 
+  // reports saved without signal: send them now and whenever the connection comes back
+  const [outbox, setOutbox] = useState(waiting().length);
+  useEffect(() => {
+    const send = async () => {
+      if (!waiting().length) return;
+      const r = await flushIncidents();
+      setOutbox(waiting().length);
+      if (r.sent) { message.success(`${r.sent} report(s) saved offline have been sent`); fetchIncidents(); }
+      if (r.rejected.length) message.error(`A saved report was refused: ${r.rejected[0]}`);
+    };
+    send();
+    window.addEventListener('online', send);
+    return () => window.removeEventListener('online', send);
+    // eslint-disable-next-line
+  }, []);
+
   const handleResolveIncident = async (incidentId) => {
     try {
       if (companyMode) await apiPut(`/incidents/${incidentId}`, { status: 'resolved' });
@@ -132,6 +150,7 @@ export default function IncidentPage({ hospitalId }) {
         </Button>
       }
     >
+      {outbox > 0 && <Badge.Ribbon text="offline" color="orange"><Card size="small" style={{ marginBottom: 12 }}><Text>{outbox} report(s) saved on this device, waiting for signal. They are sent automatically.</Text></Card></Badge.Ribbon>}
       {/* Stats Row */}
       <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
         <Col span={6}>
@@ -235,7 +254,7 @@ export default function IncidentPage({ hospitalId }) {
         width={700}
       >
         {companyMode ? (
-          <CompanyIncidentForm onDone={() => { setModalOpen(false); fetchIncidents(); }} />
+          <CompanyIncidentForm onDone={() => { setModalOpen(false); setOutbox(waiting().length); fetchIncidents(); }} />
         ) : (
           <BiohazardIncidentForm
             departmentId={null}

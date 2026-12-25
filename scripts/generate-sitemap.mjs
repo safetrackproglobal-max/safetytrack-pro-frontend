@@ -30,7 +30,7 @@ fs.unlinkSync(helpTmp);
 
 // Existing app pages that should be indexed. Edit as needed.
 const LIBRARY = JSON.parse(fs.readFileSync(path.join(here, '../src/data/docLibraryIndex.json'), 'utf8'));
-const EXISTING = ['/', '/pricing', '/features', '/contact', '/voice', '/about', '/terms', ...TRUST_PAGES.map((p) => p.path), '/csp-practice-exam/free-test', '/free-safety-documents', ...LIBRARY.map((d) => `/free-safety-documents/${d.slug}`), TOOLS_PATH, ...FREE_TOOLS.map((t) => `${TOOLS_PATH}/${t.slug}`), HD.HELP_PATH];
+const EXISTING = ['/', '/pricing', '/features', '/contact', '/voice', '/about', '/terms', '/demo', '/signup', '/info/support', '/info/partners', '/info/careers', ...TRUST_PAGES.map((p) => p.path), '/csp-practice-exam/free-test', '/free-safety-documents', ...LIBRARY.map((d) => `/free-safety-documents/${d.slug}`), TOOLS_PATH, ...FREE_TOOLS.map((t) => `${TOOLS_PATH}/${t.slug}`), HD.HELP_PATH];
 const today = new Date().toISOString().slice(0, 10);
 
 const priority = (p) => {

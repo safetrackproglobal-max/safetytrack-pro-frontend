@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { fitTitle, fitDescription } from './seoFit';
 
 /**
  * Dependency-free per-page SEO helper.
@@ -16,7 +17,9 @@ const upsert = (selector, tag, attrs) => {
   return el;
 };
 
-export default function Seo({ title, description, canonical, image, jsonLd, keywords }) {
+export default function Seo({ title: rawTitle, description: rawDescription, canonical, image, jsonLd, keywords }) {
+  const title = rawTitle ? fitTitle(rawTitle) : rawTitle;
+  const description = rawDescription ? fitDescription(rawDescription) : rawDescription;
   const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : '';
 
   useEffect(() => {

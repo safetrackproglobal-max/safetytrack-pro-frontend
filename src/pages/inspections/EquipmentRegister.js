@@ -8,11 +8,13 @@ import {
 import dayjs from 'dayjs';
 import { PlusOutlined, PrinterOutlined, QrcodeOutlined, ReloadOutlined, SafetyOutlined, StopOutlined } from '@ant-design/icons';
 import equipmentService, { eqErr } from '../../services/equipmentRegisterService';
+import { MaintenanceCard, ServiceDueList } from '../../components/equipment/EquipmentMaintenance';
 
 const { Text, Paragraph } = Typography;
 const LEVEL_COLOR = { green: 'green', orange: 'orange', red: 'red', grey: 'default' };
 const LEVEL_BG = { green: '#f6ffed', orange: '#fff7e6', red: '#fff1f0', grey: '#fafafa' };
-const STATE_FILTERS = [['', 'All'], ['ok', 'Safe to use'], ['overdue', 'Inspection overdue'], ['not_inspected', 'Not inspected'], ['do_not_use', 'Do not use'], ['cert_expired', 'Certificate expired'], ['retired', 'Retired']];
+const GROUPS = { 'g:dnu': ['do_not_use', 'cert_expired', 'service_overdue_block'], 'g:due': ['overdue', 'service_overdue'] };
+const STATE_FILTERS = [['', 'All'], ['g:dnu', 'All do not use'], ['g:due', 'All overdue'], ['ok', 'Safe to use'], ['overdue', 'Inspection overdue'], ['not_inspected', 'Not inspected'], ['do_not_use', 'Do not use'], ['cert_expired', 'Certificate expired'], ['service_overdue', 'Service overdue'], ['service_overdue_block', 'Critical service overdue'], ['retired', 'Retired']];
 const d = (x) => (x ? dayjs(x).format('D MMM YYYY') : '-');
 
 export const StateBanner = ({ e }) => (
@@ -125,8 +127,9 @@ const ItemDrawer = ({ id, canManage, onClose, onChanged, onEdit, onOpenInspectio
           ]} />
         )}
       </Card>
+      <MaintenanceCard id={e.id} canManage={canManage} onChanged={() => { load(); onChanged(); }} />
       <Card size="small" title="History" style={{ marginTop: 12, borderRadius: 12 }}>
-        <Timeline items={(e.log || []).map((l) => ({ color: l.kind === 'status' ? 'red' : l.kind === 'inspection' ? 'blue' : 'gray',
+        <Timeline items={(e.log || []).map((l) => ({ color: l.kind === 'status' ? 'red' : l.kind === 'inspection' ? 'blue' : l.kind === 'maintenance' ? 'green' : 'gray',
           children: <div><div>{l.text}</div><Text type="secondary" style={{ fontSize: 12 }}>{d(l.at)}{l.by ? ` · ${l.by}` : ''}</Text></div> }))} />
       </Card>
       <Modal open={!!stop} title={stop?.title} onCancel={() => setStop(null)} onOk={doStatus} okText="Save" okButtonProps={{ danger: stop?.status === 'out_of_service', disabled: reason.trim().length < 3 }}>
@@ -151,20 +154,21 @@ const EquipmentRegister = ({ lib, openEq, setOpenEq, onOpenInspection, refreshKe
   useEffect(() => { load(); }, [load, refreshKey]);
   useEffect(() => { equipmentService.meta().then((r) => setMeta(r.data)).catch(() => setMeta({ categories: [], settings: {}, can_manage: false })); }, []);
   const canManage = !!meta?.can_manage;
-  const list = (rows || []).filter((e) => (state ? e.state === state : e.state !== 'retired')
+  const list = (rows || []).filter((e) => (state ? (GROUPS[state] ? GROUPS[state].includes(e.state) : e.state === state) : e.state !== 'retired')
     && (!q || `${e.tag_no} ${e.name} ${e.serial_no || ''} ${e.location || ''} ${e.category_name}`.toLowerCase().includes(q.toLowerCase())));
   const togglePublic = async (v) => {
     try { const r = await equipmentService.saveSettings({ public_status: v }); setMeta({ ...meta, settings: r.data }); message.success(v ? 'Anyone who scans a tag now sees its status' : 'Scanning now needs a company sign-in'); } catch (e) { message.error(eqErr(e)); }
   };
-  const stat = (k, title, color) => <Col xs={12} md={6}><Card size="small" hoverable style={{ borderRadius: 12 }} onClick={() => setState(k)}><Statistic title={title} value={counts[k] || 0} valueStyle={{ color }} /></Card></Col>;
+  const stat = (k, title, color) => <Col xs={12} md={6}><Card size="small" hoverable style={{ borderRadius: 12 }} onClick={() => setState(k)}><Statistic title={title} value={(GROUPS[k] || [k]).reduce((n, c) => n + (counts[c] || 0), 0)} valueStyle={{ color }} /></Card></Col>;
   return (
     <div>
       <Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
         {stat('ok', 'Safe to use', '#389e0d')}
-        {stat('overdue', 'Inspection overdue', '#d46b08')}
-        {stat('do_not_use', 'Do not use', '#cf1322')}
+        {stat('g:due', 'Overdue (inspection or service)', '#d46b08')}
+        {stat('g:dnu', 'Do not use', '#cf1322')}
         {stat('not_inspected', 'Not inspected yet', '#d46b08')}
       </Row>
+      <ServiceDueList refreshKey={`${refreshKey}-${rows ? rows.length : 0}-${JSON.stringify(counts)}`} onOpen={setOpenEq} />
       {(counts.cert_expired || 0) > 0 && <Alert type="error" showIcon style={{ marginBottom: 12 }} message={`${counts.cert_expired} item(s) with an expired certificate or examination`} action={<Button size="small" onClick={() => setState('cert_expired')}>Show</Button>} />}
       <Card style={{ borderRadius: 16 }}>
         <Space wrap style={{ marginBottom: 12, width: '100%', justifyContent: 'space-between' }}>

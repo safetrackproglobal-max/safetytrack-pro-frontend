@@ -714,7 +714,7 @@ export const SOLUTIONS = [
       }
     ],
     "capabilities": [
-      "Risk assessment register with templates",
+      "Point-of-work checks on a phone before each task, also without signal (Ready Check)", "Risk assessment register with templates",
       "5 x 5 likelihood and severity matrix with low, medium, high and extreme ratings",
       "Existing controls and recommended actions with a responsible person and due date",
       "Status workflow, comments, history and attachments",
@@ -764,7 +764,7 @@ export const SOLUTIONS = [
       "JHA software",
       "hazard identification software",
       "risk matrix software",
-      "safety risk assessment software"
+      "safety risk assessment software", "risk assessment tools", "risk assessment app", "safety risk assessment app"
     ]
   },
   {
@@ -947,7 +947,7 @@ export const SOLUTIONS = [
       { title: 'Workers see action', text: 'Every report gets a tracking code. Workers can follow "You spoke, we acted" updates and earn Safety Impact points.' }
     ],
     capabilities: [
-      'QR code posters and a public company page on your own domain',
+      'QR code posters, a public company page, and a report form you can put on your own website or intranet',
       'Voice, photo, video and text reports without login',
       'Anonymous, protected-identity or named reporting',
       'AI translation, summary and risk rating',
@@ -1160,7 +1160,7 @@ export const SOLUTIONS = [
       "capa-software",
       "safety-inspection-software"
     ],
-    "keywords": ["chemical safety software", "chemical inventory software", "SDS management", "chemical compatibility chart", "chemical storage compatibility", "exposure monitoring software", "TWA calculator", "Seveso III threshold", "OSHA PSM threshold quantity", "chemical spill response", "hazardous waste tracking", "chemical register", "COSHH assessment", "chemical storage compatibility chart"],
+    "keywords": ["chemical safety software", "chemical inventory software", "chemical inventory management software", "chemical management software", "chemical management system", "chemical inventory tracking software", "COSHH software", "COSHH assessment software", "SDS management", "chemical compatibility chart", "chemical storage compatibility", "exposure monitoring software", "TWA calculator", "Seveso III threshold", "OSHA PSM threshold quantity", "chemical spill response", "hazardous waste tracking", "chemical register", "COSHH assessment", "chemical storage compatibility chart"],
     "faqs": [
       {
         "q": "Where do the threshold quantities come from?",
@@ -1455,7 +1455,8 @@ export const SOLUTIONS = [
     "related": [
       "safety-inspection-software",
       "capa-software",
-      "lockout-tagout-software"
+      "lockout-tagout-software",
+      "equipment-maintenance-tracking-software"
     ],
     "keywords": [
       "Scan Before Use",
@@ -4099,6 +4100,12 @@ export const SOLUTIONS = [
       }
     ],
     "capabilities": [
+      "ISO 14001 readiness by clause: what is in place, what needs attention and the evidence behind each clause",
+      "Aspects and impacts register with severity x likelihood significance, legal links and operational controls",
+      "Context, interested parties, scope and policy records",
+      "Environmental objectives with targets, progress and actions",
+      "Internal EMS audits on a clause checklist; findings become tracked corrective actions",
+      "Management review with the required inputs gathered from your records",
       "Monitoring schedule with due and missed samples and permit limits",
       "Dust deposition (dustfall) and noise monitoring",
       "Community complaints with response deadlines and outcomes",
@@ -4128,7 +4135,7 @@ export const SOLUTIONS = [
       },
       {
         "q": "Does it support ISO 14001?",
-        "a": "It keeps the monitoring, legal register, incidents, actions and reports an ISO 14001 system needs. Certification itself is done by an accredited certification body."
+        "a": "Yes. It holds the records an ISO 14001 system is built on: context and interested parties, scope and policy, aspects and impacts with significance, the legal register and compliance evaluations, objectives, monitoring, internal audits, management review and corrective actions. A readiness view shows each clause and its evidence. Certification itself is done by an accredited certification body."
       },
       {
         "q": "Can I use my own permit limits?",
@@ -4136,7 +4143,7 @@ export const SOLUTIONS = [
       },
       {
         "q": "Does it connect to sensors?",
-        "a": "Yes, sensor readings can be recorded alongside manual samples; see air and water quality monitoring."
+        "a": "Yes. Connected sensors can send readings to SafeTrack, checked against your limits, with an alert when a limit is exceeded. Manual samples sit alongside them."
       }
     ],
     "keywords": [
@@ -4144,6 +4151,9 @@ export const SOLUTIONS = [
       "environmental management system software",
       "EMS software",
       "ISO 14001 software",
+      "environmental management systems iso 14001",
+      "aspects and impacts register",
+      "ISO 14001 internal audit software",
       "environmental management software",
       "environmental compliance software",
       "environmental monitoring schedule",
@@ -4290,6 +4300,222 @@ export const SOLUTIONS = [
       "EHS software API",
       "HSE software webhooks"
     ]
+  },
+  {
+    "slug": "aviation-safety-management-system",
+    "name": "Aviation Safety Management System (SMS)",
+    "summary": "SMS software on the ICAO framework: occurrence and hazard reports, an ICAO risk matrix hazard register, safety performance indicators and readiness by element.",
+    "title": "Aviation Safety Management System (SMS) Software | SafeTrack",
+    "description": "Aviation SMS software on the ICAO framework: confidential occurrence and hazard reporting, a 5 x 5 risk matrix hazard register, SPIs with alert levels and CAPA.",
+    "h1": "Aviation safety management system (SMS) software",
+    "lead": "Run your SMS on the four ICAO components: policy and accountabilities, safety risk management, safety assurance and promotion. Staff report occurrences and hazards from any device, the safety team rates risks on the ICAO matrix, and indicators warn you when performance drifts.",
+    "benefits": [
+      {
+        "title": "Reporting people trust",
+        "text": "Confidential reports show the reporter only to the safety manager; anonymous reports keep no name at all. Accidents and serious incidents are flagged for mandatory reporting to your authority."
+      },
+      {
+        "title": "Risk on the ICAO matrix",
+        "text": "Probability 1 to 5 and severity A to E give each hazard its index, such as 4B. Intolerable risks cannot be saved without mitigations or closed until the residual rating is lower."
+      },
+      {
+        "title": "Indicators that warn you",
+        "text": "Each safety performance indicator has a target and alert levels at the baseline mean plus 1, 2 and 3 standard deviations, with counts taken from your reports."
+      }
+    ],
+    "capabilities": [
+      "SMS readiness by ICAO element, with the evidence behind each one",
+      "Occurrence and hazard reports with common-taxonomy categories (runway incursion, birdstrike, ground collision and more) and flight phase",
+      "Confidential or anonymous reporting; the safety manager is notified",
+      "Mandatory reports tracked until the date and reference sent to the authority are recorded",
+      "Hazard register on the ICAO 5 x 5 risk matrix with mitigations and residual risk",
+      "Reports linked to hazards; corrective actions tracked in CAPA",
+      "Safety performance indicators with targets, alert levels and monthly rates",
+      "Accountable executive, safety manager, SMS manual, safety policy and emergency response plan records",
+      "Training records, toolbox talks and inspections from the rest of the platform"
+    ],
+    "industries": [
+      "aviation"
+    ],
+    "related": [
+      "incident-reporting-software",
+      "anonymous-safety-reporting",
+      "capa-software",
+      "safety-inspection-software"
+    ],
+    "faqs": [
+      {
+        "q": "What is an aviation safety management system?",
+        "a": "An SMS is the organised way an aviation organisation finds hazards, assesses and controls the risks, checks that the controls work and keeps improving. ICAO Annex 19 and Doc 9859 describe it in four components: safety policy and objectives, safety risk management, safety assurance and safety promotion."
+      },
+      {
+        "q": "Does it use the ICAO risk matrix?",
+        "a": "Yes. Probability is rated 1 (extremely improbable) to 5 (frequent) and severity A (catastrophic) to E (negligible). Each combination is intolerable, tolerable or acceptable, following the ICAO Safety Management Manual."
+      },
+      {
+        "q": "Can staff report anonymously?",
+        "a": "Yes. Staff choose confidential, where only the safety manager sees who reported, or anonymous, where no name is stored."
+      },
+      {
+        "q": "Which organisations is it for?",
+        "a": "Airlines and air operators, maintenance organisations, aerodromes, ground handlers and flight schools that need an SMS. It does not replace approval of your SMS by your civil aviation authority."
+      }
+    ],
+    "keywords": [
+      "aviation safety management system",
+      "SMS aviation",
+      "aviation SMS software",
+      "safety management system aviation",
+      "FAA SMS",
+      "ICAO SMS",
+      "aviation safety management",
+      "air safety management system",
+      "aviation hazard reporting"
+    ]
+  },
+  {
+    "slug": "equipment-maintenance-tracking-software",
+    "name": "Equipment Maintenance Tracking",
+    "summary": "Service plans by days or engine hours, hour-meter readings and a service log, tied to the QR safety tag so overdue critical servicing stops use.",
+    "title": "Equipment Maintenance Tracking Software | SafeTrack",
+    "description": "Track plant and equipment servicing by days or engine hours. Hour meters, service log with parts and cost, and a QR tag that says do not use when overdue.",
+    "h1": "Equipment maintenance tracking software",
+    "lead": "Keep every machine, tool and vehicle on its service plan. Set intervals in days, in hours run, or both; operators record the hour meter from a phone; fitters log the work, parts and cost. When a critical service is overdue, the item's QR tag says do not use until it is done.",
+    "benefits": [
+      {
+        "title": "Days or hours, whichever comes first",
+        "text": "A 250-hour service and a yearly brake test can sit on the same excavator. Each plan shows when it is next due and turns overdue on the date or the meter reading."
+      },
+      {
+        "title": "The tag tells the truth",
+        "text": "Overdue servicing shows on the equipment's QR tag. Mark a plan critical and the tag says do not use until the service is recorded."
+      },
+      {
+        "title": "One list for the workshop",
+        "text": "The company due list puts overdue critical services first, then other overdue and soon-due work, across every site."
+      }
+    ],
+    "capabilities": [
+      "Service plans per item by calendar days, engine hours, or both",
+      "Hour-meter readings from a phone; readings cannot go backwards unless the meter was replaced",
+      "Service log with work done, parts, cost and who did it; the plan resets when the service is recorded",
+      "Critical plans block use on the QR safety tag when overdue",
+      "Company-wide due list: overdue and due within two weeks or close on hours",
+      "Equipment register with inspections, certificates and out-of-service tags",
+      "Full history on each item: inspections, meter readings, services and status changes",
+      "Overdue counts in safety KPIs and the Today on site board"
+    ],
+    "industries": [
+      "construction",
+      "mining",
+      "manufacturing"
+    ],
+    "related": [
+      "scan-before-use-equipment-verification",
+      "lifting-equipment-inspection-software",
+      "safety-inspection-software",
+      "capa-software"
+    ],
+    "faqs": [
+      {
+        "q": "Can a service be due by hours and by date?",
+        "a": "Yes. Give both intervals and the plan is due at whichever comes first, for example every 250 hours or every 90 days."
+      },
+      {
+        "q": "Who can record what?",
+        "a": "Operators and other staff can record the hour meter. Supervisors and admins add service plans and sign off services."
+      },
+      {
+        "q": "What happens when a meter is replaced?",
+        "a": "Tick that the meter was replaced. The new reading is accepted and each plan keeps the hours already run since its last service."
+      },
+      {
+        "q": "Is this a full computerised maintenance system?",
+        "a": "It covers service plans, meter readings, a service log and costs tied to safety tags. It does not manage spare-parts stock or purchase orders."
+      }
+    ],
+    "keywords": [
+      "equipment maintenance tracking software",
+      "construction equipment maintenance software",
+      "equipment tracking software",
+      "plant maintenance software",
+      "heavy equipment maintenance software",
+      "fleet and equipment service log",
+      "equipment service reminders",
+      "hour meter maintenance tracking"
+    ]
+  },
+  {
+    "slug": "hearing-conservation-software",
+    "name": "Noise Exposure & Hearing Conservation",
+    "summary": "Noise exposure by task on the EU and OSHA methods, a hearing protector check, and audiograms that flag standard threshold shifts and recordable hearing loss.",
+    "title": "Hearing Conservation & Noise Exposure Software | SafeTrack",
+    "description": "Work out daily noise exposure (LEX,8h and OSHA TWA), check hearing protectors and track audiograms with automatic standard threshold shift detection.",
+    "h1": "Noise exposure and hearing conservation software",
+    "lead": "Enter the measured level and hours for each task and see the daily exposure against the EU action values and the OSHA action level and PEL. People at 85 dB(A) or more join the hearing programme, and every audiogram is compared with their baseline.",
+    "benefits": [
+      {
+        "title": "Both methods at once",
+        "text": "LEX,8h with the 80 / 85 / 87 dB(A) values, and the OSHA dose and TWA with the 85 action level and 90 PEL, from the same measurements."
+      },
+      {
+        "title": "Protectors that fit the noise",
+        "text": "The protector rating is derated and the level at the ear is shown, with a warning for too little protection and for over-protection under 70 dB(A)."
+      },
+      {
+        "title": "Hearing shifts caught early",
+        "text": "Each audiogram is compared with the baseline at 2, 3 and 4 kHz. A standard threshold shift, the 21-day notice and the OSHA recordable test are tracked for you."
+      }
+    ],
+    "capabilities": [
+      "Task-based noise assessments by job or area with the people exposed",
+      "EU LEX,8h with lower and upper action values and the exposure limit; peak dB(C) bands",
+      "OSHA dose and TWA for the action level (80 dB threshold) and the PEL (90 dB threshold)",
+      "Hearing protector check from the NRR with the OSHA derating",
+      "Baseline, annual and retest audiograms from 500 to 6000 Hz",
+      "Standard threshold shift and OSHA recordable flags, with the 21-day written notice",
+      "Revised baseline after a persistent shift; yearly test due dates",
+      "Only safety staff and the worker see audiogram results"
+    ],
+    "industries": [
+      "manufacturing",
+      "construction",
+      "mining"
+    ],
+    "related": [
+      "osha-300-log-software",
+      "safety-inspection-software",
+      "training-matrix-software",
+      "capa-software"
+    ],
+    "faqs": [
+      {
+        "q": "Does it apply an age correction to audiograms?",
+        "a": "No. OSHA allows age correction but does not require it, so shifts are worked out on the measured values. Your audiologist can still review each result."
+      },
+      {
+        "q": "Can workers see their own results?",
+        "a": "Yes. A worker sees only their own audiograms; safety staff see the whole programme."
+      },
+      {
+        "q": "Which noise levels need hearing protection?",
+        "a": "Under the EU directive, protectors must be available from 80 dB(A) and worn from 85 dB(A). Under OSHA, a hearing conservation programme is needed at an 8-hour TWA of 85 dB(A)."
+      },
+      {
+        "q": "Does it measure noise?",
+        "a": "No. Enter readings from your sound level meter or dosimeter; the software works out the exposure and what to do."
+      }
+    ],
+    "keywords": [
+      "hearing conservation software",
+      "noise exposure calculator",
+      "noise dose calculator",
+      "OSHA hearing conservation program",
+      "audiometric testing software",
+      "standard threshold shift calculator",
+      "LEX 8h calculator",
+      "occupational noise exposure"
+    ]
   }
 ];
 
@@ -4329,6 +4555,24 @@ export const INDUSTRIES = [
     ],
     "compliance": [
       "hipaa"
+    ],
+    "faqs": [
+      {
+        "q": "What does it cover for hospitals and clinics?",
+        "a": "Staff and patient safety: incident reporting, inspections, corrective actions, document control and SDS records, plus a laboratory module with a sharps injury log, exposures, a biological agent register and checks of cabinets, fume hoods, autoclaves and eyewash stations."
+      },
+      {
+        "q": "How are needlestick and blood exposures handled?",
+        "a": "Each exposure is logged with the OSHA sharps log fields, and the post-exposure decision is tracked against a 72-hour window, so a missed decision shows up while there is still time to act."
+      },
+      {
+        "q": "Can it track biological agents and lab equipment?",
+        "a": "Yes. Agents are registered by risk group, and biosafety cabinets, fume hoods, autoclaves and eyewash stations get scheduled checks with QR tags."
+      },
+      {
+        "q": "Is it HIPAA or Joint Commission certified?",
+        "a": "No. Templates cover HIPAA and Joint Commission topics to help you prepare, but using them is not certification or accreditation."
+      }
     ],
     "keywords": [
       "healthcare safety software",
@@ -4379,6 +4623,24 @@ export const INDUSTRIES = [
     ],
     "compliance": [
       "osha"
+    ],
+    "faqs": [
+      {
+        "q": "How does it stop unsafe work rather than just record it?",
+        "a": "Rules are built into the steps: a gas test is refused if the detector has not passed a bump test in the last 24 hours, a permit cannot close while its isolations are still in place, and a shift handover needs acknowledgement."
+      },
+      {
+        "q": "Can it manage isolations and permits together?",
+        "a": "Yes. Isolations are verified by a second person and linked to the permit, so everyone can see which points are still isolated before work starts or a permit closes."
+      },
+      {
+        "q": "Does it cover process safety beyond permits?",
+        "a": "Yes: management of change with pre-start safety review, bypassed safety devices, simultaneous operations, a barrier health board by area and dropped object surveys."
+      },
+      {
+        "q": "Can contractors work in it too?",
+        "a": "Contractor firms, their workers and documents are tracked, with pre-qualification, induction and site sign-in, and contractors can upload their own documents through a secure link for review."
+      }
     ],
     "keywords": [
       "oil and gas safety software",
@@ -4436,6 +4698,28 @@ export const INDUSTRIES = [
     "compliance": [
       "osha"
     ],
+    "faqs": [
+      {
+        "q": "What does it do on a construction site?",
+        "a": "Permits, inspections, toolbox talks, incident reporting and corrective actions, plus site tools that decide who may go where: scaffold tags, excavation entry checks, site induction and sign-in, and contractor approval at the gate."
+      },
+      {
+        "q": "How do scaffold tags work?",
+        "a": "Each scaffold shows green, amber or red from its latest inspection. It needs an inspection before each shift or at least every 7 days, and a failed or missing inspection turns the tag red."
+      },
+      {
+        "q": "Can it plan crane lifts?",
+        "a": "Yes. Lift plans include load and rigging calculations, a 3D view of the crane on the real site and checks of the clearance around buildings and power lines."
+      },
+      {
+        "q": "Does it track plant and equipment?",
+        "a": "Every item gets a QR safety tag that shows its inspection, certificate and service state. Service plans can run on days or engine hours, and a critical overdue service makes the tag say do not use."
+      },
+      {
+        "q": "Is it a construction safety management system?",
+        "a": "Yes. It runs the safety side of site management: permits, inspections, scaffold and excavation checks, inductions and sign-in, contractor approval, toolbox talks, incidents and corrective actions, with records an auditor can follow. It does not do scheduling or estimating."
+      }
+    ],
     "keywords": [
       "construction safety software",
       "scaffold tag system",
@@ -4445,7 +4729,13 @@ export const INDUSTRIES = [
       "competent person inspection",
       "contractor safety management",
       "OSHA 1926",
-      "site safety app"
+      "site safety app",
+      "construction safety management system",
+      "construction safety management systems",
+      "construction safety management software",
+      "construction site management software",
+      "construction site safety software",
+      "construction field safety app"
     ]
   },
   {
@@ -4467,7 +4757,9 @@ export const INDUSTRIES = [
       "Manual handling with the NIOSH lifting equation",
       "Racking damage graded with repair deadlines",
       "Forklift traffic zones and controls",
-      "Inspections and equipment QR tags"
+      "Inspections and equipment QR tags",
+      "Noise exposure (EU and OSHA) with audiograms and hearing shift checks",
+      "Combustible dust register and 0.8 mm housekeeping checks"
     ],
     "modules": [
       "lockout-tagout-software",
@@ -4479,10 +4771,34 @@ export const INDUSTRIES = [
       "forklift-safety-software",
       "racking-inspection-software",
       "test-and-tag-software",
-      "training-matrix-software"
+      "training-matrix-software",
+      "hearing-conservation-software",
+      "equipment-maintenance-tracking-software"
     ],
     "compliance": [
       "iso-45001"
+    ],
+    "faqs": [
+      {
+        "q": "What does it cover in factories and warehouses?",
+        "a": "Machine-specific lockout procedures and lockouts, machine guarding assessments, manual handling with the NIOSH lifting equation, racking damage grading with repair deadlines, forklift traffic zones, inspections and equipment tags."
+      },
+      {
+        "q": "How is racking damage handled?",
+        "a": "Damage is graded, and each grade sets a deadline for repair or unloading, so damaged bays are followed until they are fixed and checked."
+      },
+      {
+        "q": "Can operators check a machine before use?",
+        "a": "Yes. Scanning an item's QR tag shows whether it is safe to use, and service plans by days or engine hours keep maintenance on time."
+      },
+      {
+        "q": "Does it follow ISO 45001?",
+        "a": "Its workflows follow ISO 45001 processes such as hazard identification, incident investigation, corrective action and management review. Using the software does not certify your organisation."
+      },
+      {
+        "q": "Does it handle noise and combustible dust?",
+        "a": "Yes. Noise assessments give the daily exposure on the EU and OSHA methods with a hearing protector check, audiograms flag hearing shifts, and combustible dust areas get housekeeping checks against the 0.8 mm layer rule."
+      }
     ],
     "keywords": [
       "manufacturing safety software",
@@ -4523,6 +4839,24 @@ export const INDUSTRIES = [
       "hot-work-permit-software"
     ],
     "compliance": [],
+    "faqs": [
+      {
+        "q": "How does it help with enclosed space entry on ships?",
+        "a": "Each vessel has a register of its enclosed spaces. An entry is refused unless the gas test meets the limits you set, and an attendant, ventilation and rescue equipment must be in place first."
+      },
+      {
+        "q": "Can we see who is inside a space?",
+        "a": "Yes. Open entries show who is inside and since when, and a stop-entry alert goes to the officers."
+      },
+      {
+        "q": "Does it track drills?",
+        "a": "Entry and rescue drills are recorded per vessel and checked against the interval you set, so overdue vessels show up."
+      },
+      {
+        "q": "Is it only for ships?",
+        "a": "No. Ports and shipyards use the same tools: hot work permits, gas testing, dropped object surveys, inspections and incident reporting."
+      }
+    ],
     "keywords": [
       "maritime safety software",
       "ship safety management software",
@@ -4536,7 +4870,7 @@ export const INDUSTRIES = [
     "slug": "aviation",
     "name": "Aviation",
     "title": "Aviation HSE & SMS Software | SafeTrack Pro Global",
-    "description": "Aviation ground safety software: airside FOD walk checklist, inspections, hazard reporting and CAPA with effectiveness checks for your safety management system.",
+    "description": "Aviation SMS and ground safety software: occurrence and hazard reports, ICAO risk matrix, safety indicators, FOD walks, inspections and CAPA.",
     "lead": "Ground operations safety that feeds your SMS: FOD walks and inspections from a phone, hazards reported by anyone, and every action tracked until the fix is proven.",
     "tags": [
       "Ground Safety",
@@ -4546,6 +4880,7 @@ export const INDUSTRIES = [
       "SMS"
     ],
     "highlights": [
+      "Safety management system on the ICAO framework: reports, ICAO risk matrix, indicators",
       "Airside FOD walk checklist",
       "Inspections with photos and automatic actions",
       "Anonymous worker reporting",
@@ -4553,12 +4888,31 @@ export const INDUSTRIES = [
       "Audit pack export"
     ],
     "modules": [
+      "aviation-safety-management-system",
       "safety-inspection-software",
       "capa-software",
       "anonymous-safety-reporting",
       "incident-reporting-software"
     ],
     "compliance": [],
+    "faqs": [
+      {
+        "q": "Does it include an aviation SMS?",
+        "a": "Yes. Occurrence and hazard reports, a hazard register on the ICAO 5 x 5 risk matrix, safety performance indicators with alert levels and readiness by ICAO element."
+      },
+      {
+        "q": "Can staff report confidentially?",
+        "a": "Yes. A confidential report shows the reporter only to the safety manager, and an anonymous report stores no name at all."
+      },
+      {
+        "q": "What about ramp and airside safety?",
+        "a": "FOD walks and airside inspections run from a phone with photos, and failed items become tracked corrective actions."
+      },
+      {
+        "q": "Does it replace approval by our authority?",
+        "a": "No. It helps you run and evidence your SMS. Your civil aviation authority still accepts or approves the SMS itself."
+      }
+    ],
     "keywords": [
       "aviation safety software",
       "airside safety",
@@ -4602,6 +4956,24 @@ export const INDUSTRIES = [
       "environmental-management-software"
     ],
     "compliance": [],
+    "faqs": [
+      {
+        "q": "How are critical controls checked?",
+        "a": "Supervisors verify critical controls in the field. A failed control needs immediate action, and the failure is tracked until it is fixed."
+      },
+      {
+        "q": "Can it track people underground?",
+        "a": "Yes. A tag board shows who is underground and refuses entry without a self-rescuer. Refuge capacity is checked, and an emergency roll call runs by area and refuge."
+      },
+      {
+        "q": "Does it cover dust and ground movement?",
+        "a": "Respirable dust and silica results are worked out as 8-hour averages with group statistics. Slope and tailings readings get an inverse-velocity estimate when movement accelerates, with trigger action response plans."
+      },
+      {
+        "q": "Does it handle fatigue and fitness for shift?",
+        "a": "Yes. Fit-for-shift checks and fatigue rules flag people who should not start or continue work."
+      }
+    ],
     "keywords": [
       "mining safety software",
       "critical control management",
@@ -4648,6 +5020,24 @@ export const INDUSTRIES = [
     ],
     "compliance": [
       "iso-14001"
+    ],
+    "faqs": [
+      {
+        "q": "What does the chemical register hold?",
+        "a": "Each chemical with its SDS data, location and quantity. Lookups fill in identifiers and hazard data, and storage compatibility checks flag chemicals that should not be stored together."
+      },
+      {
+        "q": "Can new chemicals be approved before purchase?",
+        "a": "Yes. A new chemical goes through an approval step before it is bought, so the hazards and controls are reviewed first."
+      },
+      {
+        "q": "Does it work out exposure?",
+        "a": "It compares results with time-weighted average and short-term limits, including mixtures, and shows which results are over."
+      },
+      {
+        "q": "Can it screen for major-hazard thresholds?",
+        "a": "Yes. Quantities on site are screened against Seveso III and OSHA PSM thresholds, so you can see how close the site is to a major-hazard duty. This is a screening, not a legal determination."
+      }
     ],
     "keywords": [
       "chemical industry safety software",
@@ -4861,6 +5251,136 @@ export const COMPLIANCE_PAGES = [
 /* ============================================================
    Lookups and path helpers
    ============================================================ */
+/* ---- extra FAQs, capabilities and keywords (2026-12-26) ---- */
+// Extra FAQs, capabilities and search keywords for product pages (2026-12-26).
+// Merged into SOLUTIONS in marketingPages.js, so both the app and the prerender see them.
+// Only add what the product really does today.
+
+const SOLUTION_EXTRAS = {
+  'ehs-software': {
+    faqs: [
+      { q: 'Is SafeTrack Pro an EHS management system?', a: 'Yes. It is an environmental health and safety (EHS) management system in software: incidents, risk, permits, inspections, CAPA, documents, training, contractors and environmental records share the same people, sites and audit trail, and follow ISO 45001 and ISO 14001 processes.' },
+    ],
+    keywords: ['EHS management system', 'EHS management systems', 'environmental health and safety software', 'environmental health and safety management system', 'EHS platform'],
+  },
+  'ai-risk-assessment-software': {
+    faqs: [
+      { q: 'What risk management tools are included?', a: 'A risk assessment register on a 5 x 5 matrix, job safety analyses, point-of-work checks before each task, risk inside every permit, bow-tie and HAZOP studies, and a per-site risk forecast from your own records.' },
+    ],
+    keywords: ['software risk assessment', 'risk management tools', 'risk assessment app', 'online risk assessment tool', 'safety risk assessment software'],
+  },
+  'equipment-maintenance-tracking-software': {
+    keywords: ['construction equipment tracking software', 'construction equipment management software', 'plant equipment register'],
+  },
+  'contractor-management-software': {
+    capabilities: ['Contractor self-service portal: a secure link for pre-qualification, workers and documents, reviewed by your team before anything is accepted'],
+    faqs: [
+      { q: 'Can contractors upload their own documents?', a: 'Yes. Send the contractor a secure link that lasts up to 180 days. They answer the pre-qualification questions, add workers and upload insurance and certificates without an account, and your team accepts or rejects each item.' },
+      { q: 'Are contractors reminded before documents expire?', a: 'Yes. The contact gets an e-mail with their portal link when insurance or a certificate is close to expiry, and expired documents cannot be uploaded as current.' },
+    ],
+    keywords: ['contractor portal', 'contractor document management', 'contractor onboarding software', 'contractor safety management software', 'contractor management platform', 'contractor management app'],
+  },
+  'chemical-safety-software': {
+    faqs: [
+      { q: 'Can I track where each chemical is stored?', a: 'Yes. Each record holds its location and quantity, and storage compatibility checks warn when incompatible groups share a store.' },
+      { q: 'Can staff read the SDS on a phone?', a: 'Yes. Each chemical gets a QR code that opens its safety data sheet, with translations and read-aloud for workers who need them.' },
+    ],
+  },
+  'safety-inspection-software': {
+    faqs: [
+      { q: 'What happens when an item fails?', a: 'A failed item becomes a corrective action with an owner and a due date. A critical failure on equipment takes it out of service and alerts supervisors.' },
+      { q: 'Can inspections run on a schedule?', a: 'Yes. Schedules create inspections on time, send reminders and list anything overdue.' },
+    ],
+  },
+  'toolbox-talk-generator': {
+    faqs: [
+      { q: 'Is there a record that the talk was given?', a: 'Yes. Each talk is signed off when it is delivered and kept in the talk history, so you can show which talks were given and when.' },
+      { q: 'Can I choose my own topic?', a: 'Yes. Type any topic in the custom box and the talk is written for it, with key points, questions and a short quiz.' },
+    ],
+    keywords: ['toolbox talk generator', 'daily toolbox talk', 'toolbox talk topics', 'safety talk app', 'toolbox meeting app', 'AI toolbox talk'],
+  },
+  'compliance-management-software': {
+    faqs: [
+      { q: 'Does it keep a legal register?', a: 'Yes. The legal register lists your obligations with owners and review dates, and environmental obligations link into the ISO 14001 system.' },
+      { q: 'What gets an expiry alert?', a: 'Permits, licences, inspections, corrective actions, training and certificates, contractor insurance and equipment certificates.' },
+    ],
+    keywords: ['HSE compliance management software', 'compliance management software', 'legal register software', 'regulatory compliance tracking', 'EHS compliance software', 'compliance tracking software'],
+  },
+  'hse-dashboard-software': {
+    faqs: [
+      { q: 'Where does the data come from?', a: 'From the records your team keeps in the platform: incidents, inspections, corrective actions, permits, training and hours worked.' },
+      { q: 'Is there a site view for today?', a: 'Yes. The Today on site board shows open permits, who is signed in, overdue checks and equipment that must not be used.' },
+    ],
+    keywords: ['HSE dashboard', 'safety dashboard software', 'EHS dashboard', 'safety KPI dashboard', 'HSE KPI dashboard', 'real time safety dashboard'],
+  },
+  'hse-analytics-software': {
+    faqs: [
+      { q: 'Does it show leading indicators?', a: 'Yes. Inspections completed, corrective actions closed on time, observations, training coverage and equipment safe to use sit beside the injury rates.' },
+      { q: 'Can I export the figures?', a: 'Yes. Reports export to PDF, and the audit pack collects the records behind the numbers.' },
+    ],
+    keywords: ['HSE analytics software', 'safety analytics', 'EHS reporting software', 'safety reporting software', 'TRIR calculation', 'LTIFR calculation'],
+  },
+  'lockout-tagout-software': {
+    faqs: [
+      { q: 'Can each machine have its own procedure?', a: 'Yes. Each procedure lists the energy points, their magnitude and how to verify zero energy, and prints as a placard for the machine.' },
+      { q: 'How is release controlled?', a: 'Each point is released with a note, and a permit cannot close while its isolations are still in place.' },
+    ],
+  },
+  'hot-work-permit-software': {
+    faqs: [
+      { q: 'Can the fire watch be done from a phone?', a: 'Yes. The watcher records the start, works through the final checks and can raise a fire or smoke alarm that alerts supervisors.' },
+      { q: 'Does it warn about other trades?', a: 'Yes. Trade clash warnings flag hot work planned near combustible work or materials.' },
+    ],
+  },
+  'osha-300-log-software': {
+    faqs: [
+      { q: 'How is recordability decided?', a: 'Each case is checked against the OSHA first aid list in 29 CFR 1904.7(b)(5)(ii). Anything beyond first aid is flagged as likely recordable for your review.' },
+      { q: 'Are serious injuries reported in time?', a: 'Cases with a reporting deadline show the clock, so you can see how long is left to report a fatality or severe injury to the authority.' },
+    ],
+  },
+  'sds-management-software': {
+    faqs: [
+      { q: 'Can I print secondary container labels?', a: 'Yes. GHS labels print in A4, A5, A6 and small sizes with the pictograms for the chemical.' },
+      { q: 'How do I know an SDS is out of date?', a: 'Each SDS has versions and a review date, and the register lists sheets due for review.' },
+    ],
+  },
+  'ai-hse-document-generator': {
+    faqs: [
+      { q: 'Does it use my company details?', a: 'Yes. Your company name, logo and details fill the document, so it matches your branding.' },
+      { q: 'How many document types are there?', a: 'More than 400 templates grouped by industry, from SOPs and JHAs to permits, plans and reports.' },
+    ],
+    keywords: ['AI safety document generator', 'SOP generator', 'JHA generator', 'job hazard analysis template', 'safety document templates', 'method statement generator'],
+  },
+  'workforce-management-software': {
+    faqs: [
+      { q: 'Can I see who is competent for a task?', a: "Yes. The competence matrix shows each person's training and certificates against what their role needs, with gaps and expiries highlighted." },
+      { q: 'Does it know who is on site?', a: 'Yes. Site sign-in by QR code feeds the headcount and the emergency roll call.' },
+    ],
+    keywords: ['HSE workforce management', 'training matrix software', 'competency management software', 'training records software', 'certification tracking software', 'workforce safety management'],
+  },
+  'hse-project-management-software': {
+    faqs: [
+      { q: 'Can I compare projects?', a: 'Yes. The overview brings sites, departments and projects together with their KPIs.' },
+      { q: 'Does it include construction site tools?', a: 'Yes. Permits, inspections, the site diary, toolbox talks, contractor approval and equipment tags are all in the same platform.' },
+    ],
+    keywords: ['HSE project management software', 'HSE management software', 'construction HSE software', 'project safety management', 'HSE management system software', 'EHS project management'],
+  },
+};
+
+function applySolutionExtras(list) {
+  list.forEach((p) => {
+    const x = SOLUTION_EXTRAS[p.slug];
+    if (!x) return;
+    const have = new Set((p.faqs || []).map((f) => f.q));
+    p.faqs = [...(p.faqs || []), ...(x.faqs || []).filter((f) => !have.has(f.q))];
+    p.capabilities = [...(p.capabilities || []), ...(x.capabilities || []).filter((c) => !(p.capabilities || []).includes(c))];
+    const kw = new Set((p.keywords || []).map((k) => k.toLowerCase()));
+    p.keywords = [...(p.keywords || []), ...(x.keywords || []).filter((k) => !kw.has(k.toLowerCase()))];
+  });
+  return list;
+}
+
+applySolutionExtras(SOLUTIONS);
 export const SOLUTIONS_BY_SLUG = Object.fromEntries(SOLUTIONS.map((p) => [p.slug, p]));
 export const INDUSTRIES_BY_SLUG = Object.fromEntries(INDUSTRIES.map((p) => [p.slug, p]));
 export const COMPLIANCE_BY_SLUG = Object.fromEntries(COMPLIANCE_PAGES.map((p) => [p.slug, p]));

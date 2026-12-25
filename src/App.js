@@ -2,7 +2,6 @@
 
 console.log('🔴 App component is rendering');
 
-import FirstAidPage from './pages/FirstAidPage';
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Route, Switch, Redirect, Link, useLocation } from 'react-router-dom';
 import { I18nextProvider, useTranslation } from 'react-i18next';
@@ -20,12 +19,8 @@ import { syncLanguage } from './services/languageSync';
 import ResponsiveWrapper from './components/ResponsiveWrapper';
 
 // Import the HSE Industry API Service
-import hseIndustryService from './services/hseIndustryService';
-import AIService from './services/GeneralAIService';
-import notificationService from './services/notificationService';
 
 // ✅ ADD NEW COMPONENTS
-import PerformanceDashboard from './pages/PerformanceDashboard';
 
 // ✅ ADD COMPANY SETUP AND RESUME REGISTRATION
 
@@ -44,24 +39,14 @@ import './pages/marketing/marketing.css';
 // User Profile & Settings
 
 // ✅ ADD ENVIRONMENTAL AI SERVICE IMPORT
-import environmentalAIService from './services/environmentalAIService';
 
 // Risk Assessment
 
 // AI Services
 
 // Industry-specific API services
-import aviationApiService from './services/aviationApiService';
-import chemicalApiService from './services/chemicalApiService';
-import constructionApiService from './services/constructionApiService';
-import generalIndustryApiService from './services/generalIndustryApiService';
-import healthcareSafetyService from './services/healthcareSafetyService';
-import maritimeSafetyService from './services/maritimeSafetyService';
-import miningSafetyService from './services/miningSafetyService';
-import oilGasSafetyService from './services/oilGasSafetyService';
 
 // Module Management Pages
-import QualityManagement from './pages/Modules/QualityManagement';
 
 // NEW: Industry-Specific HSE Pages
 import UpgradeModal from './components/UpgradeModal';
@@ -80,7 +65,6 @@ import UpgradeModal from './components/UpgradeModal';
 // ============================================================
 
 // Existing Protected Routes
-import { VoiceHome, VoiceReport, VoiceTrack, VoiceRewards } from './pages/voice/VoicePortal';
 
 // ============================================================
 // DOCUMENT MANAGEMENT IMPORTS
@@ -89,10 +73,6 @@ import { VoiceHome, VoiceReport, VoiceTrack, VoiceRewards } from './pages/voice/
 // ============================================================
 // ✅ NEW: PDF EDITOR IMPORTS (Ribbon + PDF Viewer + Panels)
 // ============================================================
-import EditorRibbon from './components/editor/EditorRibbon';
-import PageThumbnailPanel from './components/documents/PageThumbnailPanel';
-import PDFFormPanel from './components/documents/PDFFormPanel';
-import PDFSignaturePlacer from './components/documents/PDFSignaturePlacer';
 import './components/editor/EditorRibbon.css';
 
 // AI Components
@@ -121,6 +101,19 @@ const lazyPage = (load) => React.lazy(() => load().then((m) => {
   }
   throw err;
 }));
+
+// Loaded only when their page opens (they used to sit in the main script that every visitor downloads).
+const FirstAidPage = lazyPage(() => import('./pages/FirstAidPage'));
+const PerformanceDashboard = lazyPage(() => import('./pages/PerformanceDashboard'));
+const QualityManagement = lazyPage(() => import('./pages/Modules/QualityManagement'));
+const PageThumbnailPanel = lazyPage(() => import('./components/documents/PageThumbnailPanel'));
+const PDFFormPanel = lazyPage(() => import('./components/documents/PDFFormPanel'));
+const PDFSignaturePlacer = lazyPage(() => import('./components/documents/PDFSignaturePlacer'));
+const voicePart = (name) => lazyPage(() => import('./pages/voice/VoicePortal').then((m) => ({ default: m[name] })));
+const VoiceHome = voicePart('VoiceHome');
+const VoiceReport = voicePart('VoiceReport');
+const VoiceTrack = voicePart('VoiceTrack');
+const VoiceRewards = voicePart('VoiceRewards');
 
 // One page crashing must not blank the whole app: show a message and keep the menu.
 class PageErrorBoundary extends React.Component {
@@ -194,7 +187,7 @@ const SafetyDocumentAnalysisPage = lazyPage(() => import('./pages/AIServices/Saf
 const VideoAnalysisPage = lazyPage(() => import('./pages/AIServices/VideoAnalysisPage'));
 const EnvironmentalAnalysisPage = lazyPage(() => import('./pages/AIServices/EnvironmentalAnalysisPage'));
 const AIMedicalAnalysisTab = lazyPage(() => import('./pages/AIMedicalAnalysisTab'));
-const HospitalManagement = lazyPage(() => import('./pages/Modules/HospitalManagement'));
+const HospitalMoved = lazyPage(() => import('./pages/HospitalMoved'));
 const HSEManagement = lazyPage(() => import('./pages/Modules/HSEManagement'));
 const EnvironmentalManagement = lazyPage(() => import('./pages/Modules/EnvironmentalManagement'));
 const SupplyChainManagement = lazyPage(() => import('./pages/Modules/SupplyChainManagement'));
@@ -248,18 +241,14 @@ const FreeToolsPage = lazyPage(() => import('./pages/tools/FreeToolsPage'));
 const SharedRecordPage = lazyPage(() => import('./pages/SharedRecordPage'));
 const LiftSharePage = lazyPage(() => import('./pages/LiftSharePage'));
 const StatusPage = lazyPage(() => import('./pages/StatusPage'));
+const ContractorPortalPage = lazyPage(() => import('./pages/ContractorPortalPage'));
 const NotificationsPage = lazyPage(() => import('./pages/NotificationsPage'));
 const AnalyticsPage = lazyPage(() => import('./pages/AnalyticsPage'));
 const TeamManagementPage = lazyPage(() => import('./pages/TeamManagementPage'));
 const IntegrationsPage = lazyPage(() => import('./pages/IntegrationsPage'));
 const TemplatesPage = lazyPage(() => import('./pages/TemplatesPage'));
-const EditorPage = lazyPage(() => import('./pages/EditorPage'));
-const WorkflowPage = lazyPage(() => import('./pages/WorkflowPage'));
-const ReferralPage = lazyPage(() => import('./pages/ReferralPage'));
 const ReportsPage = lazyPage(() => import('./pages/ReportsPage'));
 const ProjectUploadPage = lazyPage(() => import('./pages/ProjectUploadPage'));
-const ComplianceCenterPage = lazyPage(() => import('./pages/ComplianceCenterPage'));
-const SupplyChainPage = lazyPage(() => import('./pages/SupplyChainPage'));
 const TemplateMarketplacePage = lazyPage(() => import('./pages/TemplateMarketplacePage'));
 const DocumentControl = lazyPage(() => import('./components/DocumentControl'));
 const DocumentManagementPage = lazyPage(() => import('./pages/DocumentManagementPage'));
@@ -387,21 +376,6 @@ const DashboardLayoutWrapper = ({ children }) => {
   );
 };
 
-// Export the API services for use in components
-export {
-  aviationApiService,
-  chemicalApiService,
-  constructionApiService,
-  generalIndustryApiService,
-  healthcareSafetyService,
-  maritimeSafetyService,
-  miningSafetyService,
-  oilGasSafetyService,
-  environmentalAIService,
-  hseIndustryService,
-  AIService,
-  notificationService
-};
 
 // ============================================
 // ✅ SMART DASHBOARD REDIRECT
@@ -587,6 +561,7 @@ const AppContent = () => {
           <Route path="/shared/:token"><SharedRecordPage /></Route>
           <Route path="/lift/:token"><LiftSharePage /></Route>
           <Route exact path="/status"><MainLayoutWrapper><StatusPage /></MainLayoutWrapper></Route>
+          <Route path="/contractor-portal/:token"><ContractorPortalPage /></Route>
           <Route path="/survey/:token"><SurveyPublicPage /></Route>
           <Route path="/emergency/:token"><EmergencyCardPage /></Route>
 
@@ -713,6 +688,7 @@ const AppContent = () => {
           ))}
           <Route exact path="/free-safety-documents"><MainLayoutWrapper><LibraryPage /></MainLayoutWrapper></Route>
           <Route exact path="/embed/tool/:slug"><EmbedToolPage /></Route>
+          <Route exact path="/embed/voice/:slug"><VoiceReport /></Route>
           <Route exact path="/free-safety-tools/:slug?"><MainLayoutWrapper><FreeToolsPage /></MainLayoutWrapper></Route>
           <Route exact path="/free-safety-documents/:slug"><MainLayoutWrapper><LibraryDocPage /></MainLayoutWrapper></Route>
           <Route exact path="/csp-practice-exam/free-test"><MainLayoutWrapper><PracticeTestPage /></MainLayoutWrapper></Route>
@@ -1299,11 +1275,9 @@ const AppContent = () => {
           {/* ============================================ */}
           {/* MODULE MANAGEMENT */}
           {/* ============================================ */}
-          <ProtectedRoute path="/hospital-management">
-            <DashboardLayoutWrapper>
-              <HospitalManagement />
-            </DashboardLayoutWrapper>
-          </ProtectedRoute>
+          <Route path="/hospital-management">
+            <MainLayoutWrapper><HospitalMoved /></MainLayoutWrapper>
+          </Route>
 
           <ProtectedRoute path="/hse-management">
             <DashboardLayoutWrapper>
@@ -1616,23 +1590,12 @@ const AppContent = () => {
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 
-          <ProtectedRoute path="/editor">
-            <DashboardLayoutWrapper>
-              <EditorPage />
-            </DashboardLayoutWrapper>
-          </ProtectedRoute>
+          {/* 2026-12-26: these pages called back-end routes that never existed (screen crawl); sent to the working page instead */}
+          <Route exact path="/editor"><Redirect to="/documents" /></Route>
 
-          <ProtectedRoute path="/workflow">
-            <DashboardLayoutWrapper>
-              <WorkflowPage />
-            </DashboardLayoutWrapper>
-          </ProtectedRoute>
+          <Route exact path="/workflow"><Redirect to="/documents" /></Route>
 
-          <ProtectedRoute path="/referral">
-            <DashboardLayoutWrapper>
-              <ReferralPage />
-            </DashboardLayoutWrapper>
-          </ProtectedRoute>
+          <Route exact path="/referral"><Redirect to="/dashboard" /></Route>
 
           <ProtectedRoute path="/reports">
             <DashboardLayoutWrapper>
@@ -1646,17 +1609,9 @@ const AppContent = () => {
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 
-          <ProtectedRoute path="/compliance">
-            <DashboardLayoutWrapper>
-              <ComplianceCenterPage />
-            </DashboardLayoutWrapper>
-          </ProtectedRoute>
+          <Route exact path="/compliance"><Redirect to="/ehs-tools?tab=legal-register" /></Route>
 
-          <ProtectedRoute path="/supply-chain">
-            <DashboardLayoutWrapper>
-              <SupplyChainPage />
-            </DashboardLayoutWrapper>
-          </ProtectedRoute>
+          <Route exact path="/supply-chain"><Redirect to="/dashboard" /></Route>
 
           <ProtectedRoute path="/template-marketplace">
             <DashboardLayoutWrapper>

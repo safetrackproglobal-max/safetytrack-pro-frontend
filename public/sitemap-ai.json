@@ -1873,6 +1873,27 @@
       "last_modified": "2026-12-25"
     },
     {
+      "url": "https://www.safetrackproglobal.com/aviation-safety-management-system",
+      "title": "Aviation Safety Management System (SMS) Software | SafeTrack",
+      "description": "Aviation SMS software on the ICAO framework: confidential occurrence and hazard reporting, a 5 x 5 risk matrix hazard register, SPIs with alert levels and CAPA.",
+      "category": "solution",
+      "last_modified": "2026-12-25"
+    },
+    {
+      "url": "https://www.safetrackproglobal.com/equipment-maintenance-tracking-software",
+      "title": "Equipment Maintenance Tracking Software | SafeTrack",
+      "description": "Track plant and equipment servicing by days or engine hours. Hour meters, service log with parts and cost, and a QR tag that says do not use when overdue.",
+      "category": "solution",
+      "last_modified": "2026-12-25"
+    },
+    {
+      "url": "https://www.safetrackproglobal.com/hearing-conservation-software",
+      "title": "Hearing Conservation & Noise Exposure Software | SafeTrack",
+      "description": "Work out daily noise exposure (LEX,8h and OSHA TWA), check hearing protectors and track audiograms with automatic standard threshold shift detection.",
+      "category": "solution",
+      "last_modified": "2026-12-25"
+    },
+    {
       "url": "https://www.safetrackproglobal.com/industries/healthcare",
       "title": "Healthcare HSE Software | SafeTrack Pro Global",
       "description": "Healthcare and hospital safety software: lab safety, sharps injury log with the PEP clock, biological agents, infection control, patient safety events and staff safety.",
@@ -1910,7 +1931,7 @@
     {
       "url": "https://www.safetrackproglobal.com/industries/aviation",
       "title": "Aviation HSE & SMS Software | SafeTrack Pro Global",
-      "description": "Aviation ground safety software: airside FOD walk checklist, inspections, hazard reporting and CAPA with effectiveness checks for your safety management system.",
+      "description": "Aviation SMS and ground safety software: occurrence and hazard reports, ICAO risk matrix, safety indicators, FOD walks, inspections and CAPA.",
       "category": "industry",
       "last_modified": "2026-12-25"
     },

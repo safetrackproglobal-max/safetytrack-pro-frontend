@@ -191,7 +191,7 @@ export const aiService = {
 
   // Analysis History - UPDATED FOR REAL ENDPOINTS
   getVideoAnalysisHistory: (limit = 10) => {
-    return apiPost('/api/video/analysis/history', { limit });
+    return apiPost('/video/analysis/history', { limit })   // api already adds /api;
   },
 
   getVideoAnalysisResult: (analysisId) => {

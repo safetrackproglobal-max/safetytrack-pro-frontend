@@ -27,6 +27,7 @@ import { RiskCalc, NoiseCalc, GasCalc } from '../../../components/tools/Calculat
 import { useConstructionTabs } from './construction/Construction';
 import { useHealthcareTabs } from './healthcare/LabSafety';
 import { useMaritimeTabs } from './maritime/Maritime';
+import { useAviationTabs } from './aviation/Aviation';
 import IndustryHeader from './IndustryHeader';
 import IndustryHazards from './IndustryHazards';
 import { industryGroups } from './industryNav';
@@ -95,6 +96,7 @@ const IndustryWorkspace = ({ industryId }) => {
   const cnTabs = useConstructionTabs(key === 'construction');
   const hcTabs = useHealthcareTabs(key === 'healthcare');
   const mrTabs = useMaritimeTabs(key === 'maritime');
+  const avTabs = useAviationTabs(key === 'aviation');
   const tabParam = new URLSearchParams(location.search).get('tab') || 'overview';
   const setTab = (k) => history.replace({ pathname: location.pathname, search: k === 'overview' ? '' : `?tab=${k}` });
   const [d, setD] = useState(null);
@@ -196,7 +198,7 @@ const IndustryWorkspace = ({ industryId }) => {
         ] : cfg.og ? [T.overview, ...ogTabs, satTab(['oil_gas'], 'Oil and gas facilities from space'), T.hazards, T.tools, T.documents]
           : key === 'mining' ? [T.overview, ...mnTabs, satTab(['mine', 'tailings'], 'Mines and tailings from space'), T.hazards, T.tools, T.documents]
           : key === 'general' ? [T.overview, ...gnTabs, satTab(['plant'], 'Plants and factories from space'), T.hazards, T.tools, T.documents]
-          : key === 'construction' ? [T.overview, ...cnTabs, satTab(['construction'], 'Construction sites from space'), T.hazards, T.tools, T.documents] : key === 'healthcare' ? [T.overview, ...hcTabs, T.hazards, T.tools, T.documents] : key === 'maritime' ? [T.overview, ...mrTabs, T.hazards, T.tools, T.documents] : [T.overview, T.hazards, T.tools, T.documents];
+          : key === 'construction' ? [T.overview, ...cnTabs, satTab(['construction'], 'Construction sites from space'), T.hazards, T.tools, T.documents] : key === 'healthcare' ? [T.overview, ...hcTabs, T.hazards, T.tools, T.documents] : key === 'maritime' ? [T.overview, ...mrTabs, T.hazards, T.tools, T.documents] : key === 'aviation' ? [T.overview, ...avTabs, T.hazards, T.tools, T.documents] : [T.overview, T.hazards, T.tools, T.documents];
         const active = items.some((t) => t.key === tabParam) ? tabParam : 'overview';
         const groups = industryGroups(key, items);
         const current = items.find((t) => t.key === active);

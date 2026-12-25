@@ -23,6 +23,7 @@ Disallow: /profile
 Disallow: /settings
 Disallow: /shared/
 Disallow: /lift/
+Disallow: /contractor-portal/
 Disallow: /_next
 Disallow: /cart
 Disallow: /checkout

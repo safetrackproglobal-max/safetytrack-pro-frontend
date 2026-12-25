@@ -27,6 +27,7 @@ import SatelliteAnalytics from '../../components/satellite/SatelliteAnalytics';
 import LocationCheck from '../../components/environmental/LocationCheck';
 import FloodPlanning from '../../components/flood/FloodPlanning';
 import LiveSensors from '../../components/environmental/LiveSensors';
+import IsoEms from '../../components/environmental/IsoEms';
 import MonitoringPlan from '../../components/environmental/MonitoringPlan';
 import CommunityComplaints from '../../components/environmental/CommunityComplaints';
 
@@ -76,6 +77,16 @@ const WATER_SAMPLE_TYPES = [
 // Sections shown as header dropdowns (side drawer on phones)
 const ENV_GROUPS = [
   { key: 'overview', label: 'Overview', icon: <DashboardOutlined /> },
+  {
+    key: 'e-ems', label: 'ISO 14001', icon: <SafetyCertificateOutlined />, items: [
+      { key: 'ems-readiness', label: 'Readiness by clause', hint: 'Where your system stands against ISO 14001', icon: <SafetyCertificateOutlined /> },
+      { key: 'ems-context', label: 'Context, scope and policy', hint: 'Issues, interested parties, scope, policy', icon: <TeamOutlined /> },
+      { key: 'ems-aspects', label: 'Aspects and impacts', hint: 'Significance scoring, controls, legal links', icon: <ExclamationCircleOutlined /> },
+      { key: 'ems-objectives', label: 'Objectives and targets', hint: 'Targets, progress and actions', icon: <TrophyOutlined /> },
+      { key: 'ems-audits', label: 'Internal audits', hint: 'Clause checklist; findings go to CAPA', icon: <CheckCircleOutlined /> },
+      { key: 'ems-reviews', label: 'Management review', hint: 'Inputs gathered for you; decisions tracked', icon: <LineChartOutlined /> }
+    ]
+  },
   {
     key: 'e-monitor', label: 'Monitor', icon: <GlobalOutlined />, items: [
       { key: 'live-monitoring', label: 'Live map', hint: 'Sites, detections and cameras', icon: <GlobalOutlined /> },
@@ -477,6 +488,7 @@ function EnvironmentalManagement() {
       {activeTab === 'location-check' && <div className="ev-section"><LocationCheck /></div>}
       {activeTab === 'flood-plan' && <div className="ev-section"><FloodPlanning /></div>}
       {activeTab === 'live-sensors' && <div className="ev-section"><LiveSensors /></div>}
+      {activeTab.startsWith('ems-') && <div className="ev-section"><IsoEms section={activeTab} onSection={setActiveTab} /></div>}
       {activeTab === 'monitoring-plan' && <div className="ev-section"><MonitoringPlan /></div>}
       {activeTab === 'complaints' && <div className="ev-section"><CommunityComplaints /></div>}
       {SAT_VIEWS[activeTab] && <div className="ev-section"><SatelliteAnalytics view={SAT_VIEWS[activeTab]} /></div>}

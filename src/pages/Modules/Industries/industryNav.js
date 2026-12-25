@@ -74,6 +74,11 @@ const BY_INDUSTRY = {
       i('traffic', 'Forklift traffic', 'Zones and pedestrian routes', <CarOutlined />),
       i('lifting', 'Manual handling', 'NIOSH lifting calculator', <InboxOutlined />),
     ] },
+    { key: 'g-noise-dust', label: 'Noise & dust', icon: <SoundOutlined />, items: [
+      i('noise', 'Noise exposure', 'Daily dose, EU and OSHA limits, protectors', <SoundOutlined />),
+      i('hearing', 'Hearing tests', 'Audiograms and hearing shifts', <MedicineBoxOutlined />),
+      i('dust', 'Combustible dust', 'Dust register and housekeeping checks', <FireOutlined />),
+    ] },
   ],
   construction: [
     { key: 'g-daily', label: 'Daily site', icon: <BuildOutlined />, items: [
@@ -147,7 +152,15 @@ const BY_INDUSTRY = {
       i('lab', 'Chemical lab', 'Lab calculators', <ExperimentOutlined />),
     ] },
   ],
-  aviation: [],
+  aviation: [
+    { key: 'g-sms', label: 'Safety management (SMS)', icon: <SafetyCertificateOutlined />, items: [
+      i('sms', 'SMS readiness', 'ICAO elements and their evidence', <SafetyCertificateOutlined />),
+      i('sms-reports', 'Safety reports', 'Occurrences and hazards, confidential or anonymous', <AlertOutlined />),
+      i('sms-hazards', 'Hazard register', 'ICAO 5 x 5 risk matrix, mitigations, residual risk', <AuditOutlined />),
+      i('sms-spis', 'Safety performance', 'Indicators with targets and alert levels', <LineChartOutlined />),
+      i('sms-setup', 'SMS set-up', 'Accountable executive, safety manager, policy', <SettingOutlined />),
+    ] },
+  ],
 };
 
 // the app tools every industry uses (links to their own pages)

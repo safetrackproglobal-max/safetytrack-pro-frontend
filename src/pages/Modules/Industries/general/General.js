@@ -7,6 +7,7 @@ import dayjs from 'dayjs';
 import { BuildOutlined, CarOutlined, DeleteOutlined, InboxOutlined, LockOutlined, PlusOutlined, ToolOutlined } from '@ant-design/icons';
 import api, { apiGet, apiPost, apiPut } from '../../../../services/api';
 import { niosh, NIOSH_FIX as FIX } from '../../../../tools/safetyCalcs';
+import { NoiseExposure, HearingTests, CombustibleDust } from './NoiseDust';
 
 const { Text, Paragraph } = Typography;
 const err = (e) => e?.response?.data?.error || e?.data?.error || e?.message || 'Something went wrong';
@@ -256,5 +257,8 @@ export const useGeneralTabs = (enabled) => (enabled ? [
   { key: 'lifting', label: <span><InboxOutlined /> Manual handling</span>, children: <Lifting /> },
   { key: 'racking', label: <span><BuildOutlined /> Racking</span>, children: <Racking /> },
   { key: 'traffic', label: <span><CarOutlined /> Forklift traffic</span>, children: <Traffic /> },
+  { key: 'noise', label: <span>Noise exposure</span>, children: <NoiseExposure /> },
+  { key: 'hearing', label: <span>Hearing tests</span>, children: <HearingTests /> },
+  { key: 'dust', label: <span>Combustible dust</span>, children: <CombustibleDust /> },
 ] : []);
 

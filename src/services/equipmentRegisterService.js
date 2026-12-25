@@ -14,6 +14,13 @@ const equipmentService = {
   setStatus: (id, status, reason) => apiPost(`/equipment/${Number(id)}/status`, { status, reason }),
   inspect: (id, ref) => apiPost(`/equipment/${Number(id)}/inspect`, ref ? { ref } : {}),
   saveSettings: (payload) => apiPut('/equipment/settings', payload),
+  maintenance: (id) => apiGet(`/equipment/${Number(id)}/maintenance`),
+  addPlan: (id, payload) => apiPost(`/equipment/${Number(id)}/maintenance/plans`, payload),
+  savePlan: (id, pid, payload) => apiPut(`/equipment/${Number(id)}/maintenance/plans/${Number(pid)}`, payload),
+  removePlan: (id, pid) => apiDelete(`/equipment/${Number(id)}/maintenance/plans/${Number(pid)}`),
+  meter: (id, hours, replaced) => apiPost(`/equipment/${Number(id)}/meter`, { hours, meter_replaced: !!replaced }),
+  serviceDone: (id, payload) => apiPost(`/equipment/${Number(id)}/maintenance/done`, payload),
+  serviceDue: () => apiGet('/equipment/maintenance/due'),
   scan: (token) => apiGet(`/equipment/scan/${encodeURIComponent(token)}`),
   // no login: plain fetch so a 401 does not send the visitor to the login page
   publicStatus: async (token) => {

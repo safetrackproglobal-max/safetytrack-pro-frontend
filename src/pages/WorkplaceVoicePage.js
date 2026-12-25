@@ -675,6 +675,29 @@ const QrCard = ({ title, url, companyName, logo }) => {
   );
 };
 
+// Put the report form on the company's own website (an iframe of /embed/voice/:slug).
+const WebsiteCard = ({ slug, projects }) => {
+  const [pid, setPid] = useState('');
+  const src = `${window.location.origin}/embed/voice/${slug}${pid ? `?p=${pid}` : ''}`;
+  const code = `<iframe src="${src}" title="Report a safety concern" style="width:100%;max-width:520px;height:760px;border:0;border-radius:12px" allow="microphone; camera" loading="lazy"></iframe>`;
+  return (
+    <Card size="small" title="On your own website" style={{ marginTop: 16, borderRadius: 12 }}>
+      <Paragraph type="secondary" style={{ marginTop: 0 }}>Paste this code into a page on your company website or intranet. Workers report from your own site, with the same anonymity, languages and voice notes. Reports arrive in this inbox.</Paragraph>
+      {projects.length > 0 && (
+        <Space style={{ marginBottom: 8 }} wrap>
+          <Text>Send reports to</Text>
+          <Select value={pid} onChange={setPid} style={{ width: 240 }} options={[{ value: '', label: 'Whole company' }, ...projects.map((p) => ({ value: String(p.id), label: p.name }))]} />
+        </Space>
+      )}
+      <Input.TextArea readOnly value={code} autoSize={{ minRows: 3, maxRows: 5 }} style={{ fontFamily: 'monospace', fontSize: 12 }} aria-label="Website embed code" />
+      <Space style={{ marginTop: 8 }} wrap>
+        <Button icon={<CopyOutlined />} onClick={() => { navigator.clipboard?.writeText(code); message.success('Code copied'); }}>Copy code</Button>
+        <Button href={src} target="_blank" rel="noopener noreferrer">Preview</Button>
+      </Space>
+    </Card>
+  );
+};
+
 const QrTab = ({ settings, companyName, logo }) => {
   if (!settings) return <Card loading />;
   const base = `${portalBase()}/${settings.channel.slug}`;
@@ -688,6 +711,7 @@ const QrTab = ({ settings, companyName, logo }) => {
           <Col xs={24} sm={12} lg={8} key={p.id}><QrCard title={p.name} url={`${base}?p=${p.id}`} companyName={companyName} logo={logo} /></Col>
         ))}
       </Row>
+      <WebsiteCard slug={settings.channel.slug} projects={settings.projects} />
     </>
   );
 };

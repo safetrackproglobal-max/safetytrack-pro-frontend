@@ -7,6 +7,7 @@ import {
 import dayjs from 'dayjs';
 import { CheckCircleFilled, CloseCircleFilled, PlusOutlined, SearchOutlined, UploadOutlined } from '@ant-design/icons';
 import { contractorService, errorText } from '../services/siteSafetyService';
+import { PortalLink, ReviewQueue } from '../components/contractors/ContractorPortalStaff';
 
 const { Title, Text, Paragraph } = Typography;
 const STATUS = { approved: 'green', pending: 'gold', suspended: 'red' };
@@ -125,6 +126,7 @@ const FirmDrawer = ({ id, meta, onClose, onChanged }) => {
               </Form>
             ) },
             { key: 'docs', label: <Badge count={f.docs_expired} size="small" offset={[8, 0]}>Company documents</Badge>, children: <DocList types={meta.firm_doc_types} /> },
+            { key: 'portal', label: 'Portal', children: <PortalLink firmId={id} hasEmail={!!f.contact_email} /> },
             { key: 'workers', label: `Workers (${f.workers})`, children: (
               <div>
                 <Button icon={<PlusOutlined />} style={{ marginBottom: 12 }} onClick={() => { workerForm.resetFields(); setWorkerOpen({}); }}>Add worker</Button>
@@ -224,6 +226,7 @@ const ContractorsPage = () => {
             </div>
           ) },
           { key: 'gate', label: 'Gate check', children: <Gate /> },
+          { key: 'review', label: 'Waiting for review', children: <ReviewQueue onChanged={load} /> },
         ]} />
       )}
       {open && d && <FirmDrawer id={open} meta={d} onClose={closeDrawer} onChanged={load} />}

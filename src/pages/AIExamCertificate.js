@@ -126,12 +126,13 @@ const AIExamCertificate = forwardRef(function AIExamCertificate(
   });
 
   // Admin signature
-  const [adminSignature, setAdminSignature] = useState({
+  // Admin signature: the certificate's signature images are drawn on the server; these are the labels sent with it
+  const [adminSignature] = useState({
     name: 'SafeTrack Pro Global',
     title: 'Platform Owner',
     company: 'SafeTrack Pro Global',
     signature_id: 'ADMIN-PLATFORM-OWNER',
-    loading: true
+    loading: false
   });
 
   // ============= CERTIFICATE VERIFICATION STATE VARIABLES =============
@@ -139,28 +140,6 @@ const AIExamCertificate = forwardRef(function AIExamCertificate(
   const [verificationCode, setVerificationCode] = useState('');
   const [verifying, setVerifying] = useState(false);
   const [verificationResult, setVerificationResult] = useState(null);
-
-  // ============= INITIALIZATION =============
-  useEffect(() => {
-    fetchAdminSignature();
-  }, []);
-
-  const fetchAdminSignature = async () => {
-    try {
-      const response = await fetch('/api/admin/signature', {
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
-      if (response.ok) {
-        const data = await response.json();
-        if (data.success) {
-          setAdminSignature({ ...data.signature, loading: false });
-        }
-      }
-    } catch (error) {
-      console.error('Failed to fetch admin signature:', error);
-      setAdminSignature(prev => ({ ...prev, loading: false }));
-    }
-  };
 
   useEffect(() => {
     return () => {
