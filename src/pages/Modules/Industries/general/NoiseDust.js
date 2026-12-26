@@ -13,7 +13,7 @@ const d = (x) => (x ? dayjs(x).format('D MMM YYYY') : '-');
 const day = (v) => (v ? v.format('YYYY-MM-DD') : null);
 const FREQS = [500, 1000, 2000, 3000, 4000, 6000];
 
-const EU = { below: ['green', 'Below 80 dB(A)'], lower: ['gold', 'Lower action value (80)'], upper: ['orange', 'Upper action value (85)'], limit: ['red', 'Over the limit (87)'] };
+const EU = { below: ['green', 'Below 80 dB(A)'], lower: ['gold', 'Lower action value (80)'], upper: ['orange', 'Upper action value (85)'], limit: ['red', 'Over the limit (87 at the ear)'] };
 const OSHA = { below: ['green', 'Below action level'], action: ['orange', 'Over the action level (85)'], over_pel: ['red', 'Over the PEL (90)'] };
 const DUST = { red: ['red', 'Clean now'], amber: ['orange', 'Clean soon'], green: ['green', 'Acceptable'] };
 
