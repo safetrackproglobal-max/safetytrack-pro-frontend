@@ -184,6 +184,22 @@ const UserTimeline = ({ uid, onClose }) => {
   );
 };
 
+function HelpFeedbackTab({ days }) {
+  const [d, setD] = useState(null);
+  useEffect(() => { setD(null); apiGet(`/admin/insights/help-feedback?days=${days}`).then((r) => setD(r.data || r)).catch(() => setD({ data: [], comments: [] })); }, [days]);
+  if (!d) return <Skeleton active />;
+  return (
+    <Space direction="vertical" style={{ width: '100%' }}>
+      <Typography.Paragraph type="secondary">Answers to "Was this helpful?" on help centre articles, most "no" first. Comments are typed by visitors.</Typography.Paragraph>
+      <Table size="small" rowKey="article" dataSource={d.data || []} pagination={{ pageSize: 15, hideOnSinglePage: true }} locale={{ emptyText: 'No feedback yet' }}
+        columns={[{ title: 'Article', dataIndex: 'article', render: (v) => <a href={`/help-center?topic=${v}`} target="_blank" rel="noreferrer">{v}</a> },
+          { title: 'Yes', dataIndex: 'yes' }, { title: 'No', dataIndex: 'no', render: (v) => (v ? <Tag color="red">{v}</Tag> : 0) }]} />
+      <List size="small" header={<b>Recent comments</b>} dataSource={d.comments || []} locale={{ emptyText: 'No comments' }}
+        renderItem={(c) => <List.Item><List.Item.Meta title={<span>{c.article} {c.helpful ? <Tag color="green">yes</Tag> : <Tag color="red">no</Tag>}<Tag>{c.page}</Tag></span>} description={`${new Date(c.at).toLocaleString()} · ${c.comment}`} /></List.Item>} />
+    </Space>
+  );
+}
+
 export default function PlatformInsights() {
   const [days, setDays] = useState(30);
   const [uid, setUid] = useState(null);
@@ -196,6 +212,7 @@ export default function PlatformInsights() {
         { key: 'funnel', label: 'Sign-up funnel', children: <Funnel days={days} /> },
         { key: 'stuck', label: 'Stuck sign-ups', children: <Stuck onUser={setUid} /> },
         { key: 'active', label: 'Active users', children: <Active days={days} onUser={setUid} /> },
+        { key: 'help', label: 'Help feedback', children: <HelpFeedbackTab days={days} /> },
       ]} />
       {uid && <UserTimeline uid={uid} onClose={() => setUid(null)} />}
     </>

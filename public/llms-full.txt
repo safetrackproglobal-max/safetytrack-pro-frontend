@@ -920,3 +920,103 @@ Your company controls its records. Text used in AI features is sent to our AI te
 Email info@safetrackproglobal.com or call +974 3325 1705.
 1. Email info@safetrackproglobal.com with your account email and what you need.
 2. Or use the contact form.
+
+## Set up company single sign-on (SAML 2.0 or OpenID Connect)
+Your staff sign in with your company account. Company single sign-on is part of the Enterprise plan and is set up by the company administrator under Settings > Enterprise.
+1. Open Settings > Enterprise. Step 1: add your email domain, create the DNS TXT record shown, then press Verify. Sign-on only works for addresses on verified domains.
+2. Step 2, SAML: create a SAML app in your identity provider with the Entity ID and Reply (ACS) URL shown (or give it the metadata URL), send the email as NameID or an "email" attribute, and paste the provider's federation metadata XML back here. Leave assertion encryption off.
+3. Step 2, OpenID Connect: register a web app with the redirect URI shown, then enter the issuer URL, client ID and client secret.
+4. Step 3: press Test sign-in. You sign in at your provider and see what it sends; nobody is signed in or created by the test.
+5. Step 4: switch single sign-on on. You can create accounts on first sign-in, allow sign-in started from the provider's app list (SAML only) and, after a successful test, require SSO (you are asked to confirm).
+Note: Company administrators can always sign in with their password and two-factor code, so you can get back in if your identity provider has a problem.
+Note: The addresses for your provider are on api.safetrackproglobal.com. Companies that connected before 27 December 2026 keep their old address until the administrator presses "Move to the new address".
+Note: If your provider signs with a new certificate, paste the new metadata before the old certificate expires; the page warns you 30 days before.
+
+## Add and remove people automatically (SCIM 2.0)
+Your directory adds, updates and switches off people in SafeTrack. When someone is removed or switched off in your directory, their account is switched off and every session ends at once.
+1. Verify your email domain first (Settings > Enterprise, step 1).
+2. Under "Automatic user provisioning (SCIM 2.0)" copy the Tenant / SCIM base URL.
+3. Press "Make a secret token" and copy it straight away: it is shown only once.
+4. In Microsoft Entra ID: Enterprise app > Provisioning > Automatic. In Okta: the app's Provisioning tab. Paste the base URL and the token.
+5. Revoke a token from the same table when you no longer need it; provisioning with it stops.
+Note: Network rules (IP allowlist) do not limit SCIM, so your directory keeps working from its own addresses.
+
+## Allow sign-in only from your networks (IP allowlist)
+When network rules are on, your staff and API keys can use SafeTrack only from the addresses you list.
+1. Open Settings > Enterprise and scroll to "Network rules (IP allowlist)".
+2. Write one address or range per line, IPv4 or IPv6, for example 41.66.1.0/24.
+3. While you type, the page says whether your own address is in the list and which lines are not valid.
+4. Switch on "Only allow these addresses" and save. You are asked to confirm; saving is refused if your own address is not in the list, so you cannot lock yourself out.
+Note: Sign-in from any other address is refused. Automatic provisioning (SCIM) is not limited.
+
+## Connect your systems with API keys
+An API key works like its own account limited to the areas you choose. Keys are made by the company administrator under Settings > API & webhooks (Enterprise plan).
+1. Press New key, give it a name and, if you like, the reason it is needed and an expiry (up to 730 days).
+2. Choose the access for each area: No access, Read (read and export), Read and write (add and change records) or Full (also delete, approve, sign, close and issue). "Set all to Read" fills every area at once.
+3. Press Review, check the summary, then Make the key. Copy it straight away: it is shown only once.
+4. Send it as "Authorization: Bearer stp_..." to the same addresses the app uses.
+5. Use Rotate for a new secret (the old one stops at once) or Revoke to switch the key off.
+Note: Up to 600 requests a minute per key. Above that the answer is HTTP 429 with a Retry-After header giving the seconds to wait.
+Note: Keys never reach company settings, people, billing, sign-in, personal account pages or hospital (patient) data. If network rules are on, keys work only from the listed addresses.
+Note: Making a key, and everything done with it, is written to the audit trail.
+
+## Get webhooks when something changes
+SafeTrack sends a signed HTTPS POST to your address when something changes in your company.
+1. Under Settings > API & webhooks press New webhook, enter an https:// address and the events (for example *, incidents.* or lifting.approve).
+2. Copy the signing secret: it is shown only once.
+3. Check each request: X-SafeTrack-Signature is "v1=" followed by the HMAC-SHA256 of "<X-SafeTrack-Timestamp>.<body>" with your secret.
+4. Use "Send a test" to try the address and "Deliveries" to see each event, its result and number of tries, and to retry.
+Note: Each event says who did it (name and e-mail), what was done, in which area and on which item number. The record's own fields are not sent; fetch them with an API key. Administrator and SCIM events carry their one-line summary, which can name the role, project, contractor or person that was changed.
+Note: Failed deliveries are retried after 1 minute, 5 minutes, 30 minutes, 2 hours and 6 hours. The state shows Failing while deliveries fail, and the webhook is turned off after 20 failures in a row.
+
+## Find who changed what (audit trail)
+Changes in your company are written to the audit trail with who, what, where and when.
+1. Open Settings > Audit trail.
+2. Filter by person, area, source (web, API, admin, SCIM), dates or words, or show refused actions only.
+3. Press Export CSV for the filtered list.
+4. Press "Check the chain" to confirm that no entry was changed or removed since it was written.
+
+## Which addresses must our firewall allow?
+If your network filters web traffic, allow these addresses over HTTPS (port 443).
+1. www.safetrackproglobal.com: the app and website.
+2. safetrackproglobal-backend-production.up.railway.app: the service the app talks to today.
+3. api.safetrackproglobal.com: the address for single sign-on, SCIM, API keys and webhooks.
+4. hospital.safetrackproglobal.com: only if you use the hospital safety site.
+Note: Webhooks come from our service to your address; allow incoming HTTPS to that address and check the signature on each request.
+
+## I cannot sign in
+Most sign-in problems have a clear message on the sign-in page. Here is what each one means.
+1. Wrong password several times: sign-in to the account is paused for a while. You can still sign in from a network you have used before, or press "Forgot password?" on the sign-in page.
+2. Asked for an e-mailed code: this happens on a new VPN or network for accounts without two-factor. Enter the code from the e-mail, and turn on two-factor in Settings > Security to avoid it.
+3. Told to use company SSO: your company requires single sign-on. Press "Sign in with company SSO" and use your work account.
+4. An SSO message such as "Ask your administrator to add you": your company administrator must assign you to the SafeTrack app in your identity provider.
+5. Refused from outside the company network: your company has network rules. Connect to the office network or VPN.
+Note: Check the System status page first if nobody in your team can sign in.
+
+## I do not receive e-mails
+Check your spam folder first, then your notification settings.
+1. Look in spam or junk for mail from safetrackproglobal.com and mark it as not spam.
+2. Open Settings > Notifications. If e-mail is off, alert e-mails are not sent. If you chose hourly, daily or weekly, alerts arrive together in one summary.
+3. Password, sign-in and payment e-mails always arrive straight away, whatever you chose.
+4. Ask your IT team whether e-mail from outside the company is filtered.
+
+## A page does not load or looks wrong
+Usually a refresh or the network fixes it; sometimes the service itself has a problem.
+1. Open the System status page to see if any part of the service has a problem.
+2. Reload the page. If it still looks wrong after an update, press Ctrl+Shift+R (Cmd+Shift+R on a Mac) to load the newest version.
+3. Try another browser or switch off browser extensions that block content.
+4. If it still fails, e-mail info@safetrackproglobal.com with the page address, the time and a screenshot.
+
+## "Use my location" does not work
+The browser must be allowed to share your location with the site.
+1. When the browser asks, choose Allow.
+2. If you chose Block before, press the padlock next to the address, set Location to Allow and reload.
+3. On a phone, also check that location is on for the browser in the phone settings.
+4. You can type the latitude and longitude instead.
+
+## Live sensors show "No readings yet"
+A monitoring point shows values only after a sensor sends readings or someone enters one by hand.
+1. Open Environmental > Monitor > Live sensors.
+2. Connected sensor: press Connect (or New key), copy the device key and set the sensor to send readings with it. Any earlier key stops working.
+3. No sensor: press "Enter reading" and type the values from your meter or lab result.
+4. For the air around the site, add latitude and longitude to the site or sensor; "Area air now" then shows model values for that place (an estimate, not your measurement).

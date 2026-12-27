@@ -19,6 +19,8 @@ export const HELP_CATEGORIES = [
   ['personal', 'Everyday tools'],
   ['company-tools', 'Company tools'],
   ['support', 'Data, AI and support'],
+  ['it-admin', 'For IT and administrators'],
+  ['troubleshooting', 'Troubleshooting'],
 ];
 
 export const HELP_ARTICLES = [
@@ -383,6 +385,190 @@ export const HELP_ARTICLES = [
     steps: ['Email info@safetrackproglobal.com with your account email and what you need.', 'Or use the contact form.'],
     links: [['Contact form', '/contact'], ['Request a demo', '/demo']],
   },
+  // ---- For IT and administrators (2026-12-27; screens: Settings > Enterprise, API & webhooks, Audit trail)
+  {
+    id: 'it-sso', cat: 'it-admin', title: 'Set up company single sign-on (SAML 2.0 or OpenID Connect)',
+    keywords: 'sso single sign-on saml oidc openid entra azure ad okta google workspace onelogin jumpcloud identity provider idp federation metadata acs entity id',
+    summary: 'Your staff sign in with your company account. Company single sign-on is part of the Enterprise plan and is set up by the company administrator under Settings > Enterprise.',
+    steps: [
+      'Open Settings > Enterprise. Step 1: add your email domain, create the DNS TXT record shown, then press Verify. Sign-on only works for addresses on verified domains.',
+      'Step 2, SAML: create a SAML app in your identity provider with the Entity ID and Reply (ACS) URL shown (or give it the metadata URL), send the email as NameID or an "email" attribute, and paste the provider\'s federation metadata XML back here. Leave assertion encryption off.',
+      'Step 2, OpenID Connect: register a web app with the redirect URI shown, then enter the issuer URL, client ID and client secret.',
+      'Step 3: press Test sign-in. You sign in at your provider and see what it sends; nobody is signed in or created by the test.',
+      'Step 4: switch single sign-on on. You can create accounts on first sign-in, allow sign-in started from the provider\'s app list (SAML only) and, after a successful test, require SSO (you are asked to confirm).',
+    ],
+    notes: [
+      'Company administrators can always sign in with their password and two-factor code, so you can get back in if your identity provider has a problem.',
+      'The addresses for your provider are on api.safetrackproglobal.com. Companies that connected before 27 December 2026 keep their old address until the administrator presses "Move to the new address".',
+      'If your provider signs with a new certificate, paste the new metadata before the old certificate expires; the page warns you 30 days before.',
+    ],
+    links: [['Settings > Enterprise', '/settings/enterprise']],
+  },
+  {
+    id: 'it-scim', cat: 'it-admin', title: 'Add and remove people automatically (SCIM 2.0)',
+    keywords: 'scim provisioning deprovisioning automatic users directory entra okta joiners leavers offboarding token base url',
+    summary: 'Your directory adds, updates and switches off people in SafeTrack. When someone is removed or switched off in your directory, their account is switched off and every session ends at once.',
+    steps: [
+      'Verify your email domain first (Settings > Enterprise, step 1).',
+      'Under "Automatic user provisioning (SCIM 2.0)" copy the Tenant / SCIM base URL.',
+      'Press "Make a secret token" and copy it straight away: it is shown only once.',
+      'In Microsoft Entra ID: Enterprise app > Provisioning > Automatic. In Okta: the app\'s Provisioning tab. Paste the base URL and the token.',
+      'Revoke a token from the same table when you no longer need it; provisioning with it stops.',
+    ],
+    notes: ['Network rules (IP allowlist) do not limit SCIM, so your directory keeps working from its own addresses.'],
+    links: [['Settings > Enterprise', '/settings/enterprise']],
+  },
+  {
+    id: 'it-network-rules', cat: 'it-admin', title: 'Allow sign-in only from your networks (IP allowlist)',
+    keywords: 'ip allowlist whitelist network rules vpn office range cidr block outside firewall conditional access',
+    summary: 'When network rules are on, your staff and API keys can use SafeTrack only from the addresses you list.',
+    steps: [
+      'Open Settings > Enterprise and scroll to "Network rules (IP allowlist)".',
+      'Write one address or range per line, IPv4 or IPv6, for example 41.66.1.0/24.',
+      'While you type, the page says whether your own address is in the list and which lines are not valid.',
+      'Switch on "Only allow these addresses" and save. You are asked to confirm; saving is refused if your own address is not in the list, so you cannot lock yourself out.',
+    ],
+    notes: ['Sign-in from any other address is refused. Automatic provisioning (SCIM) is not limited.'],
+    links: [['Settings > Enterprise', '/settings/enterprise']],
+  },
+  {
+    id: 'it-api-keys', cat: 'it-admin', title: 'Connect your systems with API keys',
+    keywords: 'api key rest integration power bi erp sap hr data warehouse bearer token scopes rate limit 429 retry-after rotate revoke',
+    summary: 'An API key works like its own account limited to the areas you choose. Keys are made by the company administrator under Settings > API & webhooks (Enterprise plan).',
+    steps: [
+      'Press New key, give it a name and, if you like, the reason it is needed and an expiry (up to 730 days).',
+      'Choose the access for each area: No access, Read (read and export), Read and write (add and change records) or Full (also delete, approve, sign, close and issue). "Set all to Read" fills every area at once.',
+      'Press Review, check the summary, then Make the key. Copy it straight away: it is shown only once.',
+      'Send it as "Authorization: Bearer stp_..." to the same addresses the app uses.',
+      'Use Rotate for a new secret (the old one stops at once) or Revoke to switch the key off.',
+    ],
+    notes: [
+      'Up to 600 requests a minute per key. Above that the answer is HTTP 429 with a Retry-After header giving the seconds to wait.',
+      'Keys never reach company settings, people, billing, sign-in, personal account pages or hospital (patient) data. If network rules are on, keys work only from the listed addresses.',
+      'Making a key, and everything done with it, is written to the audit trail.',
+    ],
+    links: [['Settings > API & webhooks', '/settings/api']],
+  },
+  {
+    id: 'it-webhooks', cat: 'it-admin', title: 'Get webhooks when something changes',
+    keywords: 'webhook events signature hmac sha256 verify retries deliveries failing paused integration notification push',
+    summary: 'SafeTrack sends a signed HTTPS POST to your address when something changes in your company.',
+    steps: [
+      'Under Settings > API & webhooks press New webhook, enter an https:// address and the events (for example *, incidents.* or lifting.approve).',
+      'Copy the signing secret: it is shown only once.',
+      'Check each request: X-SafeTrack-Signature is "v1=" followed by the HMAC-SHA256 of "<X-SafeTrack-Timestamp>.<body>" with your secret.',
+      'Use "Send a test" to try the address and "Deliveries" to see each event, its result and number of tries, and to retry.',
+    ],
+    notes: [
+      'Each event says who did it (name and e-mail), what was done, in which area and on which item number. The record\'s own fields are not sent; fetch them with an API key. Administrator and SCIM events carry their one-line summary, which can name the role, project, contractor or person that was changed.',
+      'Failed deliveries are retried after 1 minute, 5 minutes, 30 minutes, 2 hours and 6 hours. The state shows Failing while deliveries fail, and the webhook is turned off after 20 failures in a row.',
+    ],
+    links: [['Settings > API & webhooks', '/settings/api']],
+  },
+  {
+    id: 'it-audit', cat: 'it-admin', title: 'Find who changed what (audit trail)',
+    keywords: 'audit trail log history who changed export csv tamper hash chain refused access evidence',
+    summary: 'Changes in your company are written to the audit trail with who, what, where and when.',
+    steps: [
+      'Open Settings > Audit trail.',
+      'Filter by person, area, source (web, API, admin, SCIM), dates or words, or show refused actions only.',
+      'Press Export CSV for the filtered list.',
+      'Press "Check the chain" to confirm that no entry was changed or removed since it was written.',
+    ],
+    links: [['Audit trail', '/settings/audit']],
+  },
+  {
+    id: 'it-network-addresses', cat: 'it-admin', title: 'Which addresses must our firewall allow?',
+    keywords: 'firewall proxy allow domains addresses network whitelist blocked corporate it security',
+    summary: 'If your network filters web traffic, allow these addresses over HTTPS (port 443).',
+    steps: [
+      'www.safetrackproglobal.com: the app and website.',
+      'safetrackproglobal-backend-production.up.railway.app: the service the app talks to today.',
+      'api.safetrackproglobal.com: the address for single sign-on, SCIM, API keys and webhooks.',
+      'hospital.safetrackproglobal.com: only if you use the hospital safety site.',
+    ],
+    notes: ['Webhooks come from our service to your address; allow incoming HTTPS to that address and check the signature on each request.'],
+    links: [['System status', '/status']],
+  },
+  // ---- Troubleshooting
+  {
+    id: 'ts-sign-in', cat: 'troubleshooting', title: 'I cannot sign in',
+    keywords: 'cannot sign in login failed locked paused wrong password forgot reset code email vpn blocked sso error',
+    summary: 'Most sign-in problems have a clear message on the sign-in page. Here is what each one means.',
+    steps: [
+      'Wrong password several times: sign-in to the account is paused for a while. You can still sign in from a network you have used before, or press "Forgot password?" on the sign-in page.',
+      'Asked for an e-mailed code: this happens on a new VPN or network for accounts without two-factor. Enter the code from the e-mail, and turn on two-factor in Settings > Security to avoid it.',
+      'Told to use company SSO: your company requires single sign-on. Press "Sign in with company SSO" and use your work account.',
+      'An SSO message such as "Ask your administrator to add you": your company administrator must assign you to the SafeTrack app in your identity provider.',
+      'Refused from outside the company network: your company has network rules. Connect to the office network or VPN.',
+    ],
+    notes: ['Check the System status page first if nobody in your team can sign in.'],
+    links: [['Sign in', '/login'], ['System status', '/status']],
+  },
+  {
+    id: 'ts-emails', cat: 'troubleshooting', title: 'I do not receive e-mails',
+    keywords: 'no email not receiving emails spam junk alerts notifications digest summary verification code missing',
+    summary: 'Check your spam folder first, then your notification settings.',
+    steps: [
+      'Look in spam or junk for mail from safetrackproglobal.com and mark it as not spam.',
+      'Open Settings > Notifications. If e-mail is off, alert e-mails are not sent. If you chose hourly, daily or weekly, alerts arrive together in one summary.',
+      'Password, sign-in and payment e-mails always arrive straight away, whatever you chose.',
+      'Ask your IT team whether e-mail from outside the company is filtered.',
+    ],
+    links: [['Settings', '/settings']],
+  },
+  {
+    id: 'ts-page', cat: 'troubleshooting', title: 'A page does not load or looks wrong',
+    keywords: 'page blank white screen not loading spinner error something went wrong slow old version refresh cache',
+    summary: 'Usually a refresh or the network fixes it; sometimes the service itself has a problem.',
+    steps: [
+      'Open the System status page to see if any part of the service has a problem.',
+      'Reload the page. If it still looks wrong after an update, press Ctrl+Shift+R (Cmd+Shift+R on a Mac) to load the newest version.',
+      'Try another browser or switch off browser extensions that block content.',
+      'If it still fails, e-mail info@safetrackproglobal.com with the page address, the time and a screenshot.',
+    ],
+    links: [['System status', '/status']],
+  },
+  {
+    id: 'ts-location', cat: 'troubleshooting', title: '"Use my location" does not work',
+    keywords: 'location gps geolocation permission blocked browser map my location not shared',
+    summary: 'The browser must be allowed to share your location with the site.',
+    steps: [
+      'When the browser asks, choose Allow.',
+      'If you chose Block before, press the padlock next to the address, set Location to Allow and reload.',
+      'On a phone, also check that location is on for the browser in the phone settings.',
+      'You can type the latitude and longitude instead.',
+    ],
+  },
+  {
+    id: 'ts-live-sensors', cat: 'troubleshooting', title: 'Live sensors show "No readings yet"',
+    keywords: 'live sensors no readings device key ingest air quality sensor not connected manual reading area air',
+    summary: 'A monitoring point shows values only after a sensor sends readings or someone enters one by hand.',
+    steps: [
+      'Open Environmental > Monitor > Live sensors.',
+      'Connected sensor: press Connect (or New key), copy the device key and set the sensor to send readings with it. Any earlier key stops working.',
+      'No sensor: press "Enter reading" and type the values from your meter or lab result.',
+      'For the air around the site, add latitude and longitude to the site or sensor; "Area air now" then shows model values for that place (an estimate, not your measurement).',
+    ],
+    links: [['Live sensors', '/environmental-management?tab=live-sensors']],
+  },
+];
+
+// What's new: only things that are live. Newest first. Keep each line short and true.
+export const RELEASE_NOTES = [
+  ['2026-12-27', [
+    'Enterprise settings: sign-in addresses on api.safetrackproglobal.com, a live check of your address for network rules, clearer API key access levels, key review and rotation, and webhook states.',
+    'Where you are signed in: readable devices, how each session signed in, two-factor shown and repeat sessions grouped.',
+    'Live sensors: the air around each site from an air quality model, and readings entered by hand.',
+    'Construction document control: drawing register with revisions, transmittals with receipt links and RFIs answered by link.',
+    'Help centre: sections for IT and administrators and for troubleshooting, and "Was this helpful?" on each article.',
+  ]],
+  ['2026-12-26', [
+    'Company single sign-on (SAML 2.0 / OpenID Connect), automatic provisioning (SCIM 2.0), company roles, audit trail, API keys and webhooks.',
+    'ISO 14001 environmental management system, aviation safety management (SMS) and equipment maintenance plans.',
+  ]],
+  ['2026-12-25', ['Lifting plans on the real site: satellite ground image, building outlines, CAD and 3D model import, rigging and pick schedules.']],
+  ['2026-12-18', ['Construction: site plan, heat, electrical, demolition, dropped objects, inductions, SWMS, fatigue, welfare, plant and fire watch.']],
 ];
 
 export const HELP_BY_ID = Object.fromEntries(HELP_ARTICLES.map((a) => [a.id, a]));

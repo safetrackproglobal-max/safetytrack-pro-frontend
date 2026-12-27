@@ -1,14 +1,45 @@
 // Help centre: /help inside the app and /help-center for everybody (same articles, src/data/helpDocs.js).
 import React, { useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Card, Col, Collapse, Input, Row, Tag, Typography } from 'antd';
-import { MailOutlined, QuestionCircleOutlined, SearchOutlined } from '@ant-design/icons';
-import { HELP_ARTICLES, HELP_CATEGORIES, HELP_META, searchHelp } from '../data/helpDocs';
+import { Button, Card, Col, Collapse, Input, Row, Space, Tag, Timeline, Typography } from 'antd';
+import { DislikeOutlined, LikeOutlined, MailOutlined, QuestionCircleOutlined, SearchOutlined } from '@ant-design/icons';
+import api from '../services/api';
+import { HELP_ARTICLES, HELP_CATEGORIES, HELP_META, RELEASE_NOTES, searchHelp } from '../data/helpDocs';
 import HelpAssistant from '../components/HelpAssistant';
 
 const { Title, Paragraph, Text } = Typography;
 
-export function HelpArticle({ a }) {
+const FB_KEY = (id) => `stp:helpfb:${id}`;
+
+function WasHelpful({ id, page }) {
+  const [state, setState] = useState(() => { try { return localStorage.getItem(FB_KEY(id)) || ''; } catch (e) { return ''; } });
+  const [comment, setComment] = useState('');
+  const send = (helpful, text) => {
+    api.post('/public/help-feedback', { article: id, helpful, comment: text || undefined, page }).catch(() => {});
+    const v = helpful ? 'yes' : (text ? 'no-sent' : 'no');
+    setState(v);
+    try { localStorage.setItem(FB_KEY(id), v === 'no' ? 'no-sent' : v); } catch (e) { /* private mode */ }
+  };
+  if (state === 'yes' || state === 'no-sent') return <Text type="secondary" style={{ fontSize: 13 }} data-testid="help-fb-thanks">Thank you for the feedback.</Text>;
+  if (state === 'no') {
+    return (
+      <Space direction="vertical" style={{ width: '100%' }} size={6}>
+        <Text style={{ fontSize: 13 }}>What was missing or wrong? (optional; please do not include names or personal details)</Text>
+        <Input.TextArea rows={2} maxLength={500} value={comment} onChange={(e) => setComment(e.target.value)} aria-label="What was missing" />
+        <Space><Button size="small" type="primary" onClick={() => { send(false, comment.trim()); }}>Send</Button><Button size="small" onClick={() => { send(false, ''); }}>Skip</Button></Space>
+      </Space>
+    );
+  }
+  return (
+    <Space size={8} wrap data-testid="help-fb">
+      <Text style={{ fontSize: 13 }}>Was this helpful?</Text>
+      <Button size="small" icon={<LikeOutlined />} onClick={() => send(true)}>Yes</Button>
+      <Button size="small" icon={<DislikeOutlined />} onClick={() => setState('no')}>No</Button>
+    </Space>
+  );
+}
+
+export function HelpArticle({ a, page = 'public' }) {
   return (
     <div className="hc-article">
       <Paragraph>{a.summary}</Paragraph>
@@ -17,6 +48,7 @@ export function HelpArticle({ a }) {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         {(a.links || []).map(([label, to]) => <Link key={to} to={to}><Tag color="blue" style={{ cursor: 'pointer', padding: '2px 10px' }}>{label}</Tag></Link>)}
       </div>
+      <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid #f0f0f0' }}><WasHelpful id={a.id} page={page} /></div>
     </div>
   );
 }
@@ -27,7 +59,7 @@ export default function HelpCenterPage({ embedded = false }) {
   const [open, setOpen] = useState(topic ? [topic] : []);
   const found = useMemo(() => (q.trim() ? searchHelp(q, 8) : null), [q]);
 
-  const panel = (a) => ({ key: a.id, label: <span id={`help-${a.id}`}>{a.title}</span>, children: <HelpArticle a={a} /> });
+  const panel = (a) => ({ key: a.id, label: <span id={`help-${a.id}`}>{a.title}</span>, children: <HelpArticle a={a} page={embedded ? 'app' : 'public'} /> });
 
   return (
     <div style={{ maxWidth: 1100, margin: '0 auto', padding: embedded ? '8px 4px 40px' : '32px 16px 60px' }} data-testid="help-center">
@@ -52,6 +84,12 @@ export default function HelpCenterPage({ embedded = false }) {
           <Card size="small" style={{ marginTop: 16 }}>
             <Text strong>Need a person?</Text>
             <Paragraph style={{ margin: '6px 0 0' }}><MailOutlined /> <a href="mailto:info@safetrackproglobal.com">info@safetrackproglobal.com</a><br />+974 3325 1705<br /><Link to="/contact">Contact form</Link><br /><Link to="/status">System status</Link>: is the service working right now?</Paragraph>
+            <Paragraph type="secondary" style={{ margin: '8px 0 0', fontSize: 12 }}>Response times: we do not publish a guaranteed response time yet. An Enterprise agreement can set one. For a problem affecting your whole team, say so in the subject line.</Paragraph>
+          </Card>
+          <Card size="small" style={{ marginTop: 16 }} title="What's new" data-testid="release-notes">
+            <Timeline style={{ marginTop: 8, marginBottom: -16 }} items={RELEASE_NOTES.map(([day, items]) => ({
+              children: <div><Text strong>{day}</Text><ul style={{ paddingLeft: 18, margin: '4px 0 0' }}>{items.map((x) => <li key={x} style={{ fontSize: 13, marginBottom: 2 }}>{x}</li>)}</ul></div>,
+            }))} />
           </Card>
         </Col>
       </Row>
