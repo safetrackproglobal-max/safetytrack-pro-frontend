@@ -1,7 +1,7 @@
 // One HSE workspace for each industry, built only from real things: the company's own records and documents,
 // the HSE knowledge base, working calculators and the tools that exist in the app. Nothing here is sample data.
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useHistory, useLocation, useParams } from 'react-router-dom';
 import {
   Alert, Button, Card, Col, Empty, Form, Input, InputNumber, Modal, Popconfirm, Row, Select, Skeleton, Space, Statistic, Table,
   Tag, Typography, message,
@@ -97,7 +97,8 @@ const IndustryWorkspace = ({ industryId }) => {
   const hcTabs = useHealthcareTabs(key === 'healthcare');
   const mrTabs = useMaritimeTabs(key === 'maritime');
   const avTabs = useAviationTabs(key === 'aviation');
-  const tabParam = new URLSearchParams(location.search).get('tab') || 'overview';
+  const { tab: pathTab } = useParams();   // /hse/construction/dcrfi works like ?tab=dcrfi
+  const tabParam = new URLSearchParams(location.search).get('tab') || pathTab || 'overview';
   const setTab = (k) => history.replace({ pathname: location.pathname, search: k === 'overview' ? '' : `?tab=${k}` });
   const [d, setD] = useState(null);
   const [err, setErr] = useState('');
