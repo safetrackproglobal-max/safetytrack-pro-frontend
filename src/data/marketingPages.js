@@ -537,8 +537,8 @@ export const SOLUTIONS = [
     ],
     "related": [
       "ai-hse-document-generator",
-      "compliance-management-software",
-      "permit-to-work-software"
+      "construction-document-control-software",
+      "compliance-management-software"
     ],
     "faqs": [
       {
@@ -4516,6 +4516,44 @@ export const SOLUTIONS = [
       "LEX 8h calculator",
       "occupational noise exposure"
     ]
+  },
+  {
+    slug: 'construction-document-control-software',
+    name: 'Construction Document Control',
+    summary: 'Drawing register with revisions and review codes, transmittals that recipients confirm, and RFIs the designer answers through a link.',
+    title: 'Construction Document Control Software: Drawings & RFIs',
+    description:
+      'Construction document control: drawing register with revisions and A-D review codes, transmittals with receipt links, old-revision holders and RFIs answered by link.',
+    h1: 'Construction document control: the right drawing on site, every time',
+    lead:
+      'Keep every drawing and document in one register with one current revision. Send revisions on transmittals that each recipient opens and confirms, see who still holds an old revision, and let the designer answer RFIs through a link without an account.',
+    benefits: [
+      { title: 'One current revision', text: 'Issuing a new revision supersedes the old one. Anyone signed in to your company can type the number and revision from a printed title block and see at once if it is still current.' },
+      { title: 'Proof of who received what', text: 'Each recipient gets a personal link to download the files and confirm receipt with their name, and you can send reminders to those who have not confirmed.' },
+      { title: 'Old prints found before they are built from', text: 'The register shows recipients who were sent an older revision and never the current one, and their transmittal page says the revision was replaced.' }
+    ],
+    capabilities: [
+      'Drawing and document register by discipline and type, with unique numbers per company',
+      'Revisions with status (work in progress, for review, for information, tender, for construction, as built, void); a new revision supersedes the previous one',
+      'For construction and as-built revisions need a file; downloads of superseded files are marked SUPERSEDED in the file name',
+      'Review codes A to D; codes B and C need comments, and A or B cannot be self-approved when another staff member can review',
+      '"Is this drawing current?" check by number and revision',
+      'Transmittals with purpose; "for construction" transmittals only send construction revisions not coded C, and superseded revisions are refused unless you confirm',
+      'Per-recipient links (valid 120 days) to download and confirm receipt, with reminders',
+      'List of people still holding an old revision, on the register, the document and the summary',
+      'RFIs raised by any member of your company, with files, a needed-by date and an e-mailed answer link for the designer',
+      'Designer answers once through the link, can attach files and mark cost, time or drawing revision impact; staff are notified',
+      'File types checked on upload and a SHA-256 fingerprint kept for each revision file'
+    ],
+    industries: ['construction'],
+    related: ['document-control-software', 'construction-site-diary-software', 'design-risk-register-software'],
+    faqs: [
+      { q: 'Do subcontractors or designers need an account?', a: 'No. Transmittal recipients and RFI designers use a personal link sent by e-mail. They can see only what was sent to them, and the link pages are not indexed by search engines.' },
+      { q: 'How do I know nobody is building from an old drawing?', a: 'The register lists recipients who were sent an older revision and not the current one. On site, type the number and revision from the printed title block into the check to see if it is still current.' },
+      { q: 'What do the review codes A to D mean?', a: 'They record the reviewer\'s decision on a submitted revision. Codes B and C need written comments, and a "for construction" transmittal will not send a revision coded C.' },
+      { q: 'Who can raise an RFI?', a: 'Any member of your company. Staff send it to the designer, follow the needed-by date and close it once the answer is accepted.' }
+    ],
+    keywords: ['construction document control software', 'drawing register software', 'drawing revision control', 'document transmittal software', 'construction transmittal', 'RFI software construction', 'request for information construction', 'drawing management software', 'superseded drawings', 'construction document management']
   }
 ];
 
@@ -4688,6 +4726,7 @@ export const INDUSTRIES = [
       "scan-before-use-equipment-verification",
       "site-induction-software",
       "swms-software",
+      "construction-document-control-software",
       "heat-stress-management-software",
       "scaffold-inspection-software",
       "excavation-safety-software",
