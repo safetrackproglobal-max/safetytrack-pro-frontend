@@ -71,6 +71,7 @@ function PublicHeader() {
       page('How we use your data', '/data-use', 'Photos, video, voice and text'),
       page('AI transparency', '/ai-transparency', 'What AI does and gets wrong'),
       page('Help centre', '/help-center', 'Register, pay and use each tool'),
+      page('System status', '/status', 'Is the service working right now?'),
       page('Company facts', '/facts', 'Plain answers about us'),
       page('Compare HSE software', '/compare', 'Questions to ask any vendor, with our answers'),
       page('Privacy policy', '/privacy'), page('Terms', '/terms'),

@@ -200,6 +200,7 @@ function Footer() {
               <Link to="/anonymous-safety-reporting/how-it-works">Workplace Voice Guide</Link>
               <Link to="/voice">Report a Concern</Link>
               <Link to="/info/support">Support</Link>
+              <Link to="/status">System Status</Link>
             </div>
 
             <div className="link-group">

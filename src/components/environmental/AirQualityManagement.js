@@ -136,6 +136,8 @@ const AirQualityManagement = () => {
       device_id: record.device_id,
       sensor_type: record.sensor_type,
       location: record.location,
+      latitude: record.latitude,
+      longitude: record.longitude,
       status: record.status,
       min_range: record.min_range,
       max_range: record.max_range,
@@ -170,6 +172,8 @@ const AirQualityManagement = () => {
         device_id: values.device_id,
         sensor_type: values.sensor_type,
         location: values.location || '',
+        latitude: values.latitude ?? null,
+        longitude: values.longitude ?? null,
         status: values.status || 'active',
         min_range: values.min_range || 0,
         max_range: values.max_range || 500,
@@ -588,6 +592,30 @@ const AirQualityManagement = () => {
           <Form.Item name="location" label="Location">
             <Input placeholder="e.g., Building A - Floor 3" />
           </Form.Item>
+
+          <Row gutter={8} align="bottom">
+            <Col xs={12} md={9}>
+              <Form.Item name="latitude" label="Latitude" tooltip="Used to show the area air at this point next to your readings (Live sensors)"
+                rules={[{ type: 'number', min: -90, max: 90, message: '-90 to 90' }]}>
+                <InputNumber style={{ width: '100%' }} step={0.0001} placeholder="25.2854" />
+              </Form.Item>
+            </Col>
+            <Col xs={12} md={9}>
+              <Form.Item name="longitude" label="Longitude" rules={[{ type: 'number', min: -180, max: 180, message: '-180 to 180' }]}>
+                <InputNumber style={{ width: '100%' }} step={0.0001} placeholder="51.5310" />
+              </Form.Item>
+            </Col>
+            <Col xs={24} md={6}>
+              <Form.Item>
+                <Button block onClick={() => {
+                  if (!navigator.geolocation) { message.error('This browser cannot share its location.'); return; }
+                  navigator.geolocation.getCurrentPosition(
+                    (p) => form.setFieldsValue({ latitude: Math.round(p.coords.latitude * 1e5) / 1e5, longitude: Math.round(p.coords.longitude * 1e5) / 1e5 }),
+                    () => message.error('Location was not shared. Allow location for this site in the browser.'), { timeout: 15000 });
+                }}>Use my location</Button>
+              </Form.Item>
+            </Col>
+          </Row>
 
           <Form.Item name="status" label="Status">
             <Select>

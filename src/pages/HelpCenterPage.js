@@ -51,7 +51,7 @@ export default function HelpCenterPage({ embedded = false }) {
           <HelpAssistant inline />
           <Card size="small" style={{ marginTop: 16 }}>
             <Text strong>Need a person?</Text>
-            <Paragraph style={{ margin: '6px 0 0' }}><MailOutlined /> <a href="mailto:info@safetrackproglobal.com">info@safetrackproglobal.com</a><br />+974 3325 1705<br /><Link to="/contact">Contact form</Link></Paragraph>
+            <Paragraph style={{ margin: '6px 0 0' }}><MailOutlined /> <a href="mailto:info@safetrackproglobal.com">info@safetrackproglobal.com</a><br />+974 3325 1705<br /><Link to="/contact">Contact form</Link><br /><Link to="/status">System status</Link>: is the service working right now?</Paragraph>
           </Card>
         </Col>
       </Row>
