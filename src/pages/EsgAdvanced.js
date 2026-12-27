@@ -336,6 +336,16 @@ export const EsgMateriality = ({ year }) => {
                   <Legend verticalAlign="top" wrapperStyle={{ fontSize: 12 }} />
                 </ScatterChart></ResponsiveContainer>
               </div>)}
+            {pts.length > 0 && (
+              <div style={{ fontSize: 12, margin: '4px 0 6px' }} data-testid="mat-legend">
+                <div><Text type="secondary">Dashed lines: materiality threshold {d.threshold}. </Text><Text strong>Why this matters: </Text><Text>topics at or above the threshold on either axis are material and are the topics included in your report.</Text></div>
+                <div><Text type="secondary">Scores come from: </Text>{[['management', 'management assessment'], ['stakeholders', 'stakeholder input'], ['both', 'both'], [null, 'not recorded']].map(([k, l]) => {
+                  const n = d.topics.filter((t) => t.assessed && (t.score_basis || null) === k).length;
+                  return n ? <Tag key={l}>{l}: {n}</Tag> : null;
+                })}</div>
+                {d.topics.some((t) => !t.assessed) && <div><Text type="secondary">Not scored yet: {d.topics.filter((t) => !t.assessed).map((t) => t.topic).join(', ')}</Text></div>}
+              </div>
+            )}
             <Text type="secondary" style={{ fontSize: 12 }}>{d.rule}</Text>
           </Col>
           <Col xs={24} lg={14}>
@@ -377,6 +387,7 @@ export const EsgMateriality = ({ year }) => {
           <Form.Item name="impacts" label="Impacts on people and environment"><Input.TextArea rows={2} maxLength={3000} /></Form.Item>
           <Form.Item name="risks" label="Risks to the company"><Input.TextArea rows={2} maxLength={3000} /></Form.Item>
           <Form.Item name="opportunities" label="Opportunities"><Input.TextArea rows={2} maxLength={3000} /></Form.Item>
+          <Form.Item name="score_basis" label="Scores come from"><Select allowClear options={[{ value: 'management', label: 'Management assessment' }, { value: 'stakeholders', label: 'Stakeholder input (survey, interviews, workers)' }, { value: 'both', label: 'Both' }]} /></Form.Item>
           <Form.Item name="rationale" label="Why this score (stakeholders consulted, sources)"><Input.TextArea rows={2} maxLength={3000} /></Form.Item>
         </Form>
       </Modal>

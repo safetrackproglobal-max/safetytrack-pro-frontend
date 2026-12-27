@@ -343,7 +343,7 @@ function SettingsPage() {
                                         title={<Space size={6} wrap>{(s.device_info || 'Unknown device').slice(0, 80)}{s.count > 1 && <Tag>{s.count} sessions</Tag>}
                                           {(s.methods || []).map((m) => <Tag key={m} color={m === 'Company SSO' ? 'purple' : undefined}>{m}</Tag>)}
                                           {s.mfa_used ? <Tag color="green">Two-factor</Tag> : null}</Space>}
-                                        description={`Address ${s.ip_address || 'unknown'}${s.location ? ` · ${s.location}` : ''} · signed in ${s.created_at ? new Date(s.created_at).toLocaleString() : '—'} · last active ${s.last_activity ? new Date(s.last_activity).toLocaleString() : '—'}`} />
+                                        description={`Address ${s.ip_address || 'unknown'}${s.location ? ` · ${s.location}` : ''}${s.network ? ` · Network: ${s.network}${s.vpn ? ' (VPN or hosting service)' : ''}` : ''} · signed in ${s.created_at ? new Date(s.created_at).toLocaleString() : '—'} · last active ${s.last_activity ? new Date(s.last_activity).toLocaleString() : '—'}`} />
                       </List.Item>
                     )} />
             )}

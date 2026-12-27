@@ -2,19 +2,54 @@
 // Uses the same data as Environmental > Satellite: GET /satellite (sites) and GET /satellite/sites/:id/pro (insar).
 // Chart: cumulative movement (mm) along the radar line of sight per radar pass, with the site's alert rate stated.
 import React, { useEffect, useMemo, useState } from 'react';
-import { Alert, Card, Empty, Select, Space, Statistic, Tag, Typography } from 'antd';
-import { Link } from 'react-router-dom';
+import { Alert, Button, Card, Col, DatePicker, Empty, Form, Input, Modal, Row, Select, Space, Statistic, Tag, Typography, message } from 'antd';
+import dayjs from 'dayjs';
+import { Link, useHistory } from 'react-router-dom';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { apiGet } from '../../services/api';
+import { apiGet, apiPost } from '../../services/api';
 
 const { Text, Paragraph } = Typography;
 const fmt = (v) => (v == null ? '-' : (Math.round(v * 10) / 10).toFixed(1));
+
+function RaiseGroundAction({ site, rateText, onClose }) {
+  const [form] = Form.useForm();
+  const [people, setPeople] = useState([]);
+  const history = useHistory();
+  useEffect(() => {
+    apiGet('/inspections/people').then((r) => setPeople(r.data || [])).catch(() => {});
+    form.setFieldsValue({ title: `Ground movement at ${site.name}: check and act`, due_date: dayjs().add(3, 'day') });
+  }, [site, form]);
+  const save = async () => {
+    const v = await form.validateFields().catch(() => null);
+    if (!v) return;
+    try {
+      const r = await apiPost(`/satellite/sites/${site.id}/ground-action`, { ...v, due_date: v.due_date.format('YYYY-MM-DD'), rate_text: rateText });
+      message.success(`${r.data?.number || 'Action'} raised${r.data?.linked_alert ? ' and linked to the alert' : ''}`); onClose(); history.push(`/capa?open=${r.data?.capa_id}`);
+    } catch (e) { message.error(e?.data?.error || e?.response?.data?.error || e?.message || 'Could not raise the action'); }
+  };
+  return (
+    <Modal open onCancel={onClose} onOk={save} okText="Raise action" title={`Raise an action: ${site.name}`} destroyOnClose>
+      <Paragraph type="secondary" style={{ fontSize: 12 }}>The radar result ({rateText}) becomes the problem statement. Check on the ground with prisms, piezometers or slope radar and apply your TARP.</Paragraph>
+      <Form form={form} layout="vertical">
+        <Form.Item name="title" label="What needs doing" rules={[{ required: true, min: 5 }]}><Input maxLength={255} /></Form.Item>
+        <Row gutter={10}>
+          <Col span={14}><Form.Item name="owner_id" label="Owner (for example the geotechnical engineer)" rules={[{ required: true, message: 'Choose the owner' }]}>
+            <Select showSearch optionFilterProp="label" options={people.map((p) => ({ value: p.id, label: p.name }))} /></Form.Item></Col>
+          <Col span={10}><Form.Item name="due_date" label="Due" rules={[{ required: true }]}><DatePicker style={{ width: '100%' }} /></Form.Item></Col>
+        </Row>
+      </Form>
+    </Modal>
+  );
+}
 
 export default function GroundMovementCard({ kinds = ['mine', 'tailings'], title = 'Ground movement from satellite radar (InSAR)' }) {
   const [sites, setSites] = useState(null);
   const [sid, setSid] = useState(null);
   const [pro, setPro] = useState(null);
   const [err, setErr] = useState('');
+  const [raise, setRaise] = useState(false);
+  const [who, setWho] = useState(null);
+  useEffect(() => { apiGet('/satellite/alert-recipients').then((r) => setWho(r)).catch(() => setWho(null)); }, []);
   const kindKey = kinds.join(',');
   useEffect(() => {
     const want = kindKey.split(',');
@@ -51,9 +86,21 @@ export default function GroundMovementCard({ kinds = ['mine', 'tailings'], title
             <Statistic title="Site rate (line of sight)" value={r ? fmt(r.rate_mm_yr) : '-'} suffix={r ? `± ${fmt(r.se_mm_yr)} mm/year` : ''} />
             {r?.recent_rate_mm_yr != null && <Statistic title="Last 120 days" value={fmt(r.recent_rate_mm_yr)} suffix={`± ${fmt(r.recent_se_mm_yr)} mm/year`} />}
             <div style={{ paddingTop: 22 }}>
-              {over ? <Tag color="red">Over the alert rate ({ins.threshold_mm_yr} mm/year)</Tag> : <Tag color="green">Below the alert rate ({ins.threshold_mm_yr} mm/year)</Tag>}
+              <Space wrap size={6}>
+                {over ? <Tag color="red">Over the alert rate ({ins.threshold_mm_yr} mm/year)</Tag> : <Tag color="green">Below the alert rate ({ins.threshold_mm_yr} mm/year)</Tag>}
+                {r && <Button size="small" type={over ? 'primary' : 'default'} danger={over} onClick={() => setRaise(true)}>Raise action</Button>}
+              </Space>
             </div>
           </Space>
+          {who && (
+            <div style={{ fontSize: 12, marginTop: 6 }} data-testid="ground-who">
+              <Text type="secondary">When a site goes over its alert rate, these people are told (in-app and e-mail): </Text>
+              {(who.data || []).length ? (who.data || []).slice(0, 6).map((p) => <Tag key={p.id} style={{ marginBottom: 2 }}>{p.name}{p.role ? ` · ${p.role}` : ''}</Tag>)
+                : <Text type="warning">nobody yet. Give someone a supervisor or manager role.</Text>}
+              {who.total > 6 && <Text type="secondary">and {who.total - 6} more</Text>}
+              <div><Text type="secondary">{who.how}</Text></div>
+            </div>
+          )}
           {rows.length > 1 ? (<>
             <Text type="secondary" style={{ fontSize: 12, display: 'block', marginTop: 8 }}>Movement since the first radar pass (mm, line of sight)</Text>
             <div style={{ width: '100%', height: 200 }} role="img" aria-label="Cumulative ground movement in millimetres for each radar pass">
@@ -74,6 +121,8 @@ export default function GroundMovementCard({ kinds = ['mine', 'tailings'], title
           </Paragraph>
         </>
       )}
+      {raise && <RaiseGroundAction site={sites.find((x) => x.id === sid) || { id: sid, name: 'this site' }} onClose={() => setRaise(false)}
+        rateText={r ? `${fmt(r.rate_mm_yr)} ± ${fmt(r.se_mm_yr)} mm/year, alert rate ${ins?.threshold_mm_yr} mm/year` : ''} />}
     </Card>
   );
 }

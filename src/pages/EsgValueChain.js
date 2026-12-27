@@ -3,7 +3,7 @@
 // /api/satellite/methane-reconciliation. Charts follow the dataviz rules: one axis, named series, recessive grid.
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-  Alert, Button, Card, Col, Descriptions, Drawer, Empty, Form, Input, InputNumber, Modal, Progress, Row, Select, Skeleton, Space, Statistic,
+  Alert, Button, Card, Col, Descriptions, Drawer, Empty, Form, Input, InputNumber, Modal, Progress, Row, Select, Skeleton, Slider, Space, Statistic,
   Table, Tag, Typography, message,
 } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
@@ -179,6 +179,34 @@ export function EsgScope3({ year }) {
   );
 }
 
+const scopeName = (sc) => ({ 1: 'Scope 1', 2: 'Scope 2', 3: 'Scope 3', 12: 'Scopes 1 and 2', 13: 'Scopes 1 and 3', 23: 'Scopes 2 and 3', 123: 'Scopes 1, 2 and 3' }[String(sc)] || `Scopes ${String(sc).split('').join(' + ')}`);
+
+function WhatIf({ t }) {
+  const [miss, setMiss] = useState(10);
+  const L = t.latest;
+  const last = (t.actuals || []).find((a) => a.year === L.year);
+  const n = t.target_year - L.year;
+  if (!last || n <= 0 || L.required_annual_cut_pct == null) return null;
+  const need = Math.max(0, L.required_annual_cut_pct) / 100;
+  const got = need * (1 - miss / 100);
+  const end = last.actual_t * (1 - got) ** n;
+  const gap = end - t.target_t;
+  return (
+    <div style={{ marginTop: 12, padding: 10, background: '#f7f9fc', borderRadius: 8 }} data-testid="esg-whatif">
+      <Text strong>What if you fall short?</Text>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        <Text type="secondary" style={{ fontSize: 12 }}>Deliver this much less of the yearly cut needed:</Text>
+        <Slider style={{ flex: 1, minWidth: 180 }} min={0} max={100} step={5} value={miss} onChange={setMiss} tooltip={{ formatter: (v) => `${v}%` }} aria-label="Shortfall in percent" />
+        <Tag>{miss}%</Tag>
+      </div>
+      {need === 0 ? <Text>You are already below the {t.target_year} target level.</Text> : (
+        <Text>If you miss the yearly cut by {miss}%, {t.target_year} emissions are about <b>{fmt(end)} t</b>: {gap > 0
+          ? <b style={{ color: '#cf1322' }}>{fmt(gap)} t over the target</b> : <b style={{ color: '#389e0d' }}>still on target</b>} ({fmt(t.target_t)} t).</Text>)}
+      <div><Text type="secondary" style={{ fontSize: 12 }}>Assumes the same cut every year from {L.year} ({fmt(L.required_annual_cut_pct)}% a year needed). A planning aid, not a forecast.</Text></div>
+    </div>
+  );
+}
+
 export function EsgTargetTracking() {
   const [d, setD] = useState(null);
   useEffect(() => { apiGet('/esg/plan').then((r) => setD(r.data)).catch(() => setD({})); }, []);
@@ -188,7 +216,7 @@ export function EsgTargetTracking() {
   const rows = t.actuals.map((a) => ({ y: String(a.year), actual: a.actual_t, line: a.target_line_t }));
   const L = t.latest;
   return (
-    <Card size="small" style={card} title={`Target tracking: ${t.target_pct}% below ${t.base_year} by ${t.target_year} (scopes ${String(t.scopes).split('').join(' + ')})`} data-testid="esg-target-tracking">
+    <Card size="small" style={card} title={`Target tracking: ${t.target_pct}% below ${t.base_year} by ${t.target_year} (${scopeName(t.scopes)})`} data-testid="esg-target-tracking">
       <Row gutter={[16, 12]}>
         <Col xs={24} md={8}>
           {L ? (<Space direction="vertical">
@@ -203,10 +231,11 @@ export function EsgTargetTracking() {
             <ResponsiveContainer><ComposedChart data={rows} margin={{ top: 6, right: 12, left: 0, bottom: 0 }}>
               <CartesianGrid stroke="#eef0f3" vertical={false} /><XAxis dataKey="y" tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} width={56} />
               <Tooltip formatter={(v, n) => [`${fmt(v)} t CO2e`, n]} /><Legend wrapperStyle={{ fontSize: 12 }} />
-              <Bar dataKey="actual" name="Actual" fill="#2a78d6" radius={[4, 4, 0, 0]} isAnimationActive={false} barSize={26} />
-              <Line dataKey="line" name="Target line" stroke="#c2410c" strokeWidth={2} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
+              <Bar dataKey="actual" name={`Actual (${scopeName(t.scopes)})`} fill="#2a78d6" radius={[4, 4, 0, 0]} isAnimationActive={false} barSize={26} />
+              <Line dataKey="line" name={`Target line (${scopeName(t.scopes)})`} stroke="#c2410c" strokeWidth={2} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
             </ComposedChart></ResponsiveContainer>
           </div>
+          {L && <WhatIf t={t} />}
         </Col>
       </Row>
       <Paragraph type="secondary" style={{ fontSize: 12, marginBottom: 0 }}>The target line goes straight from the base year to the target year. The current year is shown but not judged until it is complete.</Paragraph>
