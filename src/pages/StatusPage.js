@@ -28,9 +28,12 @@ export default function StatusPage() {
     return () => { on = false; clearInterval(t); };
   }, []);
   const all = d && d.components.every((c) => c.state === 'operational');
+  const measured = d ? d.days.filter((x) => x.uptime_pct != null) : [];
+  const firstDay = measured.length ? measured[0].day : null;
+  const span = measured.length >= 90 ? 'last 90 days' : measured.length ? `since ${firstDay} (${measured.length} day${measured.length === 1 ? '' : 's'} measured)` : 'not measured yet';
   return (
     <div style={{ maxWidth: 900, margin: '0 auto', padding: '32px 16px' }}>
-      <SEO title="Service status | SafeTrack Pro Global" description="Live status of the SafeTrack Pro Global app, database and background jobs, with 90 days of uptime." canonical="/status" />
+      <SEO title="Service status | SafeTrack Pro Global" description="Live status of the SafeTrack Pro Global app, database and background jobs, with daily uptime for up to 90 days." canonical="/status" />
       <Title level={1} style={{ fontSize: 30 }}>Service status</Title>
       {err && !d && <Card><Text>We could not reach the service to check its status. If this lasts, the service may be down; e-mail info@safetrackproglobal.com.</Text></Card>}
       {!d && !err && <Skeleton active />}
@@ -48,7 +51,7 @@ export default function StatusPage() {
               </div>
             ))}
           </Card>
-          <Card title={`Uptime, last 90 days${d.uptime_pct != null ? `: ${d.uptime_pct}%` : ''}`} extra={<Button size="small" onClick={() => setTable(!table)}>{table ? 'Show as bars' : 'Show as a table'}</Button>}>
+          <Card title={`Uptime, ${span}${d.uptime_pct != null ? `: ${d.uptime_pct}%` : ''}`} extra={<Button size="small" onClick={() => setTable(!table)}>{table ? 'Show as bars' : 'Show as a table'}</Button>}>
             {!table ? (
               <div role="img" aria-label={`Daily uptime for the last 90 days${d.uptime_pct != null ? `, average ${d.uptime_pct} percent` : ''}`} style={{ display: 'flex', gap: 2, height: 36, alignItems: 'stretch' }}>
                 {d.days.map((x) => (
@@ -58,7 +61,7 @@ export default function StatusPage() {
                 ))}
               </div>
             ) : (
-              <Table size="small" rowKey="day" pagination={{ pageSize: 15 }} dataSource={[...d.days].reverse()}
+              <Table size="small" rowKey="day" pagination={{ pageSize: 15, hideOnSinglePage: true }} dataSource={[...measured].reverse()} locale={{ emptyText: 'No day measured yet' }}
                 columns={[{ title: 'Day', dataIndex: 'day' }, { title: 'Uptime', key: 'u', render: (_, x) => (x.uptime_pct == null ? 'not measured yet' : `${x.uptime_pct}%`) }]} />
             )}
             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6 }}><Text type="secondary" style={{ fontSize: 12 }}>90 days ago</Text><Text type="secondary" style={{ fontSize: 12 }}>Today</Text></div>
@@ -67,6 +70,9 @@ export default function StatusPage() {
                 <span key={k}><span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 2, background: STATUS[k], marginRight: 5, verticalAlign: 'middle' }} />{l}</span>
               ))}
             </div>
+            {measured.length > 0 && measured.length < 90 && (
+              <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 10, marginBottom: 0 }}>Measuring started on {firstDay}. The page will show a full 90 days once 90 days have been measured; days before that have no data and are not counted.</Paragraph>
+            )}
             <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 12 }}>{d.method}{d.measured_since ? ` Measured since ${new Date(d.measured_since).toLocaleDateString()}.` : ''}</Paragraph>
           </Card>
         </>

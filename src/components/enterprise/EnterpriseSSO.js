@@ -2,7 +2,7 @@
 // Steps: 1 prove the email domain (DNS TXT), 2 connect the identity provider, 3 test, 4 turn on / require.
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-  Alert, Button, Card, Descriptions, Input, Popconfirm, Segmented, Space, Steps, Switch, Table, Tag, Typography, message,
+  Alert, Button, Card, Descriptions, Input, Modal, Popconfirm, Segmented, Space, Steps, Switch, Table, Tag, Typography, message,
 } from 'antd';
 import { CopyOutlined, CheckCircleFilled, ExclamationCircleFilled } from '@ant-design/icons';
 import { useLocation, useHistory } from 'react-router-dom';
@@ -82,6 +82,24 @@ export default function EnterpriseSSO() {
     try { const r = await api.post('/enterprise/scim-tokens', { label: 'Identity provider' }); setNewToken(r.data.token); load(); }
     catch (e) { message.error(errOf(e, 'Could not make a token.')); }
   };
+  const requireSso = (v) => {
+    if (!v) { save({ enforced: false }, 'SSO is optional again'); return; }
+    Modal.confirm({
+      title: 'Require company SSO for your staff?',
+      content: (<div>
+        <p>From now on your staff can only sign in through your identity provider. Passwords and Google / Microsoft / LinkedIn sign-in stop working for them.</p>
+        <p>People who are signed in now stay signed in until their session ends. Company administrators keep their password and two-factor sign-in as a way back in.</p>
+        <p>Check first that everyone who needs access is assigned to the app in your identity provider.</p></div>),
+      okText: 'Require SSO', okButtonProps: { danger: true }, cancelText: 'Cancel',
+      onOk: () => save({ enforced: true }, 'SSO is now required for your staff'),
+    });
+  };
+  const moveAddress = () => Modal.confirm({
+    title: 'Move to the new address?',
+    content: 'Change the Entity ID, Reply (ACS) URL and redirect URI in your identity provider to the new values first, or straight after. Until both sides match, company sign-in fails. Do it at a quiet time.',
+    okText: 'Move now',
+    onOk: async () => { try { await api.post('/enterprise/sso/move-address'); message.success('Moved to the new address'); load(); } catch (e) { message.error(errOf(e, 'Could not move it.')); } },
+  });
   const revoke = async (id) => { try { await api.delete(`/enterprise/scim-tokens/${id}`); load(); } catch (e) { message.error(errOf(e, 'Could not revoke it.')); } };
 
   if (!cfg) return <Card loading />;
@@ -97,7 +115,19 @@ export default function EnterpriseSSO() {
         <Paragraph type="secondary">Your staff sign in with your company account (Microsoft Entra ID, Okta, Google Workspace, OneLogin, JumpCloud or any SAML 2.0 / OpenID Connect provider). Two-factor and our other sign-in checks still apply.</Paragraph>
         <Steps size="small" current={step} style={{ marginBottom: 20 }} items={[{ title: 'Prove your domain' }, { title: 'Connect your identity provider' }, { title: 'Test' }, { title: 'Turn on' }]} />
 
-        <Title level={5}>1. Your email domains</Title>
+        {cfg.addresses && !cfg.addresses.on_new_address && (
+          <Alert style={{ marginBottom: 16 }} type="info" showIcon message="New sign-in address available"
+            description={<div>
+              <Paragraph style={{ marginBottom: 6 }}>Your identity provider was set up with our old address ({cfg.addresses.current_base}). It keeps working. When convenient, move to {cfg.addresses.new_base}:</Paragraph>
+              <Descriptions size="small" column={1} bordered>
+                <Descriptions.Item label="New Entity ID"><Copyable value={cfg.addresses.new.entity_id} /></Descriptions.Item>
+                <Descriptions.Item label="New Reply / ACS URL"><Copyable value={cfg.addresses.new.acs_url} /></Descriptions.Item>
+                <Descriptions.Item label="New OIDC redirect URI"><Copyable value={cfg.addresses.new.oidc_redirect_uri} /></Descriptions.Item>
+              </Descriptions>
+              <Button style={{ marginTop: 8 }} onClick={moveAddress}>Move to the new address</Button>
+            </div>} />
+        )}
+        <Title level={5} id="sso-step-1">1. Your email domains</Title>
         <Paragraph type="secondary">Single sign-on only works for email addresses on domains you prove you own. Add this TXT record at your DNS provider, then press Verify.</Paragraph>
         <Table size="small" pagination={false} rowKey="id" dataSource={cfg.domains} locale={{ emptyText: 'No domain yet' }}
           columns={[
@@ -118,7 +148,9 @@ export default function EnterpriseSSO() {
         <Segmented value={cfg.protocol} onChange={(v) => save({ protocol: v })} options={[{ value: 'saml', label: 'SAML 2.0' }, { value: 'oidc', label: 'OpenID Connect' }]} style={{ marginBottom: 12 }} />
         {cfg.protocol === 'saml' ? (
           <>
-            <Paragraph type="secondary">In your identity provider, create a SAML app with these details (or give it our metadata URL). Send the email address as the NameID or as an "email" attribute. Leave assertion encryption off.</Paragraph>
+            <Paragraph type="secondary">In your identity provider, create a SAML app with these details (or give it our metadata URL). Send the email address as the NameID or as an "email" attribute.</Paragraph>
+            <Alert style={{ marginBottom: 12 }} type="info" showIcon message="Assertion encryption: leave it off"
+              description="We check the signature on every response and the connection is always HTTPS. Encrypted assertions are not supported yet: if your identity provider forces encryption, sign-in will fail with a clear error. Tell us at info@safetrackproglobal.com if your policy requires it." />
             <Descriptions size="small" column={1} bordered>
               <Descriptions.Item label="Entity ID / Identifier"><Copyable value={cfg.sp.entity_id} /></Descriptions.Item>
               <Descriptions.Item label="Reply / ACS URL"><Copyable value={cfg.sp.acs_url} /></Descriptions.Item>
@@ -169,22 +201,24 @@ export default function EnterpriseSSO() {
         <Space direction="vertical">
           <Space><Switch checked={cfg.enabled} disabled={!cfg.ready} onChange={(v) => save({ enabled: v }, v ? 'Single sign-on is on' : 'Single sign-on is off')} aria-label="SSO on" /> <Text>Single sign-on on (staff can choose "Sign in with company SSO")</Text></Space>
           <Space><Switch checked={cfg.jit} onChange={(v) => save({ jit: v })} aria-label="Create accounts" /> <Text>Create an account the first time someone from your domain signs in (as {cfg.default_role})</Text></Space>
-          <Space><Switch checked={cfg.enforced} disabled={!cfg.enabled || !cfg.last_login_at} onChange={(v) => save({ enforced: v }, v ? 'SSO is now required for your staff' : 'SSO is optional again')} aria-label="Require SSO" /> <Text>Require SSO: staff can no longer sign in with a password or Google / Microsoft / LinkedIn</Text></Space>
+          <Space><Switch checked={cfg.enforced} disabled={!cfg.enabled || !cfg.last_login_at} onChange={requireSso} aria-label="Require SSO" /> <Text>Require SSO: staff can no longer sign in with a password or Google / Microsoft / LinkedIn</Text></Space>
           <Space><Switch checked={cfg.allow_idp_initiated} onChange={(v) => save({ allow_idp_initiated: v })} aria-label="IdP-started sign-in" /> <Text>Allow sign-in started from your identity provider&apos;s app list (SAML only)</Text></Space>
           <Text type="secondary" style={{ fontSize: 12 }}>Company administrators can always sign in with their password and two-factor code, so you can get back in if your identity provider has a problem.</Text>
         </Space>
       </Card>
 
       <Card title="Automatic user provisioning (SCIM 2.0)">
-        <Paragraph type="secondary">Your directory adds, updates and switches off people here automatically. When someone leaves and is removed in your directory, their account is switched off and all their sessions end. In Microsoft Entra ID: Enterprise app &gt; Provisioning &gt; Automatic. In Okta: the app&apos;s Provisioning tab.</Paragraph>
+        <Paragraph type="secondary">Your directory adds, updates and switches off people here automatically. When someone leaves and is removed or switched off in your directory, their account is switched off and all their sessions end at once (they are signed out on every device). In Microsoft Entra ID: Enterprise app &gt; Provisioning &gt; Automatic. In Okta: the app&apos;s Provisioning tab.</Paragraph>
         <Descriptions size="small" column={1} bordered>
           <Descriptions.Item label="Tenant / SCIM base URL"><Copyable value={tokens.base_url || cfg.sp.scim_base_url} /></Descriptions.Item>
         </Descriptions>
         {newToken && (
-          <Alert style={{ marginTop: 12 }} type="success" showIcon message="Secret token (shown once)" description={<><Copyable value={newToken} /><div><Text type="secondary">Paste it in your identity provider now. We only keep a fingerprint of it.</Text></div></>} closable onClose={() => setNewToken('')} />
+          <Alert style={{ marginTop: 12 }} type="warning" showIcon message="Copy the secret token now: it is shown only once"
+            description={<><Copyable value={newToken} /><div><Text type="secondary">Paste it in your identity provider now. We keep only a fingerprint, so it cannot be shown again; if you lose it, make a new token and revoke this one.</Text></div>
+              <Button size="small" style={{ marginTop: 8 }} onClick={() => setNewToken('')}>I have copied it</Button></>} />
         )}
         <Button style={{ marginTop: 12 }} onClick={makeToken} disabled={!verified}>Make a secret token</Button>
-        {!verified && <Text type="secondary" style={{ marginLeft: 8 }}>Verify a domain first.</Text>}
+        {!verified && <Text type="secondary" style={{ marginLeft: 8 }}>Verify a domain first: <a href="#sso-step-1" onClick={(e) => { e.preventDefault(); document.getElementById('sso-step-1')?.scrollIntoView({ behavior: 'smooth' }); }}>go to step 1</a>.</Text>}
         {(tokens.data || []).length > 0 && (
           <Table style={{ marginTop: 12 }} size="small" pagination={false} rowKey="id" dataSource={tokens.data}
             columns={[

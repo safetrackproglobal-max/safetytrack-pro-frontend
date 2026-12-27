@@ -157,10 +157,12 @@ function SettingsPage() {
 
   // ---------------- sessions
   const [sessions, setSessions] = useState(null);
+  const [sessHelp, setSessHelp] = useState('');
   const loadSessions = useCallback(async () => {
     try {
       const res = await dashboardService.getUserSessions();
       setSessions(res?.sessions || res?.data || []);
+      setSessHelp(res?.help || '');
     } catch (e) {
       setSessions([]);
     }
@@ -189,8 +191,10 @@ function SettingsPage() {
       },
     });
   };
-  const endSession = async (id) => {
-    try { await dashboardService.terminateSession(id); message.success('Session ended'); loadSessions(); } catch (e) { message.error(errText(e, 'Could not end that session')); }
+  const endSession = async (s) => {
+    const ids = (s.ids && s.ids.length ? s.ids : [s.id]);
+    try { for (const id of ids) { await dashboardService.terminateSession(id); } message.success(ids.length > 1 ? `${ids.length} sessions ended` : 'Session ended'); loadSessions(); }
+    catch (e) { message.error(errText(e, 'Could not end that session')); loadSessions(); }
   };
 
   // ---------------- notifications
@@ -334,13 +338,16 @@ function SettingsPage() {
               <List size="small" dataSource={sessions} locale={{ emptyText: 'No session history recorded' }}
                     renderItem={(s) => (
                       <List.Item actions={s.is_current ? [<Tag key="c" color="blue">This device</Tag>] : [
-                        <Popconfirm key="e" title="End this session?" onConfirm={() => endSession(s.id)}><Button size="small" type="link">End</Button></Popconfirm>]}>
-                        <List.Item.Meta avatar={/mobile|android|iphone/i.test(s.device_info || '') ? <MobileOutlined /> : <LaptopOutlined />}
-                                        title={(s.device_info || 'Unknown device').slice(0, 80)}
-                                        description={`${s.ip_address || ''}${s.location && s.location !== 'Unknown' ? ` · ${s.location}` : ''} · last active ${s.last_activity ? new Date(s.last_activity).toLocaleString() : '—'}`} />
+                        <Popconfirm key="e" title={s.count > 1 ? `End these ${s.count} sessions? That device must sign in again.` : 'End this session? That device must sign in again.'} onConfirm={() => endSession(s)}><Button size="small" type="link">End</Button></Popconfirm>]}>
+                        <List.Item.Meta avatar={/mobile|android|iphone|ipad/i.test(s.device_info || '') ? <MobileOutlined /> : <LaptopOutlined />}
+                                        title={<Space size={6} wrap>{(s.device_info || 'Unknown device').slice(0, 80)}{s.count > 1 && <Tag>{s.count} sessions</Tag>}
+                                          {(s.methods || []).map((m) => <Tag key={m} color={m === 'Company SSO' ? 'purple' : undefined}>{m}</Tag>)}
+                                          {s.mfa_used ? <Tag color="green">Two-factor</Tag> : null}</Space>}
+                                        description={`Address ${s.ip_address || 'unknown'}${s.location ? ` · ${s.location}` : ''} · signed in ${s.created_at ? new Date(s.created_at).toLocaleString() : '—'} · last active ${s.last_activity ? new Date(s.last_activity).toLocaleString() : '—'}`} />
                       </List.Item>
                     )} />
             )}
+            {sessHelp && <Alert style={{ marginTop: 8 }} type="info" showIcon message={sessHelp} />}
           </Card>
         </Space>
       ),
