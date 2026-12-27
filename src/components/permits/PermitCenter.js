@@ -2,12 +2,16 @@
 // Permit-to-work register with the 12 standard international permit types.
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-  Button, Card, Col, Row, Table, Tag, Space, Input, Select, Modal, message, Typography, Alert, Steps, Tooltip, Empty,
+  Button, Card, Col, Row, Table, Tag, Space, Input, Select, Modal, message, Typography, Alert, Steps, Tooltip, Empty, Form, DatePicker,
 } from 'antd';
+import dayjs from 'dayjs';
+import { useHistory } from 'react-router-dom';
 import {
   PlusOutlined, FilePdfOutlined, SendOutlined, PlayCircleOutlined, PauseCircleOutlined, CheckSquareOutlined,
-  StopOutlined, EditOutlined, ReloadOutlined, AppstoreAddOutlined,
+  StopOutlined, EditOutlined, ReloadOutlined, AppstoreAddOutlined, LinkOutlined, WarningOutlined,
 } from '@ant-design/icons';
+import { apiGet, apiPost } from '../../services/api';
+import PermitLinks from './PermitLinks';
 import permitService from '../../services/permitService';
 import PermitWizard from './PermitWizard';
 import SubmitForApproval from '../submissions/SubmitForApproval';
@@ -27,6 +31,38 @@ export const PERMIT_STATUS = {
   cancelled: { color: 'default', label: 'Cancelled' },
 };
 const RISK_COLOR = { Low: 'green', Medium: 'gold', High: 'volcano', Extreme: 'red' };
+const HAZ_LABEL = { excavation: 'Excavation', lifting: 'Lifting', chemical_transfer: 'Chemical transfer', work_at_height: 'Height', hot_work: 'Hot work', confined_space: 'Confined space', electrical: 'Electrical' };
+
+function RaisePermitAction({ permit, onClose }) {
+  const [form] = Form.useForm();
+  const [people, setPeople] = useState([]);
+  const history = useHistory();
+  useEffect(() => {
+    apiGet('/inspections/people').then((r) => setPeople(r.data || [])).catch(() => {});
+    form.setFieldsValue({ title: `Clear what stops permit ${permit.permit_number}`.slice(0, 255), due_date: dayjs().add(2, 'day'), priority: 'high' });
+  }, [permit, form]);
+  const save = async () => {
+    const v = await form.validateFields().catch(() => null);
+    if (!v) return;
+    try {
+      const r = await apiPost('/capa', { ...v, due_date: v.due_date.format('YYYY-MM-DD'), source_type: 'permit', source_id: permit.id });
+      message.success(`${r.data?.number || 'Action'} raised`); onClose(); history.push(`/capa?open=${r.data?.id}`);
+    } catch (e) { message.error(e?.data?.error || e?.response?.data?.error || e?.message || 'Could not raise the action'); }
+  };
+  return (
+    <Modal open onCancel={onClose} onOk={save} okText="Raise action" title={`Raise an action: ${permit.permit_number}`} destroyOnClose data-testid="permit-raise">
+      <Paragraph type="secondary" style={{ fontSize: 12 }}>What stopped the permit becomes the problem statement of the action (CAPA).</Paragraph>
+      <Form form={form} layout="vertical">
+        <Form.Item name="title" label="What needs fixing" rules={[{ required: true, min: 5 }]}><Input maxLength={255} /></Form.Item>
+        <Form.Item name="owner_id" label="Owner" rules={[{ required: true, message: 'Choose the owner' }]}><Select showSearch optionFilterProp="label" options={people.map((p) => ({ value: p.id, label: p.name }))} /></Form.Item>
+        <Row gutter={10}>
+          <Col span={12}><Form.Item name="due_date" label="Due" rules={[{ required: true }]}><DatePicker style={{ width: '100%' }} /></Form.Item></Col>
+          <Col span={12}><Form.Item name="priority" label="Priority"><Select options={['critical', 'high', 'medium', 'low'].map((x) => ({ value: x, label: x }))} /></Form.Item></Col>
+        </Row>
+      </Form>
+    </Modal>
+  );
+}
 
 const timeLeft = (end) => {
   if (!end) return null;
@@ -46,6 +82,9 @@ function PermitCenter() {
   const [submitDoc, setSubmitDoc] = useState(null);
   const [gate, setGate] = useState(null);           // {permit, gate, error}
   const [reason, setReason] = useState('');
+  const [linksFor, setLinksFor] = useState(null);
+  const [why, setWhy] = useState(null);
+  const [raiseFor, setRaiseFor] = useState(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -86,7 +125,7 @@ function PermitCenter() {
       onOk: async () => {
         try { await permitService.setStatus(p.id, action, notes); message.success(`Permit ${labels[action].toLowerCase()}d`); load(); }
         catch (e) {
-          if (e.data?.code === 'GATE_BLOCKED' && e.data?.gate) { setReason(''); setGate({ permit: p, gate: e.data.gate, error: e.message }); return; }
+          if (e.data?.code === 'GATE_BLOCKED' && e.data?.gate) { setReason(''); setGate({ permit: p, gate: e.data.gate, error: e.message }); load(); return; }
           message.error(e.message); throw e;
         }
       },
@@ -100,7 +139,8 @@ function PermitCenter() {
         <div className="pm-cell">
           <b>{p.permit_number}</b>
           <span>{p.title}</span>
-          <Text type="secondary" className="pm-small">{catalog?.types.find((t) => t.key === p.permit_type)?.name || 'Custom permit'}</Text>
+          <Text type="secondary" className="pm-small">{(catalog?.types || []).find((t) => t.key === p.permit_type)?.name || 'Custom permit'}</Text>
+          {(p.hazards || []).length > 0 && <div>{p.hazards.map((h) => <Tag key={h} style={{ fontSize: 11, marginTop: 2 }}>{HAZ_LABEL[h] || h}</Tag>)}</div>}
         </div>
       ),
     },
@@ -116,12 +156,20 @@ function PermitCenter() {
     },
     { title: 'Risk', dataIndex: 'risk_level', width: 90, render: (r) => (r ? <Tag color={RISK_COLOR[r]}>{r}</Tag> : '—') },
     { title: 'Rain', key: 'rain', width: 120, render: (_, p) => (p.flood?.level ? <PermitFloodTag flood={p.flood} /> : '—') },
-    { title: 'Status', dataIndex: 'status', width: 190, render: (s) => <Tag color={PERMIT_STATUS[s]?.color}>{PERMIT_STATUS[s]?.label || s}</Tag> },
+    { title: 'Status', dataIndex: 'status', width: 210, render: (s, p) => (
+      <div>
+        <Tag color={PERMIT_STATUS[s]?.color}>{PERMIT_STATUS[s]?.label || s}</Tag>
+        {p.last_block && <div style={{ marginTop: 4 }}><Tag color="red" icon={<WarningOutlined />}>Blocked</Tag>
+          <Button size="small" type="link" style={{ padding: 0 }} onClick={() => setWhy(p)}>View reason</Button>
+          <Button size="small" type="link" style={{ padding: '0 0 0 6px' }} onClick={() => setRaiseFor(p)}>Raise action</Button></div>}
+        {(p.overrides || []).length > 0 && <div style={{ marginTop: 4 }}><Tag color="orange">Started despite blockers</Tag></div>}
+      </div>) },
     {
       title: '', key: 'a', width: 260,
       render: (_, p) => (
         <Space wrap size={4}>
           <Tooltip title={p.editable ? 'Edit' : 'View'}><Button size="small" icon={<EditOutlined />} onClick={() => openPermit(p.id)} /></Tooltip>
+          <Tooltip title="Hazards and linked records"><Button size="small" icon={<LinkOutlined />} onClick={() => setLinksFor(p)} aria-label="Links" /></Tooltip>
           {p.document_id && <Tooltip title="Download permit PDF"><Button size="small" icon={<FilePdfOutlined />} onClick={() => permitService.downloadDocument(p.document_id, `${p.permit_number}.pdf`)} /></Tooltip>}
           {p.editable && p.document_id && <Button size="small" icon={<SendOutlined />} onClick={() => setSubmitDoc({ id: p.document_id, title: `${p.permit_number} — ${p.title}` })}>Send for approval</Button>}
           {['approved', 'suspended'].includes(p.status) && <Button size="small" type="primary" icon={<PlayCircleOutlined />} onClick={() => changeStatus(p, 'activate')}>{p.status === 'suspended' ? 'Resume' : 'Activate'}</Button>}
@@ -166,6 +214,19 @@ function PermitCenter() {
         <Button type="primary" icon={<PlusOutlined />} onClick={() => setPickerOpen(true)} disabled={!catalog}>New permit</Button>
       </Space>
       <Table rowKey="id" loading={loading} dataSource={permits} columns={columns} scroll={{ x: 900 }} pagination={{ pageSize: 15 }}
+        expandable={{
+          rowExpandable: (p) => !!p.last_block || (p.overrides || []).length > 0,
+          expandedRowRender: (p) => (
+            <div data-testid="permit-reasons">
+              {p.last_block && <div style={{ marginBottom: 8 }}><Text strong>Start refused {new Date(p.last_block.at).toLocaleString()}{p.last_block.by_name ? ` (tried by ${p.last_block.by_name})` : ''}:</Text>
+                <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>{p.last_block.blockers.map((b) => <li key={b}>{b}</li>)}</ul></div>}
+              {(p.overrides || []).map((o) => (
+                <div key={o.at} style={{ marginBottom: 6 }}><Text strong>Started despite blockers {new Date(o.at).toLocaleString()}. Reason: </Text><Text>{o.reason}</Text>
+                  {(o.blockers || []).length > 0 && <div><Text type="secondary" style={{ fontSize: 12 }}>Blockers at the time: {o.blockers.join(' ')}</Text></div>}</div>
+              ))}
+            </div>
+          ),
+        }}
         locale={{ emptyText: <Empty description="No permits yet — click New permit" /> }} />
 
       <Modal open={pickerOpen} onCancel={() => setPickerOpen(false)} footer={null} width={1000} title="Choose a permit type">
@@ -213,6 +274,16 @@ function PermitCenter() {
           <Input.TextArea rows={3} value={reason} onChange={(e) => setReason(e.target.value)} maxLength={500} placeholder="e.g. Emergency pumping: crew stays out of the trench, pumps running, watch posted" />
         </>)}
       </Modal>
+      <PermitLinks permit={linksFor} open={!!linksFor} onClose={() => setLinksFor(null)} onSaved={load} />
+      <Modal open={!!why} footer={<Space><Button onClick={() => { setRaiseFor(why); setWhy(null); }}>Raise action</Button><Button type="primary" onClick={() => setWhy(null)}>Close</Button></Space>}
+        onCancel={() => setWhy(null)} title={why ? `${why.permit_number}: why work could not start` : ''} data-testid="permit-why">
+        {why?.last_block && (<>
+          <Paragraph type="secondary" style={{ fontSize: 12 }}>Checked {new Date(why.last_block.at).toLocaleString()}{why.last_block.by_name ? ` when ${why.last_block.by_name} tried to start it` : ''}.</Paragraph>
+          {why.last_block.blockers.map((b) => <Alert key={b} type="error" showIcon style={{ marginBottom: 6 }} message={b} />)}
+          {(why.last_block.warnings || []).map((w) => <Alert key={w} type="warning" showIcon style={{ marginBottom: 6 }} message={w} />)}
+        </>)}
+      </Modal>
+      {raiseFor && <RaisePermitAction permit={raiseFor} onClose={() => setRaiseFor(null)} />}
       <SubmitForApproval open={!!submitDoc} document={submitDoc} onClose={() => setSubmitDoc(null)} onSubmitted={load} />
     </div>
   );
