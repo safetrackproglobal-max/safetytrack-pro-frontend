@@ -995,6 +995,38 @@ The ESG page has a "Value chain (Scope 3)" tab: screen the 15 GHG Protocol categ
 Note: A published year is locked: screening and categories can then only change through a new version (restatement).
 Note: The ESG report PDF now has the double materiality heatmap and the Scope 3 table.
 
+## See which ESRS disclosures you must report
+ESG reporting > ESRS disclosures lists the disclosure requirements of ESRS Set 1 for your material topics and shows what is already covered.
+1. Score your topics on the Materiality tab. A topic at or above the threshold is material.
+2. Open ESRS disclosures. ESRS 2 is always required; each material topic shows its requirements by code.
+3. Each line shows the evidence: "Figures in SafeTrack", "Records to write from" or "To write", with a link to the place in SafeTrack.
+4. Press Update to set the status, owner and a note. "Not applicable" needs the reason.
+Note: The list gives codes and titles. Check the full ESRS text and EFRAG implementation guidance for each datapoint before you publish.
+
+## Report Scope 2 location-based and market-based, and read bills with AI
+ESG reporting > Scope 2 & energy shows Scope 2 both ways and reads utility bills for you to confirm.
+1. Add your electricity to the GHG inventory as usual (location-based factors).
+2. On Scope 2 & energy press Add for each contract or certificate: kind, MWh, vintage, reference and evidence.
+3. Enter the residual mix factor of your market with its source; the uncovered electricity uses it.
+4. Drop a PDF bill on "Read a bill with AI", check the quantity, month and factor, then press Save.
+Note: Quality checks flag old certificate vintages, missing evidence and more certificates than electricity used.
+Note: Revenue, production and EBITDA entered here are used for intensity and carbon cost scenarios.
+
+## Give your auditor access and share a public ESG page
+ESG reporting > Assurance & sharing gives an auditor a read-only link to a frozen version and makes a public page of a published version.
+1. Freeze a version first (Versions & audit: send it for review, approve, publish).
+2. Press "Give an auditor access", choose the version and enter the auditor. They get a link for 90 days.
+3. The auditor opens the records behind each figure and sends questions, sample requests or findings. Answer them on the same tab, then close them.
+4. For investors and customers, press "Make a page" for a published version and share the link or QR code.
+Note: The public page shows only published figures and checks the fingerprint each time it opens. It is not an assurance opinion.
+
+## Model carbon cost scenarios (IFRS S2 / ESRS E1-9)
+ESG reporting > Climate outlook turns your own carbon price paths into a cost per year on your emissions pathway.
+1. Set a GHG target and add decarbonisation projects (Decarbonisation tab) so the pathway exists.
+2. On Climate outlook press "Add scenario": name, where the prices come from, prices by year and the share not charged.
+3. The table shows the total cost with your plan, what the plan saves and the peak year as a share of EBITDA (enter EBITDA on Scope 2 & energy).
+Note: The prices are yours, with their source. This is scenario analysis, not a forecast.
+
 ## I cannot sign in
 Most sign-in problems have a clear message on the sign-in page. Here is what each one means.
 1. Wrong password several times: sign-in to the account is paused for a while. You can still sign in from a network you have used before, or press "Forgot password?" on the sign-in page.

@@ -331,3 +331,106 @@ export const EsgSupplierPage = () => {
     </div>
   );
 };
+
+const ESG_PILLAR = { E: 'Environment', S: 'Social', G: 'Governance' };
+const fmtN = (v) => (typeof v === 'number' ? v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : v);
+const Fingerprint = ({ ok, hash }) => (ok
+  ? <Alert type="success" showIcon message="Figures match the approved version" description={<span style={{ wordBreak: 'break-all', fontSize: 12 }}>Fingerprint (SHA-256): {hash}</span>} />
+  : <Alert type="error" showIcon message="These figures do not match the fingerprint of the approved version" description="Ask the company before relying on them." />);
+const MetricList = ({ metrics, onPick }) => ['E', 'S', 'G'].map((p) => {
+  const rows = (metrics || []).filter((m) => m.pillar === p);
+  if (!rows.length) return null;
+  return (
+    <Card key={p} size="small" title={ESG_PILLAR[p]} style={{ marginTop: 12 }}>
+      {rows.map((m) => (
+        <div key={m.label} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '6px 0', borderBottom: '1px solid #f0f0f0' }}>
+          <span>{onPick ? <a onClick={() => onPick(m.label)} role="button" tabIndex={0}>{m.label}</a> : m.label}<br /><Text type="secondary" style={{ fontSize: 11 }}>{m.code}</Text></span>
+          <span style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{m.measured ? <b>{fmtN(m.value)} <Text type="secondary">{m.unit}</Text></b> : <Text type="secondary">not measured</Text>}</span>
+        </div>))}
+    </Card>);
+});
+
+// /esg-audit/:token: the external auditor reviews a frozen ESG version, opens the records behind a figure, and records items.
+export const EsgAuditPage = () => {
+  useNoIndex();
+  const { token } = useParams();
+  const [d, setD] = useState(null);
+  const [error, setError] = useState(null);
+  const [metric, setMetric] = useState('');
+  const [kind, setKind] = useState('question');
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const load = useCallback((m) => call(`/public/esg-audit/${encodeURIComponent(token)}${m ? `?metric=${encodeURIComponent(m)}` : ''}`).then((j) => setD(j.data)).catch((e) => setError(e.message)), [token]);
+  useEffect(() => { load(); }, [load]);
+  const pick = (m) => { setMetric(m); load(m); };
+  const send = async () => {
+    setBusy(true); setError(null);
+    try { await call(`/public/esg-audit/${encodeURIComponent(token)}/findings`, { metric: metric || undefined, kind, text }); setText(''); load(metric); } catch (e) { setError(e.message); } finally { setBusy(false); }
+  };
+  if (error && !d) return <div style={wrap}><Result status="warning" title="Link not available" subTitle={error} /></div>;
+  if (!d) return <div style={wrap}><Skeleton active /></div>;
+  const tr = d.trace;
+  return (
+    <div style={{ ...wrap, maxWidth: 900 }} data-testid="esg-audit-page">
+      <Text type="secondary">{d.company} · auditor access for {d.auditor}{d.firm ? ` (${d.firm})` : ''}</Text>
+      <Title level={3} style={{ marginTop: 4 }}>ESG figures {d.year}, version {d.version} ({d.status})</Title>
+      <Paragraph>{d.approved_by ? `Approved by ${d.approved_by}${d.approved_at ? ` on ${when(d.approved_at)}` : ''}. ` : ''}Click a figure to see the records behind it.</Paragraph>
+      <Fingerprint ok={d.fingerprint_ok} hash={d.snapshot_hash} />
+      {metric && (
+        <Card size="small" title={`Records behind: ${metric}`} style={{ marginTop: 12 }} extra={<a onClick={() => { setMetric(''); load(); }} role="button" tabIndex={0}>Close</a>}>
+          {!d.show_records ? <Text type="secondary">The company has not shared the records with this link.</Text> : !tr ? <Text type="secondary">No records are listed for this figure.</Text> : (
+            <div style={{ fontSize: 12, overflowX: 'auto' }}>
+              {tr.note && <Paragraph type="secondary" style={{ fontSize: 12 }}>{tr.note}</Paragraph>}
+              <table style={{ borderCollapse: 'collapse', width: '100%' }}><thead><tr>{(tr.columns || []).map((c) => <th key={c} style={{ textAlign: 'left', padding: '3px 6px', borderBottom: '1px solid #ddd' }}>{c}</th>)}</tr></thead>
+                <tbody>{(tr.rows || []).slice(0, 200).map((r, i) => <tr key={i}>{(Array.isArray(r) ? r : Object.values(r)).map((v, k) => <td key={k} style={{ padding: '3px 6px', borderBottom: '1px solid #f5f5f5' }}>{String(v ?? '')}</td>)}</tr>)}</tbody></table>
+              <Text type="secondary">{tr.count} record(s){tr.count > 200 ? ', first 200 shown' : ''}</Text>
+            </div>)}
+        </Card>
+      )}
+      <MetricList metrics={d.metrics} onPick={pick} />
+      <Card size="small" title="Questions, sample requests and findings" style={{ marginTop: 12 }}>
+        {(d.findings || []).map((f) => (
+          <div key={f.id} style={{ padding: '8px 0', borderBottom: '1px solid #f0f0f0' }}>
+            <div><b>{f.kind}</b>{f.metric ? ` · ${f.metric}` : ''} · {when(f.created_at)} · {f.status}</div>
+            <div>{f.text}</div>
+            {f.answer && <Alert style={{ marginTop: 6 }} type="info" message={`Answer: ${f.answer}`} />}
+          </div>))}
+        <Space direction="vertical" style={{ width: '100%', marginTop: 10 }}>
+          <Radio.Group value={kind} onChange={(e) => setKind(e.target.value)} options={[{ value: 'question', label: 'Question' }, { value: 'sample', label: 'Sample request' }, { value: 'finding', label: 'Finding' }]} />
+          {metric && <Text type="secondary">About: {metric}</Text>}
+          <Input.TextArea rows={3} value={text} onChange={(e) => setText(e.target.value)} maxLength={4000} aria-label="Your question or finding" />
+          {error && <Alert type="error" message={error} />}
+          <Button type="primary" loading={busy} disabled={text.trim().length < 5} onClick={send}>Send to {d.company}</Button>
+        </Space>
+      </Card>
+      <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 16 }}>{d.note} This link works until {when(d.expires_at)}.</Paragraph>
+    </div>
+  );
+};
+
+// /esg-report/:token: public page of a published ESG version (figures, materiality, Scope 3), with the fingerprint check.
+export const EsgPublicReportPage = () => {
+  useNoIndex();
+  const { token } = useParams();
+  const [d, setD] = useState(null);
+  const [error, setError] = useState(null);
+  useEffect(() => { call(`/public/esg-report/${encodeURIComponent(token)}`).then((j) => setD(j.data)).catch((e) => setError(e.message)); }, [token]);
+  if (error && !d) return <div style={wrap}><Result status="warning" title="Page not available" subTitle={error} /></div>;
+  if (!d) return <div style={wrap}><Skeleton active /></div>;
+  const mats = (d.materiality?.topics || []).filter((t) => t.material);
+  return (
+    <div style={{ ...wrap, maxWidth: 900 }} data-testid="esg-public-report">
+      <Text type="secondary">{d.company}</Text>
+      <Title level={2} style={{ marginTop: 4 }}>ESG performance {d.year}</Title>
+      {d.intro && <Paragraph>{d.intro}</Paragraph>}
+      <Paragraph type="secondary">Version {d.version}{d.approved_by ? `, approved by ${d.approved_by}` : ''}{d.published_at ? `, published ${when(d.published_at)}` : ''}. Data completeness: {d.completeness_pct}% ({d.measured} of {d.total} figures measured).</Paragraph>
+      <Fingerprint ok={d.fingerprint_ok} hash={d.snapshot_hash} />
+      {mats.length > 0 && <Card size="small" title="Material topics (double materiality)" style={{ marginTop: 12 }}>
+        {mats.map((t) => <div key={t.topic} style={{ padding: '3px 0' }}><b>{t.topic}</b> {t.name} <Text type="secondary">(impact {t.impact ?? '-'}, financial {t.financial ?? '-'})</Text></div>)}</Card>}
+      <MetricList metrics={d.metrics} />
+      {(d.scope3 || []).length > 0 && <Card size="small" title="Scope 3 by category (t CO2e)" style={{ marginTop: 12 }}>
+        {d.scope3.map((c) => <div key={c.category} style={{ display: 'flex', justifyContent: 'space-between', padding: '3px 0' }}><span>{c.category ? `${c.category}. ` : ''}{c.name}</span><b>{fmtN(c.t)}</b></div>)}</Card>}
+      <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 16 }}>{d.note}</Paragraph>
+    </div>
+  );
+};

@@ -2117,18 +2117,96 @@ export const SOLUTIONS = [
       'Climate projections from CMIP6 models (via Open-Meteo) for your sites: 1995-2014 against the 2030s and 2040s',
       'Double materiality assessment and a decarbonisation planner with abatement cost, NPV and payback',
       'Safety data (incidents, outcomes, hours) changes logged in the same audit trail',
-      'Evidence from location checks: water and air quality at your sites, field tests and the ESRS / GRI topics each one supports'
+      'Evidence from location checks: water and air quality at your sites, field tests and the ESRS / GRI topics each one supports',
+      'ESRS disclosure checklist: the requirements of each material topic, with what your figures and records already cover',
+      'Scope 2 both ways: location-based and market-based from your contracts, certificates and residual mix, with quality checks',
+      'Scope 3 by the 15 GHG Protocol categories, with supplier data requests by link and data quality scores',
+      'Emissions bridge (what changed from last year, by source) and intensity per hour worked, revenue or tonne produced',
+      'Read electricity, gas, fuel and water bills with AI; a person checks every figure before it is saved',
+      'Auditor access: a read-only link to a frozen version with the records behind each figure, questions, sample requests and findings',
+      'Public ESG page of a published version with a QR code, the materiality heatmap and a fingerprint check',
+      'Carbon cost scenarios from your own price paths, with the cost saved by your plan and the share of EBITDA',
+      'Target tracking against actual emissions, with a what-if for falling short'
     ],
     industries: ['mining', 'construction', 'manufacturing', 'oil-and-gas', 'chemical'],
-    related: ['environmental-monitoring-software', 'satellite-environmental-monitoring', 'air-water-quality-monitoring-software', 'methane-ldar-flaring-software'],
+    related: ['csrd-esrs-reporting-software', 'scope-3-emissions-software', 'environmental-monitoring-software', 'satellite-environmental-monitoring'],
     note:
       'The XBRL file is a draft for your reporting and assurance process: tag completeness and filing rules must be checked by your auditor or filing agent. Carbon prices used in the planner are the ones you enter, with their source.',
     faqs: [
       { q: 'Is the XBRL file ready to file?', a: 'It is an inline XBRL draft tagged with ESRS taxonomy concepts and checked with an open-source validator. Your auditor or filing agent must review completeness and the filing rules that apply to you.' },
       { q: 'What stops someone editing a published number?', a: 'Publishing locks the year\'s GHG entries and ESG data. Changes need a restatement, which is a new version with a reason. The change log cannot be edited or deleted, and each entry is chained to the previous one.' },
-      { q: 'Where do the climate projections come from?', a: 'From CMIP6 climate models through the Open-Meteo climate service, compared for 1995-2014 against the 2030s and 2040s. The source and licence are shown on the page.' }
+      { q: 'Where do the climate projections come from?', a: 'From CMIP6 climate models through the Open-Meteo climate service, compared for 1995-2014 against the 2030s and 2040s. The source and licence are shown on the page.' },
+      { q: 'Can our auditor check the figures in SafeTrack?', a: 'Yes. Give the auditor a read-only link to a frozen version. They see the figures, open the records behind each one, and send questions, sample requests and findings that you answer in the app. Every step is in the change log.' },
+      { q: 'Is the public ESG page an assurance opinion?', a: 'No. It shows the figures of your published version and checks that they match the approved fingerprint. It says so on the page. Assurance comes from your auditor.' }
     ],
-    keywords: ['ESG reporting software', 'ESRS XBRL', 'CSRD reporting software', 'iXBRL ESG', 'ESG audit trail', 'double materiality assessment tool', 'IFRS S2 reporting', 'GRI reporting software', 'decarbonisation planning', 'climate risk projection', 'carbon accounting software', 'GRI reporting', 'scope 1 2 3 emissions', 'sustainability reporting software']
+    keywords: ['ESG reporting software', 'ESRS XBRL', 'ESG assurance software', 'investor ESG page', 'CSRD reporting software', 'iXBRL ESG', 'ESG audit trail', 'double materiality assessment tool', 'IFRS S2 reporting', 'GRI reporting software', 'decarbonisation planning', 'climate risk projection', 'carbon accounting software', 'GRI reporting', 'scope 1 2 3 emissions', 'sustainability reporting software']
+  },
+  {
+    slug: 'scope-3-emissions-software',
+    name: 'Scope 3 & Carbon Accounting',
+    summary: 'Scope 1, 2 and 3 in one inventory: the 15 Scope 3 categories, supplier data by link, market-based Scope 2 and bills read by AI.',
+    title: 'Scope 3 Emissions & Carbon Accounting Software | SafeTrack Pro',
+    description: 'Carbon accounting for Scopes 1, 2 and 3: the 15 GHG Protocol Scope 3 categories, supplier emissions by link, location- and market-based Scope 2 and AI bill reading.',
+    h1: 'Carbon accounting that reaches your suppliers',
+    lead: 'Keep Scope 1, 2 and 3 in one inventory with the factor and source of every line. Screen the 15 Scope 3 categories, ask suppliers for their figures through a link, report Scope 2 both ways and read utility bills in seconds, with a person confirming every number.',
+    benefits: [
+      { title: 'All 15 categories screened', text: 'Mark each GHG Protocol Scope 3 category relevant or not, with the reason for every exclusion, the method used and a data quality score.' },
+      { title: 'Supplier data, not just averages', text: 'Suppliers answer a short form by link: their Scope 1 and 2, the share allocated to you, renewable electricity and targets. You accept or reject each answer.' },
+      { title: 'Scope 2 both ways', text: 'Location-based from grid factors and market-based from your contracts, certificates and residual mix, with the GHG Protocol quality checks.' }
+    ],
+    capabilities: [
+      'GHG inventory by month and site with the factor, its source and who entered it; the factor is copied so later changes do not alter past figures',
+      'Scope 3 by the 15 GHG Protocol categories: screening, method (supplier-specific, hybrid, average-data, spend-based) and data quality 1 to 5',
+      'Supplier data requests by e-mail link (60 days, no account); accepted answers become supplier-specific category 1 lines',
+      'Market-based Scope 2: power purchase agreements, green tariffs, energy attribute certificates and supplier factors, with vintage and evidence checks',
+      'Read electricity, gas, fuel and water bills (PDF) with AI; nothing is saved until a person checks it',
+      'Emissions bridge by source and intensity per hour worked, revenue or production',
+      'Target tracking with a straight target line, actual emissions each year and a what-if for falling short',
+      'Year lock when the ESG report is published; corrections only as a restatement'
+    ],
+    industries: ['mining', 'construction', 'manufacturing', 'oil-and-gas', 'chemical'],
+    related: ['esg-reporting-software', 'csrd-esrs-reporting-software', 'methane-ldar-flaring-software'],
+    note: 'Emission factors are the ones you choose or enter, with their source. Supplier figures are what the supplier reports; you decide whether to accept them.',
+    faqs: [
+      { q: 'Do suppliers need a SafeTrack account?', a: 'No. They get a link by e-mail that works for 60 days, answer once, and their answer goes only to you. You review it before anything enters your inventory.' },
+      { q: 'What is the difference between location-based and market-based Scope 2?', a: 'Location-based uses the average emission factor of the grid where you use the electricity. Market-based uses what you bought: contracts, green tariffs and certificates, and the residual mix for the rest. ESRS E1-6 asks for both.' },
+      { q: 'Does the AI save bill figures by itself?', a: 'No. It reads the period and quantity from the bill text and shows them to you. You correct anything wrong and press Save. Scanned images without text need typing in.' },
+      { q: 'Which Scope 3 categories are there?', a: 'The 15 categories of the GHG Protocol Corporate Value Chain (Scope 3) Standard, from purchased goods and services to investments. You screen each one and give the reason for any you exclude.' }
+    ],
+    keywords: ['scope 3 emissions software', 'carbon accounting software', 'scope 3 categories', 'supplier emissions data', 'market-based scope 2', 'location-based scope 2', 'GHG inventory software', 'utility bill carbon', 'GHG Protocol scope 3', 'supplier engagement carbon']
+  },
+  {
+    slug: 'csrd-esrs-reporting-software',
+    name: 'CSRD / ESRS Reporting',
+    summary: 'ESRS disclosure checklist from your double materiality, ESRS inline XBRL, auditor access and a public page of the published version.',
+    title: 'CSRD & ESRS Reporting Software with Auditor Access | SafeTrack Pro',
+    description: 'CSRD reporting: double materiality, the ESRS disclosure checklist for your material topics, approval with a tamper-evident log, ESRS inline XBRL and auditor access.',
+    h1: 'From double materiality to an auditor-ready ESRS report',
+    lead: 'Score your topics once and see exactly which ESRS disclosure requirements apply, which your figures and records already cover and what still has to be written. Approve and freeze the version, give your auditor a read-only link, and share the published figures on a public page.',
+    benefits: [
+      { title: 'Know what to report', text: 'ESRS 2 is always listed; each topical standard appears as required when the topic is material, with every disclosure requirement by code.' },
+      { title: 'Built for limited assurance', text: 'The auditor opens a frozen version, sees the records behind each figure and raises questions, sample requests and findings in one place.' },
+      { title: 'Nothing changes after approval', text: 'Approved versions are fingerprinted, the year is locked and the change log is chained, so any edit shows.' }
+    ],
+    capabilities: [
+      'Double materiality assessment with the score basis (management assessment, stakeholder input or both) and a heatmap in the report',
+      'ESRS disclosure checklist for ESRS 2 and E1 to G1, with evidence status (figures, records, to write), owner and reasons for omissions',
+      'Draft, review, four-eyes approval and publication; restatements as new versions with a reason',
+      'ESRS inline XBRL file using EFRAG taxonomy concepts, checked with an open-source XBRL validator',
+      'Auditor access by link (90 days): figures, records behind each figure, questions, sample requests and findings with your answers',
+      'Public ESG page of a published version with a QR code and a fingerprint check',
+      'Climate: CMIP6 projections for your sites and carbon cost scenarios from your own price paths (ESRS E1-9 / IFRS S2)',
+      'Scope 1, 2 (location- and market-based) and 3 by category from the same inventory'
+    ],
+    industries: ['mining', 'construction', 'manufacturing', 'oil-and-gas', 'chemical'],
+    related: ['esg-reporting-software', 'scope-3-emissions-software', 'compliance-management-software'],
+    note: 'The checklist lists ESRS Set 1 disclosure requirements by code and title. Check the full ESRS text, the EFRAG implementation guidance and your national rules before you publish; assurance is given by your auditor.',
+    faqs: [
+      { q: 'Does it tell us which ESRS disclosures apply?', a: 'Yes, from your double materiality assessment. ESRS 2 is always required; a topical standard is listed as required when its topic is material. For climate, the page reminds you that a detailed explanation is needed if you conclude it is not material.' },
+      { q: 'How does the auditor work with it?', a: 'You send a read-only link to a frozen version. The auditor sees the figures, opens the records behind each one and sends questions, sample requests or findings. You answer in the app and everything is logged.' },
+      { q: 'Is SafeTrack an assurance provider?', a: 'No. SafeTrack helps you prepare, approve and evidence the report. Assurance is given by your independent auditor.' }
+    ],
+    keywords: ['CSRD reporting software', 'ESRS reporting software', 'ESRS disclosure requirements', 'double materiality software', 'limited assurance ESG', 'ESRS checklist', 'CSRD compliance tool', 'ESRS E1', 'sustainability statement software', 'ESG auditor portal']
   },
   {
     slug: 'satellite-environmental-monitoring',

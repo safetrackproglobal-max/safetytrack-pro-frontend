@@ -506,6 +506,57 @@ export const HELP_ARTICLES = [
       'The ESG report PDF now has the double materiality heatmap and the Scope 3 table.'],
     links: [['ESG reporting', '/esg?tab=scope3']],
   },
+  {
+    id: 'esg-esrs-checklist', cat: 'company-tools', title: 'See which ESRS disclosures you must report',
+    keywords: 'esrs disclosure requirements checklist csrd material topics esrs 2 e1 s1 g1 omission readiness',
+    summary: 'ESG reporting > ESRS disclosures lists the disclosure requirements of ESRS Set 1 for your material topics and shows what is already covered.',
+    steps: [
+      'Score your topics on the Materiality tab. A topic at or above the threshold is material.',
+      'Open ESRS disclosures. ESRS 2 is always required; each material topic shows its requirements by code.',
+      'Each line shows the evidence: "Figures in SafeTrack", "Records to write from" or "To write", with a link to the place in SafeTrack.',
+      'Press Update to set the status, owner and a note. "Not applicable" needs the reason.',
+    ],
+    notes: ['The list gives codes and titles. Check the full ESRS text and EFRAG implementation guidance for each datapoint before you publish.'],
+    links: [['ESRS disclosures', '/esg?tab=disclosures']],
+  },
+  {
+    id: 'esg-scope2-market', cat: 'company-tools', title: 'Report Scope 2 location-based and market-based, and read bills with AI',
+    keywords: 'scope 2 market based location based residual mix certificates rec go i-rec ppa green tariff bill reader electricity gas fuel water',
+    summary: 'ESG reporting > Scope 2 & energy shows Scope 2 both ways and reads utility bills for you to confirm.',
+    steps: [
+      'Add your electricity to the GHG inventory as usual (location-based factors).',
+      'On Scope 2 & energy press Add for each contract or certificate: kind, MWh, vintage, reference and evidence.',
+      'Enter the residual mix factor of your market with its source; the uncovered electricity uses it.',
+      'Drop a PDF bill on "Read a bill with AI", check the quantity, month and factor, then press Save.',
+    ],
+    notes: ['Quality checks flag old certificate vintages, missing evidence and more certificates than electricity used.', 'Revenue, production and EBITDA entered here are used for intensity and carbon cost scenarios.'],
+    links: [['Scope 2 & energy', '/esg?tab=scope2']],
+  },
+  {
+    id: 'esg-assurance', cat: 'company-tools', title: 'Give your auditor access and share a public ESG page',
+    keywords: 'auditor access assurance limited assurance sample request findings public esg page investors qr fingerprint',
+    summary: 'ESG reporting > Assurance & sharing gives an auditor a read-only link to a frozen version and makes a public page of a published version.',
+    steps: [
+      'Freeze a version first (Versions & audit: send it for review, approve, publish).',
+      'Press "Give an auditor access", choose the version and enter the auditor. They get a link for 90 days.',
+      'The auditor opens the records behind each figure and sends questions, sample requests or findings. Answer them on the same tab, then close them.',
+      'For investors and customers, press "Make a page" for a published version and share the link or QR code.',
+    ],
+    notes: ['The public page shows only published figures and checks the fingerprint each time it opens. It is not an assurance opinion.'],
+    links: [['Assurance & sharing', '/esg?tab=assurance']],
+  },
+  {
+    id: 'esg-scenarios', cat: 'company-tools', title: 'Model carbon cost scenarios (IFRS S2 / ESRS E1-9)',
+    keywords: 'carbon price scenario transition risk ifrs s2 esrs e1-9 ebitda cost decarbonisation pathway',
+    summary: 'ESG reporting > Climate outlook turns your own carbon price paths into a cost per year on your emissions pathway.',
+    steps: [
+      'Set a GHG target and add decarbonisation projects (Decarbonisation tab) so the pathway exists.',
+      'On Climate outlook press "Add scenario": name, where the prices come from, prices by year and the share not charged.',
+      'The table shows the total cost with your plan, what the plan saves and the peak year as a share of EBITDA (enter EBITDA on Scope 2 & energy).',
+    ],
+    notes: ['The prices are yours, with their source. This is scenario analysis, not a forecast.'],
+    links: [['Climate outlook', '/esg?tab=climate']],
+  },
   // ---- Troubleshooting
   {
     id: 'ts-sign-in', cat: 'troubleshooting', title: 'I cannot sign in',
@@ -572,6 +623,9 @@ export const HELP_ARTICLES = [
 
 // What's new: only things that are live. Newest first. Keep each line short and true.
 export const RELEASE_NOTES = [
+  ['2026-12-28', [
+    'ESG: ESRS disclosure checklist from your materiality, Scope 2 location- and market-based, bills read by AI, emissions bridge and intensity, auditor access with findings, public ESG page of a published version, and carbon cost scenarios.',
+  ]],
   ['2026-12-27', [
     'Enterprise settings: sign-in addresses on api.safetrackproglobal.com, a live check of your address for network rules, clearer API key access levels, key review and rotation, and webhook states.',
     'Where you are signed in: readable devices, how each session signed in, two-factor shown and repeat sessions grouped.',

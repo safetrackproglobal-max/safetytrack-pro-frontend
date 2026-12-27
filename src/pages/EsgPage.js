@@ -9,6 +9,7 @@ import { apiDownload, apiGet } from '../services/api';
 import { EsgCharts, EsgChecks, EsgClimate, EsgNarrative, EsgReadiness } from './EsgCharts';
 import { EsgClimateOutlook, EsgData, EsgFrameworks, EsgMateriality, EsgPlan, EsgSettings, EsgTraceDrawer, EsgVersions } from './EsgAdvanced';
 import { EsgMethaneScreening, EsgScope3, EsgTargetTracking } from './EsgValueChain';
+import { EsgAssurance, EsgBridge, EsgDisclosures, EsgScenarios, EsgScope2 } from './EsgPro';
 
 const { Title, Text, Paragraph } = Typography;
 const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
@@ -20,8 +21,8 @@ const LINK = { 'Environmental > GHG emissions': '/environmental-management?tab=g
   'EHS tools > Legal register': '/legal-register', CAPA: '/capa', 'Environmental > Incidents': '/environmental-management' };
 
 const fmt = (v) => (typeof v === 'number' ? v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : v);
-const TABS = [['report', 'Report'], ['versions', 'Versions & audit'], ['frameworks', 'Frameworks'], ['data', 'ESG data'], ['scope3', 'Value chain (Scope 3)'], ['materiality', 'Materiality'],
-  ['climate', 'Climate outlook'], ['plan', 'Decarbonisation']];
+const TABS = [['report', 'Report'], ['versions', 'Versions & audit'], ['frameworks', 'Frameworks'], ['data', 'ESG data'], ['scope2', 'Scope 2 & energy'], ['scope3', 'Value chain (Scope 3)'], ['materiality', 'Materiality'],
+  ['disclosures', 'ESRS disclosures'], ['climate', 'Climate outlook'], ['plan', 'Decarbonisation'], ['assurance', 'Assurance & sharing']];
 const FWC = { GRI: 'green', 'IFRS S2': 'blue', ESRS: 'purple', TCFD: 'cyan', SASB: 'orange' };
 
 export default function EsgPage() {
@@ -65,11 +66,15 @@ export default function EsgPage() {
       {tab === 'data' && <EsgData year={year} onChanged={() => setRev((r) => r + 1)} />}
       {tab === 'materiality' && <EsgMateriality year={year} />}
       {tab === 'scope3' && <EsgScope3 key={rev} year={year} />}
-      {tab === 'climate' && <><EsgMethaneScreening /><EsgClimateOutlook key={rev} onSettings={() => setSettings(true)} /></>}
+      {tab === 'scope2' && <EsgScope2 key={`s2${rev}`} year={year} />}
+      {tab === 'disclosures' && <EsgDisclosures key={`d${rev}`} year={year} />}
+      {tab === 'assurance' && <EsgAssurance key={`a${rev}`} year={year} />}
+      {tab === 'climate' && <><EsgScenarios /><EsgMethaneScreening /><EsgClimateOutlook key={rev} onSettings={() => setSettings(true)} /></>}
       {tab === 'plan' && <><EsgTargetTracking key={`t${rev}`} /><EsgPlan key={rev} onSettings={() => setSettings(true)} /></>}
       {tab === 'report' && <>
       <EsgReadiness year={year} d={d} />
       <EsgChecks year={year} onGo={(to) => history.push(to)} />
+      <EsgBridge year={year} />
       <EsgCharts year={year} />
       <EsgClimate year={year} location={location} setLocation={setLocation} />
       <EsgNarrative year={year} location={location} />

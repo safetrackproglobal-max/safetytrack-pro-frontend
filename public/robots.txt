@@ -27,6 +27,8 @@ Disallow: /contractor-portal/
 Disallow: /transmittal/
 Disallow: /rfi/
 Disallow: /esg-supplier/
+Disallow: /esg-audit/
+Disallow: /esg-report/
 Disallow: /_next
 Disallow: /cart
 Disallow: /checkout

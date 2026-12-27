@@ -222,6 +222,8 @@ const CnSwmsPage = lazyPage(() => import('./pages/CnPublic').then((m) => ({ defa
 const CnTransmittalPage = lazyPage(() => import('./pages/CnPublic').then((m) => ({ default: m.TransmittalPage })));
 const CnRfiPage = lazyPage(() => import('./pages/CnPublic').then((m) => ({ default: m.RfiAnswerPage })));
 const EsgSupplierPage = lazyPage(() => import('./pages/CnPublic').then((m) => ({ default: m.EsgSupplierPage })));
+const EsgAuditPage = lazyPage(() => import('./pages/CnPublic').then((m) => ({ default: m.EsgAuditPage })));
+const EsgPublicReportPage = lazyPage(() => import('./pages/CnPublic').then((m) => ({ default: m.EsgPublicReportPage })));
 const QrOpenPage = lazyPage(() => import('./pages/QrOpenPage'));
 const ContractorsPage = lazyPage(() => import('./pages/ContractorsPage'));
 const InspectionsPage = lazyPage(() => import('./pages/InspectionsPage'));
@@ -563,6 +565,8 @@ const AppContent = () => {
           <Route path="/transmittal/:token"><CnTransmittalPage /></Route>
           <Route path="/rfi/:token"><CnRfiPage /></Route>
           <Route path="/esg-supplier/:token"><EsgSupplierPage /></Route>
+          <Route path="/esg-audit/:token"><EsgAuditPage /></Route>
+          <Route path="/esg-report/:token"><EsgPublicReportPage /></Route>
           <Route path="/verify/:id"><VerifyCertificatePage /></Route>
           <Route path="/shared/:token"><SharedRecordPage /></Route>
           <Route path="/lift/:token"><LiftSharePage /></Route>
