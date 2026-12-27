@@ -24,6 +24,9 @@ Disallow: /settings
 Disallow: /shared/
 Disallow: /lift/
 Disallow: /contractor-portal/
+Disallow: /transmittal/
+Disallow: /rfi/
+Disallow: /esg-supplier/
 Disallow: /_next
 Disallow: /cart
 Disallow: /checkout

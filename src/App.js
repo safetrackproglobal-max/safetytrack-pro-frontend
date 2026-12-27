@@ -221,6 +221,7 @@ const CnInductionPage = lazyPage(() => import('./pages/CnPublic').then((m) => ({
 const CnSwmsPage = lazyPage(() => import('./pages/CnPublic').then((m) => ({ default: m.SwmsSignPage })));
 const CnTransmittalPage = lazyPage(() => import('./pages/CnPublic').then((m) => ({ default: m.TransmittalPage })));
 const CnRfiPage = lazyPage(() => import('./pages/CnPublic').then((m) => ({ default: m.RfiAnswerPage })));
+const EsgSupplierPage = lazyPage(() => import('./pages/CnPublic').then((m) => ({ default: m.EsgSupplierPage })));
 const QrOpenPage = lazyPage(() => import('./pages/QrOpenPage'));
 const ContractorsPage = lazyPage(() => import('./pages/ContractorsPage'));
 const InspectionsPage = lazyPage(() => import('./pages/InspectionsPage'));
@@ -561,6 +562,7 @@ const AppContent = () => {
           <Route path="/swms/:token"><CnSwmsPage /></Route>
           <Route path="/transmittal/:token"><CnTransmittalPage /></Route>
           <Route path="/rfi/:token"><CnRfiPage /></Route>
+          <Route path="/esg-supplier/:token"><EsgSupplierPage /></Route>
           <Route path="/verify/:id"><VerifyCertificatePage /></Route>
           <Route path="/shared/:token"><SharedRecordPage /></Route>
           <Route path="/lift/:token"><LiftSharePage /></Route>

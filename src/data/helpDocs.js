@@ -490,6 +490,22 @@ export const HELP_ARTICLES = [
     notes: ['Webhooks come from our service to your address; allow incoming HTTPS to that address and check the signature on each request.'],
     links: [['System status', '/status']],
   },
+  {
+    id: 'esg-scope3', cat: 'company-tools', title: 'Report Scope 3 by category and ask suppliers for their figures',
+    keywords: 'scope 3 value chain categories ghg protocol supplier emissions request data quality purchased goods csrd esrs e1 ifrs s2 target tracking',
+    summary: 'The ESG page has a "Value chain (Scope 3)" tab: screen the 15 GHG Protocol categories, give each Scope 3 line a category, and ask suppliers for their emissions through a link.',
+    steps: [
+      'Open ESG reporting > Value chain (Scope 3) and choose the year.',
+      'For each category press Screen: say if it is relevant, why not if it is excluded, the main method and the data quality (1 best to 5).',
+      'Give every Scope 3 line a category in "Scope 3 lines without a category".',
+      'Press "Ask a supplier", enter the supplier and an e-mail address. They get a link (60 days, no account) to give their Scope 1 and 2, the share allocated to you, renewable electricity, targets and safety figures.',
+      'When they answer, press Review. Accept adds a category 1 line with their figure (supplier-specific); Reject needs a note. Nothing is added without your decision.',
+      'On the Decarbonisation tab, Target tracking shows your actual emissions each year against the straight line to your target.',
+    ],
+    notes: ['A published year is locked: screening and categories can then only change through a new version (restatement).',
+      'The ESG report PDF now has the double materiality heatmap and the Scope 3 table.'],
+    links: [['ESG reporting', '/esg?tab=scope3']],
+  },
   // ---- Troubleshooting
   {
     id: 'ts-sign-in', cat: 'troubleshooting', title: 'I cannot sign in',
@@ -562,6 +578,9 @@ export const RELEASE_NOTES = [
     'Live sensors: the air around each site from an air quality model, and readings entered by hand.',
     'Construction document control: drawing register with revisions, transmittals with receipt links and RFIs answered by link.',
     'Help centre: sections for IT and administrators and for troubleshooting, and "Was this helpful?" on each article.',
+    'ESG: Scope 3 by the 15 GHG Protocol categories with data quality, supplier data requests by link, target tracking against actual emissions, methane screening on the climate tab, and a materiality heatmap in the report PDF.',
+    'Permits: linked hazards and records (risk assessment, SDS, lift plan, excavation, equipment) checked before work starts; blocked permits show why and can raise an action.',
+    'Mining: ground movement from satellite radar on the Ground TARP and Monitoring tabs.',
   ]],
   ['2026-12-26', [
     'Company single sign-on (SAML 2.0 / OpenID Connect), automatic provisioning (SCIM 2.0), company roles, audit trail, API keys and webhooks.',

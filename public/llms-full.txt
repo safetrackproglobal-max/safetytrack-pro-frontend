@@ -984,6 +984,17 @@ If your network filters web traffic, allow these addresses over HTTPS (port 443)
 4. hospital.safetrackproglobal.com: only if you use the hospital safety site.
 Note: Webhooks come from our service to your address; allow incoming HTTPS to that address and check the signature on each request.
 
+## Report Scope 3 by category and ask suppliers for their figures
+The ESG page has a "Value chain (Scope 3)" tab: screen the 15 GHG Protocol categories, give each Scope 3 line a category, and ask suppliers for their emissions through a link.
+1. Open ESG reporting > Value chain (Scope 3) and choose the year.
+2. For each category press Screen: say if it is relevant, why not if it is excluded, the main method and the data quality (1 best to 5).
+3. Give every Scope 3 line a category in "Scope 3 lines without a category".
+4. Press "Ask a supplier", enter the supplier and an e-mail address. They get a link (60 days, no account) to give their Scope 1 and 2, the share allocated to you, renewable electricity, targets and safety figures.
+5. When they answer, press Review. Accept adds a category 1 line with their figure (supplier-specific); Reject needs a note. Nothing is added without your decision.
+6. On the Decarbonisation tab, Target tracking shows your actual emissions each year against the straight line to your target.
+Note: A published year is locked: screening and categories can then only change through a new version (restatement).
+Note: The ESG report PDF now has the double materiality heatmap and the Scope 3 table.
+
 ## I cannot sign in
 Most sign-in problems have a clear message on the sign-in page. Here is what each one means.
 1. Wrong password several times: sign-in to the account is paused for a while. You can still sign in from a network you have used before, or press "Forgot password?" on the sign-in page.

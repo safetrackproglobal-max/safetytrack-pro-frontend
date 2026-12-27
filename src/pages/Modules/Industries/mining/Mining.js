@@ -9,6 +9,7 @@ import { apiGet, apiPost } from '../../../../services/api';
 import { Exposure, Fleet, Monitoring, TagBoard } from './Mining2';
 import { ControlRoom } from './ControlRoom';
 import MiningProximity from './MiningProximity';
+import GroundMovementCard from '../../../../components/satellite/GroundMovementCard';
 
 const { Text, Paragraph } = Typography;
 const err = (e) => e?.response?.data?.error || e?.data?.error || e?.message || 'Something went wrong';
@@ -251,12 +252,12 @@ export const useMiningTabs = (enabled) => (enabled ? [
   { key: 'controlroom', label: <span><AlertOutlined /> Fatal risk control room</span>, children: <ControlRoom /> },
   { key: 'controls', label: <span><SafetyOutlined /> Critical controls</span>, children: <Controls /> },
   { key: 'fatigue', label: <span><AlertOutlined /> Fit for shift</span>, children: <Fatigue /> },
-  { key: 'tarp', label: <span><AimOutlined /> Ground TARP</span>, children: <Tarps /> },
+  { key: 'tarp', label: <span><AimOutlined /> Ground TARP</span>, children: <><GroundMovementCard kinds={['mine', 'tailings']} title="Pit walls and tailings: ground movement from satellite radar" /><Tarps /></> },
   { key: 'blast', label: <span><FireOutlined /> Blasting</span>, children: <Blasts /> },
   { key: 'tagboard', label: <span><TeamOutlined /> Underground tag board</span>, children: <TagBoard /> },
   { key: 'exposure', label: <span><CloudOutlined /> Dust & silica</span>, children: <Exposure /> },
   { key: 'fleet', label: <span><CarOutlined /> Fleet pre-start</span>, children: <Fleet /> },
-  { key: 'monitoring', label: <span><LineChartOutlined /> Monitoring & sensors</span>, children: <Monitoring /> },
+  { key: 'monitoring', label: <span><LineChartOutlined /> Monitoring & sensors</span>, children: <><GroundMovementCard kinds={['mine', 'tailings']} /><Monitoring /></> },
   { key: 'proximity', label: <span><CarOutlined /> Proximity & collision</span>, children: <MiningProximity /> },
 ] : []);
 

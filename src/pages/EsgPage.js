@@ -8,6 +8,7 @@ import { FileExcelOutlined, FilePdfOutlined, LockOutlined, SettingOutlined } fro
 import { apiDownload, apiGet } from '../services/api';
 import { EsgCharts, EsgChecks, EsgClimate, EsgNarrative, EsgReadiness } from './EsgCharts';
 import { EsgClimateOutlook, EsgData, EsgFrameworks, EsgMateriality, EsgPlan, EsgSettings, EsgTraceDrawer, EsgVersions } from './EsgAdvanced';
+import { EsgMethaneScreening, EsgScope3, EsgTargetTracking } from './EsgValueChain';
 
 const { Title, Text, Paragraph } = Typography;
 const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
@@ -19,7 +20,7 @@ const LINK = { 'Environmental > GHG emissions': '/environmental-management?tab=g
   'EHS tools > Legal register': '/legal-register', CAPA: '/capa', 'Environmental > Incidents': '/environmental-management' };
 
 const fmt = (v) => (typeof v === 'number' ? v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : v);
-const TABS = [['report', 'Report'], ['versions', 'Versions & audit'], ['frameworks', 'Frameworks'], ['data', 'ESG data'], ['materiality', 'Materiality'],
+const TABS = [['report', 'Report'], ['versions', 'Versions & audit'], ['frameworks', 'Frameworks'], ['data', 'ESG data'], ['scope3', 'Value chain (Scope 3)'], ['materiality', 'Materiality'],
   ['climate', 'Climate outlook'], ['plan', 'Decarbonisation']];
 const FWC = { GRI: 'green', 'IFRS S2': 'blue', ESRS: 'purple', TCFD: 'cyan', SASB: 'orange' };
 
@@ -63,8 +64,9 @@ export default function EsgPage() {
       {tab === 'frameworks' && <EsgFrameworks key={rev} year={year} onTrace={setTrace} />}
       {tab === 'data' && <EsgData year={year} onChanged={() => setRev((r) => r + 1)} />}
       {tab === 'materiality' && <EsgMateriality year={year} />}
-      {tab === 'climate' && <EsgClimateOutlook key={rev} onSettings={() => setSettings(true)} />}
-      {tab === 'plan' && <EsgPlan key={rev} onSettings={() => setSettings(true)} />}
+      {tab === 'scope3' && <EsgScope3 key={rev} year={year} />}
+      {tab === 'climate' && <><EsgMethaneScreening /><EsgClimateOutlook key={rev} onSettings={() => setSettings(true)} /></>}
+      {tab === 'plan' && <><EsgTargetTracking key={`t${rev}`} /><EsgPlan key={rev} onSettings={() => setSettings(true)} /></>}
       {tab === 'report' && <>
       <EsgReadiness year={year} d={d} />
       <EsgChecks year={year} onGo={(to) => history.push(to)} />

@@ -262,3 +262,72 @@ export const RfiAnswerPage = () => {
     </div>
   );
 };
+
+// /esg-supplier/:token: a supplier gives its emissions and a few ESG figures for one customer and year (no login).
+export const EsgSupplierPage = () => {
+  useNoIndex();
+  const { token } = useParams();
+  const [d, setD] = useState(null);
+  const [error, setError] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const [f, setF] = useState({ respondent_name: '', respondent_role: '', scope1_t: '', scope2_t: '', allocated_t: '', method: '', verified: false,
+    renewable_pct: '', has_target: '', target_text: '', ltifr: '', human_rights_policy: false, notes: '' });
+  const set = (k) => (e) => setF({ ...f, [k]: e && e.target ? (e.target.type === 'checkbox' ? e.target.checked : e.target.value) : e });
+  useEffect(() => { call(`/public/esg-supplier/${encodeURIComponent(token)}`).then((j) => setD(j.data)).catch((e) => setError(e.message)); }, [token]);
+  const send = async () => {
+    setBusy(true); setError(null);
+    const body = { ...f };
+    ['scope1_t', 'scope2_t', 'allocated_t', 'renewable_pct', 'ltifr'].forEach((k) => { body[k] = body[k] === '' ? null : Number(String(body[k]).replace(',', '.')); });
+    if (!body.has_target) delete body.has_target;
+    try { await call(`/public/esg-supplier/${encodeURIComponent(token)}`, body); setDone(true); } catch (e) { setError(e.message); } finally { setBusy(false); }
+  };
+  if (error && !d) return <div style={wrap}><Result status="warning" title="Link not available" subTitle={error} /></div>;
+  if (!d) return <div style={wrap}><Skeleton active /></div>;
+  if (done || d.status === 'answered') return <div style={wrap}><Result status="success" title="Thank you" subTitle={`Your figures were sent to ${d.customer}.`} /></div>;
+  if (d.status === 'expired') return <div style={wrap}><Result status="warning" title="This link has expired" subTitle={`Ask ${d.customer} to send it again.`} /></div>;
+  const lab = (t, hint) => <div style={{ marginTop: 10 }}><Text strong>{t}</Text>{hint && <div><Text type="secondary" style={{ fontSize: 12 }}>{hint}</Text></div>}</div>;
+  return (
+    <div style={wrap} data-testid="esg-supplier-page">
+      <Text type="secondary">{d.customer}</Text>
+      <Title level={3} style={{ marginTop: 4 }}>Emissions and ESG figures for {d.year}</Title>
+      <Paragraph>{d.customer} asks {d.supplier_name} for these figures for its value-chain (Scope 3) report. Give what you have; leave the rest empty. Your answer goes only to {d.customer}.</Paragraph>
+      {d.message && <Alert type="info" message={d.message} style={{ marginBottom: 12 }} />}
+      <Card size="small" title="Greenhouse gas emissions (t CO2e)">
+        {lab('Your Scope 1 emissions', 'Fuel burned and gases released by your own operations')}
+        <Input inputMode="decimal" value={f.scope1_t} onChange={set('scope1_t')} aria-label="Scope 1" />
+        {lab('Your Scope 2 emissions', 'Electricity and heat you buy')}
+        <Input inputMode="decimal" value={f.scope2_t} onChange={set('scope2_t')} aria-label="Scope 2" />
+        {lab(`Part of your emissions caused by what you supplied to ${d.customer}`, 'Your Scope 1 + 2 share for their orders')}
+        <Input inputMode="decimal" value={f.allocated_t} onChange={set('allocated_t')} aria-label="Allocated to customer" />
+        {lab('How you worked out that share', 'For example: by tonnes delivered, by revenue, by machine hours')}
+        <Input.TextArea rows={2} maxLength={500} value={f.method} onChange={set('method')} aria-label="Allocation method" />
+        <div style={{ marginTop: 10 }}><label><input type="checkbox" checked={f.verified} onChange={set('verified')} /> Our emissions were checked by an independent verifier</label></div>
+      </Card>
+      <Card size="small" title="Energy, targets and people" style={{ marginTop: 12 }}>
+        {lab('Renewable electricity (% of your electricity)')}
+        <Input inputMode="decimal" value={f.renewable_pct} onChange={set('renewable_pct')} aria-label="Renewable electricity percent" />
+        {lab('Climate target')}
+        <select value={f.has_target} onChange={set('has_target')} aria-label="Climate target" style={{ width: '100%', padding: 6, borderRadius: 6, border: '1px solid #d9d9d9' }}>
+          <option value="">Choose</option><option value="none">No target</option><option value="set">We set our own target</option><option value="validated">Our target is validated by an outside body</option>
+        </select>
+        {lab('Target in a few words (optional)')}
+        <Input maxLength={300} value={f.target_text} onChange={set('target_text')} aria-label="Target text" />
+        {lab('Lost-time injury frequency rate (optional)', 'Lost-time injuries per million hours worked')}
+        <Input inputMode="decimal" value={f.ltifr} onChange={set('ltifr')} aria-label="LTIFR" />
+        <div style={{ marginTop: 10 }}><label><input type="checkbox" checked={f.human_rights_policy} onChange={set('human_rights_policy')} /> We have a written human rights / modern slavery policy</label></div>
+        {lab('Notes (optional)')}
+        <Input.TextArea rows={2} maxLength={1000} value={f.notes} onChange={set('notes')} aria-label="Notes" />
+      </Card>
+      <Card size="small" title="Who is answering" style={{ marginTop: 12 }}>
+        <Space direction="vertical" style={{ width: '100%' }}>
+          <Input placeholder="Your full name" value={f.respondent_name} onChange={set('respondent_name')} aria-label="Your full name" />
+          <Input placeholder="Your job title (optional)" value={f.respondent_role} onChange={set('respondent_role')} aria-label="Your job title" />
+          {error && <Alert type="error" message={error} />}
+          <Button type="primary" block loading={busy} disabled={f.respondent_name.trim().length < 2} onClick={send}>Send to {d.customer}</Button>
+        </Space>
+      </Card>
+      <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 16 }}>You can answer once. The link works until {when(d.expires_at)}.</Paragraph>
+    </div>
+  );
+};
