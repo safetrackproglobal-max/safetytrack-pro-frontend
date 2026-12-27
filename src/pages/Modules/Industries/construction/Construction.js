@@ -14,6 +14,7 @@ import { DigPermits, Falls, Health, ProjectKpis, Subcontractors, Traffic } from 
 import { Demolition, Electrical, Heat, Lookahead, SitePlan } from './CnPart3';
 import { DesignRisks, Fatigue, FireWatch, Induction, LegalPack, Plant, Swms, Welfare, Wellbeing } from './CnPart4';
 import { Drops } from '../oilgas/OilGas2';
+import { DrawingRegister, Rfis, Transmittals } from './CnDocControl';
 
 const { Text, Paragraph } = Typography;
 const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
@@ -219,4 +220,7 @@ export const useConstructionTabs = (enabled) => (enabled ? [
   { key: 'welfare', label: <span><CheckCircleOutlined /> Welfare and housing</span>, children: <Welfare /> },
   { key: 'plant', label: <span><WarningOutlined /> Plant and people</span>, children: <Plant /> },
   { key: 'firewatch', label: <span><WarningOutlined /> Fire watch</span>, children: <FireWatch /> },
+  { key: 'dcreg', label: <span><BuildOutlined /> Drawing register</span>, children: <DrawingRegister /> },
+  { key: 'dctr', label: <span><BuildOutlined /> Transmittals</span>, children: <Transmittals /> },
+  { key: 'dcrfi', label: <span><BuildOutlined /> RFIs</span>, children: <Rfis /> },
 ] : []);

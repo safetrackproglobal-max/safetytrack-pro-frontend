@@ -116,6 +116,11 @@ const BY_INDUSTRY = {
       i('design', 'Design risks', 'Risks the design could not remove', <ApartmentOutlined />),
       { key: 'lift-link', label: 'Lifting operations', hint: 'Lift plans and crane checks', icon: <ApartmentOutlined />, to: '/lifting' },
     ] },
+    { key: 'g-docs', label: 'Document control', icon: <BuildOutlined />, items: [
+      i('dcreg', 'Drawing register', 'Revisions, review codes, is it current?', <BuildOutlined />),
+      i('dctr', 'Transmittals', 'Send drawings, track who confirmed', <BuildOutlined />),
+      i('dcrfi', 'RFIs', 'Questions to the designer, with due dates', <BuildOutlined />),
+    ] },
   ],
   healthcare: [
     { key: 'g-clinical', label: 'Lab and clinical', icon: <MedicineBoxOutlined />, items: [

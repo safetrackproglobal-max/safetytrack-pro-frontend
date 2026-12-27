@@ -142,3 +142,123 @@ export const SwmsSignPage = () => {
     </div>
   );
 };
+
+// ------------------------------------------------------------------ construction document control (no login)
+const useNoIndex = () => useEffect(() => {
+  const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex, nofollow'; document.head.appendChild(m);
+  return () => m.remove();
+}, []);
+const kb = (n) => (n ? (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`) : '');
+const when = (v) => (v ? new Date(v).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+
+// /transmittal/:token: what was sent, download each file, confirm receipt; told when a revision was superseded.
+export const TransmittalPage = () => {
+  useNoIndex();
+  const { token } = useParams();
+  const [d, setD] = useState(null);
+  const [error, setError] = useState(null);
+  const [name, setName] = useState('');
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { call(`/public/transmittal/${encodeURIComponent(token)}`).then((j) => setD(j.data)).catch((e) => setError(e.message)); }, [token]);
+  const ack = async () => {
+    setBusy(true); setError(null);
+    try { const j = await call(`/public/transmittal/${encodeURIComponent(token)}`, { name, note }); setD(j.data); } catch (e) { setError(e.message); } finally { setBusy(false); }
+  };
+  if (error && !d) return <div style={wrap}><Result status="warning" title="Link not available" subTitle={error} /></div>;
+  if (!d) return <div style={wrap}><Skeleton active /></div>;
+  const sup = d.items.filter((i) => i.superseded).length;
+  return (
+    <div style={wrap}>
+      <Text type="secondary">{d.company}</Text>
+      <Title level={3} style={{ marginTop: 4 }}>Transmittal {d.number}</Title>
+      <Paragraph><b>{d.subject}</b><br />Purpose: {d.purpose} · Sent {when(d.sent_at)}{d.respond_by ? ` · Respond by ${when(d.respond_by)}` : ''}<br />To: {d.to}{d.firm ? ` (${d.firm})` : ''}</Paragraph>
+      {d.message && <Alert type="info" message={d.message} style={{ marginBottom: 12 }} />}
+      {sup > 0 && <Alert type="error" showIcon style={{ marginBottom: 12 }} message={`${sup} document(s) below have been replaced by a newer revision. Do not build from them.`} />}
+      <Card size="small" title={`Documents (${d.items.length})`} style={{ marginBottom: 12 }}>
+        {d.items.map((i) => (
+          <div key={i.id} style={{ padding: '8px 0', borderBottom: '1px solid #f0f0f0' }}>
+            <div><b>{i.number}</b> rev {i.rev} · {i.status}</div>
+            <div>{i.title}</div>
+            {i.note && <Alert type="error" style={{ margin: '6px 0' }} message={i.note} />}
+            <a href={`${API_BASE}/public/transmittal/${encodeURIComponent(token)}/file/${i.id}`} rel="noopener noreferrer">Download {i.filename || 'file'}</a> <Text type="secondary">{kb(i.size)}</Text>
+          </div>
+        ))}
+      </Card>
+      {d.acknowledged_at ? (
+        <Result status="success" title="Receipt confirmed" subTitle={`Confirmed by ${d.acknowledged_by} on ${when(d.acknowledged_at)}.`} />
+      ) : (
+        <Card size="small" title="Confirm you received these documents">
+          <Space direction="vertical" style={{ width: '100%' }}>
+            <Input placeholder="Your full name" value={name} onChange={(e) => setName(e.target.value)} aria-label="Your full name" />
+            <Input.TextArea placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={500} aria-label="Note" />
+            {error && <Alert type="error" message={error} />}
+            <Button type="primary" block loading={busy} disabled={name.trim().length < 3} onClick={ack}>Confirm receipt</Button>
+          </Space>
+        </Card>
+      )}
+      <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 16 }}>This link is personal to you and works until {when(d.expires_at)}.</Paragraph>
+    </div>
+  );
+};
+
+// /rfi/:token: the designer reads the RFI and answers it without an account.
+export const RfiAnswerPage = () => {
+  useNoIndex();
+  const { token } = useParams();
+  const [d, setD] = useState(null);
+  const [error, setError] = useState(null);
+  const [f, setF] = useState({ answer: '', name: '', cost_impact: undefined, time_impact: undefined, needs_revision: false });
+  const [files, setFiles] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const base = `${API_BASE}/public/rfi/${encodeURIComponent(token)}`;
+  useEffect(() => { call(`/public/rfi/${encodeURIComponent(token)}`).then((j) => setD(j.data)).catch((e) => setError(e.message)); }, [token]);
+  const send = async () => {
+    setBusy(true); setError(null);
+    const fd = new FormData();
+    Object.entries(f).forEach(([k, v]) => { if (v != null && v !== '') fd.append(k, typeof v === 'boolean' ? String(v) : v); });
+    [...files].slice(0, 10).forEach((x) => fd.append('files', x));
+    try {
+      const r = await fetch(base, { method: 'POST', credentials: 'omit', body: fd });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'Something went wrong. Please try again.');
+      setD(j.data);
+    } catch (e) { setError(e.message); } finally { setBusy(false); }
+  };
+  if (error && !d) return <div style={wrap}><Result status="warning" title="Link not available" subTitle={error} /></div>;
+  if (!d) return <div style={wrap}><Skeleton active /></div>;
+  const impacts = Object.entries(d.impacts || {}).map(([k, v]) => ({ value: k, label: v }));
+  return (
+    <div style={wrap}>
+      <Text type="secondary">{d.company} · request for information</Text>
+      <Title level={3} style={{ marginTop: 4 }}>{d.number}: {d.subject}</Title>
+      <Paragraph>
+        {d.discipline}{d.location ? ` · ${d.location}` : ''}{d.required_by ? ` · Answer needed by ${when(d.required_by)}` : ''}
+        {d.priority === 'urgent' && <> · <Text type="danger">Urgent: work is waiting</Text></>}
+      </Paragraph>
+      <Card size="small" title="Question" style={{ marginBottom: 12 }}>
+        <Paragraph style={{ whiteSpace: 'pre-wrap' }}>{d.question}</Paragraph>
+        {d.proposal && <Paragraph style={{ whiteSpace: 'pre-wrap' }}><b>Contractor&apos;s proposal:</b> {d.proposal}</Paragraph>}
+        {d.docs.length > 0 && <Paragraph><b>Drawings:</b> {d.docs.map((x) => `${x.number} (${x.title})`).join(', ')}</Paragraph>}
+        {d.files.filter((x) => x.side === 'question').map((x) => <div key={x.id}><a href={`${base}/file/${x.id}`} rel="noopener noreferrer">{x.filename}</a> <Text type="secondary">{kb(x.size)}</Text></div>)}
+      </Card>
+      {d.status !== 'open' ? (
+        <Result status="success" title="Answered" subTitle={d.answered_by_name ? `Answered by ${d.answered_by_name} on ${when(d.answered_at)}.` : 'This RFI is no longer open.'}
+          extra={d.answer && <Paragraph style={{ whiteSpace: 'pre-wrap', textAlign: 'left' }}>{d.answer}</Paragraph>} />
+      ) : (
+        <Card size="small" title="Your answer">
+          <Space direction="vertical" style={{ width: '100%' }}>
+            <Input.TextArea rows={6} value={f.answer} onChange={(e) => setF({ ...f, answer: e.target.value })} maxLength={6000} placeholder="Your answer" aria-label="Your answer" />
+            <Select allowClear placeholder="Cost impact?" value={f.cost_impact} onChange={(v) => setF({ ...f, cost_impact: v })} options={impacts} style={{ width: '100%' }} aria-label="Cost impact" />
+            <Select allowClear placeholder="Time impact?" value={f.time_impact} onChange={(v) => setF({ ...f, time_impact: v })} options={impacts} style={{ width: '100%' }} aria-label="Time impact" />
+            <Checkbox checked={f.needs_revision} onChange={(e) => setF({ ...f, needs_revision: e.target.checked })}>A drawing will be revised</Checkbox>
+            <input type="file" multiple onChange={(e) => setFiles(e.target.files)} aria-label="Attach sketches or marked-up drawings" />
+            <Input placeholder="Your full name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} aria-label="Your full name" />
+            {error && <Alert type="error" message={error} />}
+            <Button type="primary" block loading={busy} disabled={f.answer.trim().length < 3 || f.name.trim().length < 3} onClick={send}>Send answer</Button>
+          </Space>
+        </Card>
+      )}
+    </div>
+  );
+};
