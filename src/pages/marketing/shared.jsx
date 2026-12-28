@@ -204,19 +204,7 @@ export function CtaBand({ title = 'Ready to see SafeTrack Pro in action?', prima
   );
 }
 
-/* ---------- Real app screenshots (demo company, example data) ---------- */
-const shotImg = (s, big) => {
-  const base = `/img/app/${s.id}`;
-  const set = s.phone ? `${base}-390.webp 390w, ${base}-780.webp 780w` : `${base}-640.webp 640w, ${base}-1280.webp 1280w`;
-  const [w, h] = s.phone ? [390, 844] : [1280, 800];
-  return (
-    <img src={s.phone ? `${base}-780.webp` : `${base}-1280.webp`} srcSet={set} width={w} height={h} loading="lazy" decoding="async"
-      sizes={s.phone ? '(max-width: 640px) 60vw, 260px' : big ? '(max-width: 960px) 100vw, 1040px' : '(max-width: 960px) 100vw, 520px'}
-      alt={`SafeTrack Pro screen: ${s.caption}`} />
-  );
-};
-
-// styled highlights for pages without a screenshot: coloured glass tiles from the page's own benefits
+/* ---------- Coloured highlight tiles on every product and industry page (user choice 2026-12-28) ---------- */
 const HL_ICONS = ['◆', '●', '▲', '■'];
 export function Highlights({ items, title, variant = 'aurora' }) {
   if (!items || !items.length) return null;
@@ -229,48 +217,9 @@ export function Highlights({ items, title, variant = 'aurora' }) {
             {items.slice(0, 4).map((b, i) => (
               <div key={b.title} className={`mk-hl-tile mk-hl-${i}`}>
                 <span className="mk-hl-icon" aria-hidden>{HL_ICONS[i]}</span>
-                <h3>{b.title}</h3><p>{b.text}</p>
+                <h3>{b.title}</h3>{b.text && <p>{b.text}</p>}
               </div>))}
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function ProductShots({ shots, title = 'Inside SafeTrack Pro', variant = 'aurora', fallback, fallbackTitle }) {
-  if (!shots || !shots.length) return fallback ? <Highlights items={fallback} title={fallbackTitle || 'At a glance'} variant={variant} /> : null;
-  const desk = shots.filter((s) => !s.phone);
-  const phone = shots.filter((s) => s.phone);
-  const [first, ...rest] = desk;
-  return (
-    <section className="mk-section" aria-label={title}>
-      <div className="mk-container">
-        <h2 className="mk-h2">{title}</h2>
-        <div className={`mk-shots mk-shots-${variant}`} data-testid="product-shots">
-          <div className={`mk-shots-grid${phone.length ? ' has-phone' : ''}`}>
-            {first && (
-              <figure className="mk-shot mk-shot-main">
-                <div className="mk-browser"><div className="mk-browser-bar"><i /><i /><i /><span>{first.caption}</span></div>{shotImg(first, true)}</div>
-                <figcaption>{first.caption}</figcaption>
-              </figure>
-            )}
-            {phone.length > 0 && (
-              <div className="mk-phones">
-                {phone.map((s) => <figure key={s.id} className="mk-shot"><div className="mk-phone">{shotImg(s)}</div><figcaption>{s.caption}</figcaption></figure>)}
-              </div>
-            )}
-          </div>
-          {rest.length > 0 && (
-            <div className="mk-shots-row">
-              {rest.map((s) => (
-                <figure key={s.id} className="mk-shot">
-                  <div className="mk-browser"><div className="mk-browser-bar"><i /><i /><i /><span>{s.caption}</span></div>{shotImg(s)}</div>
-                  <figcaption>{s.caption}</figcaption>
-                </figure>))}
-            </div>
-          )}
-          <p className="mk-shots-note">Screens from the SafeTrack Pro demo company, with example data.</p>
         </div>
       </div>
     </section>

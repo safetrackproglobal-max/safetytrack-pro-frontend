@@ -730,7 +730,7 @@ export const RELEASE_NOTES = [
     'PDF editor: pictures, find text with highlight all, watermark, page numbers, header and footer, and merging another PDF.',
     'Chemicals: an overview of what needs doing, a store layout planner, QR labels on containers that are scanned to record use and moves, an emergency responder pack, and CAPA from spills and exposure results.',
     'ESG: reconciliation with invoices and payroll, explanations of changes, AI narrative preview and approval, CSV import, evidence files, figure owners, section sign-off, version compare, approval record, XBRL validation report and a board view.',
-    'Public product pages: real screens from the app.',
+    'Public product and industry pages: a new coloured highlights section.',
     'Chemicals: stocktake by scanning, store quantity limits, reorders through approval, an air monitoring plan, substitution reviews, SDS requests to suppliers and reactivity groups confirmed in one step.',
     'ESG: ESRS disclosure checklist from your materiality, Scope 2 location- and market-based, bills read by AI, emissions bridge and intensity, auditor access with findings, public ESG page of a published version, and carbon cost scenarios.',
   ]],

@@ -20,10 +20,9 @@ import {
   RelatedSolutions,
   FaqList,
   CtaBand,
-  ProductShots,
+  Highlights,
   buildPageJsonLd
 } from './shared';
-import { SHOT_STYLE, shotsFor } from '../../data/productShots';
 
 export default function SolutionPage({ slug }) {
   const page = SOLUTIONS_BY_SLUG[slug];
@@ -69,7 +68,7 @@ export default function SolutionPage({ slug }) {
         primary={page.cta}
       />
 
-      <ProductShots shots={shotsFor(slug)} variant={SHOT_STYLE} fallback={page.benefits} fallbackTitle={`${page.name} at a glance`} />
+      <Highlights items={page.benefits} title={`${page.name} at a glance`} />
 
       {page.video && (
         <Section title="See it working">
