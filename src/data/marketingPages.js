@@ -1155,7 +1155,14 @@ export const SOLUTIONS = [
       "Store layout planner: cabinet type for each chemical, cabinets split when chemicals react, cabinets not to place side by side",
       "Container QR labels with phone scanning: use, receipt, opening, stock count, move and disposal, with a usage log and days of stock left",
       "Emergency responder pack (PDF): chemicals by store with UN numbers, amounts, special dangers and spill kit and eyewash status",
-      "CAPA from a spill or an exposure result over the limit; chemical items on the Today on site board"
+      "CAPA from a spill or an exposure result over the limit; chemical items on the Today on site board",
+      "Stocktake by scanning: every container in a store is scanned, containers not found are listed and amounts are updated when the count closes",
+      "Store quantity limits you enter (licence, fire certificate, local rules), added up in litres or kilograms, checked on moves, deliveries and requests",
+      "Low stock reorders sent through new-chemical approval with the same checks before purchase",
+      "Air monitoring plan per exposure group, with the next sample moved on by each result and reminders before it is due",
+      "Substitution reviews for carcinogens, mutagens, reproductive toxicants, sensitisers and fatal-toxicity chemicals, with alternatives, decision and review date",
+      "SDS review requests e-mailed to suppliers in one step, or automatically before the review date (off by default)",
+      "Suggested reactivity groups from the SDS hazard codes and PubChem, confirmed in one step"
     ],
     "industries": [
       "chemical",
@@ -5413,8 +5420,11 @@ const SOLUTION_EXTRAS = {
       { q: 'How does the store planner decide what goes together?', a: 'It gives each chemical a cabinet type from the hazards in its SDS (flammable, oxidiser, corrosive, toxic, water-reactive and others), then splits a cabinet when two chemicals in it react according to the EPA compatibility chart. It is a planning guide: your country rules and the supplier SDS come first.' },
       { q: 'What happens when someone scans a container label?', a: 'After signing in they see the chemical, its pictograms and hazards and the stock left, and can record what they used, received, opened or counted. Moving it next to a chemical it can react with is stopped and the reason shown. A container that failed its peroxide test shows Do not use.' },
       { q: 'What is in the responder pack?', a: 'A PDF for the fire service or emergency team: the chemicals in each store with UN numbers and amounts, special dangers such as water-reactive or peroxide-forming chemicals, and whether each store has an in-date spill kit and eyewash.' },
+      { q: 'Does it know the legal storage limits for my country?', a: 'No. You enter the limits that apply to you, from your licence, fire certificate, insurer or local rules, for each store and hazard type. SafeTrack Pro adds up the register against them and warns before a move, delivery or purchase would go over.' },
+      { q: 'How is a chemical stocktake done?', a: 'A supervisor starts a count for a store. Staff scan each container label with a phone and enter the amount. When the count is closed, the register amounts are updated, containers found in the wrong store are moved and containers not found are listed until they turn up or are written off.' },
+      { q: 'How often should air monitoring be repeated?', a: 'You set the interval for each exposure group. SafeTrack Pro suggests one from the latest result, following the approach in the informative annex of EN 689:2018, and brings the next sample forward to three months when a result is over the limit.' },
     ],
-    keywords: ['chemical container tracking', 'chemical barcode inventory', 'chemical QR code inventory', 'chemical storage segregation', 'chemical storage plan', 'chemical cabinet segregation'],
+    keywords: ['chemical stocktake', 'chemical inventory audit', 'chemical storage quantity limits', 'chemical substitution', 'air monitoring schedule', 'SDS update request', 'chemical reorder', 'chemical container tracking', 'chemical barcode inventory', 'chemical QR code inventory', 'chemical storage segregation', 'chemical storage plan', 'chemical cabinet segregation'],
   },
   'safety-inspection-software': {
     faqs: [

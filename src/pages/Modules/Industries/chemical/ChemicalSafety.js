@@ -12,6 +12,7 @@ import {
 } from '@ant-design/icons';
 import chemicalService, { chemErr } from '../../../../services/chemicalService';
 import { UsageLog } from './ChemicalPart5';
+import { ReorderButton } from './ChemicalPart6';
 
 const { Title, Text, Paragraph } = Typography;
 const LEVEL = { critical: 'red', high: 'volcano', medium: 'orange' };
@@ -289,6 +290,10 @@ const ItemDrawer = ({ item, groups, canManage, onClose, onChanged }) => {
               {sub?.pubchem_url && <Paragraph style={{ marginTop: 8 }}><a href={sub.pubchem_url} target="_blank" rel="noopener noreferrer">Open the full source record</a></Paragraph>}
             </>
           ) : <Alert type="info" showIcon message="Added by hand: no reference data linked. Use the supplier SDS." />}
+          {item.status === 'in_use' && item.min_quantity != null && item.quantity != null && item.quantity <= item.min_quantity && (
+            <Alert type="warning" showIcon style={{ marginTop: 16 }} message={`Low stock: ${item.quantity} ${item.unit || ''} left (reorder below ${item.min_quantity})`}
+              action={<ReorderButton size="small" item={item} onDone={onChanged} />} />
+          )}
           <UsageLog item={item} canManage={canManage} onChanged={onChanged} />
           {canManage && (
             <Space style={{ marginTop: 16 }} wrap>

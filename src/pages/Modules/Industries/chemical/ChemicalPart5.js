@@ -10,6 +10,7 @@ import {
 } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import { apiDownload, apiGet, apiPost } from '../../../../services/api';
+import { ScanExtras } from './ChemicalPart6';
 
 const { Text, Paragraph, Title } = Typography;
 const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
@@ -356,10 +357,10 @@ const RecordForm = ({ unit, kinds, onSubmit, busy }) => {
 
 const useRecorder = (path, onSaved) => {
   const [busy, setBusy] = useState(false);
-  const submit = async (v, reset, confirm = false) => {
+  const submit = async (v, reset, confirm = false, confirmLimit = false) => {
     setBusy(true);
     try {
-      const r = await apiPost(path, { ...v, confirm });
+      const r = await apiPost(path, { ...v, confirm, confirm_limit: confirmLimit });
       (r.data.warnings || []).forEach((w) => message.warning(w, 6));
       message.success('Saved'); reset(); onSaved(r.data);
     } catch (e) {
@@ -369,7 +370,13 @@ const useRecorder = (path, onSaved) => {
           title: 'Stop: it can react with chemicals there', okText: 'Move anyway', okButtonProps: { danger: true },
           content: (<div><Paragraph>{d.error}</Paragraph><ul>{(d.conflicts || []).map((c) => <li key={c.name}><b>{c.name}</b>: {c.why.join('; ')}</li>)}</ul>
             <Paragraph type="secondary">To move it anyway, write in the note how they are kept apart (cabinet, distance, spill trays), then press Move anyway.</Paragraph></div>),
-          onOk: () => submit(v, reset, true),
+          onOk: () => submit(v, reset, true, confirmLimit),
+        });
+      } else if (d.code === 'LIMIT') {
+        Modal.confirm({
+          title: 'This takes the store over its quantity limit', okText: 'Move anyway', okButtonProps: { danger: true },
+          content: (<div><Paragraph>{d.error}</Paragraph><Paragraph type="secondary">To move it anyway, write in the note why and for how long, then press Move anyway.</Paragraph></div>),
+          onOk: () => submit(v, reset, confirm, true),
         });
       } else message.error(err(e));
     } finally { setBusy(false); }
@@ -445,7 +452,8 @@ export const ChemScanPage = () => {
         <Statistic style={{ marginTop: 8 }} title="In stock" value={it.quantity == null ? 'Not known' : fmt(it.quantity)} suffix={it.quantity == null ? '' : it.unit} />
       </Card>
       {d.do_not_use && <Alert type="error" showIcon style={{ marginBottom: 12 }} message="Do not use" description={d.do_not_use} />}
-      {(it.issues || []).filter((x) => x.kind !== 'peroxide_high').map((x) => <Alert key={x.kind} type={x.level === 'high' ? 'error' : 'warning'} showIcon style={{ marginBottom: 8 }} message={x.text} />)}
+      {(it.issues || []).filter((x) => x.kind !== 'peroxide_high' && !(x.kind === 'low_stock' && (d.low_stock || d.reorder))).map((x) => <Alert key={x.kind} type={x.level === 'high' ? 'error' : 'warning'} showIcon style={{ marginBottom: 8 }} message={x.text} />)}
+      <ScanExtras d={d} token={token} onChanged={load} />
       {it.status === 'in_use' ? (
         <Card title="Record" size="small" style={{ borderRadius: 14, marginBottom: 12 }}>
           <RecordForm unit={it.unit} kinds={['use', 'receive', 'count', 'open', 'move', ...(d.can_manage ? ['dispose'] : [])]} busy={rec.busy} onSubmit={rec.submit} />

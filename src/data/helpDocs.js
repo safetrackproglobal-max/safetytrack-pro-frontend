@@ -604,6 +604,46 @@ export const HELP_ARTICLES = [
     notes: ['The QR label is for tracking only. The supplier GHS label must stay on the container.'],
     links: [['Container QR labels', '/hse-management/industry/chemical?tab=labels']],
   },
+  {
+    id: 'chem-stocktake', cat: 'company-tools', title: 'Do a chemical stocktake',
+    keywords: 'stocktake stock take inventory count audit scan missing containers found wrong store write off',
+    summary: 'Scan every container in a store; the register is updated and containers not found are listed.',
+    steps: [
+      'A supervisor opens Chemicals > Stocktake, chooses a store (or every store) and presses Start a stocktake.',
+      'Staff scan each container QR label with the phone camera, enter the amount and press Count for this stocktake. Containers without a label can be ticked Found on the computer.',
+      'A container scanned in a store the register does not have it in is shown as found here. It is moved when the count is closed.',
+      'The supervisor presses Close and update the register. Counted amounts become stock counts in the usage log.',
+      'Containers not found stay on the chemical overview until they are scanned again or written off with a note.',
+    ],
+    links: [['Stocktake', '/hse-management/industry/chemical?tab=stocktake']],
+  },
+  {
+    id: 'chem-limits-reorders', cat: 'company-tools', title: 'Store limits and reorders',
+    keywords: 'store limit quantity limit maximum litres kilograms licence fire certificate reorder low stock purchase approval',
+    summary: 'Enter the quantity limits for each store; reorder low stock through New chemical approval.',
+    steps: [
+      'Open Chemicals > Store limits and press Add a limit. Choose the store, the hazard type (or all chemicals), the largest amount in litres or kilograms and where the limit comes from.',
+      'The table shows how much the register holds against each limit. Containers in other units, such as cylinders, are listed as not counted.',
+      'A move that takes a store over a limit needs a note. A delivery over it is saved with a warning. A new chemical or reorder over it is blocked until a supervisor approves with conditions.',
+      'When a chemical is at its reorder level, press Request a reorder in Low stock and reorders, in the chemical record or on the scan page.',
+      'A supervisor approves it in New chemical approval. When it arrives, press It has arrived: record the delivery and the stock goes up.',
+    ],
+    notes: ['The limits are the ones you enter. SafeTrack Pro does not hold legal limits for each country.'],
+    links: [['Store limits', '/hse-management/industry/chemical?tab=limits'], ['Low stock and reorders', '/hse-management/industry/chemical?tab=reorder']],
+  },
+  {
+    id: 'chem-monitoring-substitution', cat: 'company-tools', title: 'Air monitoring plan, substitution and SDS requests',
+    keywords: 'air monitoring plan sampling schedule exposure group en 689 substitution carcinogen cmr alternative sds supplier request email automatic reactivity groups confirm',
+    summary: 'Plan when each exposure group is sampled, record safer alternatives for high-hazard chemicals and ask suppliers for the latest SDS.',
+    steps: [
+      'Chemicals > Air monitoring plan: press Plan sampling, or Plan it on a suggestion made from your results and risk assessments. The next date moves on when a result is recorded for the same group and substance.',
+      'Chemicals > Substitution lists chemicals that can cause cancer, genetic or fertility harm, are fatal or sensitise. Start a review, add the alternatives looked at and record the decision.',
+      'A decision to replace, reduce or stop can become a CAPA from the chemical overview. A decision to keep it is reviewed again in 12 months and is used as the alternative note on later reorders.',
+      'Chemicals > SDS requests lists sheets due for review. Add the supplier e-mail and press E-mail all due, or turn on automatic requests with your reply address.',
+      'Chemicals > Reactivity groups shows the suggested groups from SDS hazard codes and PubChem. Check them against SDS section 10 and press Confirm.',
+    ],
+    links: [['Air monitoring plan', '/hse-management/industry/chemical?tab=exposureplan'], ['Substitution', '/hse-management/industry/chemical?tab=substitution'], ['SDS requests', '/hse-management/industry/chemical?tab=sdsrequests']],
+  },
   // ---- Troubleshooting
   {
     id: 'ts-sign-in', cat: 'troubleshooting', title: 'I cannot sign in',
@@ -674,6 +714,7 @@ export const RELEASE_NOTES = [
     'AI documents: every document type opens its own full template (permits for over 60 jobs rebuilt, 22 new forms such as COSHH, manual handling, lone working, fire risk, Take 5 and lifting plan), and your company name and logo appear on AI-written documents too.',
     'PDF editor: pictures, find text with highlight all, watermark, page numbers, header and footer, and merging another PDF.',
     'Chemicals: an overview of what needs doing, a store layout planner, QR labels on containers that are scanned to record use and moves, an emergency responder pack, and CAPA from spills and exposure results.',
+    'Chemicals: stocktake by scanning, store quantity limits, reorders through approval, an air monitoring plan, substitution reviews, SDS requests to suppliers and reactivity groups confirmed in one step.',
     'ESG: ESRS disclosure checklist from your materiality, Scope 2 location- and market-based, bills read by AI, emissions bridge and intensity, auditor access with findings, public ESG page of a published version, and carbon cost scenarios.',
   ]],
   ['2026-12-27', [

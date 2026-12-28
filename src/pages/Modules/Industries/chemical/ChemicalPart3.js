@@ -53,7 +53,7 @@ export const Approval = ({ groups, onAdded }) => {
     try {
       const r = await apiPut(`/chem/requests/${view.id}`, { action, note });
       setView(r.data); setNote(''); load();
-      if (action === 'add') { message.success('Added to the chemical register'); onAdded && onAdded(); }
+      if (action === 'add') { message.success(view.kind === 'reorder' ? 'Delivery recorded: the stock is updated' : 'Added to the chemical register'); onAdded && onAdded(); }
     } catch (e) { if (e?.data?.checks) setView({ ...view, checks: e.data.checks }); message.error(err(e)); }
   };
   const ST = { submitted: 'gold', approved: 'blue', rejected: 'red', added: 'green' };
@@ -66,7 +66,7 @@ export const Approval = ({ groups, onAdded }) => {
       <Table rowKey="id" size="middle" loading={!d} dataSource={d?.data || []} scroll={{ x: 760 }} pagination={{ pageSize: 15, showSizeChanger: false }}
         onRow={(r) => ({ onClick: () => { setNote(''); setView(r); }, style: { cursor: 'pointer' } })} locale={{ emptyText: <Empty description="No requests yet" /> }}
         columns={[
-          { title: 'Chemical', render: (_, r) => <div><Text strong>{r.name}</Text>{r.cas ? <Text type="secondary"> {r.cas}</Text> : null}<div><Text type="secondary" style={{ fontSize: 12 }}>{r.purpose}</Text></div></div> },
+          { title: 'Chemical', render: (_, r) => <div><Text strong>{r.name}</Text>{r.kind === 'reorder' && <Tag color="purple" style={{ marginLeft: 6 }}>Reorder</Tag>}{r.cas ? <Text type="secondary"> {r.cas}</Text> : null}<div><Text type="secondary" style={{ fontSize: 12 }}>{r.purpose}</Text></div></div> },
           { title: 'Store at', dataIndex: 'location' }, { title: 'By', dataIndex: 'requested_by' },
           { title: 'Checks', render: (_, r) => (r.blocked ? <Tag color="red">{r.checks.filter((c) => c.level === 'block').length} to fix</Tag> : <Tag color="green">no blockers</Tag>) },
           { title: 'Status', dataIndex: 'status', render: (s) => <Tag color={ST[s]}>{s}</Tag> },
@@ -110,7 +110,7 @@ export const Approval = ({ groups, onAdded }) => {
                 <Space style={{ marginTop: 8 }}><Button type="primary" onClick={() => act('approve')}>Approve</Button><Button danger onClick={() => act('reject')}>Reject</Button></Space>
               </>
             )}
-            {view.status === 'approved' && <Button type="primary" style={{ marginTop: 8 }} onClick={() => act('add')}>It has arrived: add to the register</Button>}
+            {view.status === 'approved' && <Button type="primary" style={{ marginTop: 8 }} onClick={() => act('add')}>{view.kind === 'reorder' ? 'It has arrived: record the delivery' : 'It has arrived: add to the register'}</Button>}
           </>
         )}
       </Drawer>

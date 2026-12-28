@@ -19,6 +19,7 @@ import { Approval, ChemExposure, MajorHazard, Spill } from './chemical/ChemicalP
 import { ChemAnalytics, ChemAssessments, EmergencyCover, HealthChecks } from './chemical/ChemicalPart4';
 import ChemicalFolders from './chemical/ChemicalFolders';
 import { ChemOverview, ContainerLabels, StorePlanner } from './chemical/ChemicalPart5';
+import { ExposurePlan, GroupsReview, Reorders, SdsRequests, StoreLimits, Stocktake, Substitution } from './chemical/ChemicalPart6';
 import SdsRegister from '../../../components/sds/SdsRegister';
 import SatelliteAnalytics from '../../../components/satellite/SatelliteAnalytics';
 import { useOilGasTabs } from './oilgas/OilGas';
@@ -191,11 +192,18 @@ const IndustryWorkspace = ({ industryId }) => {
           ...chem.tabs,
           { key: 'storeplan', label: <span><AppstoreOutlined /> Store planner</span>, children: <StorePlanner register={chem.ctx?.data?.items} /> },
           { key: 'labels', label: <span><QrcodeOutlined /> Container QR labels</span>, children: <ContainerLabels register={chem.ctx?.data?.items} /> },
+          { key: 'groups', label: <span><SafetyCertificateOutlined /> Reactivity groups</span>, children: <GroupsReview onSaved={chem.ctx?.reload} /> },
+          { key: 'stocktake', label: <span><QrcodeOutlined /> Stocktake</span>, children: <Stocktake /> },
+          { key: 'limits', label: <span><AppstoreOutlined /> Store limits</span>, children: <StoreLimits /> },
+          { key: 'reorder', label: <span><CheckSquareOutlined /> Low stock and reorders</span>, children: <Reorders onTab={(k) => history.replace({ pathname: location.pathname, search: `?tab=${k}` })} /> },
+          { key: 'sdsrequests', label: <span><SafetyCertificateOutlined /> SDS requests</span>, children: <SdsRequests /> },
           { key: 'sds', label: <span><SafetyCertificateOutlined /> Safety data sheets</span>, children: <SdsRegister embedded compact /> },
           { key: 'lab', label: <span><ExperimentOutlined /> Chemical lab</span>, children: <ChemicalLab /> },
           { key: 'waste', label: <span><DeleteRowOutlined /> Waste</span>, children: <ChemicalWaste register={chem.ctx?.data?.items} groups={chem.ctx?.groups} /> },
           { key: 'approval', label: <span><CheckSquareOutlined /> New chemical approval</span>, children: <Approval groups={chem.ctx?.groups} onAdded={chem.ctx?.reload} /> },
           { key: 'exposure', label: <span><CloudOutlined /> Exposure monitoring</span>, children: <ChemExposure register={chem.ctx?.data?.items} /> },
+          { key: 'exposureplan', label: <span><CloudOutlined /> Air monitoring plan</span>, children: <ExposurePlan register={chem.ctx?.data?.items} /> },
+          { key: 'substitution', label: <span><CheckSquareOutlined /> Substitution</span>, children: <Substitution /> },
           { key: 'majorhazard', label: <span><ClusterOutlined /> Major-hazard thresholds</span>, children: <MajorHazard /> },
           { key: 'spill', label: <span><ThunderboltOutlined /> Spill response</span>, children: <Spill register={chem.ctx?.data?.items} /> },
           { key: 'assessment', label: <span><CheckSquareOutlined /> Risk assessment</span>, children: <ChemAssessments register={chem.ctx?.data?.items} /> },
