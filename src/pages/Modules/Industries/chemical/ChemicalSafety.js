@@ -11,6 +11,7 @@ import {
   SearchOutlined, SwapOutlined, UploadOutlined,
 } from '@ant-design/icons';
 import chemicalService, { chemErr } from '../../../../services/chemicalService';
+import { UsageLog } from './ChemicalPart5';
 
 const { Title, Text, Paragraph } = Typography;
 const LEVEL = { critical: 'red', high: 'volcano', medium: 'orange' };
@@ -288,6 +289,7 @@ const ItemDrawer = ({ item, groups, canManage, onClose, onChanged }) => {
               {sub?.pubchem_url && <Paragraph style={{ marginTop: 8 }}><a href={sub.pubchem_url} target="_blank" rel="noopener noreferrer">Open the full source record</a></Paragraph>}
             </>
           ) : <Alert type="info" showIcon message="Added by hand: no reference data linked. Use the supplier SDS." />}
+          <UsageLog item={item} canManage={canManage} onChanged={onChanged} />
           {canManage && (
             <Space style={{ marginTop: 16 }} wrap>
               {item.status === 'in_use'

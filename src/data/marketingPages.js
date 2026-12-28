@@ -1120,15 +1120,19 @@ export const SOLUTIONS = [
   {
     "slug": "chemical-safety-software",
     "name": "Chemical Safety",
-    "summary": "Chemical register with SDS data, storage compatibility, new-chemical approval, exposure monitoring and major-hazard thresholds.",
+    "summary": "Chemical register with SDS data, a store layout planner, container QR scanning, new-chemical approval, exposure monitoring and major-hazard thresholds.",
     "title": "Chemical Safety Management Software | SafeTrack Pro Global",
-    "description": "Chemical safety software: chemical register with PubChem and SDS data, storage compatibility checks, new-chemical approval, exposure monitoring (TWA, STEL, mixtures), Seveso III and OSHA PSM threshold screening and spill response.",
+    "description": "Chemical safety software: register with SDS data, store layout planner, container QR scanning, exposure monitoring, Seveso and PSM thresholds, responder pack.",
     "h1": "Chemical safety that checks before it goes wrong",
     "lead": "Keep every chemical, where it is stored and its safety data in one register. Before a new chemical is bought, the system checks what it will be stored next to, whether a safer alternative is needed and whether the site moves closer to a legal threshold.",
     "benefits": [
       {
         "title": "Storage you can trust",
-        "text": "Compatibility checks between chemicals stored together, using the EPA chemical compatibility chart groups."
+        "text": "Compatibility checks between chemicals stored together, using the EPA chemical compatibility chart groups, and a planner that shows which chemicals can share a cabinet."
+      },
+      {
+        "title": "Every container tracked from a phone",
+        "text": "Print a QR label for each container. Scanning it records use, receipt, opening, stock counts and moves, and stops a move next to a chemical it can react with."
       },
       {
         "title": "Approval before purchase",
@@ -1146,7 +1150,12 @@ export const SOLUTIONS = [
       "Exposure monitoring: 8-hour TWA, STEL, action level, mixture index",
       "Major-hazard screening against Seveso III Annex I and OSHA 1910.119 Appendix A",
       "Spill response guide from hazards and SDS text, spill reports and close-out",
-      "Hazardous waste containers and collection records; lab calculators"
+      "Hazardous waste containers and collection records; lab calculators",
+      "Chemical overview: what needs doing now, stores with their hazard mix, recent container activity",
+      "Store layout planner: cabinet type for each chemical, cabinets split when chemicals react, cabinets not to place side by side",
+      "Container QR labels with phone scanning: use, receipt, opening, stock count, move and disposal, with a usage log and days of stock left",
+      "Emergency responder pack (PDF): chemicals by store with UN numbers, amounts, special dangers and spill kit and eyewash status",
+      "CAPA from a spill or an exposure result over the limit; chemical items on the Today on site board"
     ],
     "industries": [
       "chemical",
@@ -5401,7 +5410,11 @@ const SOLUTION_EXTRAS = {
     faqs: [
       { q: 'Can I track where each chemical is stored?', a: 'Yes. Each record holds its location and quantity, and storage compatibility checks warn when incompatible groups share a store.' },
       { q: 'Can staff read the SDS on a phone?', a: 'Yes. Each chemical gets a QR code that opens its safety data sheet, with translations and read-aloud for workers who need them.' },
+      { q: 'How does the store planner decide what goes together?', a: 'It gives each chemical a cabinet type from the hazards in its SDS (flammable, oxidiser, corrosive, toxic, water-reactive and others), then splits a cabinet when two chemicals in it react according to the EPA compatibility chart. It is a planning guide: your country rules and the supplier SDS come first.' },
+      { q: 'What happens when someone scans a container label?', a: 'After signing in they see the chemical, its pictograms and hazards and the stock left, and can record what they used, received, opened or counted. Moving it next to a chemical it can react with is stopped and the reason shown. A container that failed its peroxide test shows Do not use.' },
+      { q: 'What is in the responder pack?', a: 'A PDF for the fire service or emergency team: the chemicals in each store with UN numbers and amounts, special dangers such as water-reactive or peroxide-forming chemicals, and whether each store has an in-date spill kit and eyewash.' },
     ],
+    keywords: ['chemical container tracking', 'chemical barcode inventory', 'chemical QR code inventory', 'chemical storage segregation', 'chemical storage plan', 'chemical cabinet segregation'],
   },
   'safety-inspection-software': {
     faqs: [

@@ -164,7 +164,10 @@ function LoginPage() {
       return;
     }
     message.success('Welcome back!');
-    history.push(redirectTo);
+    // a chemical container QR scanned before signing in: go back to that container (internal path, fixed pattern only)
+    const back = sessionStorage.getItem('st_after_login');
+    sessionStorage.removeItem('st_after_login');
+    history.push(redirectTo === '/dashboard' && back && /^\/chem\/c\/[A-Za-z0-9_-]{8,32}$/.test(back) ? back : redirectTo);
   };
 
   // ============================================

@@ -41,6 +41,7 @@ Disallow: /app.html
 Disallow: /sds/
 Disallow: /sds-site/
 Disallow: /tag/
+Disallow: /chem/c/
 Disallow: /signin/
 Disallow: /verify/
 Disallow: /sds-offline

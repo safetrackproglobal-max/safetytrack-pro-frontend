@@ -238,6 +238,7 @@ const SurveyPublicPage = lazyPage(() => import('./pages/ehs/SurveyPublicPage'));
 const EmergencyCardPage = lazyPage(() => import('./pages/ehs/EmergencyCardPage'));
 const WorkplaceVoicePage = lazyPage(() => import('./pages/WorkplaceVoicePage'));
 const EquipmentTagPage = lazyPage(() => import('./pages/EquipmentTagPage'));
+const ChemScanPage = lazyPage(() => import('./pages/Modules/Industries/chemical/ChemicalPart5').then((m) => ({ default: m.ChemScanPage })));
 const PublicSdsPage = lazyPage(() => import('./pages/PublicSdsPage'));
 const PublicSdsSitePage = lazyPage(() => import('./pages/PublicSdsSitePage'));
 const SdsOfflinePage = lazyPage(() => import('./pages/SdsOfflinePage'));
@@ -555,6 +556,7 @@ const AppContent = () => {
 
           {/* Equipment QR safety tag (status for the company, or public when the company allows it) */}
           <Route path="/tag/:token"><EquipmentTagPage /></Route>
+          <Route path="/chem/c/:token"><ChemScanPage /></Route>
           <Route path="/sds/:token"><PublicSdsPage /></Route>
           <Route path="/sds-site/:token"><PublicSdsSitePage /></Route>
           <Route path="/sds-offline"><SdsOfflinePage /></Route>

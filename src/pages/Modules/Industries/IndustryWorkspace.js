@@ -18,6 +18,7 @@ import ChemicalWaste from './chemical/ChemicalWaste';
 import { Approval, ChemExposure, MajorHazard, Spill } from './chemical/ChemicalPart3';
 import { ChemAnalytics, ChemAssessments, EmergencyCover, HealthChecks } from './chemical/ChemicalPart4';
 import ChemicalFolders from './chemical/ChemicalFolders';
+import { ChemOverview, ContainerLabels, StorePlanner } from './chemical/ChemicalPart5';
 import SdsRegister from '../../../components/sds/SdsRegister';
 import SatelliteAnalytics from '../../../components/satellite/SatelliteAnalytics';
 import { useOilGasTabs } from './oilgas/OilGas';
@@ -31,7 +32,7 @@ import { useAviationTabs } from './aviation/Aviation';
 import IndustryHeader from './IndustryHeader';
 import IndustryHazards from './IndustryHazards';
 import { industryGroups } from './industryNav';
-import { BuildOutlined, GoldOutlined, MedicineBoxOutlined, RocketOutlined } from '@ant-design/icons';
+import { AppstoreOutlined, BuildOutlined, GoldOutlined, MedicineBoxOutlined, QrcodeOutlined, RocketOutlined } from '@ant-design/icons';
 
 const LOGO = { oil_gas: <ThunderboltOutlined />, construction: <BuildOutlined />, healthcare: <MedicineBoxOutlined />, mining: <GoldOutlined />,
   chemical: <ExperimentOutlined />, aviation: <RocketOutlined />, maritime: <RocketOutlined />, general: <SafetyCertificateOutlined /> };
@@ -102,6 +103,10 @@ const IndustryWorkspace = ({ industryId }) => {
   const setTab = (k) => history.replace({ pathname: location.pathname, search: k === 'overview' ? '' : `?tab=${k}` });
   const [d, setD] = useState(null);
   const [err, setErr] = useState('');
+  // ?tab=register&item=ID (link from a container scan) opens that chemical once the register has loaded
+  const itemParam = new URLSearchParams(location.search).get('item');
+  const chemLoaded = !!chem.ctx?.data;
+  useEffect(() => { if (itemParam && chemLoaded) chem.ctx.openId(Number(itemParam)); }, [itemParam, chemLoaded]); // eslint-disable-line
   const load = useCallback(async () => {
     try {
       const r = (await apiGet(`/hse/workspace/${key}`)).data || {};
@@ -182,7 +187,10 @@ const IndustryWorkspace = ({ industryId }) => {
           children: <SatelliteAnalytics view="portfolio" kinds={kinds} title={title} compact /> });
         const docs = cfg.chem ? { ...T.documents, label: <span><FolderOutlined /> Documents</span>, children: <ChemicalFolders /> } : T.documents;
         const items = cfg.chem ? [
-          T.overview, ...chem.tabs,
+          { ...T.overview, children: <><ChemOverview onTab={(k, store) => history.replace({ pathname: location.pathname, search: `?tab=${k}${store ? `&store=${encodeURIComponent(store)}` : ''}` })} />{T.overview.children}</> },
+          ...chem.tabs,
+          { key: 'storeplan', label: <span><AppstoreOutlined /> Store planner</span>, children: <StorePlanner register={chem.ctx?.data?.items} /> },
+          { key: 'labels', label: <span><QrcodeOutlined /> Container QR labels</span>, children: <ContainerLabels register={chem.ctx?.data?.items} /> },
           { key: 'sds', label: <span><SafetyCertificateOutlined /> Safety data sheets</span>, children: <SdsRegister embedded compact /> },
           { key: 'lab', label: <span><ExperimentOutlined /> Chemical lab</span>, children: <ChemicalLab /> },
           { key: 'waste', label: <span><DeleteRowOutlined /> Waste</span>, children: <ChemicalWaste register={chem.ctx?.data?.items} groups={chem.ctx?.groups} /> },

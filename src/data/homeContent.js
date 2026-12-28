@@ -41,7 +41,7 @@ export const HEADER_GROUP_COUNT = 7;
 export const INDUSTRY_TOOLS = [
   { slug: 'oil-and-gas', name: 'Oil & Gas', points: ['Isolations verified by a second person', 'No gas test with a detector that missed its bump test', 'Shift handover and barrier health', 'SIMOPS, MOC and dropped objects', 'Live bow-ties, HAZOP tracking, methane and flaring'] },
   { slug: 'mining', name: 'Mining', points: ['Critical control checks in the field', 'Underground tag board and emergency roll call', 'Dust and silica exposure', 'Slope and tailings monitoring'] },
-  { slug: 'chemical', name: 'Chemical', points: ['Register with storage compatibility', 'New-chemical approval before purchase', 'Exposure monitoring and mixtures', 'Seveso III and OSHA PSM thresholds'] },
+  { slug: 'chemical', name: 'Chemical', points: ['Register with storage compatibility', 'Store layout planner and container QR scanning', 'New-chemical approval before purchase', 'Exposure monitoring and mixtures', 'Seveso III and OSHA PSM thresholds'] },
   { slug: 'construction', name: 'Construction', points: ['Scaffold tags checked before each shift', 'Excavations closed until safe to enter', 'Lift plans with 3D rigging and clash checks', 'AI camera PPE checks'] },
   { slug: 'healthcare', name: 'Hospitals & labs', points: ['Sharps injury log with the PEP clock', 'Biological agents by risk group', 'Biosafety cabinet and eyewash checks', 'Lab readiness board'] },
   { slug: 'maritime', name: 'Maritime', points: ['Enclosed space entry against your limits', 'Attendant and rescue checks', 'Entry and rescue drills per vessel', 'Stop-entry alert'] },

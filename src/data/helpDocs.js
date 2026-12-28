@@ -557,6 +557,49 @@ export const HELP_ARTICLES = [
     notes: ['The prices are yours, with their source. This is scenario analysis, not a forecast.'],
     links: [['Climate outlook', '/esg?tab=climate']],
   },
+  {
+    id: 'chem-overview', cat: 'company-tools', title: 'See what needs doing with your chemicals',
+    keywords: 'chemical overview dashboard attention stores hazard profile peroxide waste limit spill exposure capa today board responder',
+    summary: 'HSE > Chemical > Overview lists what needs doing, from your register, SDS sheets, waste log, spills and exposure results.',
+    steps: [
+      'Open HSE > Chemical. The top of the Overview shows chemicals in use, SDS coverage, reacting pairs stored together, open spills, exposure results over the limit and labelled containers.',
+      '"What needs doing" puts urgent items first (Act now), then this week. Press Open to go to the tab that fixes it.',
+      'For an open spill or an exposure result over the limit, press the CAPA button to raise a corrective action. For exposure results the CAPA names the exposure group, not the person.',
+      'Each store card shows its hazard mix, reacting pairs and missing spill kit or eyewash. Click a card to open the store planner for it.',
+      'Safety staff can press "Responder pack" for a PDF of every store for the fire service: chemicals with UN numbers and amounts, special dangers, and spill kit and eyewash status.',
+    ],
+    notes: ['Act-now and this-week chemical items also appear on the Today on site board. Hazardous waste collected this year is shown so you can enter it in ESG > Data.'],
+    links: [['Chemical overview', '/hse-management/industry/chemical']],
+  },
+  {
+    id: 'chem-store-planner', cat: 'company-tools', title: 'Plan which chemicals can share a cabinet',
+    keywords: 'store planner storage segregation cabinet flammable oxidiser corrosive toxic water reactive compatibility epa layout new store',
+    summary: 'The store planner puts each chemical in a cabinet type and splits cabinets so that chemicals that react are not together.',
+    steps: [
+      'Open HSE > Chemical > Chemicals > Store planner and choose a store, or choose "Plan a new store" and pick the chemicals going into it.',
+      'Each chemical gets a cabinet type from the hazards in its SDS: explosive, water-reactive, gas cylinder, flammable, oxidiser, corrosive, toxic, health hazard, environment or general.',
+      'When two chemicals of the same type react (EPA compatibility chart), the cabinet is split in two. Oxidisers are always kept from flammables.',
+      '"Do not put these cabinets side by side" lists cabinets whose contents react seriously. "Pairs that react" shows each pair and, for an existing store, whether they are kept together now.',
+      'Chemicals with no reactivity group and no hazards are listed under "Check first": add the SDS or set the reactivity group.',
+    ],
+    notes: ['A planning guide only. Your country rules, fire officer and the supplier SDS (section 7) come first; cabinet sizes and quantity limits are not checked.'],
+    links: [['Store planner', '/hse-management/industry/chemical?tab=storeplan']],
+  },
+  {
+    id: 'chem-qr-labels', cat: 'company-tools', title: 'Track containers with QR labels',
+    keywords: 'qr label container scan phone use receive open stock count move dispose usage log days left barcode inventory',
+    summary: 'Print a QR label for each container; scanning it records use, receipt, opening, stock counts and moves.',
+    steps: [
+      'Safety staff open Chemicals > Container QR labels, tick the containers, choose 8 or 21 labels per page and press Print. Stick a label on each container.',
+      'Anyone in the company scans the label with the phone camera and signs in. They see the chemical, pictograms, hazards and stock left.',
+      'Choose Used, Received, Stock count, Opened or Moved, enter the amount and press Save. Safety staff can also record a disposal.',
+      'A move next to a chemical it can react with is stopped and the reason shown. Moving it anyway needs a note on how they are kept apart.',
+      'A container whose last peroxide test was over the limit shows Do not use and cannot be recorded as used.',
+      'Each chemical in the register shows its usage log, use in the last 30 days and about how many days the stock lasts.',
+    ],
+    notes: ['The QR label is for tracking only. The supplier GHS label must stay on the container.'],
+    links: [['Container QR labels', '/hse-management/industry/chemical?tab=labels']],
+  },
   // ---- Troubleshooting
   {
     id: 'ts-sign-in', cat: 'troubleshooting', title: 'I cannot sign in',
@@ -624,6 +667,7 @@ export const HELP_ARTICLES = [
 // What's new: only things that are live. Newest first. Keep each line short and true.
 export const RELEASE_NOTES = [
   ['2026-12-28', [
+    'Chemicals: an overview of what needs doing, a store layout planner, QR labels on containers that are scanned to record use and moves, an emergency responder pack, and CAPA from spills and exposure results.',
     'ESG: ESRS disclosure checklist from your materiality, Scope 2 location- and market-based, bills read by AI, emissions bridge and intensity, auditor access with findings, public ESG page of a published version, and carbon cost scenarios.',
   ]],
   ['2026-12-27', [

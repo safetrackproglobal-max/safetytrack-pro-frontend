@@ -142,6 +142,8 @@ const BY_INDUSTRY = {
       i('register', 'Chemical register', 'GHS hazards and SDS', <SafetyOutlined />),
       i('sds', 'Safety data sheets', 'Supplier SDS: review, revisions, QR', <SafetyCertificateOutlined />),
       i('compatibility', 'Mixing and storage check', 'Incompatible pairs', <SwapOutlined />),
+      i('storeplan', 'Store planner', 'Which chemicals share a cabinet', <AppstoreOutlined />),
+      i('labels', 'Container QR labels', 'Scan to record use and moves', <SafetyOutlined />),
       i('alerts', 'Alerts', 'Missing SDS, expiry, low stock', <AlertOutlined />),
       i('chem-analytics', 'Chemical analytics', 'Charts: hazards, expiry, exposure, spills', <BarChartOutlined />),
       i('approval', 'New chemical approval', 'Check before it arrives', <CheckSquareOutlined />),
