@@ -5074,3 +5074,345 @@ CROSS_INDUSTRY_DOCS_2026_11.forEach((doc) => {
   BACKEND_TEMPLATE_IDS.add(doc.template_id);
   if (!BACKEND_ONLY_DOCS.some((d) => d.value === doc.value)) BACKEND_ONLY_DOCS.push(doc);
 });
+
+// Common HSE documents added 2026-12-28 (backend docgen_library.py, ids stp_*). Three older documents now use
+// library templates that match their type: General Work Permit, Fall Protection Plan, Bloodborne Pathogens Plan.
+export const STP_LIBRARY_DOCS_2026_12 = [
+ {
+  "value": "stp_work_at_height_permit",
+  "label": "Work at Height Permit",
+  "icon": "📝",
+  "complexity": "medium",
+  "category": "permits",
+  "color": "#d4380d",
+  "description": "Permit to work built from the standard permit catalogue",
+  "estimated_time": "10-20 min",
+  "plan_required": "basic",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_work_at_height_permit"
+ },
+ {
+  "value": "stp_coshh_assessment",
+  "label": "Hazardous Substance (COSHH) Assessment",
+  "icon": "📊",
+  "complexity": "medium",
+  "category": "assessments",
+  "color": "#d4380d",
+  "description": "Assess the risk from a hazardous substance used in a task and record the controls (COSHH / hazardous chemical risk assessment).",
+  "estimated_time": "10-20 min",
+  "plan_required": "basic",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_coshh_assessment"
+ },
+ {
+  "value": "stp_manual_handling_assessment",
+  "label": "Manual Handling Risk Assessment",
+  "icon": "📊",
+  "complexity": "medium",
+  "category": "assessments",
+  "color": "#d4380d",
+  "description": "Assess lifting, carrying, pushing and pulling tasks using the task, individual, load and environment (TILE) approach.",
+  "estimated_time": "10-20 min",
+  "plan_required": "free",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_manual_handling_assessment"
+ },
+ {
+  "value": "stp_lone_working_assessment",
+  "label": "Lone Working Risk Assessment and Procedure",
+  "icon": "📊",
+  "complexity": "medium",
+  "category": "assessments",
+  "color": "#d4380d",
+  "description": "Assess work done alone or out of sight and agree how the lone worker stays in contact and gets help.",
+  "estimated_time": "10-20 min",
+  "plan_required": "free",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_lone_working_assessment"
+ },
+ {
+  "value": "stp_lifting_plan",
+  "label": "Lifting Plan",
+  "icon": "🗺️",
+  "complexity": "medium",
+  "category": "plans",
+  "color": "#d46b08",
+  "description": "Plan a lifting operation: the load, the equipment, the people and the method.",
+  "estimated_time": "10-20 min",
+  "plan_required": "basic",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_lifting_plan"
+ },
+ {
+  "value": "stp_fire_risk_assessment",
+  "label": "Fire Risk Assessment",
+  "icon": "📊",
+  "complexity": "medium",
+  "category": "assessments",
+  "color": "#d4380d",
+  "description": "Identify fire hazards and people at risk, and check the fire precautions of a building or area.",
+  "estimated_time": "10-20 min",
+  "plan_required": "basic",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_fire_risk_assessment"
+ },
+ {
+  "value": "stp_dse_assessment",
+  "label": "Workstation (DSE) Assessment",
+  "icon": "📊",
+  "complexity": "medium",
+  "category": "assessments",
+  "color": "#d4380d",
+  "description": "Check a computer workstation set-up with the person who uses it.",
+  "estimated_time": "10-20 min",
+  "plan_required": "free",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_dse_assessment"
+ },
+ {
+  "value": "stp_ppe_matrix",
+  "label": "PPE Matrix",
+  "icon": "📚",
+  "complexity": "medium",
+  "category": "records",
+  "color": "#8c8c8c",
+  "description": "Show which personal protective equipment each task or area needs.",
+  "estimated_time": "10-20 min",
+  "plan_required": "free",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_ppe_matrix"
+ },
+ {
+  "value": "stp_environmental_aspects_register",
+  "label": "Environmental Aspects and Impacts Register",
+  "icon": "📚",
+  "complexity": "medium",
+  "category": "records",
+  "color": "#8c8c8c",
+  "description": "List the environmental aspects of your activities, their impacts and how significant they are (ISO 14001 clause 6.1.2 approach).",
+  "estimated_time": "10-20 min",
+  "plan_required": "basic",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_environmental_aspects_register"
+ },
+ {
+  "value": "stp_legal_register",
+  "label": "Legal and Other Requirements Register",
+  "icon": "📚",
+  "complexity": "medium",
+  "category": "records",
+  "color": "#8c8c8c",
+  "description": "List the laws, permits and other requirements that apply to your operations and how you comply.",
+  "estimated_time": "10-20 min",
+  "plan_required": "basic",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_legal_register"
+ },
+ {
+  "value": "stp_management_of_change",
+  "label": "Management of Change Form",
+  "icon": "📚",
+  "complexity": "medium",
+  "category": "records",
+  "color": "#8c8c8c",
+  "description": "Assess and approve a change to plant, process, people or procedures before it is made.",
+  "estimated_time": "10-20 min",
+  "plan_required": "basic",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_management_of_change"
+ },
+ {
+  "value": "stp_take5",
+  "label": "Take 5 / Point-of-Work Risk Assessment",
+  "icon": "📊",
+  "complexity": "medium",
+  "category": "assessments",
+  "color": "#d4380d",
+  "description": "A quick check by the work party before starting a task, and whenever conditions change.",
+  "estimated_time": "10-20 min",
+  "plan_required": "free",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_take5"
+ },
+ {
+  "value": "stp_first_aid_needs",
+  "label": "First Aid Needs Assessment",
+  "icon": "📊",
+  "complexity": "medium",
+  "category": "assessments",
+  "color": "#d4380d",
+  "description": "Work out the first aiders, kits and facilities a site needs.",
+  "estimated_time": "10-20 min",
+  "plan_required": "free",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_first_aid_needs"
+ },
+ {
+  "value": "stp_electrical_isolation_certificate",
+  "label": "Electrical Isolation Certificate",
+  "icon": "📝",
+  "complexity": "medium",
+  "category": "permits",
+  "color": "#d4380d",
+  "description": "Record the isolation, proving dead and earthing of electrical equipment before work.",
+  "estimated_time": "10-20 min",
+  "plan_required": "basic",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_electrical_isolation_certificate"
+ },
+ {
+  "value": "stp_heat_stress_plan",
+  "label": "Heat Stress Management Plan",
+  "icon": "🗺️",
+  "complexity": "medium",
+  "category": "plans",
+  "color": "#d46b08",
+  "description": "Prevent heat illness for people working in hot conditions.",
+  "estimated_time": "10-20 min",
+  "plan_required": "free",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_heat_stress_plan"
+ },
+ {
+  "value": "stp_journey_management_plan",
+  "label": "Journey Management Plan",
+  "icon": "🗺️",
+  "complexity": "medium",
+  "category": "plans",
+  "color": "#d46b08",
+  "description": "Plan road journeys to reduce driving risk and know where drivers are.",
+  "estimated_time": "10-20 min",
+  "plan_required": "basic",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_journey_management_plan"
+ },
+ {
+  "value": "stp_training_matrix",
+  "label": "Training Matrix",
+  "icon": "📚",
+  "complexity": "medium",
+  "category": "records",
+  "color": "#8c8c8c",
+  "description": "Show the training each role needs and who has it.",
+  "estimated_time": "10-20 min",
+  "plan_required": "free",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_training_matrix"
+ },
+ {
+  "value": "stp_confined_space_rescue_plan",
+  "label": "Confined Space Rescue Plan",
+  "icon": "🗺️",
+  "complexity": "medium",
+  "category": "plans",
+  "color": "#d46b08",
+  "description": "Plan how a person will be rescued from a confined space before anyone enters.",
+  "estimated_time": "10-20 min",
+  "plan_required": "basic",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_confined_space_rescue_plan"
+ },
+ {
+  "value": "stp_hazard_register",
+  "label": "Hazard Register",
+  "icon": "📚",
+  "complexity": "medium",
+  "category": "records",
+  "color": "#8c8c8c",
+  "description": "Keep one list of the hazards at a site, their risk and their controls.",
+  "estimated_time": "10-20 min",
+  "plan_required": "free",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_hazard_register"
+ },
+ {
+  "value": "stp_mewp_checklist",
+  "label": "MEWP Pre-Use Inspection Checklist",
+  "icon": "✅",
+  "complexity": "medium",
+  "category": "checklists",
+  "color": "#08979c",
+  "description": "Daily pre-use check of a mobile elevating work platform (boom or scissor lift).",
+  "estimated_time": "10-20 min",
+  "plan_required": "free",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_mewp_checklist"
+ },
+ {
+  "value": "stp_ladder_inspection",
+  "label": "Ladder Inspection Checklist",
+  "icon": "✅",
+  "complexity": "medium",
+  "category": "checklists",
+  "color": "#08979c",
+  "description": "Pre-use and periodic check of ladders and stepladders.",
+  "estimated_time": "10-20 min",
+  "plan_required": "free",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_ladder_inspection"
+ },
+ {
+  "value": "stp_housekeeping_inspection",
+  "label": "Housekeeping Inspection Checklist",
+  "icon": "✅",
+  "complexity": "medium",
+  "category": "checklists",
+  "color": "#08979c",
+  "description": "Regular check that the workplace is clean, tidy and free of slip and trip hazards.",
+  "estimated_time": "10-20 min",
+  "plan_required": "free",
+  "industries": [
+   "all"
+  ],
+  "template_id": "stp_housekeeping_inspection"
+ }
+];
+['stp_general_work_permit', 'stp_fall_protection_plan', 'stp_bloodborne_pathogens_plan'].forEach((id) => BACKEND_TEMPLATE_IDS.add(id));
+Object.assign(DOC_BACKEND_ALIASES, { work_permit: 'stp_general_work_permit', construction_fall_protection: 'stp_fall_protection_plan',
+  healthcare_bloodborne_pathogens: 'stp_bloodborne_pathogens_plan' });
+STP_LIBRARY_DOCS_2026_12.forEach((doc) => {
+  BACKEND_TEMPLATE_IDS.add(doc.template_id);
+  if (!BACKEND_ONLY_DOCS.some((d) => d.value === doc.value)) BACKEND_ONLY_DOCS.push(doc);
+});

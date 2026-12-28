@@ -5468,6 +5468,10 @@ const SOLUTION_EXTRAS = {
       { q: 'Are serious injuries reported in time?', a: 'Cases with a reporting deadline show the clock, so you can see how long is left to report a fatality or severe injury to the authority.' },
     ],
   },
+  'document-control-software': {
+    capabilities: ['PDF editor: edit text, pictures, highlights, stamps, signatures and redaction; find text; watermark, page numbers, header and footer; merge PDFs; every save kept as a version'],
+    keywords: ['pdf editor', 'online pdf editor', 'add watermark to pdf', 'add page numbers to pdf', 'merge pdf'],
+  },
   'sds-management-software': {
     faqs: [
       { q: 'Can I print secondary container labels?', a: 'Yes. GHS labels print in A4, A5, A6 and small sizes with the pictograms for the chemical.' },
@@ -5475,7 +5479,15 @@ const SOLUTION_EXTRAS = {
     ],
   },
   'ai-hse-document-generator': {
+    capabilities: [
+      'More than 430 templates, each matched to the document you choose',
+      'Permits to work with risk assessment, precautions, gas test record, PPE and sign-off for over 60 jobs in aviation, chemical, mining, manufacturing, maritime and education',
+      'Common HSE forms: COSHH assessment, manual handling, lone working, fire risk, workstation (DSE), Take 5, first aid needs, lifting plan, heat stress, journey management, MOC, legal register and more',
+      'Your company name, contact details and logo on every document, from your company profile or uploaded',
+    ],
     faqs: [
+      { q: 'Will my company logo appear on the documents?', a: 'Yes. Tick "Auto-fill from my company profile" to use the name, contact details and logo saved in your company profile, or type the details and upload a logo yourself. They appear on the document and in the PDF.' },
+      { q: 'Does every document have real content?', a: 'Yes. Each document type opens its own template with sections, tables and sign-off. Every template is a starting point for guidance: adapt it to your site and have a competent person review it.' },
       { q: 'Does it use my company details?', a: 'Yes. Your company name, logo and details fill the document, so it matches your branding.' },
       { q: 'How many document types are there?', a: 'More than 400 templates grouped by industry, from SOPs and JHAs to permits, plans and reports.' },
     ],

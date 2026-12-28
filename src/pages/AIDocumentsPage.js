@@ -1923,6 +1923,17 @@ function AIDocumentsPage() {
     return () => { alive = false; };
   }, [user?.company_id, user?.id]);
 
+  // Company details for the page's own document layout (AI-tailored and custom documents): the company profile
+  // when auto-fill is on (logo already inlined by the server), otherwise what the user typed and uploaded.
+  const brandFor = () => {
+    if (!companyInfo.useCompanyInfo && !companyInfo.useCompanyProfile) return { ...companyInfo, useCompanyInfo: false, logo: null };
+    if (companyInfo.useCompanyProfile && companyProfile) {
+      return { ...companyInfo, useCompanyInfo: true, companyName: companyProfile.name || companyInfo.companyName,
+        address: companyProfile.address || '', phone: companyProfile.phone || '', email: companyProfile.email || '',
+        logo: companyProfile.logo_data || companyInfo.logo || null };
+    }
+    return { ...companyInfo, useCompanyInfo: true };
+  };
   const [, setDocumentStats] = useState({
     totalDocuments: 0,
     recentActivity: [],
@@ -2399,6 +2410,7 @@ How can I assist you today?`,
       const result = await AIService.generateUniversalDocument({
         document_type: selectedDocumentType,
         template_name: templateId,
+        title: documentType?.label || undefined,
         industry: selectedIndustry,
         requirements: prompt || `Generate professional ${documentType?.label} for ${industry?.label}`,
         company_info: (companyInfo.useCompanyInfo || companyInfo.useCompanyProfile) ? { ...companyInfo, useCompanyInfo: true } : {},
@@ -2467,7 +2479,7 @@ How can I assist you today?`,
           generatedDocument,
           documentType?.label || selectedDocumentType,
           selectedIndustry,
-          (result.company_branding?.applied && !aiTailored) ? { ...companyInfo, logo: null, useCompanyInfo: false } : companyInfo,
+          (result.company_branding?.applied && !aiTailored) ? { ...companyInfo, logo: null, useCompanyInfo: false } : brandFor(),
           generationMode,
           industryOptions
         );
@@ -2570,7 +2582,7 @@ How can I assist you today?`,
       if (!t?.success || !t.html) throw new Error(t?.error || 'The AI answer could not be used');
       const label = t.title || name;
       const industryLabel = industryOptions.find((i) => i.value === selectedIndustry)?.label || 'General';
-      const htmlDocument = getProfessionalHtmlTemplate(t.html, label, selectedIndustry || 'general', companyInfo, generationMode, industryOptions);
+      const htmlDocument = getProfessionalHtmlTemplate(t.html, label, selectedIndustry || 'general', brandFor(), generationMode, industryOptions);
       setGeneratedContent(t.html);
       setPdfContent(htmlDocument);
       setPdfMetadata((prev) => ({ ...prev, title: label, subject: `Safety document for ${industryLabel}`, author: companyInfo.complianceOfficer || 'Safety Officer',

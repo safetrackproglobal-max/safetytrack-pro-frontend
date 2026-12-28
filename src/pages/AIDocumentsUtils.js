@@ -1072,6 +1072,8 @@ export const getCredentialLevel = (score) => {
 };
 
 // Professional HTML template for documents
+const escAttr = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
 export const getProfessionalHtmlTemplate = (content, documentType, industry, companyInfo, generationMode, industriesList) => {
   const industryColors = {
     oil_gas: '#ff4d4f', mining: '#8c8c8c', healthcare: '#52c41a',
@@ -1263,7 +1265,8 @@ export const getProfessionalHtmlTemplate = (content, documentType, industry, com
     <div class="header">
       <h1>${documentType}</h1>
       <div class="subtitle">${industry.toUpperCase().replace('_', ' ')} • ${isTemplate ? 'EMPTY TEMPLATE' : 'FILLED DOCUMENT'}</div>
-      ${companyInfo?.logo ? `<div class="company-badge"><img src="${companyInfo.logo}" alt="${companyInfo.companyName}"></div>` : ''}
+      ${companyInfo?.logo ? `<div class="company-badge"><img src="${escAttr(companyInfo.logo)}" alt="${escAttr(companyInfo.companyName || 'Company')} logo"></div>` : ''}
+      ${companyInfo?.useCompanyInfo && companyInfo?.companyName ? `<div class="subtitle" style="margin-top:6px;font-weight:600">${escAttr(companyInfo.companyName)}${[companyInfo.address, companyInfo.phone, companyInfo.email].filter(Boolean).length ? ` · ${[companyInfo.address, companyInfo.phone, companyInfo.email].filter(Boolean).map(escAttr).join(' · ')}` : ''}</div>` : ''}
     </div>
     
     <div class="content">

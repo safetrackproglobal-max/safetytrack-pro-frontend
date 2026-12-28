@@ -144,7 +144,8 @@ export const HELP_ARTICLES = [
     keywords: 'ai document generator sop jha jsa method statement risk assessment template write draft',
     summary: 'Drafts of SOPs, JHAs, risk assessments, checklists and reports with your company branding.',
     steps: ['Open AI Documents and choose the industry and document type.', 'In Step 4, describe your job, site, equipment and special conditions. Keep "Use AI to tailor" ticked: the AI fits the template to what you wrote (1 AI request).',
-            'Document not in the list? Type its name under "Document not in the list?", describe it in Step 4 and click "Write this document with AI".', 'Review the result, edit it, sign it and download the PDF.'],
+            'Document not in the list? Type its name under "Document not in the list?", describe it in Step 4 and click "Write this document with AI".', 'Review the result, edit it, sign it and download the PDF.',
+            'Company name and logo: under Company Information tick "Auto-fill from my company profile" (uses the logo saved in your company profile), or turn it off and upload a logo yourself.'],
     notes: ['The text you type is sent to our AI text provider after you accept the notice. Names, dates and phone numbers are left blank unless you write them. A competent person must check every draft.'],
     links: [['AI documents', '/ai-documents'], ['AI transparency', '/ai-transparency']],
   },
@@ -221,12 +222,15 @@ export const HELP_ARTICLES = [
   },
   {
     id: 'pdf-editor', cat: 'personal', title: 'Edit a PDF (full screen)',
-    keywords: 'pdf editor edit text full screen fullscreen redact sign stamp highlight document control',
+    keywords: 'pdf editor edit text full screen fullscreen redact sign stamp highlight document control picture image logo watermark page numbers header footer merge combine search find',
     summary: 'Edit text in a PDF, highlight, redact, stamp and sign. Pro plan and company accounts.',
     steps: [
       'Open Document Management, find the document and click the edit (pencil) button.',
       'Click the full-screen button next to the zoom controls to use the whole screen. Press Esc to leave full screen.',
       'Click a line of text to change it, or use Add text, Highlight, Redact and Sign from the toolbar. Save keeps the previous file as an older version.',
+      'Picture: choose a PNG or JPG (logo, photo, scanned signature) and click on the page to place it; drag to move, drag the corner to resize.',
+      'Find text: type in the search box next to the page number. Matches are boxed on the page; "Highlight all" adds a highlight on every match.',
+      'Page tools: add a watermark (for example DRAFT), page numbers, a header or a footer to every page or a page range, or add the pages of another PDF at the start, the end or after a page. Each is saved as a new version straight away.',
     ],
     links: [['Document Management', '/document-management']],
   },
@@ -667,6 +671,8 @@ export const HELP_ARTICLES = [
 // What's new: only things that are live. Newest first. Keep each line short and true.
 export const RELEASE_NOTES = [
   ['2026-12-28', [
+    'AI documents: every document type opens its own full template (permits for over 60 jobs rebuilt, 22 new forms such as COSHH, manual handling, lone working, fire risk, Take 5 and lifting plan), and your company name and logo appear on AI-written documents too.',
+    'PDF editor: pictures, find text with highlight all, watermark, page numbers, header and footer, and merging another PDF.',
     'Chemicals: an overview of what needs doing, a store layout planner, QR labels on containers that are scanned to record use and moves, an emergency responder pack, and CAPA from spills and exposure results.',
     'ESG: ESRS disclosure checklist from your materiality, Scope 2 location- and market-based, bills read by AI, emissions bridge and intensity, auditor access with findings, public ESG page of a published version, and carbon cost scenarios.',
   ]],

@@ -2466,6 +2466,27 @@ async getLatestSignature(documentId) {
    * PDF editor: apply edits (text replacements, white-out, text boxes, shapes...) on the server.
    * The server keeps the previous file as a version and returns the updated document.
    */
+  async stampPdf(documentId, opts) {
+    const response = await api.post(`/documents/${documentId}/pdf-stamp`, opts, { validateStatus: () => true });
+    if (response.status !== 200 || !response.data?.success) throw Object.assign(new Error(response.data?.error || 'Could not update the PDF'), { code: response.data?.code });
+    return response.data;
+  }
+
+  async mergePdf(documentId, file, position = 'end') {
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('position', position);
+    const response = await api.post(`/documents/${documentId}/pdf-merge`, fd, { validateStatus: () => true, headers: { 'Content-Type': 'multipart/form-data' } });
+    if (response.status !== 200 || !response.data?.success) throw Object.assign(new Error(response.data?.error || 'Could not merge the PDF'), { code: response.data?.code });
+    return response.data;
+  }
+
+  async searchPdf(documentId, q) {
+    const response = await api.get(`/documents/${documentId}/pdf-search`, { params: { q }, validateStatus: () => true });
+    if (response.status !== 200 || !response.data?.success) throw new Error(response.data?.error || 'Search failed');
+    return response.data;
+  }
+
   async applyPdfEdits(documentId, objects) {
     const response = await api.post(`/documents/${documentId}/pdf-edits`, { objects }, { validateStatus: () => true });
     if (response.status !== 200 || !response.data?.success) {

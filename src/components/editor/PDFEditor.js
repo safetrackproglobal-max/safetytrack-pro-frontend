@@ -23,7 +23,7 @@ import React, {
 } from 'react';
 import {
   Spin, Empty, message, Button, Space, Tooltip, Modal, Form, Input, Select, Alert,
-  Drawer, List, Tag, Typography, InputNumber, Dropdown, Divider, ConfigProvider,
+  Drawer, List, Tag, Typography, InputNumber, Dropdown, Divider, ConfigProvider, Tabs, Radio, Slider, Upload, Checkbox,
 } from 'antd';
 import {
   ZoomInOutlined, ZoomOutOutlined, ExpandOutlined, CompressOutlined, OneToOneOutlined, FullscreenOutlined, FullscreenExitOutlined,
@@ -33,7 +33,7 @@ import {
   EyeInvisibleOutlined, UndoOutlined, RedoOutlined, QuestionCircleOutlined,
   DownloadOutlined, DeleteOutlined, BoldOutlined, ItalicOutlined, AlignLeftOutlined,
   AlignCenterOutlined, AlignRightOutlined, BgColorsOutlined, MenuOutlined, DownOutlined,
-  InfoCircleOutlined, LeftOutlined, RightOutlined,
+  InfoCircleOutlined, LeftOutlined, RightOutlined, PictureOutlined, SearchOutlined, FileAddOutlined, ToolOutlined, UploadOutlined,
 } from '@ant-design/icons';
 import { openPdf } from '../../utils/pdfjs';
 
@@ -129,6 +129,8 @@ const TOOLS = [
     hint: 'Click to place a sticky note, then type your comment.' },
   { key: 'stamp', label: 'Stamp', icon: <CheckSquareOutlined />, group: 'mark',
     hint: 'Choose the stamp text with the arrow next to the Stamp button, then click on the page to place it.' },
+  { key: 'image', label: 'Picture', icon: <PictureOutlined />, group: 'mark',
+    hint: 'Choose a PNG or JPG (logo, photo, scanned signature), then click on the page to place it. Drag to move it, drag the corner to resize.' },
   { key: 'redact', label: 'Redact', icon: <EyeInvisibleOutlined />, group: 'secure',
     hint: 'Drag over confidential content, then press "Apply redactions". Redaction permanently deletes it and issues a certificate.' },
 ];
@@ -136,7 +138,7 @@ const TOOL_BY_KEY = Object.fromEntries(TOOLS.map((t) => [t.key, t]));
 
 const newId = () => `o_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
 const isTextType = (t) => t === 'textbox' || t === 'textedit';
-const hasBox = (t) => ['whiteout', 'erase', 'highlight', 'rect', 'ellipse', 'note', 'stamp'].includes(t);
+const hasBox = (t) => ['whiteout', 'erase', 'highlight', 'rect', 'ellipse', 'note', 'stamp', 'image'].includes(t);
 
 let measureCtx = null;
 const measureText = (o) => {
@@ -236,6 +238,8 @@ const toPayload = (o) => {
       return { ...base, x1: o.x1, y1: o.y1, x2: o.x2, y2: o.y2, color: o.color, width: o.width || 2 };
     case 'ink':
       return { ...base, points: o.points, color: o.color, width: o.width || 2 };
+    case 'image':
+      return { ...base, x: o.x, y: o.y, w: o.w, h: o.h, data: o.data };
     default:
       return { ...base, x: o.x, y: o.y, w: o.w, h: o.h, color: o.color, width: o.width || 2, text: o.text };
   }
@@ -687,6 +691,16 @@ const PDFEditor = forwardRef(({
       e.preventDefault();
       return;
     }
+    if (tool === 'image') {
+      if (!pendingImage) { imageInputRef.current?.click(); e.preventDefault(); return; }
+      const w = Math.min(220, pendingImage.w); const h = w * (pendingImage.h / pendingImage.w);
+      const obj = { id: newId(), type: 'image', page: pageNum, x: pt.x - w / 2, y: pt.y - h / 2, w, h, data: pendingImage.data };
+      commit([...objectsRef.current, obj]);
+      setTool('select');
+      setSelectedId(obj.id);
+      e.preventDefault();
+      return;
+    }
     if (tool === 'stamp') {
       const w = Math.max(90, measureText({ text: stampText, size: 22, bold: true, font: 'Helvetica' }).w + 28);
       const obj = { id: newId(), type: 'stamp', page: pageNum, x: pt.x - w / 2, y: pt.y - 22, w, h: 44,
@@ -848,6 +862,85 @@ const PDFEditor = forwardRef(({
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
   }, [dirty]);
+
+  // ---- picture, find text, page tools (2026-12-28)
+  const [pendingImage, setPendingImage] = useState(null);
+  const imageInputRef = useRef(null);
+  const onImagePicked = (e) => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    if (!['image/png', 'image/jpeg'].includes(f.type)) { message.error('Choose a PNG or JPG picture.'); return; }
+    if (f.size > 4 * 1024 * 1024) { message.error('The picture must be smaller than 4 MB.'); return; }
+    const rd = new FileReader();
+    rd.onload = () => {
+      const img = new Image();
+      img.onload = () => { setPendingImage({ data: rd.result, w: img.naturalWidth || 200, h: img.naturalHeight || 100 }); message.info('Now click on the page where the picture should go.'); };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  };
+  const [searchQ, setSearchQ] = useState('');
+  const [searchHits, setSearchHits] = useState([]);
+  const [searchIdx, setSearchIdx] = useState(0);
+  const runSearch = async (q) => {
+    const text = String(q || '').trim();
+    setSearchQ(text);
+    if (text.length < 2) { setSearchHits([]); return; }
+    if (!documentId) { message.warning('Search needs the file to be stored in Document Control.'); return; }
+    try {
+      const r = await documentService.searchPdf(documentId, text);
+      setSearchHits(r.data || []); setSearchIdx(0);
+      if (r.data?.length) goToPage(r.data[0].page); else message.info(`"${text}" was not found.`);
+    } catch (err) { message.error(err.message || 'Search failed'); }
+  };
+  const stepSearch = (d) => {
+    if (!searchHits.length) return;
+    const i = (searchIdx + d + searchHits.length) % searchHits.length;
+    setSearchIdx(i); goToPage(searchHits[i].page);
+  };
+  const highlightAllHits = () => {
+    const add = searchHits.map((h) => ({ id: newId(), type: 'highlight', page: h.page, x: h.rect[0], y: h.rect[1], w: h.rect[2] - h.rect[0], h: h.rect[3] - h.rect[1], color: DEFAULT_COLOR.highlight || '#ffec3d' }));
+    if (!add.length) return;
+    commit([...objectsRef.current, ...add]);
+    message.success(`${add.length} highlight(s) added. Save to keep them.`);
+    setSearchHits([]);
+  };
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const [toolsBusy, setToolsBusy] = useState(false);
+  const [stampForm] = Form.useForm();
+  const [mergeFile, setMergeFile] = useState(null);
+  const [mergePos, setMergePos] = useState('end');
+  const [mergeAfter, setMergeAfter] = useState(1);
+  const afterPageTool = async (res) => {
+    message.success(`Saved. This is now version ${res.version}; the previous version is kept in history.`);
+    setToolsOpen(false); setMergeFile(null);
+    onSaved?.(res.document);
+    await loadPDF();
+  };
+  const applyStamp = async () => {
+    const v = stampForm.getFieldsValue(true);
+    const body = {};
+    if (v.wmOn && v.wmText) body.watermark = { text: v.wmText, opacity: (v.wmOpacity || 15) / 100, size: v.wmSize || 60, angle: v.wmAngle ?? 45, color: v.wmColor || '#cf1322' };
+    if (v.pnOn) body.page_numbers = { format: v.pnFormat || 'Page {n} of {total}', position: v.pnPos || 'bottom-right', start: v.pnStart || 1 };
+    if (v.hdText) body.header = { text: v.hdText, position: v.hdPos || 'top-center' };
+    if (v.ftText) body.footer = { text: v.ftText, position: v.ftPos || 'bottom-left' };
+    if (v.fromPage && v.toPage) body.pages = [v.fromPage, v.toPage];
+    if (!body.watermark && !body.page_numbers && !body.header && !body.footer) { message.warning('Turn on a watermark or page numbers, or type a header or footer.'); return; }
+    setToolsBusy(true);
+    try { await afterPageTool(await documentService.stampPdf(documentId, body)); } catch (err) { message.error(err.message || 'Could not update the PDF'); } finally { setToolsBusy(false); }
+  };
+  const applyMerge = async () => {
+    if (!mergeFile) { message.warning('Choose the PDF to add.'); return; }
+    setToolsBusy(true);
+    try { await afterPageTool(await documentService.mergePdf(documentId, mergeFile, mergePos === 'after' ? String(mergeAfter) : mergePos)); }
+    catch (err) { message.error(err.message || 'Could not merge the PDF'); } finally { setToolsBusy(false); }
+  };
+  const openPageTools = () => {
+    if (!documentId) { message.warning('This PDF is not stored in Document Control yet.'); return; }
+    if (dirty) { message.warning('Save or undo your changes first: page tools save a new version straight away.'); return; }
+    setToolsOpen(true);
+  };
 
   const doSave = useCallback(async () => {
     if (editingId) finishEditing();
@@ -1019,6 +1112,10 @@ const PDFEditor = forwardRef(({
       style2.border = `2.5px solid ${o.color}`; style2.color = o.color; style2.fontSize = stampFontSize(o) * scale;
       cls += ' pe-stamp'; inner = o.text;
     }
+    if (o.type === 'image') {
+      cls += ' pe-image';
+      inner = <img src={o.data} alt="" draggable={false} style={{ width: '100%', height: '100%', objectFit: 'fill', pointerEvents: 'none', display: 'block' }} />;
+    }
     if (o.type === 'note') {
       style2.background = o.color; cls += ' pe-note';
       inner = isEditing ? (
@@ -1100,7 +1197,7 @@ const PDFEditor = forwardRef(({
         key={t.key}
         className={`pe-tool ${tool === t.key ? 'pe-tool-active' : ''}`}
         type="text"
-        onClick={() => setTool(t.key)}
+        onClick={() => { setTool(t.key); if (t.key === 'image') { setPendingImage(null); imageInputRef.current?.click(); } }}
         aria-pressed={tool === t.key}
       >
         <span className="pe-tool-icon">{t.icon}</span>
@@ -1132,6 +1229,61 @@ const PDFEditor = forwardRef(({
     // In browser full screen only the editor is shown, so its pop-ups (menus, dialogs) must open inside it.
     <ConfigProvider getPopupContainer={isFull ? () => rootRef.current || document.body : undefined}>
     <div ref={rootRef} className={`pdf-editor pe-root${isFull ? ' pe-is-full' : ''}`}>
+      <input ref={imageInputRef} type="file" accept="image/png,image/jpeg" style={{ display: 'none' }} onChange={onImagePicked} data-testid="pe-image-input" />
+      <Modal open={toolsOpen} title="Page tools" onCancel={() => setToolsOpen(false)} footer={null} width={620} destroyOnClose>
+        <Tabs items={[
+          { key: 'stamp', label: 'Watermark and page numbers', children: (
+            <Form form={stampForm} layout="vertical" initialValues={{ wmOn: false, wmText: 'DRAFT', wmOpacity: 15, wmSize: 60, wmAngle: 45, wmColor: '#cf1322',
+              pnOn: true, pnFormat: 'Page {n} of {total}', pnPos: 'bottom-right', pnStart: 1, hdPos: 'top-center', ftPos: 'bottom-left' }}>
+              <Form.Item name="wmOn" valuePropName="checked" style={{ marginBottom: 4 }}><Checkbox>Watermark</Checkbox></Form.Item>
+              <Form.Item noStyle shouldUpdate>{({ getFieldValue }) => getFieldValue('wmOn') && (
+                <Space wrap align="start">
+                  <Form.Item name="wmText" label="Text"><Input maxLength={60} style={{ width: 150 }} /></Form.Item>
+                  <Form.Item name="wmOpacity" label="Strength (%)"><Slider min={5} max={60} style={{ width: 110 }} /></Form.Item>
+                  <Form.Item name="wmAngle" label="Angle"><Select style={{ width: 120 }} options={[{ value: 45, label: 'Diagonal' }, { value: 0, label: 'Flat' }]} /></Form.Item>
+                  <Form.Item name="wmColor" label="Colour"><Select style={{ width: 100 }} options={[{ value: '#cf1322', label: 'Red' }, { value: '#8c8c8c', label: 'Grey' }, { value: '#1d39c4', label: 'Blue' }]} /></Form.Item>
+                </Space>)}</Form.Item>
+              <Form.Item name="pnOn" valuePropName="checked" style={{ marginBottom: 4 }}><Checkbox>Page numbers</Checkbox></Form.Item>
+              <Form.Item noStyle shouldUpdate>{({ getFieldValue }) => getFieldValue('pnOn') && (
+                <Space wrap align="start">
+                  <Form.Item name="pnFormat" label="Format" extra="{n} = page, {total} = pages"><Input maxLength={60} style={{ width: 170 }} /></Form.Item>
+                  <Form.Item name="pnPos" label="Position"><Select style={{ width: 140 }} options={[['top-left', 'Top left'], ['top-center', 'Top centre'], ['top-right', 'Top right'], ['bottom-left', 'Bottom left'], ['bottom-center', 'Bottom centre'], ['bottom-right', 'Bottom right']].map(([value, label]) => ({ value, label }))} /></Form.Item>
+                  <Form.Item name="pnStart" label="First number"><InputNumber min={1} max={9999} /></Form.Item>
+                </Space>)}</Form.Item>
+              <Space wrap align="start">
+                <Form.Item name="hdText" label="Header text"><Input maxLength={200} style={{ width: 250 }} placeholder="e.g. Controlled copy" /></Form.Item>
+                <Form.Item name="hdPos" label="Header position"><Select style={{ width: 130 }} options={[['top-left', 'Top left'], ['top-center', 'Top centre'], ['top-right', 'Top right'], ['bottom-left', 'Bottom left'], ['bottom-center', 'Bottom centre'], ['bottom-right', 'Bottom right']].slice(0, 3).map(([value, label]) => ({ value, label }))} /></Form.Item>
+              </Space>
+              <Space wrap align="start">
+                <Form.Item name="ftText" label="Footer text"><Input maxLength={200} style={{ width: 250 }} placeholder="e.g. Uncontrolled when printed" /></Form.Item>
+                <Form.Item name="ftPos" label="Footer position"><Select style={{ width: 130 }} options={[['top-left', 'Top left'], ['top-center', 'Top centre'], ['top-right', 'Top right'], ['bottom-left', 'Bottom left'], ['bottom-center', 'Bottom centre'], ['bottom-right', 'Bottom right']].slice(3).map(([value, label]) => ({ value, label }))} /></Form.Item>
+              </Space>
+              <Space wrap align="start">
+                <Form.Item name="fromPage" label="From page"><InputNumber min={1} max={numPages || 1} placeholder="1" /></Form.Item>
+                <Form.Item name="toPage" label="To page"><InputNumber min={1} max={numPages || 1} placeholder={String(numPages || 1)} /></Form.Item>
+              </Space>
+              <Alert type="info" showIcon style={{ marginBottom: 10 }} message="This saves a new version straight away. The current version is kept in the history." />
+              <Button type="primary" loading={toolsBusy} onClick={applyStamp} data-testid="pe-apply-stamp">Apply to the PDF</Button>
+            </Form>
+          ) },
+          { key: 'merge', label: <span><FileAddOutlined /> Add pages (merge)</span>, children: (
+            <div>
+              <Upload accept="application/pdf" maxCount={1} beforeUpload={(f) => { if (f.size > 50 * 1024 * 1024) { message.error('The PDF must be smaller than 50 MB.'); return Upload.LIST_IGNORE; } setMergeFile(f); return false; }}
+                onRemove={() => setMergeFile(null)} fileList={mergeFile ? [{ uid: '1', name: mergeFile.name, status: 'done' }] : []}>
+                <Button icon={<UploadOutlined />}>Choose a PDF</Button>
+              </Upload>
+              <div style={{ margin: '12px 0' }}>
+                <Radio.Group value={mergePos} onChange={(e) => setMergePos(e.target.value)}>
+                  <Radio value="end">At the end</Radio><Radio value="start">At the start</Radio>
+                  <Radio value="after">After page <InputNumber size="small" min={1} max={numPages || 1} value={mergeAfter} onChange={(v) => setMergeAfter(v || 1)} /></Radio>
+                </Radio.Group>
+              </div>
+              <Alert type="info" showIcon style={{ marginBottom: 10 }} message="The pages are added and saved as a new version. Use the thumbnails to reorder or remove pages afterwards." />
+              <Button type="primary" loading={toolsBusy} onClick={applyMerge} disabled={!mergeFile}>Add the pages</Button>
+            </div>
+          ) },
+        ]} />
+      </Modal>
       {/* ===================== TOOLBAR ===================== */}
       <div className="pe-toolbar">
         <div className="pe-tools">
@@ -1156,6 +1308,7 @@ const PDFEditor = forwardRef(({
         <div className="pe-actions">
           <Tooltip title="Undo (Ctrl+Z)"><Button icon={<UndoOutlined />} onClick={undo} disabled={!canUndo} aria-label="Undo" /></Tooltip>
           <Tooltip title="Redo (Ctrl+Y)"><Button icon={<RedoOutlined />} onClick={redo} disabled={!canRedo} aria-label="Redo" /></Tooltip>
+          <Tooltip title="Watermark, page numbers, header and footer, or add pages from another PDF"><Button icon={<ToolOutlined />} onClick={openPageTools} data-testid="pe-page-tools">Page tools</Button></Tooltip>
           <Tooltip title="How to edit this PDF"><Button icon={<QuestionCircleOutlined />} onClick={() => setHelpOpen(true)}>Help</Button></Tooltip>
           <Tooltip title="Download the last saved version"><Button icon={<DownloadOutlined />} onClick={downloadCurrent} aria-label="Download" /></Tooltip>
           <Button type="primary" icon={<SaveOutlined />} loading={saving} disabled={!dirty} onClick={confirmSave}>
@@ -1272,6 +1425,20 @@ const PDFEditor = forwardRef(({
                   style={{ width: 52 }} onPressEnter={(e) => goToPage(Number(e.target.value))} /> of {numPages}
               </span>
               <Button size="small" icon={<RightOutlined />} disabled={currentPage >= numPages} onClick={() => goToPage(currentPage + 1)} aria-label="Next page" />
+              {documentId && (
+                <span className="pe-search" data-testid="pe-search">
+                  <Input.Search size="small" allowClear placeholder="Find text" style={{ width: 170 }} onSearch={runSearch}
+                    onChange={(e) => { if (!e.target.value) { setSearchHits([]); setSearchQ(''); } }} enterButton={<SearchOutlined />} />
+                  {searchQ && (searchHits.length ? (
+                    <Space size={2}>
+                      <span className="pe-zoom">{searchIdx + 1} of {searchHits.length}</span>
+                      <Button size="small" icon={<LeftOutlined />} onClick={() => stepSearch(-1)} aria-label="Previous match" />
+                      <Button size="small" icon={<RightOutlined />} onClick={() => stepSearch(1)} aria-label="Next match" />
+                      <Tooltip title="Add a highlight on every match"><Button size="small" icon={<HighlightOutlined />} onClick={highlightAllHits}>Highlight all</Button></Tooltip>
+                    </Space>
+                  ) : <span className="pe-zoom">No matches</span>)}
+                </span>
+              )}
             </Space>
             <Space size={4} wrap>
               <Button size="small" icon={<ZoomOutOutlined />} onClick={zoomOut} aria-label="Zoom out" />
@@ -1336,6 +1503,11 @@ const PDFEditor = forwardRef(({
                           )))}
                         </svg>
 
+                        {searchHits.map((h, idx) => (h.page !== pageNum ? null : (
+                          <div key={`hit_${idx}`} className="pe-search-hit" style={{ position: 'absolute', left: h.rect[0] * scale - 1, top: h.rect[1] * scale - 1,
+                            width: (h.rect[2] - h.rect[0]) * scale + 2, height: (h.rect[3] - h.rect[1]) * scale + 2, pointerEvents: 'none',
+                            background: idx === searchIdx ? 'rgba(250,140,22,0.35)' : 'rgba(255,236,61,0.35)', border: `1.5px solid ${idx === searchIdx ? '#fa8c16' : '#d4b106'}`, borderRadius: 2 }} />
+                        )))}
                         {pageObjects.filter((o) => hasBox(o.type)).map(renderBoxObject)}
                         {pageObjects.filter((o) => isTextType(o.type)).map(renderTextObject)}
                       </div>
