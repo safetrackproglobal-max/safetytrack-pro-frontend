@@ -9,6 +9,8 @@ import {
 import { PlusOutlined } from '@ant-design/icons';
 import { Bar, CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { apiGet, apiPost, apiPut } from '../services/api';
+import { Link } from 'react-router-dom';
+import { EsgScope3Target } from './EsgPart7';
 
 const { Text, Paragraph } = Typography;
 const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
@@ -105,6 +107,13 @@ export function EsgScope3({ year }) {
   const [screen, setScreen] = useState(null);
   const [newReq, setNewReq] = useState(false);
   const [open, setOpen] = useState(null);
+  const [bulk, setBulk] = useState(null);
+  const saveBulk = async () => {
+    const todo = Object.entries(bulk).filter(([, v]) => v.relevant && v.relevant !== 'unknown');
+    const miss = todo.filter(([, v]) => v.relevant === 'no' && !(v.reason || '').trim());
+    if (miss.length) { message.error('Give a reason for each category marked not relevant.'); return; }
+    try { for (const [c, v] of todo) await apiPut('/esg/scope3/screen', { year, category: Number(c), relevant: v.relevant, reason: v.reason }); message.success(`${todo.length} categories screened`); setBulk(null); load(); } catch (e) { message.error(err(e)); }
+  };
   const load = useCallback(() => {
     apiGet(`/esg/scope3?year=${year}`).then((r) => setD(r.data)).catch((e) => setD({ error: err(e) }));
     apiGet(`/esg/suppliers?year=${year}`).then((r) => setReqs(r.data || [])).catch(() => setReqs([]));
@@ -127,7 +136,9 @@ export function EsgScope3({ year }) {
       </Row>
       {d.missing.length > 0 && <Alert style={card} type="warning" showIcon message={`Before you report Scope 3 (${d.missing.length})`}
         description={<ul style={{ margin: 0, paddingLeft: 18 }}>{d.missing.slice(0, 8).map((m) => <li key={m}>{m}</li>)}{d.missing.length > 8 && <li>and {d.missing.length - 8} more</li>}</ul>} />}
-      <Card size="small" style={card} title="The 15 Scope 3 categories">
+      <EsgScope3Target />
+      <Card size="small" style={card} title="The 15 Scope 3 categories" extra={!d.locked && <Space><Link to="/esg?tab=materiality">Materiality heatmap</Link>
+        <Button size="small" type="primary" onClick={() => setBulk(Object.fromEntries(d.categories.filter((c) => c.category).map((c) => [c.category, { relevant: c.relevant, reason: c.reason || '' }])))}>Screen all categories</Button></Space>}>
         <Table size="small" rowKey="category" pagination={false} dataSource={d.categories} scroll={{ x: 900 }}
           columns={[
             { title: '#', dataIndex: 'category', width: 40 },
@@ -172,6 +183,16 @@ export function EsgScope3({ year }) {
               {['sent', 'answered'].includes(r.status) && <Button size="small" danger onClick={() => act(r, 'void')}>Cancel</Button>}</Space> },
           ]} />
       </Card>
+      {bulk && <Modal open width={820} title={`Screen all 15 categories for ${year}`} onCancel={() => setBulk(null)} onOk={saveBulk} okText="Save all">
+        <Paragraph type="secondary" style={{ fontSize: 12 }}>Start with Category 1 (purchased goods and services): it is usually the largest. A category marked not relevant needs a reason.</Paragraph>
+        {d.categories.filter((c) => c.category).map((c) => (
+          <Row key={c.category} gutter={8} style={{ marginBottom: 6 }} align="middle">
+            <Col span={9}><Text>{c.category}. {c.name}</Text></Col>
+            <Col span={5}><Select size="small" style={{ width: '100%' }} value={bulk[c.category]?.relevant} onChange={(v) => setBulk({ ...bulk, [c.category]: { ...bulk[c.category], relevant: v } })}
+              options={[{ value: 'yes', label: 'Relevant' }, { value: 'no', label: 'Not relevant' }, { value: 'unknown', label: 'Not screened' }]} /></Col>
+            <Col span={10}><Input size="small" value={bulk[c.category]?.reason} placeholder="Reason / method (spend-based, supplier data...)" onChange={(e) => setBulk({ ...bulk, [c.category]: { ...bulk[c.category], reason: e.target.value } })} /></Col>
+          </Row>))}
+      </Modal>}
       {screen && <ScreenModal row={screen} year={year} meta={d} onClose={(saved) => { setScreen(null); if (saved) load(); }} />}
       {newReq && <NewRequest year={year} onClose={(saved) => { setNewReq(false); if (saved) load(); }} />}
       {open && <AnswerDrawer req={open} onClose={(changed) => { setOpen(null); if (changed) load(); }} />}
@@ -255,6 +276,8 @@ export function EsgMethaneScreening() {
     <Card size="small" style={card} title="Methane screening from satellite (last 12 months)" data-testid="esg-methane"
       extra={<Space size={4}><Tag color="blue">IFRS S2 climate risk</Tag><Tag color="purple">ESRS E1</Tag><Tag>OGMP 2.0</Tag></Space>}>
       {!sites.length ? <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="No oil, gas or plant site is watched for methane yet (Environmental > Satellite)." /> : (<>
+        <Space wrap style={{ marginBottom: 8 }}><Link to="/hse-management/industry/oil_gas?tab=methane">Open the LDAR register</Link>
+          {unexplained > 0 && <Link to="/hse-management/industry/oil_gas?tab=methane"><Button size="small" type="primary" danger>Raise a leak survey</Button></Link>}</Space>
         <Space wrap size={24}>
           <Statistic title="Sites screened" value={sites.length} />
           <Statistic title="Clear satellite passes" value={usable} />

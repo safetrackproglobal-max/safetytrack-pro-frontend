@@ -16,8 +16,10 @@ import {
   RelatedSolutions,
   FaqList,
   CtaBand,
+  ProductShots,
   buildPageJsonLd
 } from './shared';
+import { SHOT_STYLE, shotsFor } from '../../data/productShots';
 
 export default function IndustryPage({ slug }) {
   const page = INDUSTRIES_BY_SLUG[slug];
@@ -67,6 +69,7 @@ export default function IndustryPage({ slug }) {
       />
 
       <PageHero breadcrumbs={breadcrumbs} eyebrow="Industry solutions" h1={h1} lead={page.lead} />
+      <ProductShots shots={shotsFor(slug)} variant={SHOT_STYLE} title={`SafeTrack Pro for ${page.name.toLowerCase()}`} />
 
       <Section title={`Built for ${page.name.toLowerCase()} teams`}>
         <CardGrid items={page.tags.map((tag) => ({ title: tag, text: '' }))} />

@@ -2,7 +2,7 @@
 // and /swms/:token (read and sign a SWMS). Language picker uses the shared translation engine.
 import React, { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Alert, AutoComplete, Button, Card, Checkbox, DatePicker, Input, Radio, Result, Select, Skeleton, Space, Typography } from 'antd';
+import { Alert, AutoComplete, Button, Card, Checkbox, DatePicker, Input, Radio, Result, Select, Skeleton, Space, Tag, Typography } from 'antd';
 import { API_BASE } from '../services/workplaceVoiceService';
 
 const { Title, Paragraph, Text } = Typography;
@@ -335,7 +335,7 @@ export const EsgSupplierPage = () => {
 const ESG_PILLAR = { E: 'Environment', S: 'Social', G: 'Governance' };
 const fmtN = (v) => (typeof v === 'number' ? v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : v);
 const Fingerprint = ({ ok, hash }) => (ok
-  ? <Alert type="success" showIcon message="Figures match the approved version" description={<span style={{ wordBreak: 'break-all', fontSize: 12 }}>Fingerprint (SHA-256): {hash}</span>} />
+  ? <Alert type="success" showIcon message="Figures match the approved version" description={<span style={{ wordBreak: 'break-all', fontSize: 12 }}>Fingerprint (SHA-256): {hash}<br />A SHA-256 fingerprint of the published dataset. Any change to the published figures would change the fingerprint.</span>} />
   : <Alert type="error" showIcon message="These figures do not match the fingerprint of the approved version" description="Ask the company before relying on them." />);
 const MetricList = ({ metrics, onPick }) => ['E', 'S', 'G'].map((p) => {
   const rows = (metrics || []).filter((m) => m.pillar === p);
@@ -373,7 +373,8 @@ export const EsgAuditPage = () => {
   return (
     <div style={{ ...wrap, maxWidth: 900 }} data-testid="esg-audit-page">
       <Text type="secondary">{d.company} · auditor access for {d.auditor}{d.firm ? ` (${d.firm})` : ''}</Text>
-      <Title level={3} style={{ marginTop: 4 }}>ESG figures {d.year}, version {d.version} ({d.status})</Title>
+      <div aria-hidden style={{ position: 'fixed', top: '42%', left: 0, right: 0, textAlign: 'center', fontSize: 90, fontWeight: 800, color: d.status === 'published' ? 'rgba(21,128,61,0.06)' : 'rgba(207,19,34,0.07)', transform: 'rotate(-18deg)', pointerEvents: 'none' }}>{d.status === 'published' ? 'PUBLISHED' : 'DRAFT'}</div>
+      <Title level={3} style={{ marginTop: 4 }}>ESG figures {d.year}, version {d.version} ({d.status}) <Tag color={d.status === 'published' ? 'green' : 'gold'}>{d.status === 'published' ? 'Published' : 'Draft: not published'}</Tag></Title>
       <Paragraph>{d.approved_by ? `Approved by ${d.approved_by}${d.approved_at ? ` on ${when(d.approved_at)}` : ''}. ` : ''}Click a figure to see the records behind it.</Paragraph>
       <Fingerprint ok={d.fingerprint_ok} hash={d.snapshot_hash} />
       {metric && (
@@ -425,6 +426,7 @@ export const EsgPublicReportPage = () => {
       {d.intro && <Paragraph>{d.intro}</Paragraph>}
       <Paragraph type="secondary">Version {d.version}{d.approved_by ? `, approved by ${d.approved_by}` : ''}{d.published_at ? `, published ${when(d.published_at)}` : ''}. Data completeness: {d.completeness_pct}% ({d.measured} of {d.total} figures measured).</Paragraph>
       <Fingerprint ok={d.fingerprint_ok} hash={d.snapshot_hash} />
+      <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 6 }}>Only published (approved and locked) figures can be shared on this page.</Paragraph>
       {mats.length > 0 && <Card size="small" title="Material topics (double materiality)" style={{ marginTop: 12 }}>
         {mats.map((t) => <div key={t.topic} style={{ padding: '3px 0' }}><b>{t.topic}</b> {t.name} <Text type="secondary">(impact {t.impact ?? '-'}, financial {t.financial ?? '-'})</Text></div>)}</Card>}
       <MetricList metrics={d.metrics} />

@@ -1,7 +1,9 @@
 // ESG page part 2: charts from the same records as the figures, climate and weather risk for a site (weather API),
 // and the AI-written ESG narrative. Colours: Okabe-Ito (colour-blind safe), fixed order; one axis per chart.
 import React, { useEffect, useState } from 'react';
-import { Alert, Button, Card, Col, Empty, Input, List, Row, Skeleton, Space, Tag, Typography, message } from 'antd';
+import { Alert, Button, Card, Col, Empty, Input, List, Row, Skeleton, Space, Tag, Tooltip as AntTip, Typography, message } from 'antd';
+import { useHistory } from 'react-router-dom';
+import { ExplainModal } from './EsgPart7';
 import { CloudOutlined, CopyOutlined, RobotOutlined } from '@ant-design/icons';
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { apiGet, apiPost } from '../services/api';
@@ -14,14 +16,16 @@ const LV = { low: 'green', moderate: 'gold', high: 'orange', extreme: 'red', ver
 const axis = { fontSize: 12, fill: '#55697f' };
 const grid = <CartesianGrid stroke="#eef2f6" vertical={false} />;
 
-const ChartCard = ({ title, note, children, empty }) => (
-  <Card size="small" title={title} style={{ borderRadius: 12, height: '100%' }}>
+const READY_TIP = 'Based on measured figures against the disclosures your selected framework asks for. Not a compliance statement.';
+const ChartCard = ({ title, note, children, empty, extra }) => (
+  <Card size="small" title={title} extra={extra} style={{ borderRadius: 12, height: '100%' }}>
     {empty ? <Empty description="No records for this chart yet" image={Empty.PRESENTED_IMAGE_SIMPLE} /> : <div style={{ width: '100%', height: 240 }}>{children}</div>}
     {note && <Text type="secondary" style={{ fontSize: 12 }}>{note}</Text>}
   </Card>
 );
 
 export const EsgCharts = ({ year }) => {
+  const history = useHistory();
   const [c, setC] = useState(null);
   useEffect(() => { setC(null); apiGet(`/esg/charts?year=${year}`).then((r) => setC(r.data)).catch(() => setC({ error: true })); }, [year]);
   if (!c) return <Skeleton active />;
@@ -69,7 +73,8 @@ export const EsgCharts = ({ year }) => {
         </ChartCard>
       </Col>
       <Col xs={24} lg={8}>
-        <ChartCard title="Legal register status" empty={!c.legal_status.length} note="GRI 2-27: compliance with laws and regulations.">
+        <ChartCard title="Legal register status" empty={!c.legal_status.length} note="GRI 2-27: compliance with laws and regulations."
+          extra={<Button size="small" type="link" onClick={() => history.push('/ehs-tools?tab=legal-register')}>Review legal register</Button>}>
           <ResponsiveContainer><BarChart data={c.legal_status} layout="vertical" margin={{ top: 6, right: 16, left: 8, bottom: 0 }}>
             <CartesianGrid stroke="#eef2f6" horizontal={false} /><XAxis type="number" tick={axis} allowDecimals={false} /><YAxis type="category" dataKey="status" tick={axis} width={110} /><Tooltip />
             <Bar isAnimationActive={false} dataKey="count" name="Obligations" fill={C[0]} radius={[0, 4, 4, 0]} />
@@ -93,6 +98,8 @@ export const EsgCharts = ({ year }) => {
 export const EsgClimate = ({ year, location, setLocation }) => {
   const [d, setD] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [wi, setWi] = useState(null);
+  useEffect(() => { apiGet(`/esg/weather-incidents?year=${year}`).then((r) => setWi(r.data)).catch(() => setWi(null)); }, [year]);
   const run = async () => {
     setBusy(true);
     try { const r = await apiGet(`/esg/climate?year=${year}${location ? `&location=${encodeURIComponent(location)}` : ''}`); setD(r.data); } catch (e) { message.error(err(e)); } finally { setBusy(false); }
@@ -103,6 +110,7 @@ export const EsgClimate = ({ year, location, setLocation }) => {
       <Space wrap style={{ marginBottom: 8 }}>
         <Input placeholder="Site city (e.g. Tema)" value={location} onChange={(e) => setLocation(e.target.value)} style={{ width: 220 }} onPressEnter={run} />
         <Button type="primary" loading={busy} onClick={run}>Analyse weather risk</Button>
+        {wi && <Tag color={wi.weather_related ? 'orange' : 'default'} data-testid="weather-count">Weather-related incidents in {year}: {wi.weather_related} of {wi.total}</Tag>}
       </Space>
       {d && !d.available && <Alert type="warning" showIcon message={d.note} />}
       {d && d.available && (
@@ -168,9 +176,11 @@ export const EsgNarrative = ({ year, location }) => {
   );
 };
 
-export const EsgChecks = ({ year, onGo }) => {
+export const EsgChecks = ({ year, onGo, onChanged }) => {
   const [d, setD] = useState(null);
-  useEffect(() => { setD(null); apiGet(`/esg/checks?year=${year}`).then((r) => setD(r.data)).catch(() => setD({ error: true })); }, [year]);
+  const [ex, setEx] = useState(null);
+  const load = () => apiGet(`/esg/checks?year=${year}`).then((r) => setD(r.data)).catch(() => setD({ error: true }));
+  useEffect(() => { setD(null); load(); }, [year]); // eslint-disable-line
   if (!d) return <Skeleton active />;
   if (d.error) return null;
   const col = d.confidence >= 80 ? '#389e0d' : d.confidence >= 50 ? '#d48806' : '#cf1322';
@@ -178,12 +188,16 @@ export const EsgChecks = ({ year, onGo }) => {
     <Card size="small" style={{ borderRadius: 12, marginBottom: 12 }} title={<span>Data checks before you publish · <span style={{ color: col }}>confidence {d.confidence}%</span></span>}>
       {d.checks.length === 0 ? <Alert type="success" showIcon message="No problems found in the data behind these figures." /> : (
         <List size="small" dataSource={d.checks} renderItem={(c) => (
-          <List.Item actions={c.link ? [<Button key="f" size="small" onClick={() => onGo(c.link)}>Fix</Button>] : []}>
+          <List.Item actions={[
+            c.action?.type === 'explain' && <Button key="e" size="small" type={c.explained ? 'default' : 'primary'} onClick={() => setEx({ label: c.action.label, text: c.explained })}>{c.explained ? 'Edit explanation' : 'Explain change'}</Button>,
+            c.link && <Button key="f" size="small" onClick={() => onGo(c.link)}>{c.fix_label || 'Fix'}</Button>].filter(Boolean)}>
             <div><Tag color={c.level === 'error' ? 'red' : c.level === 'warning' ? 'orange' : 'blue'}>{c.level === 'error' ? 'Error' : c.level === 'warning' ? 'Warning' : 'Note'}</Tag>
-              <Text strong>{c.area}:</Text> {c.text} <Text type="secondary" style={{ fontSize: 12 }}>{c.fix}</Text></div>
+              <Text strong>{c.area}:</Text> {c.text} <Text type="secondary" style={{ fontSize: 12 }}>{c.fix}</Text>
+              {c.explained && <div><Text type="success" style={{ fontSize: 12 }}>Explained: {c.explained}</Text></div>}</div>
           </List.Item>)} />
       )}
       <Text type="secondary" style={{ fontSize: 12 }}>{d.rule}</Text>
+      {ex && <ExplainModal year={year} label={ex.label} text={ex.text} onClose={() => setEx(null)} onSaved={() => { load(); onChanged && onChanged(); }} />}
     </Card>
   );
 };
@@ -199,7 +213,7 @@ export const EsgReadiness = ({ year, d }) => {
     <Card style={{ borderRadius: 12, marginBottom: 12 }}>
       <Row gutter={[16, 16]}>
         <Col xs={24} md={7}>
-          <Text type="secondary">Data completeness</Text>
+          <AntTip title="Share of the figures in this report that have records behind them. Based on measured figures, not a compliance statement."><Text type="secondary" style={{ borderBottom: '1px dotted #8c8c8c', cursor: 'help' }}>Data completeness</Text></AntTip>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 6 }}>
             <div style={{ fontSize: 40, fontWeight: 700, color: d.completeness_pct >= 80 ? '#389e0d' : d.completeness_pct >= 50 ? '#d48806' : '#cf1322' }}>{d.completeness_pct}%</div>
             <Text>{d.measured} of {d.total} figures measured</Text>
@@ -220,7 +234,7 @@ export const EsgReadiness = ({ year, d }) => {
           </div>
         </Col>
         <Col xs={24} md={9}>
-          <Text strong>Readiness by reporting framework</Text>
+          <AntTip title={READY_TIP}><Text strong style={{ borderBottom: '1px dotted #8c8c8c', cursor: 'help' }}>Readiness by reporting framework</Text></AntTip>
           {!r ? <Skeleton active paragraph={{ rows: 3 }} /> : r.error ? <Text type="secondary">Not available.</Text> : (
             <>
               <div style={{ width: '100%', height: 170 }}>
@@ -231,8 +245,8 @@ export const EsgReadiness = ({ year, d }) => {
                 </BarChart></ResponsiveContainer>
               </div>
               <Space wrap size={4}>{fw.map((f) => (
-                <Tag key={f.key} color={f.pct >= 80 ? 'green' : f.pct >= 50 ? 'gold' : 'red'} style={{ cursor: f.missing.length ? 'pointer' : 'default' }}
-                  onClick={() => setOpen(open === f.key ? null : f.key)}>{f.key}: {f.pct}%{f.missing.length ? ' ▾' : ''}</Tag>))}</Space>
+                <AntTip key={f.key} title={READY_TIP}><Tag color={f.pct >= 80 ? 'green' : f.pct >= 50 ? 'gold' : 'red'} style={{ cursor: f.missing.length ? 'pointer' : 'default' }}
+                  onClick={() => setOpen(open === f.key ? null : f.key)}>{f.key}: {f.pct}%{f.missing.length ? ' ▾' : ''}</Tag></AntTip>))}</Space>
               {open && (() => { const f = fw.find((x) => x.key === open); return (
                 <div style={{ marginTop: 6 }}><Text strong style={{ fontSize: 12 }}>{f.name}: missing</Text>
                   <ul style={{ paddingLeft: 16, margin: 0 }}>{f.missing.map((x) => <li key={x} style={{ fontSize: 12 }}>{x}</li>)}</ul></div>); })()}

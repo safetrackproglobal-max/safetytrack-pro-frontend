@@ -70,7 +70,7 @@ const ClassifyDrawer = ({ open, filters, onClose, onChanged }) => {
 };
 
 const SafetyKpiPanel = ({ summary, filters, onOpen, onChanged }) => {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('classify') === '1');
   const k = summary?.kpis || {};
   const L = summary?.leading || {};
   const hasHours = !!k.total_man_hours;

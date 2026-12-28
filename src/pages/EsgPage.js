@@ -4,9 +4,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 import { Alert, Button, Card, Empty, Segmented, Select, Skeleton, Space, Table, Tabs, Tag, Tooltip, Typography, message } from 'antd';
-import { FileExcelOutlined, FilePdfOutlined, LockOutlined, SettingOutlined } from '@ant-design/icons';
+import { EyeOutlined, FileExcelOutlined, FilePdfOutlined, LockOutlined, SettingOutlined } from '@ant-design/icons';
 import { apiDownload, apiGet } from '../services/api';
-import { EsgCharts, EsgChecks, EsgClimate, EsgNarrative, EsgReadiness } from './EsgCharts';
+import { EsgCharts, EsgChecks, EsgClimate, EsgReadiness } from './EsgCharts';
+import { EsgNarrativeEditor, EsgReconciliation, LastUpdated } from './EsgPart7';
 import { EsgClimateOutlook, EsgData, EsgFrameworks, EsgMateriality, EsgPlan, EsgSettings, EsgTraceDrawer, EsgVersions } from './EsgAdvanced';
 import { EsgMethaneScreening, EsgScope3, EsgTargetTracking } from './EsgValueChain';
 import { EsgAssurance, EsgBridge, EsgDisclosures, EsgScenarios, EsgScope2 } from './EsgPro';
@@ -21,7 +22,7 @@ const LINK = { 'Environmental > GHG emissions': '/environmental-management?tab=g
   'EHS tools > Legal register': '/legal-register', CAPA: '/capa', 'Environmental > Incidents': '/environmental-management' };
 
 const fmt = (v) => (typeof v === 'number' ? v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : v);
-const TABS = [['report', 'Report'], ['versions', 'Versions & audit'], ['frameworks', 'Frameworks'], ['data', 'ESG data'], ['scope2', 'Scope 2 & energy'], ['scope3', 'Value chain (Scope 3)'], ['materiality', 'Materiality'],
+const TABS = [['report', 'Report'], ['versions', 'Versions & audit'], ['frameworks', 'Frameworks'], ['data', 'ESG data'], ['reconciliation', 'Reconciliation'], ['scope2', 'Scope 2 & energy'], ['scope3', 'Value chain (Scope 3)'], ['materiality', 'Materiality'],
   ['disclosures', 'ESRS disclosures'], ['climate', 'Climate outlook'], ['plan', 'Decarbonisation'], ['assurance', 'Assurance & sharing']];
 const FWC = { GRI: 'green', 'IFRS S2': 'blue', ESRS: 'purple', TCFD: 'cyan', SASB: 'orange' };
 
@@ -37,9 +38,12 @@ export default function EsgPage() {
   const [d, setD] = useState(null);
   const [e, setE] = useState('');
   const [pillar, setPillar] = useState('all');
+  const [hist, setHist] = useState(null);
+  const [focusLei, setFocusLei] = useState(false);
   const [location, setLocationRaw] = useState(() => { try { return localStorage.getItem('esg:location') || ''; } catch (x) { return ''; } });
   const setLocation = (v) => { setLocationRaw(v); try { localStorage.setItem('esg:location', v); } catch (x) { /* optional */ } };
   useEffect(() => { setD(null); setE(''); apiGet(`/esg?year=${year}`).then((r) => setD(r.data)).catch((x) => setE(err(x))); }, [year, rev]);
+  useEffect(() => { setHist(null); apiGet(`/esg/history?year=${year}&n=3`).then((r) => setHist(r.data)).catch(() => setHist(null)); }, [year, rev]);
   const rows = useMemo(() => (d?.metrics || []).filter((m) => pillar === 'all' || m.pillar === pillar).map((m, i) => ({ ...m, key: i })), [d, pillar]);
   const dl = async (fmt_) => { try { await apiDownload(`/esg/export?year=${year}${fmt_ === 'xlsx' ? '&format=xlsx' : ''}`, `esg-${year}.${fmt_}`); } catch (x) { message.error(err(x)); } };
   if (e) return <div style={{ padding: 16 }}><Alert type="warning" showIcon message={e} /></div>;
@@ -57,13 +61,16 @@ export default function EsgPage() {
         <Button type="primary" icon={<FilePdfOutlined />} onClick={() => dl('pdf')}>ESG report (PDF with GRI index)</Button>
         <Button icon={<FileExcelOutlined />} onClick={() => dl('xlsx')}>Excel</Button>
         <Button icon={<SettingOutlined />} onClick={() => setSettings(true)}>ESG settings</Button>
+        <Button icon={<EyeOutlined />} onClick={() => history.push('/esg-board')}>Board view</Button>
+        <LastUpdated at={d.last_updated} />
       </Space>
       <Tabs activeKey={tab} onChange={setTab} destroyInactiveTabPane items={TABS.map(([k, l]) => ({ key: k, label: l }))} />
-      <EsgSettings open={settings} onClose={(saved) => { setSettings(false); if (saved) setRev((r) => r + 1); }} />
+      <EsgSettings open={settings} focus={focusLei ? 'lei' : null} onClose={(saved) => { setSettings(false); setFocusLei(false); if (saved) setRev((r) => r + 1); }} />
       <EsgTraceDrawer year={year} label={trace} onClose={() => setTrace(null)} />
-      {tab === 'versions' && <EsgVersions year={year} onChanged={() => setRev((r) => r + 1)} />}
-      {tab === 'frameworks' && <EsgFrameworks key={rev} year={year} onTrace={setTrace} />}
+      {tab === 'versions' && <EsgVersions year={year} locked={d.locked} onChanged={() => setRev((r) => r + 1)} />}
+      {tab === 'frameworks' && <EsgFrameworks key={rev} year={year} onTrace={setTrace} hist={hist} lastUpdated={d.last_updated} onLei={() => { setFocusLei(true); setSettings(true); }} />}
       {tab === 'data' && <EsgData year={year} onChanged={() => setRev((r) => r + 1)} />}
+      {tab === 'reconciliation' && <EsgReconciliation year={year} locked={d.locked} />}
       {tab === 'materiality' && <EsgMateriality year={year} />}
       {tab === 'scope3' && <EsgScope3 key={rev} year={year} />}
       {tab === 'scope2' && <EsgScope2 key={`s2${rev}`} year={year} />}
@@ -73,11 +80,11 @@ export default function EsgPage() {
       {tab === 'plan' && <><EsgTargetTracking key={`t${rev}`} /><EsgPlan key={rev} onSettings={() => setSettings(true)} /></>}
       {tab === 'report' && <>
       <EsgReadiness year={year} d={d} />
-      <EsgChecks year={year} onGo={(to) => history.push(to)} />
+      <EsgChecks key={`c${rev}`} year={year} onGo={(to) => history.push(to)} onChanged={() => setRev((r) => r + 1)} />
       <EsgBridge year={year} />
       <EsgCharts year={year} />
       <EsgClimate year={year} location={location} setLocation={setLocation} />
-      <EsgNarrative year={year} location={location} />
+      <EsgNarrativeEditor year={year} location={location} />
       {gaps.length > 0 && (
         <Card size="small" style={{ borderRadius: 12, marginBottom: 12, background: '#fffbe6', borderColor: '#ffe58f' }} title={`To collect before you publish (${gaps.length})`}>
           {gaps.map((g) => (
@@ -102,7 +109,14 @@ export default function EsgPage() {
                   <Tooltip key={c.framework + c.code} title={c.note || `${c.framework}: reported in full`}><Tag color={FWC[c.framework]} style={{ fontSize: 10, lineHeight: '16px', marginInlineEnd: 0, borderStyle: c.level === 'full' ? 'solid' : 'dashed' }}>{c.code}</Tag></Tooltip>))}</Space></div>}</div>) },
             { title: String(year), render: (_, m) => (m.measured ? <Text strong>{fmt(m.value)} <Text type="secondary">{m.unit}</Text></Text> : <Tag color="gold">not measured</Tag>) },
             { title: String(year - 1), render: (_, m) => { const p = d.previous?.[m.label]; return p === null || p === undefined ? <Text type="secondary">-</Text> : <Text type="secondary">{fmt(p)}</Text>; } },
-            { title: 'Where it comes from', render: (_, m) => <div><Text style={{ fontSize: 12 }}>{m.source}</Text>{m.note && <div><Text type="secondary" style={{ fontSize: 12 }}>{m.note}</Text></div>}</div> },
+            { title: String(year - 2), render: (_, m) => { const p = hist?.values?.[m.label]?.[String(year - 2)]; return p === null || p === undefined ? <Text type="secondary">-</Text> : <Text type="secondary">{fmt(p)}</Text>; } },
+            { title: 'Where it comes from', render: (_, m) => <div><Text style={{ fontSize: 12 }}>{m.source}</Text>{m.note && <div><Text type="secondary" style={{ fontSize: 12 }}>{m.note}</Text></div>}
+              {d.explanations?.[m.label] && <div><Text style={{ fontSize: 12 }}>Why it changed: {d.explanations[m.label].text}</Text></div>}
+              <Space size={4} wrap style={{ marginTop: 2 }}>
+                {/not classified/.test(m.note || '') && <Button size="small" type="link" style={{ padding: 0 }} onClick={() => history.push('/analytics?classify=1')}>Fix classification</Button>}
+                {m.source === 'EHS tools > Legal register' && <Button size="small" type="link" style={{ padding: 0 }} onClick={() => history.push('/ehs-tools?tab=legal-register')}>{/(\d+) not assessed/.test(m.note || '') && !/ 0 not assessed/.test(m.note || '') ? `Review ${(m.note.match(/(\d+) not assessed/) || [])[1]} not assessed` : 'Review legal register'}</Button>}
+                {m.source === 'CAPA' && <Button size="small" type="link" style={{ padding: 0 }} onClick={() => history.push('/capa?tab=capa')}>{/(\d+) raised/.test(m.note || '') ? 'See open CAPAs' : 'Open CAPA'}</Button>}
+              </Space></div> },
           ]} />
         <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 8 }}>{d.basis} Click a figure to see the records behind it.</Paragraph>
       </Card>
