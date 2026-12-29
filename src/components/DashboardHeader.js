@@ -1,5 +1,6 @@
 // src/components/DashboardHeader.js
 import React from 'react';
+import { isHiddenPath, useHiddenModules } from '../services/companyModules';
 import { Layout, Button, Dropdown, Avatar, Tag, Tooltip, Typography } from 'antd';
 import { 
   UserOutlined, 
@@ -30,6 +31,7 @@ import logoImage from '../assets/images/safetrack-logo.jpeg';
 
 function DashboardHeader({ onMenuToggle, sidebarCollapsed, isMobile, mobileOpen }) {
   const { user, logout, isSuperAdmin, isRegularAdmin, isEmployee } = useAuth();
+  const hiddenMods = useHiddenModules(!!user?.company_id);
   const history = useHistory();
   const location = useLocation();
 
@@ -149,7 +151,7 @@ function DashboardHeader({ onMenuToggle, sidebarCollapsed, isMobile, mobileOpen 
         {/* Navigation - hidden on mobile */}
         {showNavigation && (
           <div className="dashboard-nav">
-            {navigationItems.map(item => (
+            {navigationItems.filter((item) => !isHiddenPath(item.key, hiddenMods)).map(item => (
               <Tooltip key={item.key} title={item.label} placement="bottom">
                 <Button
                   type="text"

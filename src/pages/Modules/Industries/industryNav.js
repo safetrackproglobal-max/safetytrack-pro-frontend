@@ -1,6 +1,7 @@
 // Header sections for each industry page (HSE > industry). Every tab key the industry's hooks return must be listed in
 // a group here; a tab that is not listed still appears, under "More", so new tabs never disappear.
 import React from 'react';
+import { isHiddenPath } from '../../../services/companyModules';
 import {
   AimOutlined, AlertOutlined, ApartmentOutlined, AuditOutlined, BarChartOutlined, BookOutlined, BuildOutlined, CalculatorOutlined,
   CarOutlined, CheckSquareOutlined, ClusterOutlined, CloudOutlined, DashboardOutlined, DeleteRowOutlined, ExperimentOutlined,
@@ -193,7 +194,7 @@ const DAILY = { key: 'g-daily', label: 'Daily HSE', icon: <AppstoreOutlined />, 
 ] };
 
 /** groups for HoverNav. tabs = [{ key, label }] the page really has. */
-export const industryGroups = (industry, tabs) => {
+export const industryGroups = (industry, tabs, hidden = []) => {
   const have = new Set(tabs.map((t) => t.key));
   const listed = new Set();
   const own = (BY_INDUSTRY[industry] || [])
@@ -213,6 +214,6 @@ export const industryGroups = (industry, tabs) => {
     ...own,
     ...(more.length ? [{ key: 'g-more', label: 'More', icon: <AppstoreOutlined />, items: more }] : []),
     ...(tools.items.length ? [tools] : []),
-    DAILY,
+    { ...DAILY, items: DAILY.items.filter((x) => !isHiddenPath(x.to, hidden)) },
   ];
 };

@@ -274,6 +274,7 @@ export const ChemAnalytics = () => {
   const [d, setD] = useState(null);
   useEffect(() => { apiGet('/chem/analytics').then((r) => setD(r.data)).catch((e) => message.error(err(e))); }, []);
   if (!d) return <Spin />;
+  if (!d.totals) return null;
   const t = d.totals;
   const tiles = [
     ['Chemicals in use', t.chemicals], ['Storage conflicts', t.storage_conflicts, t.storage_conflicts > 0], ['Without an SDS', t.without_sds, t.without_sds > 0],

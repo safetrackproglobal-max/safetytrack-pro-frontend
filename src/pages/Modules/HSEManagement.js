@@ -1,5 +1,6 @@
 // src/pages/Modules/HSEManagement.js
 import React from 'react';
+import { useHiddenModules } from '../../services/companyModules';
 import { useHistory, useLocation } from 'react-router-dom';
 import { Card, Row, Col, Button, Space, Typography, Avatar, Tag, Divider } from 'antd';
 import {
@@ -127,6 +128,7 @@ const industries = [
 ];
 
 const HSEManagement = () => {
+  const hiddenMods = useHiddenModules();
   const history = useHistory();
   const location = useLocation();
 
@@ -174,7 +176,7 @@ const HSEManagement = () => {
       <Title level={3} style={{ marginBottom: 16 }}>Industry workspaces</Title>
 
       <Row gutter={[24, 24]}>
-        {industries.map(industry => (
+        {industries.filter((ind) => !hiddenMods.includes(`hse_${ind.id}`)).map(industry => (
           <Col xs={24} sm={12} lg={8} xl={6} key={industry.id}>
             <Card 
               hoverable

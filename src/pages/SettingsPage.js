@@ -6,7 +6,7 @@ import {
 } from 'antd';
 import {
   SettingOutlined, BellOutlined, LockOutlined, GlobalOutlined, SaveOutlined, SafetyOutlined, MobileOutlined,
-  LaptopOutlined, LogoutOutlined, KeyOutlined, CopyOutlined, CheckCircleOutlined,
+  LaptopOutlined, LogoutOutlined, KeyOutlined, CopyOutlined, CheckCircleOutlined, AppstoreOutlined,
 } from '@ant-design/icons';
 import { useHistory, useParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -14,6 +14,8 @@ import { useLanguage } from '../context/LanguageContext';
 import { useTranslation } from 'react-i18next';
 import dashboardService from '../services/dashboardService';
 import MySignIns from '../components/account/MySignIns';
+import ManagerWeekly from '../components/account/ManagerWeekly';
+import CompanyModules from '../components/account/CompanyModules';
 import EnterpriseSSO from '../components/enterprise/EnterpriseSSO';
 import AuditTrail from '../components/enterprise/AuditTrail';
 import CompanyRoles from '../components/enterprise/CompanyRoles';
@@ -52,7 +54,7 @@ function SettingsPage() {
   const history = useHistory();
   const { tab } = useParams();
   const isCompanyAdmin = user?.user_type === 'admin' && !!(user?.company_id || user?.company_name);
-  const activeTab = TABS.includes(tab) || (['enterprise', 'roles', 'sites', 'import', 'api', 'audit'].includes(tab) && isCompanyAdmin) ? tab : 'general';
+  const activeTab = TABS.includes(tab) || (['sections', 'enterprise', 'roles', 'sites', 'import', 'api', 'audit'].includes(tab) && isCompanyAdmin) ? tab : 'general';
   const [generalForm] = Form.useForm();
   const [passwordForm] = Form.useForm();
   const [savingGeneral, setSavingGeneral] = useState(false);
@@ -355,6 +357,7 @@ function SettingsPage() {
     {
       key: 'notifications', label: <span><BellOutlined /> {tr(t, 'settings.tabs.notifications', 'Notifications')}</span>,
       children: (
+        <>
         <Card title={tr(t, 'settings.notificationSettings', 'Notification settings')}>
           {!prefs ? <Skeleton active /> : (
             <Space direction="vertical" size={16} style={{ width: '100%' }}>
@@ -393,9 +396,13 @@ function SettingsPage() {
             </Space>
           )}
         </Card>
+        {(user?.company_id || user?.company_name) && <ManagerWeekly />}
+        </>
       ),
     },
     ...(isCompanyAdmin ? [{
+      key: 'sections', label: <span><AppstoreOutlined /> Sections</span>, children: <CompanyModules />,
+    }, {
       key: 'enterprise', label: <span><SafetyOutlined /> Enterprise</span>,
       children: <EnterpriseSSO />,
     }, {

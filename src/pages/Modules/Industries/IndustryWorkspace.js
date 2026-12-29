@@ -33,6 +33,8 @@ import { useAviationTabs } from './aviation/Aviation';
 import IndustryHeader from './IndustryHeader';
 import IndustryHazards from './IndustryHazards';
 import { industryGroups } from './industryNav';
+import { useHiddenModules } from '../../../services/companyModules';
+import SectionBoundary from '../../../components/SectionBoundary';
 import { AppstoreOutlined, BuildOutlined, GoldOutlined, MedicineBoxOutlined, QrcodeOutlined, RocketOutlined } from '@ant-design/icons';
 
 const LOGO = { oil_gas: <ThunderboltOutlined />, construction: <BuildOutlined />, healthcare: <MedicineBoxOutlined />, mining: <GoldOutlined />,
@@ -91,6 +93,7 @@ const IndustryWorkspace = ({ industryId }) => {
   const location = useLocation();
   const cfg = INDUSTRIES[industryId] || INDUSTRIES.general;
   const key = INDUSTRIES[industryId] ? industryId : 'general';
+  const hiddenMods = useHiddenModules();
   const chem = useChemicalTabs(!!cfg.chem);
   const ogTabs = useOilGasTabs(!!cfg.og);
   const mnTabs = useMiningTabs(key === 'mining');
@@ -217,15 +220,15 @@ const IndustryWorkspace = ({ industryId }) => {
           : key === 'general' ? [T.overview, ...gnTabs, satTab(['plant'], 'Plants and factories from space'), T.hazards, T.tools, T.documents]
           : key === 'construction' ? [T.overview, ...cnTabs, satTab(['construction'], 'Construction sites from space'), T.hazards, T.tools, T.documents] : key === 'healthcare' ? [T.overview, ...hcTabs, T.hazards, T.tools, T.documents] : key === 'maritime' ? [T.overview, ...mrTabs, T.hazards, T.tools, T.documents] : key === 'aviation' ? [T.overview, ...avTabs, T.hazards, T.tools, T.documents] : [T.overview, T.hazards, T.tools, T.documents];
         const active = items.some((t) => t.key === tabParam) ? tabParam : 'overview';
-        const groups = industryGroups(key, items);
+        const groups = industryGroups(key, items, hiddenMods);
         const current = items.find((t) => t.key === active);
         return (
           <>
-            <IndustryHeader industry={key} cfg={cfg} industries={INDUSTRIES} groups={groups} active={active} onSelect={setTab} icon={LOGO[key]} />
+            <IndustryHeader industry={key} cfg={cfg} industries={Object.fromEntries(Object.entries(INDUSTRIES).filter(([k]) => k === key || !hiddenMods.includes(`hse_${k}`)))} groups={groups} active={active} onSelect={setTab} icon={LOGO[key]} />
             <div className="ih-body">
               {active === 'overview' && <Paragraph type="secondary" style={{ marginBottom: 12 }}>{cfg.intro}</Paragraph>}
               {err && <Alert type="error" showIcon message={err} action={<Button onClick={load}>Try again</Button>} style={{ marginBottom: 12 }} />}
-              <div key={active}>{current?.children}</div>
+              <div key={active}><SectionBoundary resetKey={active}>{current?.children}</SectionBoundary></div>
             </div>
           </>
         );

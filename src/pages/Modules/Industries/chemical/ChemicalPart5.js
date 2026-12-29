@@ -79,7 +79,7 @@ export const ChemOverview = ({ onTab }) => {
   const load = useCallback(() => { apiGet('/chem/overview').then((r) => setD(r.data)).catch((e) => { message.error(err(e)); setD({ error: true }); }); }, []);
   useEffect(() => { load(); }, [load]);
   if (!d) return <Card style={{ borderRadius: 12, marginBottom: 16 }}><Spin /></Card>;
-  if (d.error) return null;
+  if (d.error || !d.totals) return null;            // an unexpected reply must not take the whole chemical page down
   const t = d.totals;
   const tiles = [
     ['Chemicals in use', t.chemicals, `${t.containers} containers in ${t.stores} place(s)`],

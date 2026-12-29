@@ -1,6 +1,7 @@
 // src/layouts/Sidebar.js - COMPLETE FIXED VERSION
 
 import React from 'react';
+import { isHiddenPath, useHiddenModules } from '../services/companyModules';
 import { Menu, Divider, Typography, Button } from 'antd';
 import { LineChartOutlined, AlertOutlined,
   LockOutlined,
@@ -45,6 +46,7 @@ function Sidebar({ collapsed, userType, userModule, currentPath, onNavigate, onC
   const history = useHistory();
   const location = useLocation();
   const { logout, isSuperAdmin, isRegularAdmin, isEmployee, user } = useAuth();
+  const hiddenMods = useHiddenModules(!!user?.company_id);
 
   // Get the correct dashboard path based on role
   const getDashboardPath = () => {
@@ -255,7 +257,7 @@ function Sidebar({ collapsed, userType, userModule, currentPath, onNavigate, onC
   };
 
   // People without a company see company tools with a lock; clicking explains how to get a company account
-  const menuItems = hasCompany(user) ? getMenuItems() : getMenuItems().map((it) => (it && it.key && needsCompany(it.key)
+  const menuItems = hasCompany(user) ? getMenuItems().filter((it) => !(it && isHiddenPath(it.key, hiddenMods))) : getMenuItems().map((it) => (it && it.key && needsCompany(it.key)
     ? { ...it, label: <span title="Company account required">{it.label} <LockOutlined style={{ fontSize: 11, opacity: 0.6 }} aria-label="company account required" /></span> }
     : it));
 

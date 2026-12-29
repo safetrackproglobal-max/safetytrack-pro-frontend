@@ -1,6 +1,7 @@
 // EHS tools hub: one page with hover-menu groups (same shell as Environmental), opening the existing tool pages.
 // GHG emissions now lives in Environmental (?tab=ghg). Old routes (/legal-register, /forms, ...) redirect here.
 import React, { useState } from 'react';
+import SectionBoundary from '../../components/SectionBoundary';
 import { useHistory, useLocation } from 'react-router-dom';
 import { Drawer } from 'antd';
 import {
@@ -95,7 +96,7 @@ export default function EhsToolsPage() {
       <Drawer title="EHS tools" placement="left" open={menuOpen} onClose={() => setMenuOpen(false)} width={300} rootClassName="hn-drawer">
         <NavList groups={EHS_GROUPS} active={tab} onSelect={(g) => go(g.key)} label="EHS tools sections" />
       </Drawer>
-      {Page ? <div className="et-page"><Page key={tab} /></div> : <Overview onGo={go} history={history} />}
+      {Page ? <div className="et-page"><SectionBoundary resetKey={tab}><Page key={tab} /></SectionBoundary></div> : <Overview onGo={go} history={history} />}
     </div>
   );
 }
