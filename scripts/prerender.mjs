@@ -27,6 +27,15 @@ const H = await load('../src/data/homeContent.js');
 const FT = await load('../src/data/freeTools.js');
 const HD = await load('../src/data/helpDocs.js');
 const INDEX = JSON.parse(fs.readFileSync(path.join(here, '../src/data/docLibraryIndex.json'), 'utf8'));
+const { PRODUCT_EXTRAS, PRODUCT_STORIES } = await load('../src/data/productExtras.js');
+const { productsForDoc } = await load('../src/data/docProductLinks.js');
+const PP = await load('../src/data/pagePhotos.js');
+const fig = (key) => { const ph = PP.PHOTOS[key]; return ph ? `<figure><img src="${ph.src}" alt="${esc(ph.alt)}" width="1200" height="675" loading="lazy"><figcaption>${esc(ph.alt)}. Photo: <a href="${esc(ph.source)}">${esc(ph.credit)}</a></figcaption></figure>` : ''; };
+const photosFor = (prefix, slug) => (prefix === '/' ? PP.PRODUCT_PHOTOS[slug] : prefix === '/industries/' ? PP.INDUSTRY_PHOTOS[slug] : PP.COMPLIANCE_PHOTOS[slug]) || [];
+// the same merge the React product page does: own steps first, else the extra steps; extra questions added
+const withExtras = (p) => { const x = PRODUCT_EXTRAS[p.slug]; if (!x) return p;
+  return { ...p, steps: p.steps && p.steps.length ? p.steps : x.steps, faqs: [...(p.faqs || []), ...(x.faqs || []).filter((f) => !(p.faqs || []).some((y) => y.q === f.q))] }; };
+const docsFor = (slug) => INDEX.filter((d) => productsForDoc(d).products.includes(slug)).slice(0, 6);
 const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const once = (s, rx, to) => { if (!rx.test(s)) throw new Error(`prerender: pattern not found ${rx}`); return s.replace(rx, () => to); };
 
@@ -82,28 +91,31 @@ const extra = (p) => {
 };
 const marketing = (p, prefix, group) => page({ faqs: p.faqs, keywords: p.keywords,
   url: `${prefix}${p.slug}`, title: p.title, description: p.description, crumbs: [['Home', '/'], [group, `${prefix}${p.slug}`]],
-  body: `<h1>${esc(p.h1 || p.name)}</h1><p>${esc(p.lead || p.description)}</p>${list((p.benefits || []).map((b) => `<strong>${esc(b.title)}</strong> - ${esc(b.text)}`))}${list((p.capabilities || []).map(esc))}${extra(p)}${p.note ? `<p>${esc(p.note)}</p>` : ''}${faq(p.faqs)}<p><a href="${L}">Free safety documents</a> <a href="/data-use">How we use your data</a> <a href="/ai-transparency">AI transparency</a> <a href="/">Home</a></p>`,
+  body: `<h1>${esc(p.h1 || p.name)}</h1><p>${esc(p.lead || p.description)}</p>${list((p.benefits || []).map((b) => `<strong>${esc(b.title)}</strong> - ${esc(b.text)}`))}${fig(photosFor(prefix, p.slug)[0])}${list((p.capabilities || []).map(esc))}${fig(photosFor(prefix, p.slug)[1])}${p.steps && p.steps.length ? `<h2>How it works</h2><ol>${p.steps.map((st) => `<li><strong>${esc(st.title)}</strong> ${esc(st.text || '')}</li>`).join('')}</ol>` : ''}${prefix === '/' && PRODUCT_STORIES[p.slug] ? `<h2>Who it is for and how it looks in practice</h2><p><strong>Who it is for:</strong> ${esc(PRODUCT_STORIES[p.slug].who)}</p><p><strong>An example:</strong> ${esc(PRODUCT_STORIES[p.slug].example)}</p>` : ''}${extra(p)}${prefix === '/' && docsFor(p.slug).length ? `<h2>Free templates for this</h2>${list(docsFor(p.slug).map((d) => `<a href="${L}/${d.slug}">${esc(d.title)}</a> (${esc(d.industry)}, ${esc(d.type)})`))}` : ''}${p.note ? `<p>${esc(p.note)}</p>` : ''}${faq(p.faqs)}<p><a href="${L}">Free safety documents</a> <a href="/data-use">How we use your data</a> <a href="/ai-transparency">AI transparency</a> <a href="/">Home</a></p>`,
 });
-SOLUTIONS.forEach((p) => marketing(p, '/', p.name));
+SOLUTIONS.forEach((p) => marketing(withExtras(p), '/', p.name));
 // free public safety tools (the calculator runs in the browser; the prerendered text explains it)
 page({ url: FT.TOOLS_PATH, title: FT.TOOLS_HUB.title, description: FT.TOOLS_HUB.description, keywords: FT.TOOLS_HUB.keywords,
   crumbs: [['Home', '/'], ['Free safety tools', FT.TOOLS_PATH]],
   body: `<h1>${esc(FT.TOOLS_HUB.h1)}</h1><p>${esc(FT.TOOLS_HUB.lead)}</p>${list(FT.FREE_TOOLS.map((t) => `<a href="${FT.TOOLS_PATH}/${t.slug}">${esc(t.name)}</a> - ${esc(t.short)}`))}` });
 FT.FREE_TOOLS.forEach((t) => page({ url: `${FT.TOOLS_PATH}/${t.slug}`, title: t.title, description: t.description, keywords: t.keywords, faqs: t.faqs,
   crumbs: [['Home', '/'], ['Free safety tools', FT.TOOLS_PATH], [t.name, `${FT.TOOLS_PATH}/${t.slug}`]],
-  body: `<h1>${esc(t.h1)}</h1><p>${esc(t.short)}</p><h2>How it works</h2><p>${esc(t.how)}</p>${list(t.sources.map(([l, u]) => `<a href="${u}">${esc(l)}</a>`))}${faq(t.faqs)}<h2>More free tools</h2>${list(FT.FREE_TOOLS.filter((x) => x.slug !== t.slug).map((x) => `<a href="${FT.TOOLS_PATH}/${x.slug}">${esc(x.name)}</a>`))}<p><a href="/signup">Create a free account</a> <a href="/">Home</a></p>` }));
+  body: `<h1>${esc(t.h1)}</h1><p>${esc(t.short)}</p>${fig(PP.TOOL_PHOTOS[t.slug])}<h2>How it works</h2><p>${esc(t.how)}</p>${list(t.sources.map(([l, u]) => `<a href="${u}">${esc(l)}</a>`))}${faq(t.faqs)}<h2>More free tools</h2>${list(FT.FREE_TOOLS.filter((x) => x.slug !== t.slug).map((x) => `<a href="${FT.TOOLS_PATH}/${x.slug}">${esc(x.name)}</a>`))}<p><a href="/signup">Create a free account</a> <a href="/">Home</a></p>` }));
 INDUSTRIES.forEach((p) => marketing(p, '/industries/', p.name));
 COMPLIANCE_PAGES.forEach((p) => marketing(p, '/compliance/', p.name || p.code));
 
 page({ url: L, title: `${INDEX.length} Free Safety Documents & Templates (PDF) | SafeTrack Pro`, crumbs: [['Home', '/'], ['Free safety documents', L]],
   description: 'Free editable HSE templates: risk assessments, JSAs, permits to work, safety plans and forms for construction, oil and gas, mining and more. Add your logo, download PDF.',
   body: `<h1>${INDEX.length} free safety documents you can edit and download</h1>${list(INDEX.map((d) => `<a href="${L}/${d.slug}">${esc(d.title)}</a> (${esc(d.industry)}, ${esc(d.type)})`))}` });
+const inAppHtml = (d) => { const r = productsForDoc(d); const ps = r.products.map((k) => SOLUTIONS.find((x) => x.slug === k)).filter(Boolean);
+  const ind = r.industry ? INDUSTRIES.find((x) => x.slug === r.industry) : null;
+  return ps.length ? `<h2>Do this in SafeTrack Pro</h2>${list(ps.map((x) => `<a href="/${x.slug}">${esc(x.name)}</a> - ${esc(x.summary)}`))}${ind ? `<p><a href="/industries/${ind.slug}">${esc(ind.name)} safety software</a></p>` : ''}` : ''; };
 INDEX.forEach((d) => {
   const doc = JSON.parse(fs.readFileSync(path.join(here, `../public/doc-library/${d.slug}.json`), 'utf8'));
   const more = INDEX.filter((x) => x.slug !== d.slug && x.industry === d.industry).slice(0, 8);
   page({ url: `${L}/${d.slug}`, description: d.description.length < 140 ? `${d.description} Industry: ${d.industry}.` : d.description, crumbs: [['Home', '/'], ['Free safety documents', L], [d.title, `${L}/${d.slug}`]],
     title: `${d.title} Template - Free PDF${d.industry === 'All Industries' ? '' : ` | ${d.industry}`} | SafeTrack Pro`,
-    body: `<h1>${esc(d.title)} template</h1><p>${esc(d.description)}</p>${doc.html}<h2>More templates</h2>${list(more.map((x) => `<a href="${L}/${x.slug}">${esc(x.title)}</a>`))}` });
+    body: `<h1>${esc(d.title)} template</h1><p>${esc(d.description)}</p>${doc.html}${fig(PP.docPhoto(d))}${inAppHtml(d)}<h2>More templates</h2>${list(more.map((x) => `<a href="${L}/${x.slug}">${esc(x.title)}</a>`))}` });
 });
 page({ url: '/csp-practice-exam/free-test', title: 'Free CSP Practice Test - 10 Questions with Answers | SafeTrack Pro',
   description: 'Take a free 10-question CSP-style safety practice test with instant answers and explanations. No sign-up. Then try the full 100-question practice exam.',

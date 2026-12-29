@@ -1,4 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import DOC_INDEX from '../../data/docLibraryIndex.json';
+import { productsForDoc } from '../../data/docProductLinks';
+import { PRODUCT_EXTRAS, PRODUCT_STORIES } from '../../data/productExtras';
+import { PHOTOS, PRODUCT_PHOTOS } from '../../data/pagePhotos';
 import Seo from '../../components/SEO';
 import YouTubeLite from '../../components/YouTubeLite';
 import {
@@ -12,6 +17,7 @@ import {
 } from '../../data/marketingPages';
 import {
   PageHero,
+  PagePhoto,
   Section,
   CardGrid,
   CheckList,
@@ -25,7 +31,13 @@ import {
 } from './shared';
 
 export default function SolutionPage({ slug }) {
-  const page = SOLUTIONS_BY_SLUG[slug];
+  const base = SOLUTIONS_BY_SLUG[slug];
+  const extra = PRODUCT_EXTRAS[slug];
+  const page = base && extra ? { ...base, steps: base.steps && base.steps.length ? base.steps : extra.steps,
+    faqs: [...(base.faqs || []), ...(extra.faqs || []).filter((f) => !(base.faqs || []).some((x) => x.q === f.q))] } : base;
+  const story = PRODUCT_STORIES[slug];
+  const [photoA, photoB] = (PRODUCT_PHOTOS[slug] || []).map((k) => PHOTOS[k]);
+  const templates = base ? DOC_INDEX.filter((d) => productsForDoc(d).products.includes(slug)).slice(0, 6) : [];
   if (!page) return null;
 
   const path = solutionPath(slug);
@@ -69,6 +81,7 @@ export default function SolutionPage({ slug }) {
       />
 
       <Highlights items={page.benefits} title={`${page.name} at a glance`} />
+      <PagePhoto photo={photoA} />
 
       {page.video && (
         <Section title="See it working">
@@ -86,10 +99,20 @@ export default function SolutionPage({ slug }) {
       <Section title={`${page.name} capabilities`} alt>
         <CheckList items={page.capabilities} />
       </Section>
+      <PagePhoto photo={photoB} />
 
       {page.steps && page.steps.length > 0 && (
         <Section title="How it works">
           <Steps steps={page.steps} />
+        </Section>
+      )}
+
+      {story && (
+        <Section title="Who it is for and how it looks in practice" alt>
+          <div data-testid="product-story">
+            <p><strong>Who it is for:</strong> {story.who}</p>
+            <p><strong>An example:</strong> {story.example}</p>
+          </div>
         </Section>
       )}
 
@@ -111,6 +134,14 @@ export default function SolutionPage({ slug }) {
             <p className="mk-note">{page.note}</p>
           </div>
         </section>
+      )}
+
+      {templates.length > 0 && (
+        <Section title="Free templates for this" alt>
+          <div className="mk-grid" data-testid="product-templates">{templates.map((d) => (
+            <Link key={d.slug} to={`/free-safety-documents/${d.slug}`} className="mk-card mk-card-link-wrap"><h3>{d.title}</h3><p>{d.industry} · {d.type}</p><span className="mk-card-link">Open free template →</span></Link>
+          ))}</div>
+        </Section>
       )}
 
       <RelatedSolutions slugs={page.related || []} />

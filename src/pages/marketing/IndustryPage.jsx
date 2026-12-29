@@ -1,5 +1,6 @@
 import React from 'react';
 import Seo from '../../components/SEO';
+import { INDUSTRY_PHOTOS, PHOTOS } from '../../data/pagePhotos';
 import {
   SITE_URL,
   INDUSTRIES_BY_SLUG,
@@ -9,6 +10,7 @@ import {
 } from '../../data/marketingPages';
 import {
   PageHero,
+  PagePhoto,
   Section,
   CardGrid,
   CheckList,
@@ -70,6 +72,8 @@ export default function IndustryPage({ slug }) {
       <PageHero breadcrumbs={breadcrumbs} eyebrow="Industry solutions" h1={h1} lead={page.lead} />
       <Highlights items={(page.highlights || []).map((h) => ({ title: h, text: '' }))} title={`SafeTrack Pro for ${page.name.toLowerCase()}`} />
 
+      <PagePhoto photo={PHOTOS[(INDUSTRY_PHOTOS[slug] || [])[0]]} wide />
+
       <Section title={`Built for ${page.name.toLowerCase()} teams`}>
         <CardGrid items={page.tags.map((tag) => ({ title: tag, text: '' }))} />
       </Section>
@@ -82,6 +86,8 @@ export default function IndustryPage({ slug }) {
           standards. It does not imply certification or attestation unless stated on our Trust page.
         </p>
       </Section>
+
+      <PagePhoto photo={PHOTOS[(INDUSTRY_PHOTOS[slug] || [])[1]]} />
 
       <RelatedSolutions slugs={page.modules} title={`Modules for ${page.name.toLowerCase()}`} />
       <FaqList faqs={faqs} />

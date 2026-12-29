@@ -1,5 +1,6 @@
 import React from 'react';
 import Seo from '../../components/SEO';
+import { COMPLIANCE_PHOTOS, PHOTOS } from '../../data/pagePhotos';
 import {
   SITE_URL,
   COMPLIANCE_BY_SLUG,
@@ -9,6 +10,7 @@ import {
 } from '../../data/marketingPages';
 import {
   PageHero,
+  PagePhoto,
   Section,
   CardGrid,
   CheckList,
@@ -70,6 +72,8 @@ export default function CompliancePage({ slug }) {
       <Section title={`What is ${page.code}?`}>
         <p className="mk-prose">{page.about}</p>
       </Section>
+
+      <PagePhoto photo={PHOTOS[(COMPLIANCE_PHOTOS[slug] || [])[0]]} />
 
       <Section title={`Key ${page.code} focus areas`} alt>
         <CheckList items={page.keyAreas} />

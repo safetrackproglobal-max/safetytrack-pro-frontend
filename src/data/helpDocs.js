@@ -514,10 +514,10 @@ export const HELP_ARTICLES = [
   {
     id: 'monday-summary', cat: 'company-tools', title: 'Monday summary e-mail for managers',
     keywords: 'weekly email summary monday digest managers admins overdue actions permits incidents inspections esg gaps',
-    summary: 'Each Monday, company admins get a short e-mail with what needs attention: overdue actions, permits ending or still open, last week\'s incidents, inspections and missing ESG months. Nothing to report means no e-mail.',
+    summary: 'When a company admin switches it on, admins get a short e-mail each Monday with what needs attention: overdue actions, permits ending or still open, last week\'s incidents, inspections and missing ESG months. Nothing to report means no e-mail.',
     steps: [
       'Open Settings > Notifications and scroll to "Monday summary".',
-      'Admins can switch it off for the company or also send it to safety officers and managers.',
+      'It is off until a company admin switches it on. Admins can also send it to safety officers and managers.',
       'Anyone who gets it can switch "Send it to me" off. If e-mail is off in your notification settings, you do not get it.',
       'Press "Send me this summary now" to see what it looks like.',
     ],

@@ -42,7 +42,7 @@ export default function ManagerWeekly() {
         {d.i_am_recipient && (
           <Space><Switch checked={d.me} disabled={busy} onChange={(v) => put({ me: v })} aria-label="Send it to me" /><Text>Send it to me</Text></Space>
         )}
-        {!d.on && <Alert type="info" showIcon message="The Monday summary is switched off for your company." />}
+        {!d.on && <Alert type="info" showIcon message={d.can_manage ? 'The Monday summary is off for your company. Switch it on above to send it each Monday.' : 'The Monday summary is off for your company. A company admin can switch it on.'} />}
         <div>
           <Text strong>This week it would say:</Text>
           {d.preview.length ? (

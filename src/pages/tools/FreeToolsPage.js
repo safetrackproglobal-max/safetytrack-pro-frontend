@@ -4,7 +4,8 @@ import { Link, useParams } from 'react-router-dom';
 import Seo from '../../components/SEO';
 import { SITE_URL } from '../../data/marketingPages';
 import { TOOLS_PATH, TOOLS_HUB, FREE_TOOLS, FREE_TOOLS_BY_SLUG } from '../../data/freeTools';
-import { PageHero, Section, FaqList, CtaBand, buildPageJsonLd } from '../marketing/shared';
+import { PageHero, PagePhoto, Section, FaqList, CtaBand, buildPageJsonLd } from '../marketing/shared';
+import { PHOTOS, TOOL_PHOTOS } from '../../data/pagePhotos';
 import { TOOL_COMPONENTS } from '../../components/tools/Calculators';
 import './freeTools.css';
 
@@ -79,6 +80,7 @@ const ToolPage = ({ tool }) => {
       <section className="ft-tool-wrap">
         <div className="ft-tool">{C ? <C /> : null}</div>
       </section>
+      <PagePhoto photo={PHOTOS[TOOL_PHOTOS[tool.slug]]} />
       <Section title="How it works" alt>
         <p className="ft-how">{tool.how}</p>
         {tool.sources.length > 0 && (

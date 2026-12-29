@@ -2,12 +2,14 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useHistory, useParams } from 'react-router-dom';
 import Seo from '../../components/SEO';
 import INDEX from '../../data/docLibraryIndex.json';
-import { SITE_URL } from '../../data/marketingPages';
+import { INDUSTRIES_BY_SLUG, SITE_URL, SOLUTIONS_BY_SLUG } from '../../data/marketingPages';
+import { productsForDoc } from '../../data/docProductLinks';
+import { PHOTOS, docPhoto } from '../../data/pagePhotos';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
 import { sanitizeHtml } from '../../utils/sanitizeHtml';
 import { importGeneratedDocument } from '../../components/submissions/SendToDocumentControl';
-import { PageHero, Section, buildPageJsonLd } from '../marketing/shared';
+import { PageHero, PagePhoto, Section, buildPageJsonLd } from '../marketing/shared';
 import { LIB_PATH } from './LibraryPage';
 import './library.css';
 
@@ -108,6 +110,9 @@ export default function LibraryDocPage() {
   const related = useMemo(() => (meta ? INDEX.filter((d) => d.slug !== slug && d.industry === meta.industry)
     .sort((a, b) => (b.type === meta.type) - (a.type === meta.type)).slice(0, 6) : []), [meta, slug]);
 
+  const inApp = meta ? productsForDoc(meta) : { products: [], industry: null };
+  const appCards = inApp.products.map((k) => SOLUTIONS_BY_SLUG[k]).filter(Boolean);
+  const indPage = inApp.industry ? INDUSTRIES_BY_SLUG[inApp.industry] : null;
   if (!meta || failed) {
     return <main className="mk-page"><Section title="Document not found"><p><Link to={LIB_PATH}>See all free safety documents</Link></p></Section></main>;
   }
@@ -170,6 +175,18 @@ export default function LibraryDocPage() {
           </aside>
         </div>
       </Section>
+      {meta && <PagePhoto photo={PHOTOS[docPhoto(meta)]} />}
+      {appCards.length > 0 && (
+        <Section title="Do this in SafeTrack Pro">
+          <div data-testid="lib-in-app">
+          <p style={{ marginTop: 0 }}>This template is a good start. In SafeTrack Pro the same job is a live record your team fills in on site, with approvals, reminders and a history.</p>
+          <div className="mk-grid">{appCards.map((p) => (
+            <Link key={p.slug} to={`/${p.slug}`} className="mk-card mk-card-link-wrap"><h3>{p.name}</h3><p>{p.summary}</p><span className="mk-card-link">See how it works →</span></Link>
+          ))}</div>
+          {indPage && <p style={{ marginBottom: 0 }}>More for your industry: <Link to={`/industries/${indPage.slug}`}>{indPage.name} safety software</Link></p>}
+          </div>
+        </Section>
+      )}
       {related.length > 0 && (
         <Section title={`More ${meta.industry === 'All Industries' ? '' : `${meta.industry.toLowerCase()} `}templates`} alt>
           <div className="mk-grid">{related.map((d) => <Link key={d.slug} to={`${LIB_PATH}/${d.slug}`} className="mk-card mk-card-link-wrap"><h3>{d.title}</h3><p>{d.type}</p><span className="mk-card-link">Open →</span></Link>)}</div>

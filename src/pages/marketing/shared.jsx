@@ -225,3 +225,21 @@ export function Highlights({ items, title, variant = 'aurora' }) {
     </section>
   );
 }
+
+/** A photo between sections: lazy-loaded, fixed 16:9 box (no layout jump), alt text always set, credit shown. */
+export function PagePhoto({ photo, wide = false }) {
+  if (!photo || !photo.src || !photo.alt) return null;
+  return (
+    <section className="mk-section mk-photo-band">
+      <div className="mk-container">
+        <figure className={`mk-photo${wide ? ' mk-photo-wide' : ''}`}>
+          <img src={photo.src} alt={photo.alt} width="1200" height="675" loading="lazy" decoding="async" />
+          <figcaption>
+            <span>{photo.alt}</span>
+            <a href={photo.source} target="_blank" rel="noopener noreferrer license">Photo: {photo.credit}</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
