@@ -569,19 +569,13 @@ export const environmentalAIService = {
   
   getSystemHealth: async () => {
     console.log('🏥 GETTING SYSTEM HEALTH');
-    const response = await enhancedApiCall('/camera/system/health', null, {
-      method: 'GET',
-      requiredPlan: 'basic'
-    });
+    const response = await apiGet('/camera/system/health');   // planAwareApiCall always POSTs; these routes are GET only
     return response.data || response;
   },
 
   getActiveSessions: async () => {
     console.log('🔄 GETTING ACTIVE SESSIONS');
-    const response = await enhancedApiCall('/camera/sessions/active', null, {
-      method: 'GET',
-      requiredPlan: 'basic'
-    });
+    const response = await apiGet('/camera/sessions/active');   // planAwareApiCall always POSTs; these routes are GET only
     return response.data || response;
   },
 

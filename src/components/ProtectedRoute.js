@@ -111,7 +111,6 @@ const ProtectedRoute = ({
   const getDashboardPath = (role) => {
     if (isSuperAdmin()) return '/super-admin/dashboard';
     if (role === 'admin' || role === 'company_admin') return '/admin/dashboard';
-    if (role === 'safetypro' || role === 'safety_pro') return '/safetypro/dashboard';
     if (role === 'employee' || role === 'staff') return '/employee/dashboard';
     return '/dashboard';
   };
@@ -163,7 +162,8 @@ const ProtectedRoute = ({
 
         // ✅ Check if trying to access super admin route
         const path = rest.path || '';
-        if (path.includes('/super-admin') || path.includes('super-admin')) {
+        // Platform pages (command centre, SafetyPro team) are refused by the server for company accounts: do not open them
+        if (path.includes('/super-admin') || path.includes('super-admin') || path.startsWith('/safetypro') || path === '/admin/command-center') {
           if (!isSuperAdmin()) {
             const role = userRole || user?.user_type || 'user';
             const dashboardPath = getDashboardPath(role);

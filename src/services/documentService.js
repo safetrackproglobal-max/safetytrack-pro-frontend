@@ -3463,6 +3463,16 @@ async applyTextEdits(documentId, edits) {
     }
   }
 
+  async updateSearchAlert(id, data) {
+    const response = await api.put(`/dm-documents/search/alerts/${id}`, data);
+    return response.data;
+  }
+
+  async deleteSearchAlert(id) {
+    const response = await api.delete(`/dm-documents/search/alerts/${id}`);
+    return response.data;
+  }
+
   // ============================================================
   // ✨ AI ASSISTANT
   // ============================================================

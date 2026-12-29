@@ -357,7 +357,7 @@ const AdvancedSearch = ({
   
   const handleCreateAlert = async (values) => {
     try {
-      await documentService.createSearchAlert({
+      const res = await documentService.createSearchAlert({
         name: values.name,
         query: query || booleanQuery,
         mode: searchMode,
@@ -367,13 +367,31 @@ const AdvancedSearch = ({
         company_id: companyId
       });
       
-      message.success('Search alert created');
+      message.success(res?.message || 'Search alert created');
       setAlertModal(false);
       loadSearchAlerts();
       
     } catch (error) {
       console.error('Failed to create alert:', error);
-      message.error('Failed to create search alert');
+      message.error(error?.response?.data?.error || 'Failed to create search alert');
+    }
+  };
+
+  const toggleAlert = async (a) => {
+    try {
+      await documentService.updateSearchAlert(a.id, { enabled: !a.enabled });
+      loadSearchAlerts();
+    } catch (error) {
+      message.error(error?.response?.data?.error || 'Could not change the alert');
+    }
+  };
+
+  const removeAlert = async (a) => {
+    try {
+      await documentService.deleteSearchAlert(a.id);
+      loadSearchAlerts();
+    } catch (error) {
+      message.error(error?.response?.data?.error || 'Could not delete the alert');
     }
   };
 
@@ -585,9 +603,8 @@ const AdvancedSearch = ({
               <Button
                 icon={<BellOutlined />}
                 onClick={() => setAlertModal(true)}
-                disabled={!query && !booleanQuery}
               >
-                Alert
+                {searchAlerts.length ? `Alerts (${searchAlerts.length})` : 'Alert'}
               </Button>
             </Space>
           </Col>
@@ -1152,13 +1169,34 @@ const AdvancedSearch = ({
       width={500}
     >
       <Alert
-        message="Get Notified"
-        description="You'll receive notifications when new documents match this search."
+        message="E-mail when new documents match"
+        description="Once a day or once a week we e-mail the recipients a list of new documents that match this search (no e-mail when nothing new). Recipients must be people in your company."
         type="info"
         showIcon
         style={{ marginBottom: 16 }}
       />
+      {searchAlerts.length > 0 && (
+        <div data-testid="alert-list" style={{ marginBottom: 16 }}>
+          <Typography.Text strong>Your alerts</Typography.Text>
+          {searchAlerts.map((a) => (
+            <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 0', borderBottom: '1px solid #f0f0f0' }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontWeight: 500 }}>{a.name}</div>
+                <div style={{ fontSize: 12, color: '#666' }}>
+                  "{a.query}" · {a.frequency === 'weekly' ? 'weekly' : 'daily'} · {(a.recipients || []).join(', ')}
+                  {a.last_sent_at ? ` · last checked ${new Date(a.last_sent_at).toLocaleDateString()}` : ''}
+                </div>
+              </div>
+              <Switch size="small" checked={!!a.enabled} onChange={() => toggleAlert(a)} />
+              <Button size="small" type="text" danger icon={<DeleteOutlined />} onClick={() => removeAlert(a)} aria-label="Delete alert" />
+            </div>
+          ))}
+        </div>
+      )}
       
+      {!(query || booleanQuery) ? (
+        <Typography.Text type="secondary">Type a search first, then open this window to make an alert for it.</Typography.Text>
+      ) : (
       <Form layout="vertical" onFinish={handleCreateAlert}>
         <Form.Item
           name="name"
@@ -1174,9 +1212,8 @@ const AdvancedSearch = ({
           initialValue="daily"
         >
           <Radio.Group>
-            <Radio value="realtime">Real-time</Radio>
-            <Radio value="daily">Daily Digest</Radio>
-            <Radio value="weekly">Weekly Summary</Radio>
+            <Radio value="daily">Once a day</Radio>
+            <Radio value="weekly">Once a week</Radio>
           </Radio.Group>
         </Form.Item>
         
@@ -1198,6 +1235,7 @@ const AdvancedSearch = ({
           </Space>
         </Form.Item>
       </Form>
+      )}
     </Modal>
   );
   
