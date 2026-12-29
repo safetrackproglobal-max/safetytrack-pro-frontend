@@ -172,6 +172,7 @@ export const HELP_ARTICLES = [
       'Open HSE Management and choose your industry.',
       'For oil and gas, use the tabs: permits and isolations first; Major hazards for bow-ties; Safety-critical elements for tests; HAZOP / PHA; Methane for leaks and flaring.',
       'A failed test or an open bypass turns the barrier red on the bow-tie and on Today on site.',
+      'Before a permit starts, open satellite alerts for its site are checked: a red ground movement alert stops excavation, lifting and work at height, and an active fire nearby stops hot work, until someone reviews the alert or an authorised person overrides with a reason. The site is matched by its name in the permit location; choose it (or switch the check off) in the permit\'s "hazards and linked records" panel.',
     ],
     links: [['Oil and gas workspace', '/hse-management/industry/oil_gas'], ['Bow-tie guide', '/bow-tie-software']],
   },

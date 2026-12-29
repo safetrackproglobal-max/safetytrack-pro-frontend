@@ -1,6 +1,7 @@
 // Permit context (2026-12-27): linked hazards and records (risk assessment, SDS, lift plan, excavation, equipment),
 // suggestions from the company registers, rain level, and what blocks the start.
-// API: GET /work-permits/:id/context, GET /work-permits/:id/context/search, PUT /work-permits/:id/links
+// API: GET /work-permits/:id/context, GET /work-permits/:id/context/search, PUT /work-permits/:id/links, PUT /work-permits/:id/satellite
+// 2026-12-29: open satellite alerts for the permit's site (ground movement, fire, methane...) join the start check.
 import React, { useCallback, useEffect, useState } from 'react';
 import { Alert, Button, Drawer, Empty, Select, Space, Spin, Tag, Typography, message } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
@@ -29,6 +30,47 @@ function KindPicker({ permitId, kind, value, onAdd }) {
       onSearch={search} onFocus={() => search('')} notFoundContent={busy ? <Spin size="small" /> : 'Nothing found'}
       onChange={(id) => { const o = opts.find((x) => x.id === id); if (o) onAdd(o); }}
       options={opts.map((o) => ({ value: o.id, label: `${o.label} (${o.state})` }))} aria-label={`Add ${kind}`} />
+  );
+}
+
+const SAT_HOW = { matched: 'matched by the site name in the permit location', chosen: 'chosen on this permit' };
+
+function SatelliteRow({ permitId, sat, canEdit, onChanged }) {
+  const [busy, setBusy] = useState(false);
+  if (!sat) return null;
+  const value = sat.choice === 0 ? 'none' : (typeof sat.choice === 'number' && sat.choice > 0 ? sat.choice : 'auto');
+  const choose = async (v) => {
+    setBusy(true);
+    try {
+      await apiPut(`/work-permits/${permitId}/satellite`, { site_id: v === 'auto' ? null : v === 'none' ? 0 : v });
+      onChanged && onChanged();
+    } catch (e) { message.error(err(e)); }
+    setBusy(false);
+  };
+  const blocks = (sat.signals || []).filter((x) => x.effect === 'block').length;
+  return (
+    <div data-testid="permit-satellite">
+      <Text strong>Satellite alerts for this site</Text>
+      <div style={{ fontSize: 12, margin: '2px 0 6px' }}>
+        {sat.site
+          ? <>Site: <b>{sat.site.name}</b> ({SAT_HOW[sat.how] || sat.how}). {sat.signals.length
+            ? `${sat.signals.length} open alert(s) matter for this work${blocks ? `, ${blocks} stop the start until reviewed` : ''}.`
+            : 'No open alerts matter for this work.'} <a href={sat.link}>Open satellite alerts</a></>
+          : sat.how === 'none' ? 'Satellite check switched off for this permit.'
+            : (sat.sites || []).length ? 'No monitored site matches this permit location: choose one if the work is at a monitored site.'
+              : 'No satellite-monitored sites yet (Environmental > Satellite).'}
+      </div>
+      {(sat.signals || []).length > 0 && (
+        <Space wrap size={4} style={{ marginBottom: 6 }}>
+          {sat.signals.map((x) => <Tag key={x.id} color={x.effect === 'block' ? 'red' : 'orange'}>{x.effect === 'block' ? 'Stops start' : 'Warning'} · {x.title}</Tag>)}
+        </Space>
+      )}
+      {canEdit && (sat.sites || []).length > 0 && (
+        <Select size="small" style={{ width: '100%' }} value={value} loading={busy} onChange={choose} aria-label="Satellite site"
+          options={[{ value: 'auto', label: 'Match by the site name in the location' }, { value: 'none', label: 'No satellite check for this permit' },
+            ...sat.sites.map((x) => ({ value: x.id, label: x.name }))]} />
+      )}
+    </div>
   );
 }
 
@@ -76,6 +118,7 @@ export default function PermitLinks({ permit, open, onClose, onSaved }) {
           {d.flood ? <Alert type={d.flood.level === 'high' ? 'error' : d.flood.level === 'medium' ? 'warning' : 'info'} showIcon
             message={`Rain / flood level ${String(d.flood.level).toUpperCase()} at ${d.flood.place} for this permit's dates`}
             description={(d.flood.controls || []).join('; ')} /> : <Text type="secondary" style={{ fontSize: 12 }}>No rain level for this place (add it under Environmental &gt; Rain and flood planning).</Text>}
+          <SatelliteRow permitId={permit.id} sat={d.satellite} canEdit={d.can_edit} onChanged={() => { load(); onSaved && onSaved(); }} />
           <div>
             <Title level={5} style={{ marginBottom: 6 }}>Hazards on this job</Title>
             <Select mode="multiple" style={{ width: '100%' }} disabled={!d.can_edit} value={links.hazards} placeholder="Choose the hazards (excavation, lifting, chemical transfer...)"
