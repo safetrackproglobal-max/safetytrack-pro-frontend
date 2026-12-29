@@ -11,6 +11,7 @@ import { EsgNarrativeEditor, EsgReconciliation, LastUpdated } from './EsgPart7';
 import { EsgClimateOutlook, EsgData, EsgFrameworks, EsgMateriality, EsgPlan, EsgSettings, EsgTraceDrawer, EsgVersions } from './EsgAdvanced';
 import { EsgMethaneScreening, EsgScope3, EsgTargetTracking } from './EsgValueChain';
 import { EsgAssurance, EsgBridge, EsgDisclosures, EsgScenarios, EsgScope2 } from './EsgPro';
+import EsgStarter from './EsgStarter';
 
 const { Title, Text, Paragraph } = Typography;
 const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
@@ -22,7 +23,7 @@ const LINK = { 'Environmental > GHG emissions': '/environmental-management?tab=g
   'EHS tools > Legal register': '/legal-register', CAPA: '/capa', 'Environmental > Incidents': '/environmental-management' };
 
 const fmt = (v) => (typeof v === 'number' ? v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : v);
-const TABS = [['report', 'Report'], ['versions', 'Versions & audit'], ['frameworks', 'Frameworks'], ['data', 'ESG data'], ['reconciliation', 'Reconciliation'], ['scope2', 'Scope 2 & energy'], ['scope3', 'Value chain (Scope 3)'], ['materiality', 'Materiality'],
+const TABS = [['report', 'Report'], ['simple', 'Simple report (small companies)'], ['versions', 'Versions & audit'], ['frameworks', 'Frameworks'], ['data', 'ESG data'], ['reconciliation', 'Reconciliation'], ['scope2', 'Scope 2 & energy'], ['scope3', 'Value chain (Scope 3)'], ['materiality', 'Materiality'],
   ['disclosures', 'ESRS disclosures'], ['climate', 'Climate outlook'], ['plan', 'Decarbonisation'], ['assurance', 'Assurance & sharing']];
 const FWC = { GRI: 'green', 'IFRS S2': 'blue', ESRS: 'purple', TCFD: 'cyan', SASB: 'orange' };
 
@@ -67,6 +68,7 @@ export default function EsgPage() {
       <Tabs activeKey={tab} onChange={setTab} destroyInactiveTabPane items={TABS.map(([k, l]) => ({ key: k, label: l }))} />
       <EsgSettings open={settings} focus={focusLei ? 'lei' : null} onClose={(saved) => { setSettings(false); setFocusLei(false); if (saved) setRev((r) => r + 1); }} />
       <EsgTraceDrawer year={year} label={trace} onClose={() => setTrace(null)} />
+      {tab === 'simple' && <EsgStarter year={year} />}
       {tab === 'versions' && <EsgVersions year={year} locked={d.locked} onChanged={() => setRev((r) => r + 1)} />}
       {tab === 'frameworks' && <EsgFrameworks key={rev} year={year} onTrace={setTrace} hist={hist} lastUpdated={d.last_updated} onLei={() => { setFocusLei(true); setSettings(true); }} />}
       {tab === 'data' && <EsgData year={year} onChanged={() => setRev((r) => r + 1)} />}
@@ -79,6 +81,9 @@ export default function EsgPage() {
       {tab === 'climate' && <><EsgScenarios /><EsgMethaneScreening /><EsgClimateOutlook key={rev} onSettings={() => setSettings(true)} /></>}
       {tab === 'plan' && <><EsgTargetTracking key={`t${rev}`} /><EsgPlan key={rev} onSettings={() => setSettings(true)} /></>}
       {tab === 'report' && <>
+      {d.completeness_pct < 40 && <Alert type="info" showIcon style={{ marginBottom: 12 }} data-testid="esg-simple-hint" message="Just starting with ESG?"
+        description="The simple report asks a few questions (fuel, electricity, water, waste, people, policies) and gives a one-page summary you can share."
+        action={<Button size="small" onClick={() => setTab('simple')}>Open the simple report</Button>} />}
       <EsgReadiness year={year} d={d} />
       <EsgChecks key={`c${rev}`} year={year} onGo={(to) => history.push(to)} onChanged={() => setRev((r) => r + 1)} />
       <EsgBridge year={year} />

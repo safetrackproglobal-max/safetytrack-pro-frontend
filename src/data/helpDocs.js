@@ -512,6 +512,18 @@ export const HELP_ARTICLES = [
     links: [['ESG reporting', '/esg?tab=scope3']],
   },
   {
+    id: 'esg-simple-report', cat: 'company-tools', title: 'Make a simple one-page ESG report (small companies)',
+    keywords: 'esg small company sme first esg report simple one page summary fuel electricity water waste policies client lender questionnaire',
+    summary: 'Answer a few questions and get a one-page ESG summary (PDF) to share with clients and lenders. Figures already in your records are used first; what you type is marked "entered" and policies "declared".',
+    steps: [
+      'Open ESG reporting, choose the year and open the "Simple report (small companies)" tab.',
+      'Energy and fuel: enter litres of diesel, petrol and LPG and the kWh on your electricity bills. Outside the UK, add your grid emission factor and where it comes from; without it, electricity emissions are not calculated.',
+      'Water and waste, then people (employees, women, training hours). Injuries and near misses come from your incident records.',
+      'Policies: answer Yes, Being written or No. Then download the one-page PDF from the summary.',
+    ],
+    links: [['Simple ESG report', '/esg?tab=simple']],
+  },
+  {
     id: 'esg-esrs-checklist', cat: 'company-tools', title: 'See which ESRS disclosures you must report',
     keywords: 'esrs disclosure requirements checklist csrd material topics esrs 2 e1 s1 g1 omission readiness',
     summary: 'ESG reporting > ESRS disclosures lists the disclosure requirements of ESRS Set 1 for your material topics and shows what is already covered.',
