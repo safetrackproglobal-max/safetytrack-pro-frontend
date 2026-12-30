@@ -1,8 +1,9 @@
 // The next two weeks: each activity with what it still needs, the weather, and work that must not run side by side.
 import React from 'react';
-import { Alert, Tag } from 'antd';
+import { Tag } from 'antd';
 import dayjs from 'dayjs';
 import { Link } from 'react-router-dom';
+import { ClashAreas } from './Schedule';
 import { ISO, count, live, openNeeds, short, stateOf } from './planUtil';
 
 export const LEVEL = { high: ['red', 'High'], medium: ['orange', 'Medium'], moderate: ['orange', 'Medium'], elevated: ['orange', 'Medium'], low: ['green', 'Low'] };
@@ -20,10 +21,10 @@ export function WeatherWeek({ site }) {
   );
 }
 
-export default function LookAhead({ p, s, go }) {
+export default function LookAhead({ p, s, go, locked, save, setAsk }) {
   const last = dayjs(s.today).add(13, 'day').format(ISO);
   const rows = live(s).filter((a) => a.percent < 100 && a.start <= last).sort((a, b) => a.start.localeCompare(b.start));
-  const { pairs = [], no_area: none = 0 } = s.clashes || {};
+  const { no_area: none = 0 } = s.clashes || {};
   const soon = rows.filter((a) => a.start > s.today); const now = rows.filter((a) => a.start <= s.today);
   const part = (title, list) => list.length > 0 && <section className="hp-card"><h3>{title} ({list.length})</h3>
     {list.map((a) => { const need = openNeeds(p, a); const [c, l] = stateOf(a, s.today); return (
@@ -32,7 +33,7 @@ export default function LookAhead({ p, s, go }) {
   return (
     <div data-testid="planner-ahead">
       <WeatherWeek site={s} />
-      {pairs.length > 0 && <Alert type="error" showIcon style={{ marginBottom: 12 }} message={`${count(pairs.length, 'clash', 'clashes')} in the next two weeks`} description={<ul className="hp-ul">{pairs.map((x) => <li key={`${x.a}-${x.b}`}><b>{x.titles.join(' and ')}</b>, {x.area}, {short(x.first)} to {short(x.last)}. {x.why}</li>)}</ul>} />}
+      <ClashAreas s={s} pid={p.id} locked={locked} save={save} setAsk={setAsk} />
       {none > 0 && <p className="hp-dim">{count(none, 'activity has', 'activities have')} no area, so {none === 1 ? 'it' : 'they'} cannot be checked for clashes. Add the area in the activity.</p>}
       {part('Starts in the next two weeks', soon)}{part('Going on now', now)}
       {!rows.length && <section className="hp-card"><p>Nothing is planned for the next two weeks.</p></section>}

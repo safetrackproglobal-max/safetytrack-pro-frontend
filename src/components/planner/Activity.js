@@ -5,7 +5,8 @@ import { EditOutlined, LinkOutlined, UnlockOutlined, WarningOutlined } from '@an
 import dayjs from 'dayjs';
 import { Link } from 'react-router-dom';
 import { plannerService } from '../../services/plannerService';
-import { ISO, isStopped, nice, short, stateOf, stops, when } from './planUtil';
+import { AfterEditor } from './Schedule';
+import { ISO, count, isStopped, nice, short, stateOf, stops, when } from './planUtil';
 
 const CHECK = { go: ['green', 'Ready Check: ready'], stop: ['red', 'Ready Check: stop'], stopped: ['red', 'Ready Check: work stopped'] };
 
@@ -49,7 +50,8 @@ export function Badges({ a, onLink, locked }) {
   );
 }
 
-export function ActivityRow({ a, today, locked, save, onEdit, pid, setAsk, onLink }) {
+export function ActivityRow({ a, today, locked, save, onEdit, pid, setAsk, onLink, firms = [] }) {
+  const firm = firms.find((c) => c.id === a.contractor_id); const x = a.expected;
   const [pc, setPc] = useState(a.percent);
   useEffect(() => { setPc(a.percent); }, [a.percent]);
   const stuck = a.blocked || stops(a).length > 0;
@@ -58,7 +60,8 @@ export function ActivityRow({ a, today, locked, save, onEdit, pid, setAsk, onLin
   const [color, label] = stateOf(a, today);
   return (
     <div className="hp-act" data-testid="planner-activity">
-      <div><b>{a.title}</b> <Tag color={color}>{label}</Tag><small>{a.phase}. {short(a.start)} to {short(a.end)}{a.owner ? `. ${a.owner}` : ''}{a.area ? `. Area: ${a.area}` : ''}{a.note ? `. ${a.note}` : ''}</small>
+      <div><b>{a.title}</b> <Tag color={color}>{label}</Tag><small>{a.phase}. {short(a.start)} to {short(a.end)}{firm ? `. ${firm.name}` : ''}{a.owner ? `. ${a.owner}` : ''}{a.area ? `. Area: ${a.area}` : ''}{a.note ? `. ${a.note}` : ''}</small>
+        {x?.shift > 0 && a.percent < 100 && <small className="hp-later">Expected end {short(x.end)}, {count(x.shift, 'working day')} later than planned</small>}
         <Badges a={a} onLink={onLink} locked={locked} /></div>
       <div className="hp-act-do"><Slider min={0} max={100} step={5} value={pc} disabled={locked || stuck} onChange={setPc} onChangeComplete={change} ariaLabelForHandle={`Percent done: ${a.title}`} /><span>{pc}%</span>
         <Button size="small" disabled={locked || stuck || a.percent === 100} onClick={() => put({ percent: 100 })} aria-label={`Done: ${a.title}`}>Done</Button><Button size="small" type="text" icon={<EditOutlined />} disabled={locked} onClick={() => onEdit(a)} aria-label={`Change ${a.title}`} /></div>
@@ -78,16 +81,18 @@ export function BlockedList({ open, onClose, rows, today, locked, save, pid, set
   );
 }
 
-export function EditActivity({ a, phases, people, areas, onClose, save, pid }) {
+export function EditActivity({ a, phases, people, areas, onClose, save, pid, acts = [], firms = [] }) {
   const [form] = Form.useForm();
   const blocked = Form.useWatch('blocked', form); const cancelled = Form.useWatch('cancelled', form);
-  useEffect(() => { if (a) { form.resetFields(); form.setFieldsValue({ blocked: false, cancelled: false, percent: 0, ...a, dates: a.start ? [dayjs(a.start), dayjs(a.end)] : null }); } }, [a, form]);
+  useEffect(() => { if (a) { form.resetFields(); form.setFieldsValue({ blocked: false, cancelled: false, percent: 0, ...a, after: a.after || [], contractor_id: a.contractor_id || undefined, dates: a.start ? [dayjs(a.start), dayjs(a.end)] : null }); } }, [a, form]);
   const ok = async () => {
     const got = await form.validateFields().catch(() => null);
     if (!got) return;
     const { dates, ...v } = got;
     const body = { ...v, start: dates[0].format(ISO), end: dates[1].format(ISO), needs_check: !!v.needs_check, people: v.people ?? null, supervisors: v.supervisors ?? null };
     ['owner', 'note', 'permit', 'area', 'equipment'].forEach((k) => { body[k] = v[k] || ''; });
+    body.contractor_id = v.contractor_id || null; body.after = (v.after || []).filter((x) => x.id);
+    if (JSON.stringify(body.after) === JSON.stringify(a.after || [])) delete body.after;
     if (a.blocked) { delete body.blocked; delete body.block_reason; }                 // only "Unblock" lifts it, with a reason
     if (!a.id) delete body.cancelled;
     if (body.percent === a.percent) delete body.percent;
@@ -103,11 +108,13 @@ export function EditActivity({ a, phases, people, areas, onClose, save, pid }) {
           <Form.Item name="dates" label="Planned start and end" rules={[{ required: true, message: 'Choose the dates' }]}><DatePicker.RangePicker format="D MMM YYYY" style={{ width: '100%' }} /></Form.Item>
           <Form.Item name="owner" label="Who is responsible" extra="A colleague chosen from the list gets the alerts."><AutoComplete maxLength={120} options={people.map((x) => ({ value: x.name }))} filterOption={(q, o) => o.value.toLowerCase().includes(q.toLowerCase())} /></Form.Item>
           <Form.Item name="area" label="Area on site" extra="Work in the same area is checked for clashes."><AutoComplete maxLength={120} options={areas.map((value) => ({ value }))} filterOption={(q, o) => o.value.toLowerCase().includes(q.toLowerCase())} /></Form.Item>
+          <Form.Item name="contractor_id" label="Subcontractor" extra={firms.length ? undefined : 'Add them under Subcontractors first.'}><Select allowClear disabled={!firms.length} placeholder="Own team" options={firms.filter((c) => c.active || c.id === a?.contractor_id).map((c) => ({ value: c.id, label: c.name }))} /></Form.Item>
           <Form.Item name="percent" label="Percent done"><InputNumber min={0} max={100} precision={0} disabled={a?.blocked} style={{ width: '100%' }} /></Form.Item>
           <Form.Item name="permit" label="Permit needed"><Input maxLength={200} placeholder="For example: hot work. Empty means none." /></Form.Item>
           <Form.Item name="people" label="People needed"><InputNumber min={0} max={100000} precision={0} style={{ width: '100%' }} /></Form.Item>
           <Form.Item name="supervisors" label="Supervisors needed"><InputNumber min={0} max={100000} precision={0} style={{ width: '100%' }} /></Form.Item>
         </div>
+        <Form.Item name="after" label="Starts after"><AfterEditor options={acts.filter((x) => x.id !== a?.id).map((x) => ({ value: x.id, label: `${x.title} (${short(x.start)} to ${short(x.end)})` }))} /></Form.Item>
         <Form.Item name="equipment" label="Equipment needed"><Input maxLength={300} placeholder="For example: 50 t crane, 2 gas detectors" /></Form.Item>
         <Form.Item name="needs_check" valuePropName="checked"><Checkbox>A Ready Check is needed before this work starts</Checkbox></Form.Item>
         {a?.blocked ? <p className="hp-dim">This activity is blocked: {a.block_reason}. Close this window and use Unblock.</p> : (

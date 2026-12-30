@@ -36,6 +36,15 @@ export async function saveDay(pid, day, body) {
   }
 }
 
+/** The daily log of one subcontractor. */
+export async function saveFirmDay(pid, cid, day, body) {
+  try { return { site: await plannerService.saveFirmDay(pid, cid, day, body) }; } catch (e) {
+    if (!isOffline(e)) throw e;
+    await put({ id: `${key(pid)}:${day}:c${cid}`, owner: key(pid), pid: Number(pid), kind: 'firm', cid, day, body, at: new Date().toISOString() });
+    return { queued: true };
+  }
+}
+
 export async function addPhoto(pid, day, file, caption) {
   const cid = `ph-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
   try { return { site: await plannerService.addPhoto(pid, day, file, caption, cid) }; } catch (e) {
@@ -54,7 +63,7 @@ export function flush(pid) {
     for (const x of await waiting(pid)) {
       if (x.error) continue;
       try {
-        out.site = x.kind === 'day' ? await plannerService.saveDay(x.pid, x.day, x.body) : await plannerService.addPhoto(x.pid, x.day, x.file, x.caption, x.id);
+        out.site = x.kind === 'day' ? await plannerService.saveDay(x.pid, x.day, x.body) : x.kind === 'firm' ? await plannerService.saveFirmDay(x.pid, x.cid, x.day, x.body) : await plannerService.addPhoto(x.pid, x.day, x.file, x.caption, x.id);
         out.sent += 1; await drop(x.id);
       } catch (e) {
         if (isOffline(e) || ![400, 404, 409, 422].includes(e?.status || e?.response?.status)) break;

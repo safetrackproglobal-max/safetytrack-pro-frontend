@@ -13,6 +13,7 @@ import ClientLink from './ClientLink';
 import CompanyCard from './CompanyDetails';
 import DocDrawer from './DocDrawer';
 import { WeatherWeek } from './LookAhead';
+import { FullButton, keepSimple, simpleStart } from './SimpleDay';
 import MdView from './MdView';
 import { ClientRules, EditAbout, LessonsUsed, Objectives, OwnPlan, Register, ReviewDialog, Reviewers, reviewText } from './OverviewParts';
 import Preparations from './Preparations';
@@ -187,7 +188,6 @@ export default function ProjectView({ id, meta, onBack, onEdit, onCompany, refre
   const [err, setErr] = useState('');
   const want = new URLSearchParams(useLocation().search).get('tab');
   const [tab, setTab] = useState(TABS.includes(want) ? want : 'overview');
-  useEffect(() => { if (TABS.includes(want)) setTab(want); }, [want]);
   const [site, setSite] = useState(null);
   const [siteErr, setSiteErr] = useState('');
   const [doc, setDoc] = useState(null);
@@ -220,6 +220,8 @@ export default function ProjectView({ id, meta, onBack, onEdit, onCompany, refre
     const t = setInterval(load, 4000);
     return () => clearInterval(t);
   }, [anyWork, load]);
+  const [simple, setSimple0] = useState(() => simpleStart() && (!want || want === 'site')); const setSimple = useCallback((on) => { keepSimple(on); setSimple0(on); setTab('site'); }, []);
+  useEffect(() => { if (TABS.includes(want)) { setTab(want); if (want !== 'site') setSimple0(false); } }, [want]);
   const was = useRef(false);
   useEffect(() => { if (was.current && !anyWork) refreshMeta(); was.current = anyWork; }, [anyWork, refreshMeta]);
   const run = async (fn, ok) => {
@@ -292,6 +294,14 @@ export default function ProjectView({ id, meta, onBack, onEdit, onCompany, refre
         extraColumns: [{ title: 'In stock', key: 'st', width: 130, render: (_, r) => { const [c, l] = stockOf(r, tot[r.id]); return <>{r.in_stock !== null && r.in_stock !== undefined && <b>{r.in_stock.toLocaleString()} </b>}<Tag color={c}>{l}</Tag></>; } }, { title: 'Needed in total', key: 'all', width: 84, render: (_, r) => tot[r.id]?.total?.toLocaleString() }, { title: 'To buy', key: 'tot', width: 84, render: (_, r) => <b>{tot[r.id]?.to_buy?.toLocaleString()}</b> }, { title: 'Your price', key: 'pr', width: 90, render: (_, r) => (r.unit_price === null || r.unit_price === undefined ? <span className="hp-dim">Not set</span> : money(r.unit_price, '')) }, { title: 'Cost', key: 'co', width: 110, render: (_, r) => (tot[r.id]?.cost === null || !tot[r.id] ? '' : money(tot[r.id].cost, p.currency)) }] })}
     </>
   );
+  const running = siteErr && !site ? <Alert type="error" showIcon message={siteErr} /> : <Suspense fallback={<Skeleton active />}><SiteRun p={p} meta={meta} site={site} setSite={setSite} openDoc={setDoc} refresh={load} go={go} offline={!!offline} toReview={() => setOpen('review')} simple={simple && !!p.started_on && !p.finished_on} setSimple={p.started_on ? setSimple : undefined} /></Suspense>;
+  if (simple && p.started_on && !p.finished_on) {
+    return (
+      <div className="hp-project"><div className="hp-top hp-simple-top"><div><Button type="link" icon={<ArrowLeftOutlined />} onClick={onBack} style={{ paddingInlineStart: 0 }}>All projects</Button><h2>{p.name}</h2></div><FullButton onClick={() => setSimple(false)} /></div>
+        {offline && <Alert type="warning" showIcon style={{ marginBottom: 12 }} message={`No signal. This is the copy on this device from ${when(offline)}.`} action={<Button size="small" onClick={load}>Try again</Button>} />}
+        {running}</div>
+    );
+  }
   const parts = Object.entries(meta.sections).filter(([k]) => !['phases', 'hazards', 'ppe', 'documents'].includes(k));
   return (
     <div className="hp-project">
@@ -319,7 +329,7 @@ export default function ProjectView({ id, meta, onBack, onEdit, onCompany, refre
         { key: 'control', label: 'Site control', children: plan ? <><div className="hp-pick" role="group" aria-label="Part of the plan">{parts.map(([k, s]) => <button type="button" key={k} aria-pressed={part === k} onClick={() => setPart(k)}>{s.label.split(' (')[0]} <i>{(plan[k] || []).length}</i></button>)}</div>
           {TOOL[part] && <p className="hp-tool"><Link to={TOOL[part][0]}>{TOOL[part][1]}</Link></p>}{table(part, part === 'legal' ? { hint: 'The AI can be wrong or out of date about law. Check every line with the authority or a local adviser before you rely on it.' } : {})}</> : none },
         { key: 'documents', label: `Documents${p.documents.length ? ` (${p.documents.length})` : ''}`, children: <Documents p={p} meta={meta} open={setDoc} onProject={setP} refresh={load} ready={ready} seed={seed} /> },
-        { key: 'site', label: site?.started_on || p.started_on ? 'Run the project' : 'Start project', children: siteErr && !site ? <Alert type="error" showIcon message={siteErr} /> : <Suspense fallback={<Skeleton active />}><SiteRun p={p} meta={meta} site={site} setSite={setSite} openDoc={setDoc} refresh={load} go={go} offline={!!offline} toReview={() => setOpen('review')} /></Suspense> },
+        { key: 'site', label: site?.started_on || p.started_on ? 'Run the project' : 'Start project', children: running },
         { key: 'analysis', label: 'Analysis', children: <Suspense fallback={<Skeleton active />}><Analysis p={p} site={site} openDoc={setDoc} /></Suspense> },
         { key: 'ask', label: 'Ask the planner', children: ready ? <Ask p={p} onProject={setP} toDocument={(text) => { setSeed({ text }); setTab('documents'); }} /> : <Empty description="Add the scope of work first (Overview)." /> },
         { key: 'audit', label: 'Versions & audit', children: tab === 'audit' ? <AuditTab p={p} meta={meta} onProject={setP} locked={readOnly} /> : null },

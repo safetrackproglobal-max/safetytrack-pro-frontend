@@ -1,11 +1,11 @@
 // Run the project: the plan becomes dated activities. Each day: the work due, what stops it, PPE, talk, daily log with photos. Then look-ahead, reports, links and close-out.
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Alert, Button, Checkbox, DatePicker, Form, Input, InputNumber, Modal, Popconfirm, Select, Spin, Switch, Table, Tag, message } from 'antd';
-import { CopyOutlined, DeleteOutlined, DownloadOutlined, EditOutlined, FileTextOutlined, FlagOutlined, LeftOutlined, LinkOutlined, PlayCircleOutlined, PlusOutlined, RightOutlined, SafetyOutlined, ThunderboltOutlined } from '@ant-design/icons';
+import { Alert, Button, Checkbox, DatePicker, Input, Modal, Popconfirm, Select, Spin, Switch, Table, Tag, message } from 'antd';
+import { CopyOutlined, DeleteOutlined, DownloadOutlined, EditOutlined, FileTextOutlined, FlagOutlined, ImportOutlined, LeftOutlined, LinkOutlined, PlayCircleOutlined, MobileOutlined, PlusOutlined, RightOutlined, SafetyOutlined, ThunderboltOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import { Link, useLocation } from 'react-router-dom';
 import { plannerDownload, plannerService } from '../../services/plannerService';
-import { drop, flush, force, forget, keep, kept, refreshKept, saveDay, waiting } from '../../services/plannerOffline';
+import { drop, flush, force, forget, keep, kept, refreshKept, waiting } from '../../services/plannerOffline';
 import { errorText } from '../../services/siteSafetyService';
 import { ActivityRow, BlockedList, EditActivity, Holds } from './Activity';
 import ChartBox from './ChartBox';
@@ -13,15 +13,22 @@ import Closeout from './Closeout';
 import LookAhead from './LookAhead';
 import Photos from './Photos';
 import Reason from './Reason';
+import Contractors, { FirmsOfDay } from './Contractors';
+import Costs from './Costs';
+import DayLog from './DayLog';
+import ImportSchedule from './ImportSchedule';
+import { ForecastCard, ScheduleBars } from './Schedule';
+import SimpleDay from './SimpleDay';
 import { ISO, count, curveRows, isStopped, live, nice, short, stateOf, stockOf } from './planUtil';
 
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const VIEWS = ['day', 'ahead', 'all', 'reports', 'links', 'close'];
+const VIEWS = ['day', 'ahead', 'all', 'firms', 'cost', 'reports', 'links', 'close'];
 
-function StartCard({ p, meta, save, busy, toReview }) {
+function StartCard({ p, meta, save, busy, toReview, onImport }) {
   const [on, setOn] = useState(p.start_date ? dayjs(p.start_date) : dayjs());
   const [wd, setWd] = useState([0, 1, 2, 3, 4]);
-  if (!p.plan) return <section className="hp-card"><h3>Start the project</h3><p>Make the plan first (Overview). Its phases and activities become your daily work list.</p></section>;
+  const bring = (text) => <div className="hp-any hp-card" style={{ marginTop: 16, marginBottom: 0 }}><div><b>Do you already have a schedule?</b><p>{text}</p></div><Button icon={<ImportOutlined />} disabled={!meta.pro} onClick={onImport}>Take over a schedule</Button></div>;
+  if (!p.plan) return <section className="hp-card" data-testid="planner-start"><h3>Start the project</h3><p>Make the plan first (Overview). Its phases and activities become your daily work list.</p>{bring('Primavera, Microsoft Project, Excel or CSV. The project can start with it, also without an HSE plan.')}</section>;
   const n = p.plan.phases.reduce((s, x) => s + Math.max(1, x.activities?.length || 0), 0);
   return (
     <section className="hp-card hp-start" data-testid="planner-start">
@@ -33,38 +40,8 @@ function StartCard({ p, meta, save, busy, toReview }) {
       <span className="hp-label">Working days</span><Checkbox.Group value={wd} onChange={setWd} options={WEEK.map((label, value) => ({ label, value }))} />
       <div style={{ marginTop: 16 }}><Button type="primary" size="large" icon={<PlayCircleOutlined />} loading={busy} disabled={!meta.pro || !wd.length || p.job.status === 'working'} onClick={() => save(() => plannerService.startSite(p.id, { start_on: on.format(ISO), work_days: wd }), 'The project has started')}>Start the project</Button></div>
       {!meta.pro && <p className="hp-dim">Part of the Pro plan and higher.</p>}
+      {bring('Primavera, Microsoft Project, Excel or CSV. Its activities, dates and links are used instead of the activities of the plan.')}
     </section>
-  );
-}
-
-function DayLog({ day, d, counts, locked, setSite, pid, onQueued, draft }) {
-  const [form] = Form.useForm(); const [busy, setBusy] = useState(false); const [clash, setClash] = useState(null);
-  useEffect(() => { form.resetFields(); form.setFieldsValue(draft?.body || d || {}); setClash(null); }, [day, d?.logged_at, draft?.at]); // eslint-disable-line
-  const send = async (body) => {
-    setBusy(true);
-    try {
-      const r = await saveDay(pid, day, body);
-      if (r.queued) { message.info('No signal. The log is kept on this device and sent when you are back online.', 6); onQueued(); } else { setSite(r.site); message.success('Daily log saved'); }
-      setClash(null);
-    } catch (e) { if ((e?.status || e?.response?.status) === 409 && /saved a log/.test(errorText(e))) setClash({ body, text: errorText(e) }); else message.error(errorText(e), 7); }
-    setBusy(false);
-  };
-  const submit = (v) => send({ ...Object.fromEntries(['workers', 'hours', ...counts.map((k) => k.key)].map((k) => [k, v[k] ?? null])), supervisor: v.supervisor || '', weather: v.weather || '', work_done: v.work_done || '', problems: v.problems || '', base: draft?.body?.base ?? d?.logged_at ?? null });
-  const reload = async () => { try { setSite(await plannerService.site(pid)); setClash(null); } catch (e) { message.error(errorText(e)); } };
-  return (
-    <section className="hp-card" data-testid="planner-log"><h3>Daily log</h3><p className="hp-dim">{draft ? 'Waiting on this device until you have signal.' : d?.logged ? `Saved${d.logged_by ? ` by ${d.logged_by}` : ''}. You can still change it.` : 'Leave a field empty when it was not recorded. It is never counted as zero.'}</p>
-      {clash && <Alert type="warning" showIcon style={{ marginBottom: 12 }} message={clash.text} action={<div className="hp-daybar" style={{ marginBottom: 0 }}><Button size="small" onClick={reload}>Show the saved log</Button><Button size="small" danger loading={busy} onClick={() => send({ ...clash.body, force: true })}>Save mine over it</Button></div>} />}
-      <Form form={form} layout="vertical" onFinish={submit} disabled={locked}>
-        <Form.Item name="supervisor" label="Supervisor of the day"><Input maxLength={160} /></Form.Item>
-        <div className="hp-log">
-          <Form.Item name="workers" label="Workers"><InputNumber min={0} max={100000} precision={0} /></Form.Item><Form.Item name="hours" label="Hours worked, all people"><InputNumber min={0} max={2000000} /></Form.Item>
-          {counts.map((k) => <Form.Item key={k.key} name={k.key} label={k.label}><InputNumber min={0} max={10000} precision={0} /></Form.Item>)}
-        </div>
-        <Form.Item name="weather" label="Weather"><Input maxLength={200} /></Form.Item>
-        <Form.Item name="work_done" label="Work done"><Input.TextArea maxLength={4000} autoSize={{ minRows: 2, maxRows: 8 }} /></Form.Item>
-        <Form.Item name="problems" label="Problems and what was done about them"><Input.TextArea maxLength={4000} autoSize={{ minRows: 2, maxRows: 8 }} /></Form.Item>
-        <Button type="primary" htmlType="submit" loading={busy}>Save the log</Button>
-      </Form></section>
   );
 }
 
@@ -120,9 +97,10 @@ function Day({ p, s, meta, locked, offline, save, setSite, onEdit, setAsk, onLin
       <div className="hp-day">
         <div>
           <section className="hp-card" data-testid="planner-today"><h3>{day === s.today ? 'Work for today' : `Work for ${short(day)}`} ({due.length})</h3>
-            {due.length ? due.map((a) => <ActivityRow key={a.id} a={a} today={s.today} locked={locked} save={save} onEdit={onEdit} pid={p.id} setAsk={setAsk} onLink={onLink} />) : <p className="hp-dim">Nothing is planned for this day.</p>}</section>
+            {due.length ? due.map((a) => <ActivityRow key={a.id} a={a} today={s.today} locked={locked} save={save} onEdit={onEdit} pid={p.id} setAsk={setAsk} onLink={onLink} firms={s.contractors} />) : <p className="hp-dim">Nothing is planned for this day.</p>}</section>
           {day > s.today ? <section className="hp-card"><h3>Daily log</h3><p className="hp-dim">The log opens on the day itself.</p></section>
             : <><DayLog day={day} d={d} counts={s.counts} locked={closed} setSite={setSite} pid={p.id} onQueued={onQueued} draft={queue.find((x) => x.kind === 'day' && x.day === day)} />
+              <FirmsOfDay s={s} day={day} pid={p.id} locked={closed} setSite={setSite} queue={queue} onQueued={onQueued} />
               <Photos day={day} s={s} pid={p.id} locked={closed} offline={offline} setSite={setSite} onQueued={onQueued} />{photos > 0 && <p className="hp-dim">{count(photos, 'photo waits', 'photos wait')} on this device.</p>}</>}
         </div>
         <div>
@@ -139,19 +117,24 @@ function Day({ p, s, meta, locked, offline, save, setSite, onEdit, setAsk, onLin
   );
 }
 
-function All({ p, s, locked, save, onEdit, setAsk, only, setOnly }) {
+function All({ p, s, meta, locked, save, onEdit, setAsk, only, setOnly, onImport }) {
+  const [bars, setBars] = useState(false);
+  const names = Object.fromEntries(s.activities.map((a) => [a.id, a.title])); const firms = Object.fromEntries((s.contractors || []).map((x) => [x.id, x.name]));
   const rows = s.activities.filter((a) => (only === 'cancelled' ? a.cancelled : !a.cancelled && (only === 'all' || (only === 'open' ? a.percent < 100 : only === 'late' ? (s.schedule?.late || []).includes(a.id) : only === 'blocked' ? isStopped(a, s.today) : a.percent === 100))));
   const c = curveRows(s);
   return (
     <>
+      <ForecastCard s={s} locked={locked} save={save} setAsk={setAsk} pid={p.id} />
       {c.rows.length > 1 && <ChartBox title="Planned and actual progress" head="Date" unit="%" start="lines" max={100} rows={c.rows} today={c.today} series={c.series} note={c.series.length > 2 ? 'Original plan is baseline 1, recorded when the project started.' : undefined} />}
       <section className="hp-sec" data-testid="planner-activities">
         <div className="hp-sec-head"><Select value={only} onChange={setOnly} style={{ width: 170 }} aria-label="Which activities" options={[['all', 'All activities'], ['open', 'Open'], ['late', 'Late'], ['blocked', 'Blocked'], ['done', 'Done'], ['cancelled', 'Cancelled']].map(([value, label]) => ({ value, label }))} />
-          <Button icon={<PlusOutlined />} disabled={locked} onClick={() => onEdit({ start: s.today, end: s.today, phase: s.activities[0]?.phase })}>Add an activity</Button></div>
-        <Table rowKey="id" size="small" dataSource={rows} pagination={{ pageSize: 25, hideOnSinglePage: true }} scroll={{ x: 1080 }} columns={[
+          <div className="hp-daybar" style={{ marginBottom: 0 }}><div className="hp-pick" role="group" aria-label="How to show the activities" style={{ marginBottom: 0 }}><button type="button" aria-pressed={!bars} onClick={() => setBars(false)}>Table</button><button type="button" aria-pressed={bars} onClick={() => setBars(true)}>Bars</button></div>
+          <Button icon={<ImportOutlined />} disabled={locked || !meta.pro} onClick={onImport}>Take over a schedule</Button><Button icon={<PlusOutlined />} disabled={locked} onClick={() => onEdit({ start: s.today, end: s.today, phase: s.activities[0]?.phase })}>Add an activity</Button></div></div>
+        {bars ? <ScheduleBars s={s} rows={rows} onEdit={onEdit} locked={locked} /> : <Table rowKey="id" size="small" dataSource={rows} pagination={{ pageSize: 25, hideOnSinglePage: true, showSizeChanger: false }} scroll={{ x: 1360 }} columns={[
           { title: 'Activity', dataIndex: 'title', width: 280, render: (v, a) => <><b>{v}</b>{(a.note || a.cancel_reason) && <small className="hp-dim" style={{ display: 'block' }}>{a.cancelled ? `Cancelled: ${a.cancel_reason}` : a.note}</small>}{!a.cancelled && <Holds a={a} pid={p.id} locked={locked} save={save} setAsk={setAsk} />}</> }, { title: 'Phase', dataIndex: 'phase', width: 150 },
-          { title: 'Planned', width: 130, render: (_, a) => `${short(a.start)} to ${short(a.end)}` }, { title: 'Done', dataIndex: 'percent', width: 64, render: (v) => `${v}%` }, { title: 'State', width: 110, render: (_, a) => { const [k, l] = stateOf(a, s.today); return <Tag color={k}>{l}</Tag>; } }, { title: 'Responsible', dataIndex: 'owner', width: 120 }, { title: 'Area', dataIndex: 'area', width: 100 },
-          { title: '', width: 90, fixed: 'right', render: (_, a) => <><Button type="text" size="small" icon={<EditOutlined />} disabled={locked} onClick={() => onEdit(a)} aria-label={`Change ${a.title}`} /><Popconfirm title="Remove this activity?" description="Work that will not be done is better cancelled with a reason: it then stays in the record." onConfirm={() => save(() => plannerService.removeActivity(p.id, a.id), 'Removed')}><Button type="text" size="small" icon={<DeleteOutlined />} disabled={locked} aria-label={`Remove ${a.title}`} /></Popconfirm></> }]} />
+          { title: 'Planned', width: 130, render: (_, a) => <>{short(a.start)} to {short(a.end)}{a.expected?.shift > 0 && a.percent < 100 && <small className="hp-later">Expected end {short(a.expected.end)}</small>}{a.expected?.critical && a.percent < 100 && <small className="hp-dim" style={{ display: 'block' }}>No spare time</small>}</> },
+          { title: 'Starts after', width: 190, render: (_, a) => (a.after || []).map((x) => <small key={x.id} style={{ display: 'block' }}>{names[x.id] || 'Removed activity'}{x.type !== 'FS' ? ` (${x.type === 'SS' ? 'start' : 'end to end'})` : ''}{x.lag ? `, ${x.lag > 0 ? '+' : ''}${x.lag} days` : ''}{x.must ? ', hard stop' : ''}</small>) }, { title: 'Done', dataIndex: 'percent', width: 64, render: (v) => `${v}%` }, { title: 'State', width: 110, render: (_, a) => { const [k, l] = stateOf(a, s.today); return <Tag color={k}>{l}</Tag>; } }, { title: 'Responsible', dataIndex: 'owner', width: 130, render: (v, a) => <>{v}{firms[a.contractor_id] && <small className="hp-dim" style={{ display: 'block' }}>{firms[a.contractor_id]}</small>}</> }, { title: 'Area', dataIndex: 'area', width: 100 },
+          { title: '', width: 90, fixed: window.innerWidth > 640 ? 'right' : undefined, render: (_, a) => <><Button type="text" size="small" icon={<EditOutlined />} disabled={locked} onClick={() => onEdit(a)} aria-label={`Change ${a.title}`} /><Popconfirm title="Remove this activity?" description="Work that will not be done is better cancelled with a reason: it then stays in the record." onConfirm={() => save(() => plannerService.removeActivity(p.id, a.id), 'Removed')}><Button type="text" size="small" icon={<DeleteOutlined />} disabled={locked} aria-label={`Remove ${a.title}`} /></Popconfirm></> }]} />}
       </section>
     </>
   );
@@ -212,13 +195,13 @@ function Records({ p, s, save, first, clear }) {
 
 const Kpi = ({ big, text, onClick, bad, children, label }) => (onClick ? <button type="button" onClick={onClick} aria-label={label} className={bad ? 'hp-bad' : ''}><b>{big}</b><span>{text}</span>{children}</button> : <div className={bad ? 'hp-bad' : ''}><b>{big}</b><span>{text}</span>{children}</div>);
 
-export default function SiteRun({ p, meta, site, setSite, openDoc, refresh, go, offline, toReview }) {
+export default function SiteRun({ p, meta, site, setSite, openDoc, refresh, go, offline, toReview, simple, setSimple }) {
   const ask0 = new URLSearchParams(useLocation().search).get('show');
   const [view, setView] = useState(ask0 === 'late' ? 'all' : VIEWS.includes(ask0) ? ask0 : 'day');
   const [only, setOnly] = useState(ask0 === 'late' ? 'late' : 'all');
   const [blocked, setBlocked] = useState(ask0 === 'blocked');
   const [edit, setEdit] = useState(null); const [ask, setAsk] = useState(null); const [forAct, setForAct] = useState(null);
-  const [busy, setBusy] = useState(false); const [move, setMove] = useState(null);
+  const [busy, setBusy] = useState(false); const [move, setMove] = useState(null); const [bring, setBring] = useState(false);
   const [queue, setQueue] = useState([]); const [onDevice, setOnDevice] = useState(false);
   useEffect(() => { if (ask0 === 'blocked') setBlocked(true); if (ask0 === 'late') { setView('all'); setOnly('late'); } }, [ask0]);
   const writing = !!site?.days?.some((d) => d.job?.status === 'working');
@@ -242,7 +225,8 @@ export default function SiteRun({ p, meta, site, setSite, openDoc, refresh, go, 
   const phases = useMemo(() => [...new Set([...(p.plan?.phases || []).map((x) => x.name), ...(site?.activities || []).map((a) => a.phase)])], [p.plan, site]);
   const areas = useMemo(() => [...new Set((site?.activities || []).map((a) => a.area).filter(Boolean))], [site]);
   if (!site) return <Spin />;
-  if (!site.started_on) return <StartCard p={p} meta={meta} save={async (...a) => { const r = await save(...a); if (r) refresh(); return r; }} busy={busy} toReview={toReview} />;
+  const importer = <ImportSchedule open={bring} onClose={() => setBring(false)} pid={p.id} onDone={(r) => { setSite(r); refresh(); }} />;
+  if (!site.started_on) return <><StartCard p={p} meta={meta} save={async (...a) => { const r = await save(...a); if (r) refresh(); return r; }} busy={busy} toReview={toReview} onImport={() => setBring(true)} />{importer}</>;
   const s = site; const locked = !!s.finished_on || offline;
   const acts = live(s); const stuck = acts.filter((a) => isStopped(a, s.today)).length;
   const { late = [], days_behind: behind = 0 } = s.schedule || {};
@@ -255,8 +239,10 @@ export default function SiteRun({ p, meta, site, setSite, openDoc, refresh, go, 
   const moveOk = async () => { if (move.reason.trim().length < 3) { message.error('Give the reason'); return; } if (await save(() => plannerService.changeSite(p.id, { start_on: move.on.format(ISO), reason: move.reason }), 'Dates moved. A new baseline is recorded.')) setMove(null); };
   return (
     <div data-testid="planner-site">
-      {refused.map((x) => <Alert key={x.id} type="error" showIcon style={{ marginBottom: 12 }} message={`The ${x.kind === 'day' ? 'log' : 'photo'} of ${short(x.day)} was not accepted: ${x.error}`} action={<div className="hp-daybar" style={{ marginBottom: 0 }}>{x.kind === 'day' && <Button size="small" onClick={async () => { await force(x); send(); }}>Save mine anyway</Button>}<Popconfirm title="Throw away the copy on this device?" onConfirm={async () => { await drop(x.id); look(); }}><Button size="small" danger>Discard</Button></Popconfirm></div>} />)}
+      {refused.map((x) => <Alert key={x.id} type="error" showIcon style={{ marginBottom: 12 }} message={`The ${x.kind === 'day' ? 'log' : x.kind === 'firm' ? `log of ${(s.contractors || []).find((c) => c.id === x.cid)?.name || 'a subcontractor'}` : 'photo'} of ${short(x.day)} was not accepted: ${x.error}`} action={<div className="hp-daybar" style={{ marginBottom: 0 }}>{x.kind !== 'photo' && <Button size="small" onClick={async () => { await force(x); send(); }}>Save mine anyway</Button>}<Popconfirm title="Throw away the copy on this device?" onConfirm={async () => { await drop(x.id); look(); }}><Button size="small" danger>Discard</Button></Popconfirm></div>} />)}
       {queue.length > refused.length && <Alert type="info" showIcon style={{ marginBottom: 12 }} message={`${count(queue.length - refused.length, 'item waits', 'items wait')} on this device to be sent`} action={<Button size="small" onClick={send}>Send now</Button>} />}
+      {simple && <SimpleDay p={p} s={s} locked={locked} offline={offline} save={save} setSite={setSite} onEdit={setEdit} setAsk={setAsk} onLink={(a) => { setForAct(a); setView('links'); setSimple(false); }} queue={queue} onQueued={look} onDevice={onDevice} toggle={toggle} first={ask0 === 'blocked' ? 'blocked' : undefined} />}
+      {!simple && <>
       <div className="hp-kpis">
         <Kpi big={`${s.actual}%`} text={`done, ${s.planned}% planned by today`}><i className="hp-meter" role="img" aria-label={`${s.actual} percent done, ${s.planned} percent planned`}><em style={{ width: `${s.actual}%` }} /><u style={{ insetInlineStart: `${s.planned}%` }} /></i></Kpi>
         {slip ? <Kpi bad big={`Behind by ${slip}`} text={late.length ? 'see the late activities' : `${Math.abs(gap)} points behind the plan`} onClick={() => { setOnly(late.length ? 'late' : 'open'); setView('all'); }} label="Behind the plan: show the activities" /> : <Kpi big={gap >= 0.5 ? `${gap} points ahead` : 'On plan'} text="compared with the plan" />}
@@ -267,18 +253,22 @@ export default function SiteRun({ p, meta, site, setSite, openDoc, refresh, go, 
       <p className="hp-dim hp-explain">Progress counts each activity by its planned working days and percent done. Ahead means more work is done than planned by today.</p>
       {s.finished_on && <Alert type="success" showIcon message={`Closed on ${nice(s.finished_on)}. The record can be read and downloaded.`} style={{ marginBottom: 12 }} action={!offline && <Button size="small" onClick={reopen}>Open again</Button>} />}
       {s.new_in_plan > 0 && !locked && <Alert type="info" showIcon message={`The plan has ${s.new_in_plan} new activit${s.new_in_plan === 1 ? 'y' : 'ies'} since the project started.`} style={{ marginBottom: 12 }} action={<Button size="small" onClick={add}>Add to the work list</Button>} />}
-      <div className="hp-runbar"><div className="hp-pick" role="group" aria-label="Part of the running project" style={{ marginBottom: 0 }}>{[['day', 'Day by day'], ['ahead', 'Next two weeks'], ['all', `All activities (${acts.length})`], ['reports', 'Reports'], ['links', `Linked records (${s.links.length})`], ['close', 'Close-out']].map(([k, label]) => <button type="button" key={k} aria-pressed={view === k} onClick={() => setView(k)}>{label}</button>)}</div>
-        <div><Link to="/today"><Button icon={<SafetyOutlined />}>Open Today on site</Button></Link><Button icon={<DownloadOutlined />} disabled={offline} onClick={() => plannerDownload(`/projects/${p.id}/site.xlsx`, `${p.name} site record.xlsx`).catch((e) => message.error(e.message))}>Site record (Excel)</Button>
+      <div className="hp-runbar"><div className="hp-pick" role="group" aria-label="Part of the running project" style={{ marginBottom: 0 }}>{[['day', 'Day by day'], ['ahead', 'Next two weeks'], ['all', `All activities (${acts.length})`], ['firms', `Subcontractors (${(s.contractors || []).filter((c) => c.active).length})`], ['cost', 'HSE cost'], ['reports', 'Reports'], ['links', `Linked records (${s.links.length})`], ['close', 'Close-out']].map(([k, label]) => <button type="button" key={k} aria-pressed={view === k} onClick={() => setView(k)}>{label}</button>)}</div>
+        <div>{!s.finished_on && setSimple && <Button icon={<MobileOutlined />} onClick={() => setSimple(true)}>Simple screen</Button>}<Link to="/today"><Button icon={<SafetyOutlined />}>Open Today on site</Button></Link><Button icon={<DownloadOutlined />} disabled={offline} onClick={() => plannerDownload(`/projects/${p.id}/site.xlsx`, `${p.name} site record.xlsx`).catch((e) => message.error(e.message))}>Site record (Excel)</Button>
           {!locked && <><Button onClick={() => setMove({ on: dayjs(s.started_on), reason: '' })}>Move the start</Button><Button icon={<FlagOutlined />} onClick={() => setView('close')}>Finish</Button></>}</div></div>
       {view === 'day' && !s.finished_on && <div className="hp-keep"><Switch size="small" checked={onDevice} onChange={toggle} disabled={offline} aria-label="Keep this project on this device" /><span>Keep this project on this device, so the daily log and photos also work without signal. Do not use it on a shared device.</span></div>}
       {view === 'day' && <Day p={p} s={s} meta={meta} locked={locked} offline={offline} save={save} setSite={setSite} onEdit={setEdit} setAsk={setAsk} onLink={(a) => { setForAct(a); setView('links'); }} go={go} queue={queue} onQueued={look} />}
-      {view === 'ahead' && <LookAhead p={p} s={s} go={go} />}
-      {view === 'all' && <All p={p} s={s} locked={locked} save={save} onEdit={setEdit} setAsk={setAsk} only={only} setOnly={setOnly} />}
+      {view === 'ahead' && <LookAhead p={p} s={s} go={go} locked={locked} save={save} setAsk={setAsk} />}
+      {view === 'all' && <All p={p} s={s} meta={meta} onImport={() => setBring(true)} locked={locked} save={save} onEdit={setEdit} setAsk={setAsk} only={only} setOnly={setOnly} />}
+      {view === 'firms' && <Contractors s={s} pid={p.id} locked={locked} save={save} setSite={setSite} queue={queue} onQueued={look} />}
+      {view === 'cost' && <Costs p={p} s={s} locked={locked} offline={offline} save={save} />}
       {view === 'reports' && <Reports p={p} s={s} meta={meta} openDoc={openDoc} refresh={refresh} toClose={() => setView('close')} />}
       {view === 'links' && <Records key={forAct?.id || 0} p={p} s={s} save={save} first={forAct} clear={() => setForAct(null)} />}
       {view === 'close' && <Closeout p={p} s={s} meta={meta} locked={locked} save={save} setAsk={setAsk} openDoc={openDoc} refresh={refresh} />}
-      <EditActivity a={edit} phases={phases} people={meta.people || []} areas={areas} onClose={() => setEdit(null)} save={save} pid={p.id} />
-      <BlockedList open={blocked} onClose={() => setBlocked(false)} rows={acts} today={s.today} locked={locked} save={save} pid={p.id} setAsk={setAsk} />
+      </>}
+      {importer}
+      <EditActivity a={edit} phases={phases} people={meta.people || []} areas={areas} onClose={() => setEdit(null)} save={save} pid={p.id} acts={acts} firms={s.contractors} />
+      <BlockedList open={blocked && !simple} onClose={() => setBlocked(false)} rows={acts} today={s.today} locked={locked} save={save} pid={p.id} setAsk={setAsk} />
       <Reason ask={ask} onClose={() => setAsk(null)} />
       <Modal open={!!move} title="Move the start" okText="Move" confirmLoading={busy} onCancel={() => setMove(null)} onOk={moveOk}>{move && <><p>Activities that have not begun move with it. Work that has begun keeps its dates. The original baseline is kept.</p><DatePicker value={move.on} allowClear={false} format="D MMM YYYY" onChange={(on) => setMove({ ...move, on })} aria-label="New first working day" />
         <label className="hp-label" htmlFor="hp-move-why">Reason</label><Input id="hp-move-why" value={move.reason} maxLength={1000} onChange={(e) => setMove({ ...move, reason: e.target.value })} /></>}</Modal>
