@@ -15,7 +15,7 @@ function Value({ v, type }) {
   return v ?? '';
 }
 
-export default function SectionTable({ project, meta, section, onProject, extraColumns = [], canTick = true, locked, hint }) {
+export default function SectionTable({ project, meta, section, onProject, extraColumns = [], canTick = true, locked, hint, only, filters }) {
   const def = meta.sections[section];
   const rows = project.plan[section] || [];
   const [row, setRow] = useState(null);
@@ -25,18 +25,20 @@ export default function SectionTable({ project, meta, section, onProject, extraC
   const open = (r) => {
     setRow(r); form.resetFields();
     form.setFieldsValue(Object.fromEntries(def.columns.map((c) => [c.key, c.type === 'l' ? (r[c.key] || []).join('\n') : r[c.key]])));
-    if (section === 'ppe') form.setFieldsValue({ unit_price: r.unit_price });
+    if (section === 'ppe') form.setFieldsValue({ unit_price: r.unit_price, in_stock: r.in_stock });
   };
-  const put = async (next) => {
+  const put = async (next, reason) => {
     setBusy(true);
-    try { onProject(await plannerService.saveSection(project.id, section, { rows: next })); setRow(null); } catch (e) { message.error(errorText(e)); }
+    try { onProject(await plannerService.saveSection(project.id, section, { rows: next, reason })); setRow(null); } catch (e) { message.error(errorText(e)); }
     setBusy(false);
   };
   const save = async () => {
-    const v = await form.validateFields();
+    const got = await form.validateFields().catch(() => null);
+    if (!got) return;
+    const { _reason, ...v } = got;
     const clean = { ...row, ...v };
     def.columns.filter((c) => c.type === 'l').forEach((c) => { clean[c.key] = String(v[c.key] || '').split('\n').map((x) => x.trim()).filter(Boolean); });
-    put(row.id ? rows.map((r) => (r.id === row.id ? clean : r)) : [...rows, clean]);
+    put(row.id ? rows.map((r) => (r.id === row.id ? clean : r)) : [...rows, clean], _reason);
   };
   const tick = async (id, done) => { try { onProject({ ...project, progress: await plannerService.tick(project.id, id, done) }); } catch (e) { message.error(errorText(e)); } };
 
@@ -59,7 +61,8 @@ export default function SectionTable({ project, meta, section, onProject, extraC
     <section className="hp-sec" data-testid={`sec-${section}`}>
       <div className="hp-sec-head"><div><h3>{def.label}</h3>{hint && <p>{hint}</p>}</div>
         <Button icon={<PlusOutlined />} disabled={locked} onClick={() => open({})}>Add a line</Button></div>
-      <Table rowKey="id" size="small" columns={cols} dataSource={rows} pagination={false} scroll={{ x: wide }} locale={{ emptyText: <Empty description="Nothing here yet" /> }} />
+      {filters}
+      <Table rowKey="id" size="small" columns={cols} dataSource={only ? rows.filter((r) => only.includes(r.id)) : rows} pagination={false} scroll={{ x: wide }} locale={{ emptyText: <Empty description="Nothing here yet" /> }} />
       <Drawer open={!!row} onClose={() => setRow(null)} width={Math.min(560, window.innerWidth)} title={row?.id ? 'Edit this line' : `Add to: ${def.label}`} destroyOnClose
         extra={<Space>{row?.id && <Popconfirm title="Remove this line?" onConfirm={() => put(rows.filter((r) => r.id !== row.id))}><Button danger icon={<DeleteOutlined />}>Remove</Button></Popconfirm>}
           <Button type="primary" loading={busy} onClick={save}>Save</Button></Space>}>
@@ -71,7 +74,9 @@ export default function SectionTable({ project, meta, section, onProject, extraC
                   : c.type === 'b' ? <Switch /> : <Input.TextArea autoSize={{ minRows: c.type === 'l' || c.label.length > SHORT ? 3 : 1, maxRows: 14 }} />}
             </Form.Item>
           ))}
+          {section === 'ppe' && <Form.Item name="in_stock" label="In stock now" extra="Count the pieces you have. Empty means not counted."><InputNumber min={0} max={10000000} precision={0} style={{ width: 160 }} /></Form.Item>}
           {section === 'ppe' && <Form.Item name="unit_price" label={`Your price per piece${project.currency ? ` (${project.currency})` : ''}`} extra="The planner never guesses prices. Enter your supplier's price to see the budget."><InputNumber min={0} max={1000000} style={{ width: 160 }} /></Form.Item>}
+          <Form.Item name="_reason" label="Reason for this change (optional)" extra="Kept in Versions & audit."><Input maxLength={300} /></Form.Item>
         </Form>
       </Drawer>
     </section>

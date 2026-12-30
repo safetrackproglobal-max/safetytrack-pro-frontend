@@ -18,7 +18,7 @@ export const PROVIDERS = [
   ['Railway', 'Application server, database and uploaded file storage', 'Account and company records, documents, photos, videos and recordings'],
   ['Vercel', 'Delivers the website and app screens', 'Technical connection data such as IP address and browser type'],
   ['Tencent Cloud TokenHub (DeepSeek model)', 'Writes and analyses text for AI features', 'The text you type or the records the AI feature uses, and the project planner text when Claude is not available. Photos and videos are not sent to it'],
-  ['Anthropic (Claude model)', 'Writes the plans, documents and answers of the HSE project planner', 'Your project details, scope files (also scans and pictures you upload there), the plan, your questions, and for talks and reports the daily log, activity notes and titles of linked records. Anthropic keeps requests for 30 days under its own terms'],
+  ['Anthropic (Claude model)', 'Writes the plans, documents and answers of the HSE project planner', 'Your project details, scope files (also scans and pictures you upload there), the plan, client requirements, your questions, and for talks, reports and questions the daily log, activity notes and titles of linked records. Photos of the daily log are not sent. Anthropic keeps requests for 30 days under its own terms'],
   ['Groq (Whisper model), when voice transcription is switched on', 'Turns Workplace Voice recordings into text', 'The voice recording'],
   ['Your own browser maker (for example Google in Chrome)', 'Optional live speech-to-text while you record a Workplace Voice report', 'Your speech, if your browser supports this feature'],
   ['Paystack and PayPal', 'Payments', 'Payment details go to them. We keep the amount, plan, reference and status, not full card numbers'],
@@ -38,7 +38,7 @@ export const DATA_BY_FEATURE = [
   ['Environmental monitoring', 'Readings, sites, coordinates, map images, documents', 'Trends, weather, reports', 'Your company workspace', 'Only if you use an AI helper'],
   ['Documents, PDF editor, signatures', 'Files you upload or create, signature images', 'To edit, review, sign and store', 'Your company workspace. A signature image can be opened by anyone who has its long random link', 'Only if you use an AI helper: the text is sent'],
   ['AI documents and chat', 'What you type and the answer', 'To write the draft and show your history', 'Database, linked to your account', 'Yes: the text is sent to the AI text provider'],
-  ['HSE project planner', 'Project details, scope files, the plan, documents, questions, activities, the daily log and links to your other records', 'To write your HSE plan, project documents, daily talks and reports, and to show progress', 'Your company workspace (staff can open it) or your own account; deleted when you delete the project', 'Yes: they are sent to Anthropic (Claude), or as text to the DeepSeek model when Claude is not available'],
+  ['HSE project planner', 'Project details, scope files, the plan, documents, questions, activities, the daily log with photos, reviews, a record of every change, and links to your other records', 'To write your HSE plan, project documents, daily talks and reports, and to show progress', 'Your company workspace (staff can open it) or your own account; deleted when you delete the project. A client sees only the parts you choose, through a link you can withdraw', 'Yes, except photos of the daily log: they are sent to Anthropic (Claude), or as text to the DeepSeek model when Claude is not available'],
   ['Health and hospital tools', 'Health text or results you choose to enter', 'To help qualified staff organise information', 'Database', 'Yes for AI tools: the text is sent. Remove names and patient numbers first'],
   ['Practice exam and certificate', 'Name, email, answers, score', 'To grade the practice exam and issue a certificate', 'Database. A certificate can be checked by anyone who has its ID', 'Questions are AI-assisted; grading is done by our server'],
   ['Free documents and free test', 'The text, company name and logo you add', 'To make your PDF', 'Your draft stays in your browser. It is sent to our server only to build the PDF', 'No'],
@@ -271,7 +271,7 @@ export const TRUST_PAGES = [
       { h: 'Report a bad answer', p: [`Send the answer and what is wrong to ${EMAIL}. Please remove personal data first.`] }
     ],
     faqs: [
-      { q: 'Which AI does SafeTrack Pro use?', a: 'Text features use a DeepSeek model through Tencent Cloud TokenHub. The HSE project planner uses Claude from Anthropic, and the DeepSeek model when Claude is not available; the screen shows which one wrote the text. Photo and video detection runs on our own server.' },
+      { q: 'Which AI does SafeTrack Pro use?', a: 'Text features use a DeepSeek model through Tencent Cloud TokenHub. The HSE project planner uses Claude from Anthropic, and the DeepSeek model when Claude is not available. Plans written this way are marked AI-assisted. Photo and video detection runs on our own server.' },
       { q: 'Can I rely on an AI-written risk assessment?', a: 'Only after a competent person has checked it against the real work, site and law and approved it.' },
       { q: 'Can I refuse AI?', a: 'Yes. Do not accept the AI notice. You can still use the features that do not need AI.' }
     ],

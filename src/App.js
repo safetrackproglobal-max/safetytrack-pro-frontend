@@ -246,6 +246,7 @@ const SdsOfflinePage = lazyPage(() => import('./pages/SdsOfflinePage'));
 const VerifyCertificatePage = lazyPage(() => import('./pages/VerifyCertificatePage'));
 const FreeToolsPage = lazyPage(() => import('./pages/tools/FreeToolsPage'));
 const SharedRecordPage = lazyPage(() => import('./pages/SharedRecordPage'));
+const ProjectViewPage = lazyPage(() => import('./pages/ProjectViewPage'));
 const LiftSharePage = lazyPage(() => import('./pages/LiftSharePage'));
 const StatusPage = lazyPage(() => import('./pages/StatusPage'));
 const ContractorPortalPage = lazyPage(() => import('./pages/ContractorPortalPage'));
@@ -326,7 +327,7 @@ const FULL_PAGE_ROUTES = [
 // ============================================================
 // Floating help assistant: signed-in screens and the sign-up / payment pages, not on full-screen or emergency tools
 const HELP_BUBBLE_PUBLIC = ['/signup', '/login', '/pricing', '/payment', '/contact-team', '/employee-login', '/admin-signup'];
-const HELP_BUBBLE_HIDE = ['/help', '/sds/', '/sds-site/', '/sds-offline', '/first-aid', '/ready-check', '/roll-call', '/voice', '/signin/', '/tag/', '/verify/', '/shared/', '/survey/', '/emergency/', '/d/', '/editor', '/documents/', '/reviews'];
+const HELP_BUBBLE_HIDE = ['/help', '/sds/', '/sds-site/', '/sds-offline', '/first-aid', '/ready-check', '/roll-call', '/voice', '/signin/', '/tag/', '/verify/', '/shared/', '/project-view/', '/survey/', '/emergency/', '/d/', '/editor', '/documents/', '/reviews'];
 // counts page views for the platform team (no cookies, nothing stored on the device; see services/tracker.js)
 const RouteTracker = () => {
   const { pathname } = useLocation();
@@ -572,6 +573,7 @@ const AppContent = () => {
           <Route path="/esg-report/:token"><EsgPublicReportPage /></Route>
           <Route path="/verify/:id"><VerifyCertificatePage /></Route>
           <Route path="/shared/:token"><SharedRecordPage /></Route>
+          <Route path="/project-view/:token"><ProjectViewPage /></Route>
           <Route path="/lift/:token"><LiftSharePage /></Route>
           <Route exact path="/status"><MainLayoutWrapper><StatusPage /></MainLayoutWrapper></Route>
           <Route path="/contractor-portal/:token"><ContractorPortalPage /></Route>

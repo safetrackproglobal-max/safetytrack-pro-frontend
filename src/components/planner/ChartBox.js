@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { Button } from 'antd';
 import { AreaChartOutlined, BarChartOutlined, DownloadOutlined, LineChartOutlined, PieChartOutlined, TableOutlined } from '@ant-design/icons';
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { saveBlob } from '../../services/plannerService';
 
 export const SLOT = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
@@ -17,8 +17,8 @@ function toCsv(title, rows, series, head) {
   saveBlob(new Blob(['\ufeff', text], { type: 'text/csv;charset=utf-8' }), `${title.replace(/[^\w ]+/g, '').trim()}.csv`);
 }
 
-/** rows: [{name, <series key>: number|null}]. head: what one row is. long: long names, so the bars lie down. start: the first chart type. all: a type chosen for every chart. */
-export default function ChartBox({ title, note, rows, series, head = 'Item', unit = '', start = 'bars', all, long, stacked, max, children }) {
+/** rows: [{name, <series key>: number|null}]. head: what one row is. long: long names, so the bars lie down. start: the first chart type. all: a type chosen for every chart. today: the row name where the vertical Today line stands. */
+export default function ChartBox({ title, note, rows, series, head = 'Item', unit = '', start = 'bars', all, long, stacked, max, today, children }) {
   const canDonut = series.length === 1 && rows.length > 1 && rows.length <= 6 && rows.some((r) => r[series[0].key] > 0);
   const can = (t) => t !== 'donut' || canDonut;
   const [type, setType] = useState(start);
@@ -50,6 +50,7 @@ export default function ChartBox({ title, note, rows, series, head = 'Item', uni
     const C = kind === 'lines' ? LineChart : AreaChart;
     const dot = rows.length <= 31 ? { r: 3.5 } : false;
     body = <ResponsiveContainer width="100%" height={270}><C data={rows} margin={margin}>{grid}{x}{y}{tip}{legend}
+      {today && <ReferenceLine x={today} stroke="#334155" strokeWidth={1.5} label={{ value: 'Today', position: 'insideTopLeft', fill: '#334155', fontSize: 12 }} />}
       {series.map((s, i) => (kind === 'lines' ? <Line key={s.key} dataKey={s.key} name={s.label} stroke={color(s, i)} strokeWidth={2} dot={dot} activeDot={{ r: 5 }} strokeDasharray={s.dash} isAnimationActive={false} />
         : <Area key={s.key} dataKey={s.key} name={s.label} stroke={color(s, i)} fill={color(s, i)} fillOpacity={0.16} strokeWidth={2} dot={dot} isAnimationActive={false} />))}</C></ResponsiveContainer>;
   }

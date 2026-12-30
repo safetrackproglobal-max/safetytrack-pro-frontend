@@ -430,7 +430,7 @@ export const SOLUTIONS = [
     "title": "AI HSE Project Planner: Plan, PPE & RAMS | SafeTrack Pro",
     "description": "Upload your scope of work and get a project HSE plan with phases, risks, PPE quantities, permits, training and any document you need, ready to edit.",
     "h1": "AI HSE project planner: from the scope of work to close-out",
-    "lead": "Upload the scope of work or describe the job. The planner writes the HSE plan for that project: phases, risks and controls, PPE with quantities, permits, training, emergency and environment. Then it writes the documents, and when work starts it follows the project day by day: activities, toolbox talks, daily log, and weekly and monthly reports.",
+    "lead": "Upload the scope of work or describe the job. The planner writes the HSE plan for that project: phases, risks and controls, PPE with quantities, permits, training, emergency and environment. Then it writes the documents, and when work starts it follows the project day by day: activities, blocked work, toolbox talks, daily log with photos, reports and close-out. You can also start a plan without AI.",
     "benefits": [
       {
         "title": "Built on your scope",
@@ -460,9 +460,20 @@ export const SOLUTIONS = [
       "Daily log, and weekly and monthly reports whose figures come from your records, not from the AI",
       "Links to permits, incidents, inspections, corrective actions, lift plans and equipment, with their live state",
       "Analysis of risks, PPE, documents and site progress as bars, lines, area, donut or table, with the numbers as CSV",
-      "Questions about your project answered from its own scope and plan",
+      "Blocked work with its reason, owner and date; it starts again only when someone records why",
+      "Permits, Ready Checks, rain and flood risk and ground movement shown on the activity they concern",
+      "Two-week look-ahead: the permits, training and PPE each activity still needs, and work in the same area that must not run together",
+      "Preparations with status, owner and due date, and PPE stock against what the first issue needs",
+      "Daily log and photos that also work without signal, on a device you choose",
+      "HSE targets with results from your own records, including injury rates with the hours behind them",
+      "Client requirements found in your files, compared with the plan, and marked met or not met by your team",
+      "People, supervisors, equipment and PPE needed in each week and phase",
+      "Close-out checklist, report from your records with two signatures, and lessons offered to your next project",
+      "Read-only link for the client: you choose what it shows, for how long, and can withdraw it",
+      "Audit trail of every change with the person, time and reason, and every version of the plan",
+      "Questions about your project answered from its own scope, plan and records",
       "Every line of the plan can be changed; documents open in a Word-like editor and keep their last 10 versions",
-      "Reviewed by: the name and date of the person who checked the plan or document",
+      "Review by a competent person you name, with role, date and plan version; a later change ends the review",
       "Files in Word, PDF, Excel, PowerPoint, CSV, web page or text, one ZIP for the whole project, or saved to document control for approval and signatures",
       "Your company name, address, registration number and logo on every file, with a switch to leave them out",
       "Plans and documents in 15 languages"
@@ -512,7 +523,7 @@ export const SOLUTIONS = [
     "faqs": [
       {
         "q": "Which AI writes the plan?",
-        "a": "Claude from Anthropic. When Claude is not available, a DeepSeek model through Tencent Cloud does the work. The screen shows which one wrote each plan and document."
+        "a": "Claude from Anthropic. When Claude is not available, a DeepSeek model through Tencent Cloud does the work. Such plans are marked AI-assisted. You can also start from a general frame or an empty plan and use no AI at all."
       },
       {
         "q": "Can I use the plan on site as it is?",
@@ -525,6 +536,14 @@ export const SOLUTIONS = [
       {
         "q": "Can it follow the project after work starts?",
         "a": "Yes. Choose the first working day and the plan becomes a dated work list. You record the percent done and a short daily log, and the planner prepares the toolbox talk of the day and the weekly and monthly reports. A field you leave empty is shown as not recorded."
+      },
+      {
+        "q": "Can my client see the project?",
+        "a": "Yes, through a read-only link without an account. You choose the parts, for example the plan and the progress, and how long it works. Names, problems and incidents stay hidden unless you switch them on."
+      },
+      {
+        "q": "Does the daily log work without internet?",
+        "a": "Yes, for a project you chose to keep on that device. The log and photos wait on the device and are sent when there is signal. If a colleague saved the same day in between, you are asked before anything is replaced."
       },
       {
         "q": "Does it give prices?",

@@ -59,7 +59,7 @@ export default function DocDrawer({ id, rtl, formats, onClose, onChange }) {
             <Popconfirm title="Delete this document?" onConfirm={async () => { if (await act(() => plannerService.removeDoc(id), 'Deleted')) { onChange(); onClose(); } }}><Button danger icon={<DeleteOutlined />} aria-label="Delete document" /></Popconfirm>
           </Space>
           <div className="hp-doc-meta">
-            {d.version > 0 && <Tag>Version {d.version}</Tag>}{d.written_by && <Tag color="purple">Written with {d.written_by}</Tag>}
+            {d.version > 0 && <Tag>Version {d.version}</Tag>}{d.written_by && <Tag color="purple">{d.written_by === 'AI' ? 'AI-assisted' : d.written_by}</Tag>}
             {d.reviewed_by ? <Tag color="green">Reviewed by {d.reviewed_by}, {when(d.reviewed_at)}</Tag> : d.has_content && <Tag color="orange">Not reviewed yet</Tag>}
           </div>
           {working && <div className="hp-working" role="status"><Spin /> <span>{d.job.step || 'Working'}. This usually takes one to three minutes. You can close this window.</span></div>}

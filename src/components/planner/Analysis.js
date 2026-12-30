@@ -5,6 +5,7 @@ import dayjs from 'dayjs';
 import { plannerService } from '../../services/plannerService';
 import { errorText } from '../../services/siteSafetyService';
 import ChartBox, { SLOT, TYPES } from './ChartBox';
+import { curveRows, isStopped, live } from './planUtil';
 
 const level = (n) => (n >= 15 ? 'High' : n >= 8 ? 'Medium' : 'Low');
 const before = (h) => h.likelihood * h.severity;
@@ -29,12 +30,13 @@ function Matrix({ hazards }) {
 
 export default function Analysis({ p, site, openDoc }) {
   const [docs, setDocs] = useState([]);
+  const [res, setRes] = useState(null);
   const [err, setErr] = useState('');
   const [all, setAll] = useState(null);
   const [one, setOne] = useState(null);
   const [span, setSpan] = useState(30);
   const stamp = p.documents.map((d) => `${d.id}:${d.version}:${d.reviewed_by || ''}`).join();
-  useEffect(() => { let on = true; plannerService.analysis(p.id).then((r) => { if (on) { setDocs(r?.documents || []); setErr(''); } }).catch((e) => on && setErr(errorText(e))); return () => { on = false; }; }, [p.id, stamp]);
+  useEffect(() => { let on = true; plannerService.analysis(p.id).then((r) => { if (on) { setDocs(r?.documents || []); setRes(r?.resources || null); setErr(''); } }).catch((e) => on && setErr(errorText(e))); return () => { on = false; }; }, [p.id, stamp, site]);
   const plan = p.plan;
   const c = useMemo(() => {
     if (!plan) return null;
@@ -58,12 +60,12 @@ export default function Analysis({ p, site, openDoc }) {
     const from = span ? dayjs(site.today).subtract(span - 1, 'day').format('YYYY-MM-DD') : '0000';
     const days = [...site.days].filter((d) => d.day >= from && d.day <= site.today).reverse();
     const logged = days.filter((d) => d.logged);
-    const state = (a) => (a.percent >= 100 ? 'Done' : a.blocked ? 'Blocked' : a.end < site.today ? 'Late' : a.percent > 0 ? 'In progress' : 'Not started');
-    const phases = [...new Set(site.activities.map((a) => a.phase))];
+    const state = (a) => (a.percent >= 100 ? 'Done' : isStopped(a, site.today) ? 'Blocked' : a.end < site.today ? 'Late' : a.percent > 0 ? 'In progress' : 'Not started');
+    const acts = live(site); const phases = [...new Set(acts.map((a) => a.phase))];
     return {
-      curve: site.curve.map((x) => ({ name: fmt(x.d), planned: x.planned, actual: x.actual })),
-      phases: phases.map((n) => { const a = site.activities.filter((x) => x.phase === n); return { name: n, done: Math.round(a.reduce((s, x) => s + x.percent, 0) / a.length) }; }),
-      states: [['Done', '#008a17'], ['In progress', '#257de0'], ['Not started', '#94a3b8'], ['Late', '#f2a600'], ['Blocked', '#ec4647']].map(([name, color]) => ({ name, color, n: site.activities.filter((a) => state(a) === name).length })).filter((r) => r.n),
+      curve: curveRows(site),
+      phases: phases.map((n) => { const a = acts.filter((x) => x.phase === n); return { name: n, done: Math.round(a.reduce((s, x) => s + x.percent, 0) / a.length) }; }),
+      states: [['Done', '#008a17'], ['In progress', '#257de0'], ['Not started', '#94a3b8'], ['Late', '#f2a600'], ['Blocked', '#ec4647']].map(([name, color]) => ({ name, color, n: acts.filter((a) => state(a) === name).length })).filter((r) => r.n),
       workers: logged.map((d) => ({ name: fmt(d.day), v: d.workers })), hours: logged.map((d) => ({ name: fmt(d.day), v: d.hours })),
       counts: site.counts.map((k) => { const v = logged.map((d) => d[k.key]).filter((x) => x !== null && x !== undefined); return { name: v.length ? k.label : `${k.label} (not recorded)`, n: v.length ? v.reduce((a, b) => a + b, 0) : null }; }),
       talks: days.filter((d) => d.talk?.given).map((d) => ({ name: fmt(d.day), people: d.talk.people })),
@@ -81,7 +83,7 @@ export default function Analysis({ p, site, openDoc }) {
         <>
           <h3 className="hp-an-h">On site</h3>
           <div className="hp-charts">
-            <ChartBox all={all} title="Planned and actual progress" head="Date" unit="%" start="lines" max={100} rows={w.curve} series={[{ key: 'planned', label: 'Planned', color: SLOT[0], dash: '6 4' }, { key: 'actual', label: 'Actual', color: SLOT[1] }]} note="Actual is what your team recorded, up to today." />
+            <ChartBox all={all} title="Planned and actual progress" head="Date" unit="%" start="lines" max={100} rows={w.curve.rows} today={w.curve.today} series={w.curve.series} note="Actual is what your team recorded, up to today." />
             <ChartBox all={all} title="State of the activities" head="State" start="donut" rows={w.states} series={[{ key: 'n', label: 'Activities' }]} />
             <ChartBox all={all} title="Progress by phase" head="Phase" unit="%" long max={100} rows={w.phases} series={[{ key: 'done', label: 'Done' }]} />
           </div>
@@ -92,6 +94,17 @@ export default function Analysis({ p, site, openDoc }) {
             <ChartBox all={all} title="Checks and events" head="Type" long rows={w.counts} series={[{ key: 'n', label: 'Number' }]} />
             <ChartBox all={all} title="People at the toolbox talks" head="Day" rows={w.talks} series={[{ key: 'people', label: 'People' }]} note="Talks with attendance recorded." />
           </div>
+        </>
+      )}
+      {res?.weeks?.length > 0 && (
+        <>
+          <h3 className="hp-an-h">People, equipment and PPE by week</h3>
+          {res.missing > 0 && <p className="hp-dim">{res.missing} activit{res.missing === 1 ? 'y has' : 'ies have'} no number of people yet, so the peaks can be higher. Add it in the activity.</p>}
+          <div className="hp-charts">
+            <ChartBox all={all} title="People needed in each week" head="Week" rows={res.weeks.map((x) => ({ name: `W${x.week}, ${dayjs(x.first).format('D MMM')}`, people: x.people, supervisors: x.supervisors }))} series={[{ key: 'people', label: 'People' }, { key: 'supervisors', label: 'Supervisors' }]} note={`Busiest day of each week. Peak: ${Math.max(...res.weeks.map((x) => x.people))} people.`} />
+            <ChartBox all={all} title="PPE to hand out in each week" head="Week" unit=" pcs" rows={res.weeks.map((x) => ({ name: `W${x.week}, ${dayjs(x.first).format('D MMM')}`, ppe: x.ppe }))} series={[{ key: 'ppe', label: 'Pieces', color: SLOT[2] }]} note="First issue in week 1, then each replacement." />
+          </div>
+          <section className="hp-card" data-testid="planner-resources"><h3>By phase</h3><div className="hp-md hp-md-table"><table><thead><tr><th>Phase</th><th>People at the peak</th><th>Supervisors</th><th>Equipment</th></tr></thead><tbody>{res.phases.map((x) => <tr key={x.phase}><td>{x.phase}</td><td>{x.people || 'Not set'}</td><td>{x.supervisors || 'Not set'}</td><td>{x.equipment.join(', ') || 'Not set'}</td></tr>)}</tbody></table></div></section>
         </>
       )}
       {c && (
