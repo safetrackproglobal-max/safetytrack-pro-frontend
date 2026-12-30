@@ -8,6 +8,7 @@ import { CopyOutlined, DownloadOutlined, FilePdfOutlined, LoginOutlined, LogoutO
 import dayjs from 'dayjs';
 import api from '../services/api';
 import { errorText } from '../services/siteSafetyService';
+import { needParts } from '../services/replyShape';
 import './siteSignIn.css';
 
 const { Title, Text } = Typography;
@@ -81,7 +82,7 @@ export default function SiteSignInPage() {
   const [range, setRange] = useState([dayjs().subtract(30, 'day'), dayjs()]);
   const load = useCallback(() => {
     setErr(null);
-    api.get('/site-signin', { params: { tz: tz() } }).then((r) => setD(r.data.data)).catch((e) => setErr(errorText(e)));
+    api.get('/site-signin', { params: { tz: tz() } }).then((r) => setD(needParts(r.data.data, 'stats', 'on_site', 'points'))).catch((e) => setErr(errorText(e)));
   }, []);
   useEffect(() => { load(); const t = setInterval(load, 60000); return () => clearInterval(t); }, [load]);
   const out = async (id) => { try { await api.post(`/site-signin/visits/${id}/out`); message.success('Signed out'); load(); } catch (e) { message.error(errorText(e)); } };

@@ -15,6 +15,7 @@ import { CircleMarker, ImageOverlay, MapContainer, Polygon, Polyline, Rectangle,
 import 'leaflet/dist/leaflet.css';
 import { Bar, BarChart, CartesianGrid, Legend, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import api, { apiDelete, apiGet, apiPost, apiPut } from '../services/api';
+import { needParts } from '../services/replyShape';
 import SatellitePro from '../components/satellite/SatellitePro';
 import { BudgetBar, MethaneReconciliation, MiningChecks, SiteRules } from '../components/satellite/SiteTypeCards';
 import dayjs from 'dayjs';
@@ -101,7 +102,7 @@ export default function SatellitePage({ embedded = false }) {
   const [form] = Form.useForm();
   const [aform] = Form.useForm();
 
-  const loadHome = useCallback(() => apiGet('/satellite').then((r) => { setHome(r.data); return r.data; }).catch((x) => setE(err(x))), []);
+  const loadHome = useCallback(() => apiGet('/satellite').then((r) => { setHome(needParts(r.data, 'sites', 'configured', 'attribution')); return r.data; }).catch((x) => setE(err(x))), []);
   const [esgYear, setEsgYearRaw] = useState(new Date().getFullYear() - 1);
   const loadSite = useCallback((id, y) => apiGet(`/satellite/sites/${id}?esg_year=${y || ''}`).then((r) => setSite(r.data)).catch((x) => message.error(err(x))), []);
   const loadPro = useCallback((id) => apiGet(`/satellite/sites/${id}/pro`).then((r) => setPro(r.data?.site ? r.data : null)).catch(() => setPro(null)), []);

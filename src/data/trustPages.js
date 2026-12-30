@@ -17,7 +17,8 @@ export const CSP_NOTE =
 export const PROVIDERS = [
   ['Railway', 'Application server, database and uploaded file storage', 'Account and company records, documents, photos, videos and recordings'],
   ['Vercel', 'Delivers the website and app screens', 'Technical connection data such as IP address and browser type'],
-  ['Tencent Cloud TokenHub (DeepSeek model)', 'Writes and analyses text for AI features', 'The text you type or the records the AI feature uses. Photos and videos are not sent to it'],
+  ['Tencent Cloud TokenHub (DeepSeek model)', 'Writes and analyses text for AI features', 'The text you type or the records the AI feature uses, and the project planner text when Claude is not available. Photos and videos are not sent to it'],
+  ['Anthropic (Claude model)', 'Writes the plans, documents and answers of the HSE project planner', 'Your project details, scope files (also scans and pictures you upload there), the plan, your questions, and for talks and reports the daily log, activity notes and titles of linked records. Anthropic keeps requests for 30 days under its own terms'],
   ['Groq (Whisper model), when voice transcription is switched on', 'Turns Workplace Voice recordings into text', 'The voice recording'],
   ['Your own browser maker (for example Google in Chrome)', 'Optional live speech-to-text while you record a Workplace Voice report', 'Your speech, if your browser supports this feature'],
   ['Paystack and PayPal', 'Payments', 'Payment details go to them. We keep the amount, plan, reference and status, not full card numbers'],
@@ -37,6 +38,7 @@ export const DATA_BY_FEATURE = [
   ['Environmental monitoring', 'Readings, sites, coordinates, map images, documents', 'Trends, weather, reports', 'Your company workspace', 'Only if you use an AI helper'],
   ['Documents, PDF editor, signatures', 'Files you upload or create, signature images', 'To edit, review, sign and store', 'Your company workspace. A signature image can be opened by anyone who has its long random link', 'Only if you use an AI helper: the text is sent'],
   ['AI documents and chat', 'What you type and the answer', 'To write the draft and show your history', 'Database, linked to your account', 'Yes: the text is sent to the AI text provider'],
+  ['HSE project planner', 'Project details, scope files, the plan, documents, questions, activities, the daily log and links to your other records', 'To write your HSE plan, project documents, daily talks and reports, and to show progress', 'Your company workspace (staff can open it) or your own account; deleted when you delete the project', 'Yes: they are sent to Anthropic (Claude), or as text to the DeepSeek model when Claude is not available'],
   ['Health and hospital tools', 'Health text or results you choose to enter', 'To help qualified staff organise information', 'Database', 'Yes for AI tools: the text is sent. Remove names and patient numbers first'],
   ['Practice exam and certificate', 'Name, email, answers, score', 'To grade the practice exam and issue a certificate', 'Database. A certificate can be checked by anyone who has its ID', 'Questions are AI-assisted; grading is done by our server'],
   ['Free documents and free test', 'The text, company name and logo you add', 'To make your PDF', 'Your draft stays in your browser. It is sent to our server only to build the PDF', 'No'],
@@ -229,7 +231,7 @@ export const TRUST_PAGES = [
     h1: 'How we use your data',
     lead: 'Feature by feature: what we collect, why, where it goes, and whether AI touches it.',
     sections: [
-      { h: 'The short version', list: ['We do not sell your data and we show no third-party adverts', 'We do not use your photos, videos, recordings or documents to train AI models', 'Photos and video are analysed by a detector on our own server, not by a chatbot', 'Text used in AI features is sent to an outside AI provider, after you accept a notice', 'Your company controls the records in its workspace', 'You can ask for a copy or deletion at any time'] },
+      { h: 'The short version', list: ['We do not sell your data and we show no third-party adverts', 'We do not use your photos, videos, recordings or documents to train AI models', 'Photos and video are analysed by a detector on our own server, not by a chatbot. The one exception: scans and pictures you upload as scope files in the HSE project planner go to its AI provider', 'Text used in AI features is sent to an outside AI provider, after you accept a notice', 'Your company controls the records in its workspace', 'You can ask for a copy or deletion at any time'] },
       { h: 'Every feature that collects data', table: { head: ['Feature', 'What we collect', 'Why', 'Where it is kept', 'Does AI use it?'], rows: DATA_BY_FEATURE } },
       { h: 'Photos and video', list: ['The browser asks before using your camera or microphone, and we show our own notice before the first use', 'Incident, permit and document photos are kept with the record', 'Live camera frames are analysed and not saved as images by live analysis', 'Uploaded analysis videos are deleted after analysis', 'Workplace Voice photos, videos and recordings are kept with the report', 'Only upload pictures of people if you are allowed to. Avoid faces when they are not needed'] },
       { h: 'Location', p: ['Your browser asks before sharing exact location. We use it for weather, maps and the site of a record. If you refuse, weather may use an approximate city from your IP address.'] },
@@ -255,9 +257,9 @@ export const TRUST_PAGES = [
     sections: [
       { h: 'Two kinds of AI', table: { head: ['', 'Text AI', 'Picture AI'], rows: [
         ['Used for', 'Documents, chat, investigations, toolbox talks, translation, exam questions, health and environmental text', 'PPE and hazard detection in photos, video and cameras'],
-        ['Where it runs', 'Outside provider: a DeepSeek model through Tencent Cloud TokenHub', 'Our own server'],
+        ['Where it runs', 'Outside providers: a DeepSeek model through Tencent Cloud TokenHub; Anthropic (Claude) for the HSE project planner', 'Our own server'],
         ['What it receives', 'What you type plus the records the feature needs, such as incident details', 'The picture or video frame'],
-        ['Receives your photos?', 'No', 'Yes'],
+        ['Receives your photos?', 'No, except pictures and scans you upload as scope files in the project planner', 'Yes'],
         ['Kept by us', 'Prompts and answers may be kept in your history', 'Results']
       ] } },
       { h: 'We ask before you use it', p: ['Before you first open an AI tool, upload a file or use a camera, we show what will happen and ask you to accept. For logged-in users the acceptance is recorded with its date and version. If the notice changes, we ask again. A short warning stays visible on AI pages.', 'If you do not accept, that feature stays closed. The rest of the app still works.'] },
@@ -269,7 +271,7 @@ export const TRUST_PAGES = [
       { h: 'Report a bad answer', p: [`Send the answer and what is wrong to ${EMAIL}. Please remove personal data first.`] }
     ],
     faqs: [
-      { q: 'Which AI does SafeTrack Pro use?', a: 'Text features use a DeepSeek model through Tencent Cloud TokenHub. Photo and video detection runs on our own server.' },
+      { q: 'Which AI does SafeTrack Pro use?', a: 'Text features use a DeepSeek model through Tencent Cloud TokenHub. The HSE project planner uses Claude from Anthropic, and the DeepSeek model when Claude is not available; the screen shows which one wrote the text. Photo and video detection runs on our own server.' },
       { q: 'Can I rely on an AI-written risk assessment?', a: 'Only after a competent person has checked it against the real work, site and law and approved it.' },
       { q: 'Can I refuse AI?', a: 'Yes. Do not accept the AI notice. You can still use the features that do not need AI.' }
     ],
@@ -285,7 +287,7 @@ export const TRUST_PAGES = [
       { h: '1. Who we are', p: [`SafeTrack Pro Global, Doha, Qatar. Contact for privacy: ${EMAIL} or +974 3325 1705.`, 'For records inside a company workspace, the customer company decides how they are used and we process them for it. For accounts, billing, security and our own website, we decide.'] },
       { h: '2. What we collect', p: ['The data use page lists every feature. In short: account details, company details, safety records, files, photos, videos and recordings you provide, exam results, payment references, messages to us, and technical data such as IP address and browser.'] },
       { h: '3. Why we use it', list: ['To provide the service you or your company asked for', 'To keep accounts secure and prevent abuse', 'To handle payments and support', 'To meet legal duties', 'With your consent: AI, camera, microphone, uploads and marketing emails'] },
-      { h: '4. Photos, video, voice and AI', p: ['We ask for acceptance before first use. Pictures are analysed on our own server. Text for AI goes to an outside provider. We do not use your content to train AI models. Details are on the AI transparency page.'] },
+      { h: '4. Photos, video, voice and AI', p: ['We ask for acceptance before first use. Pictures are analysed on our own server, except scope files you upload to the HSE project planner. Text for AI goes to an outside provider. We do not use your content to train AI models. Details are on the AI transparency page.'] },
       { h: '5. Who receives it', table: { head: ['Provider', 'What for', 'What they receive'], rows: PROVIDERS }, p: ['We may also disclose data when the law requires it or to protect people. We do not sell personal data.'] },
       { h: '6. Countries', p: ['Our providers may process data outside your country, including outside Qatar, the EU and the UK. We do not currently offer a choice of storage country. If your law needs a specific transfer agreement, contact us before you use the service.'] },
       { h: '7. How long we keep it', p: ['While your account or your company’s account is active. There is no automatic deletion of this content today. We answer deletion requests within 30 days; some records may be kept when the law requires it.'] },
@@ -319,7 +321,7 @@ export const TRUST_PAGES = [
         ['Are lift plans drawn and checked?', 'Yes. 2D and 3D drawings, capacity along the slew from your crane charts, clash, ground and wind checks.', '/lift-planning-software'],
         ['Is there a daily site diary that cannot be changed later?', 'Yes. It is prefilled from the day\'s records, signed with a fingerprint, and later notes are chained addenda.', '/construction-site-diary-software'],
         ['Does first aid know who is on site now?', 'Yes. First aiders come from the competence matrix and site sign-in shows who is present.', '/first-aid-management-software'],
-        ['Is AI used, and what does it receive?', 'Yes, for text (DeepSeek model) and for photo and video detection on our own server. Every AI result must be checked by a person.', '/ai-transparency'],
+        ['Is AI used, and what does it receive?', 'Yes, for text (DeepSeek model, and Claude in the project planner) and for photo and video detection on our own server. Every AI result must be checked by a person.', '/ai-transparency'],
         ['Is there an uptime guarantee or a choice of storage country?', 'No public uptime guarantee, and no choice of storage country.', '/trust'],
         ['Which languages?', '10 languages in the app; Workplace Voice screens in 11 languages.', '/facts']
       ] } },
@@ -367,7 +369,7 @@ export const TRUST_PAGES = [
         ['Works on', 'Any modern web browser on computer, tablet or phone'],
         ['Registered business', 'SafeTrack Pro Global is operated by AfdalTech Solutions, registered with the Office of the Registrar of Companies, Republic of Ghana, No. BN822510626 (June 25, 2026)'],
         ['Certifications', 'SafeTrack Pro Global does not hold ISO 45001 or HIPAA certification'],
-        ['AI used', 'DeepSeek model through Tencent Cloud TokenHub for text; our own server for photo and video detection']
+        ['AI used', 'DeepSeek model through Tencent Cloud TokenHub for text; Claude (Anthropic) for the HSE project planner; our own server for photo and video detection']
       ] } },
       { h: 'What it does', list: ['Incident and near-miss reporting, investigation and corrective actions', 'Permit to work', 'Daily AI toolbox talks', 'Workplace Voice: worker reporting by QR code or website, with anonymous, protected or named choices', 'AI-assisted safety documents, document control, review and signing', 'AI camera, photo and video checks for PPE and hazards', 'Environmental records and reports', 'CSP-style practice exam', 'Oil and gas process safety: live bow-ties, safety-critical elements, HAZOP / PHA tracking, methane and flaring', 'ESG reporting with audit trail and ESRS inline XBRL; satellite site and tailings monitoring', 'Construction site diary, falls, permit to dig, silica and vibration; first aid management', '164 free editable safety documents'] },
       { h: 'What it is not', list: ['Not an emergency service', 'Not a certification or accreditation body', 'Not affiliated with BCSP, OSHA, ISO or any regulator', 'Not a medical device', 'Not a replacement for a competent safety professional', 'Not related to SafeStart SafeTrack, MaxAccel SafeTrack, Brady SafeTrak, shipping companies with similar names, or GPS tracking apps'] },

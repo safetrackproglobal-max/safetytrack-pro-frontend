@@ -42,8 +42,7 @@ const { Panel } = Collapse;
 // ============================================================
 
 const DocumentCompare = ({ 
-  documents, 
-  documentId = null,
+  documents: given,
   onClose,
   embedded = false 
 }) => {
@@ -51,6 +50,17 @@ const DocumentCompare = ({
   // STATE
   // ============================================================
   
+  // opened from the menu there is no list to work from, so the page loads the documents itself
+  const [loaded, setLoaded] = useState([]);
+  const [loadError, setLoadError] = useState('');
+  useEffect(() => {
+    if (given) return undefined;
+    let on = true;
+    documentService.getDocuments({ limit: 100 }).then((r) => { if (on) setLoaded(Array.isArray(r?.documents) ? r.documents : []); })
+      .catch(() => { if (on) setLoadError('The documents could not be loaded. Please reload the page.'); });
+    return () => { on = false; };
+  }, [given]);
+  const documents = given || loaded;
   const [loading, setLoading] = useState(false);
   const [leftDoc, setLeftDoc] = useState(null);
   const [rightDoc, setRightDoc] = useState(null);
@@ -88,32 +98,12 @@ const DocumentCompare = ({
       }
       
     } catch (error) {
-      console.error('Comparison error:', error);
-      message.error('Failed to compare documents');
+      message.error(error?.response?.data?.error || 'Failed to compare documents');
     } finally {
       setLoading(false);
     }
   };
   
-  const handleCompareVersions = async (docId, v1, v2) => {
-    setLoading(true);
-    try {
-      const result = await documentService.compareDocumentVersions(docId, v1, v2);
-      
-      if (result.success) {
-        setComparisonResult(result);
-        message.success('Version comparison complete');
-      } else {
-        message.error(result.error || 'Comparison failed');
-      }
-      
-    } catch (error) {
-      console.error('Version comparison error:', error);
-      message.error('Failed to compare versions');
-    } finally {
-      setLoading(false);
-    }
-  };
   
   const handleSwap = () => {
     const temp = leftDoc;
@@ -147,6 +137,8 @@ const DocumentCompare = ({
   // Render Document Selector
   const renderSelector = () => (
     <div className="comparison-selector">
+      {loadError && <Alert type="error" showIcon message={loadError} style={{ marginBottom: 16 }} />}
+      {comparisonResult?.shortened && <Alert type="warning" showIcon message="These documents are very long. Only the first part of each was compared." style={{ marginBottom: 16 }} />}
       <Row gutter={[16, 16]} align="middle">
         <Col xs={24} md={10}>
           <Select

@@ -51,6 +51,8 @@ import {
   ClockCircleOutlined,
   LikeOutlined,
   FilePdfOutlined,
+  FileExcelOutlined,
+  FileWordOutlined,
   DeleteOutlined,
   SyncOutlined,
   EditOutlined,
@@ -72,6 +74,7 @@ import AIService from '../services/GeneralAIService';
 import { useAuth } from '../context/AuthContext';
 import moment from 'moment';
 import { apiPost, apiGet } from '../services/api';
+import { documentFile } from '../services/plannerService';
 import deepSeekService from '../services/DeepSeekService';
 import PDFEditor from '../pages/PDFEditor';
 import aiStorageService from '../services/aiStorageService';
@@ -2608,6 +2611,13 @@ How can I assist you today?`,
   };
 
   // ============= DOWNLOAD FUNCTIONS =============
+  // Excel and Word are made on the server from the document as it is on screen
+  const handleDownloadFile = async (html, title, format) => {
+    if (!html) { message.error('Cannot download: No document content available'); return; }
+    const hide = message.loading(`Making the ${format === 'xlsx' ? 'Excel' : 'Word'} file`, 0);
+    try { await documentFile(html, title || 'Document', format); } catch (e) { message.error(e.message, 6); } finally { hide(); }
+  };
+
   const handleDownloadDocument = async (doc) => {
     try {
       console.log('📥 Downloading document:', doc);
@@ -4229,8 +4239,10 @@ const renderHistoryTab = () => (
                       icon={<DownloadOutlined />} 
                       onClick={() => handleDownloadDocument(doc)}
                     >
-                      Download
+                      PDF
                     </Button>,
+                    <Button key="xlsx" size="small" icon={<FileExcelOutlined />} onClick={() => handleDownloadFile(getDocHtml(doc) || doc.preview, doc.title, 'xlsx')}>Excel</Button>,
+                    <Button key="docx" size="small" icon={<FileWordOutlined />} onClick={() => handleDownloadFile(getDocHtml(doc) || doc.preview, doc.title, 'docx')}>Word</Button>,
                     <SendToDocumentControl
                       key="to-dm"
                       title={doc.title}
@@ -4347,6 +4359,7 @@ const renderHistoryTab = () => (
           initialContent={pdfContent}
           onSave={handlePDFEditorSave}
           onExport={handlePDFEditorExport}
+          onExportFile={(html, format) => handleDownloadFile(html || pdfContent, currentDocument?.title, format)}
           readOnly={false}
           defaultExpanded={isPDFEditorExpanded}
         />

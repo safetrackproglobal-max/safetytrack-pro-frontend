@@ -14,6 +14,11 @@ export const NOTICES = {
     points: ['What you type, and the records this tool needs, are sent to an outside AI provider (DeepSeek model through Tencent Cloud). It may process them in another country.', 'We do not use your content to train AI. Your questions and answers may be kept in your history.', 'Do not enter passwords, ID numbers, patient details or names that are not needed.', 'Check every regulation, number and instruction yourself before use.'],
     accept: 'I understand. I accept this use of my data, and I will check AI results independently.', links: [['How AI uses your data', '/ai-transparency'], ['How we use your data', '/data-use']]
   },
+  planner: {
+    version: POLICY_VERSION, title: 'Before you use the HSE project planner', warning: AI_WARNING,
+    points: ['Your project details, scope files, plan and questions, and for daily talks and reports also your daily log and activity notes, are sent to an outside AI provider: Anthropic (Claude), or a DeepSeek model through Tencent Cloud when Claude is not available. They may process them in another country. Anthropic keeps requests for 30 days under its own terms.', 'Only upload files you are allowed to share. Check your contract before you upload client documents. Remove passwords, ID numbers and names that are not needed.', 'The files stay with the project in your workspace until you delete them. We do not use them to train AI.', 'The plan and documents are drafts. A competent person must check them against the site, the law and the client rules before use.'],
+    accept: 'I am allowed to share this project material, I accept this use, and a competent person will check the results.', links: [['How AI uses your data', '/ai-transparency'], ['How we use your data', '/data-use']]
+  },
   camera: {
     version: POLICY_VERSION, title: 'Before you use a camera or video', warning: AI_WARNING,
     points: ['Pictures and video frames are sent to our server and analysed there. Live analysis does not save them as images. Uploaded videos are deleted after analysis. Results are kept.', 'There is no face recognition.', 'Only film people and places you are allowed to film. Tell people they are being filmed. Never film toilets, changing, rest or medical areas.', 'Results can be wrong and are not a safety-rated alarm.'],
@@ -37,6 +42,7 @@ const AI_PATHS = ['/ai-documents', '/ai-services', '/toolbox-talks', '/risk-asse
 const CAMERA_PATHS = ['/camera-monitoring', '/ai-services/video-ai', '/ai-services/video-analysis', '/ai-services/environmental-analysis', '/ai-services/environmental-ai'];
 const HEALTH_PATHS = ['/hse/healthcare', '/hospital-management', '/occupational-health', '/ai-services/medical-analysis', '/ai-services/medical-ner',
   '/ai-services/symptom-analysis', '/ai-services/disease-prediction', '/ai-services/lab-analysis'];
+const PLANNER_PATHS = ['/project-planner'];
 const HOME_PATHS = ['/user/dashboard', '/admin/dashboard', '/employee/dashboard', '/safetypro/dashboard'];
 const under = (list, path) => list.some((p) => path === p || path.startsWith(`${p}/`));
 
@@ -44,11 +50,12 @@ const under = (list, path) => list.some((p) => path === p || path.startsWith(`${
 export const noticesFor = (path) => {
   if (under(CAMERA_PATHS, path)) return ['camera'];
   if (under(HEALTH_PATHS, path)) return ['health'];
+  if (under(PLANNER_PATHS, path)) return ['planner'];
   if (under(AI_PATHS, path)) return ['ai'];
   if (under(HOME_PATHS, path)) return ['policy'];
   return [];
 };
-export const showsAiWarning = (path) => under(AI_PATHS, path) || under(CAMERA_PATHS, path) || under(HEALTH_PATHS, path)
+export const showsAiWarning = (path) => under(AI_PATHS, path) || under(PLANNER_PATHS, path) || under(CAMERA_PATHS, path) || under(HEALTH_PATHS, path)
   || under(['/environmental-management', '/incidents', '/compliance'], path);
 /** Accepting a stricter notice also covers text AI. */
 const COVERS = { ai: ['ai', 'health'] };

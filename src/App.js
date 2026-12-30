@@ -255,7 +255,7 @@ const TeamManagementPage = lazyPage(() => import('./pages/TeamManagementPage'));
 const IntegrationsPage = lazyPage(() => import('./pages/IntegrationsPage'));
 const TemplatesPage = lazyPage(() => import('./pages/TemplatesPage'));
 const ReportsPage = lazyPage(() => import('./pages/ReportsPage'));
-const ProjectUploadPage = lazyPage(() => import('./pages/ProjectUploadPage'));
+const ProjectPlannerPage = lazyPage(() => import('./pages/ProjectPlannerPage'));
 const TemplateMarketplacePage = lazyPage(() => import('./pages/TemplateMarketplacePage'));
 const DocumentControl = lazyPage(() => import('./components/DocumentControl'));
 const DocumentManagementPage = lazyPage(() => import('./pages/DocumentManagementPage'));
@@ -1622,9 +1622,10 @@ const AppContent = () => {
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 
-          <ProtectedRoute path="/project-upload">
+          <Route exact path="/project-upload"><Redirect to="/project-planner" /></Route>
+          <ProtectedRoute path="/project-planner">
             <DashboardLayoutWrapper>
-              <ProjectUploadPage />
+              <ProjectPlannerPage />
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 

@@ -10,6 +10,7 @@ import { ThunderboltOutlined, CheckCircleFilled, CloseCircleFilled, WarningFille
 import dayjs from 'dayjs';
 import api from '../services/api';
 import { errorText } from '../services/siteSafetyService';
+import { needParts } from '../services/replyShape';
 import './sif.css';
 
 const { Title, Text, Paragraph } = Typography;
@@ -203,7 +204,7 @@ export default function SifPage() {
   const [people, setPeople] = useState([]);
   const load = useCallback(() => {
     setErr(null);
-    api.get('/sif', { params: { months } }).then((r) => setD(r.data.data)).catch((e) => setErr(errorText(e)));
+    api.get('/sif', { params: { months } }).then((r) => setD(needParts(r.data.data, 'stats', 'precursors', 'queue'))).catch((e) => setErr(errorText(e)));
   }, [months]);
   useEffect(() => { load(); }, [load]);
   useEffect(() => { api.get('/inspections/people').then((r) => setPeople(r.data.data || [])).catch(() => {}); }, []);

@@ -299,6 +299,7 @@ const PDFEditor = ({
   initialContent = '', 
   onSave, 
   onExport,
+  onExportFile,
   readOnly = false,
   className = ''
 }) => {
@@ -644,6 +645,16 @@ const PDFEditor = ({
     onExport?.(content);
   };
 
+  // What is typed into form fields lives in the page, not in the HTML text: write it back first, so the file has it
+  const handleExportFile = (format) => {
+    const el = contentEditableRef.current;
+    if (!el) { onExportFile(content, format); return; }
+    el.querySelectorAll('input').forEach((x) => { if (['checkbox', 'radio'].includes(x.type)) x.toggleAttribute('checked', x.checked); else if (x.type !== 'file') x.setAttribute('value', x.value); });
+    el.querySelectorAll('textarea').forEach((x) => { x.textContent = x.value; });
+    el.querySelectorAll('option').forEach((x) => x.toggleAttribute('selected', x.selected));
+    onExportFile(el.innerHTML, format);
+  };
+
   const handlePrint = () => {
     window.print();
   };
@@ -832,6 +843,11 @@ const PDFEditor = ({
                   <Tooltip title="Download PDF">
                     <Button size="small" icon={<DownloadOutlined />} onClick={handleExport}>PDF</Button>
                   </Tooltip>
+                  {onExportFile && [['xlsx', 'Excel'], ['docx', 'Word']].map(([fmt, label]) => (
+                    <Tooltip key={fmt} title={`Download ${label}`}>
+                      <Button size="small" icon={<DownloadOutlined />} onClick={() => handleExportFile(fmt)}>{label}</Button>
+                    </Tooltip>
+                  ))}
                   <Tooltip title="Print">
                     <Button size="small" icon={<PrinterOutlined />} onClick={handlePrint} />
                   </Tooltip>

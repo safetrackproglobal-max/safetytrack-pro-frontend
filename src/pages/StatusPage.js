@@ -5,6 +5,7 @@ import { Button, Card, Skeleton, Table, Tooltip, Typography } from 'antd';
 import { CheckCircleFilled, ExclamationCircleFilled, CloseCircleFilled, QuestionCircleFilled } from '@ant-design/icons';
 import SEO from '../components/SEO';
 import api from '../services/api';
+import { needParts } from '../services/replyShape';
 
 const { Title, Text, Paragraph } = Typography;
 const STATUS = { good: '#0aac23', warning: '#fbb315', serious: '#f18a59', critical: '#dc3c3d', none: '#e5e7eb' };
@@ -22,7 +23,7 @@ export default function StatusPage() {
   const [table, setTable] = useState(false);
   useEffect(() => {
     let on = true;
-    const load = () => api.get('/public/status').then((r) => { if (on) { setD(r.data); setErr(false); } }).catch(() => on && setErr(true));
+    const load = () => api.get('/public/status').then((r) => { if (on) { setD(needParts(r.data, 'components', 'days')); setErr(false); } }).catch(() => on && setErr(true));
     load();
     const t = setInterval(load, 60000);
     return () => { on = false; clearInterval(t); };

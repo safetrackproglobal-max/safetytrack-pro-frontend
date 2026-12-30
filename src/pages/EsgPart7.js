@@ -9,6 +9,7 @@ import {
 } from 'antd';
 import { CheckCircleOutlined, CopyOutlined, DownloadOutlined, EditOutlined, RobotOutlined, UploadOutlined } from '@ant-design/icons';
 import { apiCall, apiDownload, apiGet, apiPost, apiPut } from '../services/api';
+import { needParts } from '../services/replyShape';
 
 const { Text, Paragraph, Title } = Typography;
 const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
@@ -283,7 +284,7 @@ export const EsgScope3Target = () => {
 export const EsgBoardPage = () => {
   const [d, setD] = useState(undefined);
   const [year, setYear] = useState(null);
-  useEffect(() => { apiGet(`/esg/board${year ? `?year=${year}` : ''}`).then((r) => setD(r.data)).catch((e) => setD({ error: err(e) })); }, [year]);
+  useEffect(() => { apiGet(`/esg/board${year ? `?year=${year}` : ''}`).then((r) => setD(r.data ? needParts(r.data, 'status_text', 'year', 'years', 'metrics') : null)).catch((e) => setD({ error: err(e) })); }, [year]);
   if (d === undefined) return <div style={{ padding: 16 }}><Skeleton active /></div>;
   if (!d || d.error) return <div style={{ padding: 16, maxWidth: 900, margin: '0 auto' }}><Card><Empty description={d?.error || 'No ESG version has been frozen yet.'} /></Card></div>;
   const mats = (d.materiality?.topics || []).filter((t) => t.material);

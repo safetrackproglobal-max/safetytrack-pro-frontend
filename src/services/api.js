@@ -376,13 +376,26 @@ export const getUserLimits = (userPlan = null) => {
 // PLAN AWARE API CALLS
 // ============================================================
 
+// Sends with the HTTP method the caller asked for (it used to POST every time, so GET-only routes answered 405).
+const sendWithMethod = (endpoint, data, method = 'POST') => {
+  switch (String(method).toUpperCase()) {
+    case 'GET': {
+      const params = Object.fromEntries(Object.entries(data || {}).filter(([, v]) => v !== undefined && v !== null && typeof v !== 'object'));
+      return apiGet(endpoint, Object.keys(params).length ? { params } : {});
+    }
+    case 'PUT': return apiPut(endpoint, data);
+    case 'DELETE': return apiDelete(endpoint);
+    default: return apiPost(endpoint, data);
+  }
+};
+
 export const planAwareApiCall = async (endpoint, data = {}, options = {}) => {
-  const { requiredPlan = null, featureCheck = null, usageLimitCheck = null } = options;
+  const { requiredPlan = null, featureCheck = null, usageLimitCheck = null, method = 'POST' } = options;
   
   // SUPER ADMIN BYPASS - Always allow for super admin
   if (isSuperAdmin()) {
     try {
-      const response = await apiPost(endpoint, data);
+      const response = await sendWithMethod(endpoint, data, method);
       return response;
     } catch (error) {
       if (error.response?.data?.code === 'UPGRADE_REQUIRED') {
@@ -430,7 +443,7 @@ export const planAwareApiCall = async (endpoint, data = {}, options = {}) => {
   
   // Make the API call
   try {
-    return await apiPost(endpoint, data);
+    return await sendWithMethod(endpoint, data, method);
   } catch (error) {
     if (error.response?.data?.code === 'UPGRADE_REQUIRED') {
       error.isPlanError = true;

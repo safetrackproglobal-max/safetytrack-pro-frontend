@@ -9,6 +9,7 @@ import {
 import { AlertOutlined, FilePdfOutlined, HeartOutlined, MedicineBoxOutlined, PhoneOutlined, PlusOutlined, ToolOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import { apiDownload, apiGet, apiPost, apiPut } from '../services/api';
+import { needParts } from '../services/replyShape';
 
 const { Title, Text, Paragraph } = Typography;
 const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
@@ -269,6 +270,7 @@ export default function FirstAidPage() {
   const [d, setD] = useState(null);
   const [offline, setOffline] = useState(false);
   const load = useCallback(() => apiGet('/first-aid').then((r) => {
+    needParts(r.data, 'sites', 'first_aiders', 'stats', 'kits', 'open_requests');
     setD(r.data); setOffline(false);
     // keep the emergency information on this phone for use without signal (no treatment data is stored)
     try { localStorage.setItem('fa:last', JSON.stringify({ at: new Date().toISOString(), sites: r.data.sites, first_aiders: r.data.first_aiders.filter((a) => a.state !== 'expired').map((a) => ({ name: a.name, phone: a.phone, kind: a.kind, state: a.state })), on_site_now: [] })); } catch (x) { /* storage full */ }

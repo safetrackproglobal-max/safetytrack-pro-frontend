@@ -424,6 +424,234 @@ export const SOLUTIONS = [
     ]
   },
   {
+    "slug": "ai-hse-project-planner",
+    "name": "AI HSE Project Planner",
+    "summary": "Upload the scope of work and get an HSE plan from mobilisation to close-out, PPE quantities and every project document.",
+    "title": "AI HSE Project Planner: Plan, PPE & RAMS | SafeTrack Pro",
+    "description": "Upload your scope of work and get a project HSE plan with phases, risks, PPE quantities, permits, training and any document you need, ready to edit.",
+    "h1": "AI HSE project planner: from the scope of work to close-out",
+    "lead": "Upload the scope of work or describe the job. The planner writes the HSE plan for that project: phases, risks and controls, PPE with quantities, permits, training, emergency and environment. Then it writes the documents, and when work starts it follows the project day by day: activities, toolbox talks, daily log, and weekly and monthly reports.",
+    "benefits": [
+      {
+        "title": "Built on your scope",
+        "text": "It reads the PDF, Word or Excel scope you upload, asks for the facts that are missing and marks them \"To confirm\" instead of making them up."
+      },
+      {
+        "title": "PPE you can order from",
+        "text": "Each item has its use, what to look for, who wears it and how often it is replaced. Pieces are calculated from your workers and dates, with a spare, and costed with your own prices."
+      },
+      {
+        "title": "Any document you ask for",
+        "text": "More than 35 document types, or describe your own. Edit in a Word-like editor or ask for a change, then download Word, PDF, Excel or PowerPoint."
+      }
+    ],
+    "capabilities": [
+      "Scope upload: PDF, Word, Excel, text, scans and pictures (up to 5 files per project)",
+      "Project phases with a timeline, hold points and HSE deliverables, from mobilisation to demobilisation and close-out",
+      "Risk register with scores before and after, and controls in the order of the hierarchy of controls",
+      "PPE plan per activity: specification, standard to check, workers, pieces, replacement interval, quantities and budget at your prices",
+      "Permits, training and competence, inspections, emergency, environment, welfare and subcontractor control",
+      "Legal and other requirements listed as points to verify, never as legal advice",
+      "List of the HSE documents the project needs, in the order they are needed, with ticks for what is ready",
+      "HSE plan, method statement (RAMS), risk assessment, JSA, SWMS, emergency plan, lifting, confined space, hot work, traffic, waste, induction, toolbox talks and more",
+      "Bid and tender HSE submissions, monthly report templates, and any other document you describe",
+      "Start the project: the plan becomes a dated work list with what is due, late and blocked each day, and planned against actual progress",
+      "A toolbox talk and a safety moment for each day, written from the work of that day, with attendance",
+      "Daily log, and weekly and monthly reports whose figures come from your records, not from the AI",
+      "Links to permits, incidents, inspections, corrective actions, lift plans and equipment, with their live state",
+      "Analysis of risks, PPE, documents and site progress as bars, lines, area, donut or table, with the numbers as CSV",
+      "Questions about your project answered from its own scope and plan",
+      "Every line of the plan can be changed; documents open in a Word-like editor and keep their last 10 versions",
+      "Reviewed by: the name and date of the person who checked the plan or document",
+      "Files in Word, PDF, Excel, PowerPoint, CSV, web page or text, one ZIP for the whole project, or saved to document control for approval and signatures",
+      "Your company name, address, registration number and logo on every file, with a switch to leave them out",
+      "Plans and documents in 15 languages"
+    ],
+    "steps": [
+      {
+        "title": "Create the project",
+        "text": "Name, place, dates and number of workers."
+      },
+      {
+        "title": "Add the scope",
+        "text": "Upload the files or describe the work in your own words."
+      },
+      {
+        "title": "Get the plan",
+        "text": "Phases, risks, PPE, permits, training and more, in a few minutes."
+      },
+      {
+        "title": "Answer and adjust",
+        "text": "Fill in the missing facts, change any line and set your PPE prices."
+      },
+      {
+        "title": "Write the documents",
+        "text": "Press \"Write it\" for each document the project needs, or describe another one."
+      },
+      {
+        "title": "Review and issue",
+        "text": "A competent person checks and approves; then download or send to document control."
+      },
+      {
+        "title": "Run the project",
+        "text": "Set the first working day, then follow activities, talks, the daily log and reports."
+      }
+    ],
+    "industries": [
+      "construction",
+      "oil-and-gas",
+      "mining",
+      "manufacturing"
+    ],
+    "related": [
+      "hse-project-management-software",
+      "ai-hse-document-generator",
+      "document-control-software"
+    ],
+    "note": "Everything the planner writes is a draft made with AI. A competent person must check it against the site, the law and the client rules before anyone works from it.",
+    "faqs": [
+      {
+        "q": "Which AI writes the plan?",
+        "a": "Claude from Anthropic. When Claude is not available, a DeepSeek model through Tencent Cloud does the work. The screen shows which one wrote each plan and document."
+      },
+      {
+        "q": "Can I use the plan on site as it is?",
+        "a": "No. It is a strong first draft. A competent person must check, complete and approve it, and missing facts are marked \"To confirm\"."
+      },
+      {
+        "q": "How are the PPE quantities worked out?",
+        "a": "Workers x pieces per person x number of issues during the project, plus the spare percentage you choose. The calculation is done by our software, not by the AI, and you can change every number."
+      },
+      {
+        "q": "Can it follow the project after work starts?",
+        "a": "Yes. Choose the first working day and the plan becomes a dated work list. You record the percent done and a short daily log, and the planner prepares the toolbox talk of the day and the weekly and monthly reports. A field you leave empty is shown as not recorded."
+      },
+      {
+        "q": "Does it give prices?",
+        "a": "No. It never guesses a price. Enter your supplier's prices and the PPE budget is calculated."
+      },
+      {
+        "q": "What happens to the scope files I upload?",
+        "a": "They are kept with your project until you delete them, and are sent to the AI provider to write the plan. You see a notice and accept it before first use. Check that your contract lets you share client documents."
+      },
+      {
+        "q": "Is there a free version?",
+        "a": "The planner is part of the Pro plan and higher. Our free safety tools and free document templates work without an account."
+      }
+    ],
+    "keywords": [
+      "AI HSE plan generator",
+      "project HSE plan",
+      "construction safety plan software",
+      "RAMS generator",
+      "PPE plan calculator",
+      "site specific safety plan",
+      "HSE plan from scope of work",
+      "tender HSE submission"
+    ],
+    "cta": {
+      "label": "Plan my project",
+      "to": "/project-planner"
+    }
+  },
+  {
+    "slug": "simple-esg-report",
+    "name": "Simple ESG Report for Small Companies",
+    "summary": "Answer a few questions about fuel, electricity, water, waste, people and policies and get a one-page ESG summary to share.",
+    "title": "Simple ESG Report for Small Companies | SafeTrack Pro",
+    "description": "Make a one-page ESG report for clients and lenders: fuel, electricity, water, waste, people and policies, with the source of every figure shown.",
+    "h1": "A simple ESG report for small companies",
+    "lead": "A client, lender or buyer asked for your ESG figures and you have never made a report. Answer a few questions from your bills and records and download a one-page summary that says where each figure comes from.",
+    "benefits": [
+      {
+        "title": "Starts from your bills",
+        "text": "Litres of fuel, kWh of electricity, water, waste and people. No ESG knowledge needed."
+      },
+      {
+        "title": "Honest by design",
+        "text": "Every figure is marked: from your records, entered, calculated or declared. What you do not know is listed as not reported."
+      },
+      {
+        "title": "Room to grow",
+        "text": "Figures already in your GHG and ESG records are used first, and the same data can later feed the full ESG report."
+      }
+    ],
+    "capabilities": [
+      "Fuel to Scope 1 emissions with published factors, shown next to the result",
+      "Electricity to Scope 2 emissions with the UK factor, or your own grid factor and its source",
+      "Water used, general and hazardous waste, and the share reused or recycled",
+      "Employees, share of women and training hours",
+      "Injuries, near misses and hours worked taken from your safety records",
+      "Seven policy questions, clearly shown as declared by you",
+      "A list of what is not reported yet and the next steps",
+      "One-page PDF with your company name and the year",
+      "Saved per year, so next year starts from the same questions"
+    ],
+    "steps": [
+      {
+        "title": "Choose the year",
+        "text": "Open ESG reporting and the simple report tab."
+      },
+      {
+        "title": "Enter fuel and electricity",
+        "text": "From fuel cards, receipts and electricity bills."
+      },
+      {
+        "title": "Add water, waste and people",
+        "text": "From bills, collection notes and your staff list."
+      },
+      {
+        "title": "Answer the policy questions",
+        "text": "Yes, being written or no."
+      },
+      {
+        "title": "Download the page",
+        "text": "Check it, then send it to your client or lender."
+      }
+    ],
+    "industries": [
+      "manufacturing",
+      "construction",
+      "mining"
+    ],
+    "related": [
+      "esg-reporting-software",
+      "scope-3-emissions-software",
+      "environmental-management-software"
+    ],
+    "note": "The summary is made from what you enter and record. It is not audited or certified, and it does not replace a report required by law such as CSRD.",
+    "faqs": [
+      {
+        "q": "Is this enough for CSRD or IFRS S2?",
+        "a": "No. It is a short summary for clients, lenders and buyers. For a full report with approval, versions and ESRS tagging use our ESG reporting module."
+      },
+      {
+        "q": "Which emission factors are used?",
+        "a": "Published UK government (DESNZ) 2024 factors for fuels and UK electricity. Outside the UK you enter your grid factor and its source, because we do not guess it."
+      },
+      {
+        "q": "What if I do not know a figure?",
+        "a": "Leave it empty. The report lists it as not reported yet, which is better than a guess."
+      },
+      {
+        "q": "Who can make the report?",
+        "a": "Company accounts. The ESG tools work with your company records."
+      }
+    ],
+    "keywords": [
+      "ESG report for small business",
+      "simple ESG report",
+      "SME ESG reporting",
+      "ESG questionnaire supplier",
+      "one page ESG report",
+      "first ESG report"
+    ],
+    "cta": {
+      "label": "Make my ESG summary",
+      "to": "/esg"
+    }
+  },
+  {
     slug: 'ai-hse-document-generator',
     name: 'AI Document Generator',
     summary: 'Generate formatted SOPs, JHAs, and reports with regulatory references filled in.',

@@ -8,6 +8,7 @@ import { Alert, Button, Card, Col, Empty, Row, Segmented, Select, Skeleton, Spac
 import { FallOutlined, LineChartOutlined, RiseOutlined } from '@ant-design/icons';
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { apiGet } from '../services/api';
+import { needParts } from '../services/replyShape';
 import RiskForecastCard from '../components/siteIndex/RiskForecastCard';
 
 const { Title, Text, Paragraph } = Typography;
@@ -27,7 +28,7 @@ export default function SiteSafetyIndexPage() {
   const [d, setD] = useState(null);
   const [e, setE] = useState('');
   const [sel, setSel] = useState(null);
-  useEffect(() => { setD(null); apiGet(`/site-index?cycle=${cycle}`).then((r) => { setD(r.data); setE(''); }).catch((x) => setE(err(x))); }, [cycle]);
+  useEffect(() => { setD(null); apiGet(`/site-index?cycle=${cycle}`).then((r) => { setD(needParts(r.data, 'sites', 'cycles', 'company', 'parts')); setE(''); }).catch((x) => setE(err(x))); }, [cycle]);
   const named = useMemo(() => (d?.sites || []).filter((s) => s.key !== '_none'), [d]);
   const colour = useMemo(() => Object.fromEntries(named.map((s, i) => [s.key, s.state === 'weakening' ? WEAK : OI[i % OI.length]])), [named]);
   if (e) return <div style={{ padding: 16 }}><Alert type="warning" showIcon message={e} /></div>;

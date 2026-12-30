@@ -26,7 +26,7 @@ Price | Free plan; paid plans on the pricing page
 Works on | Any modern web browser on computer, tablet or phone
 Registered business | SafeTrack Pro Global is operated by AfdalTech Solutions, registered with the Office of the Registrar of Companies, Republic of Ghana, No. BN822510626 (June 25, 2026)
 Certifications | SafeTrack Pro Global does not hold ISO 45001 or HIPAA certification
-AI used | DeepSeek model through Tencent Cloud TokenHub for text; our own server for photo and video detection
+AI used | DeepSeek model through Tencent Cloud TokenHub for text; Claude (Anthropic) for the HSE project planner; our own server for photo and video detection
 
 ## What it does
 - Incident and near-miss reporting, investigation and corrective actions
@@ -85,7 +85,7 @@ What do photo and camera checks mark? | Only problems, such as a missing hard ha
 Are lift plans drawn and checked? | Yes. 2D and 3D drawings, capacity along the slew from your crane charts, clash, ground and wind checks. | https://www.safetrackproglobal.com/lift-planning-software
 Is there a daily site diary that cannot be changed later? | Yes. It is prefilled from the day's records, signed with a fingerprint, and later notes are chained addenda. | https://www.safetrackproglobal.com/construction-site-diary-software
 Does first aid know who is on site now? | Yes. First aiders come from the competence matrix and site sign-in shows who is present. | https://www.safetrackproglobal.com/first-aid-management-software
-Is AI used, and what does it receive? | Yes, for text (DeepSeek model) and for photo and video detection on our own server. Every AI result must be checked by a person. | https://www.safetrackproglobal.com/ai-transparency
+Is AI used, and what does it receive? | Yes, for text (DeepSeek model, and Claude in the project planner) and for photo and video detection on our own server. Every AI result must be checked by a person. | https://www.safetrackproglobal.com/ai-transparency
 Is there an uptime guarantee or a choice of storage country? | No public uptime guarantee, and no choice of storage country. | https://www.safetrackproglobal.com/trust
 Which languages? | 10 languages in the app; Workplace Voice screens in 11 languages. | https://www.safetrackproglobal.com/facts
 
@@ -140,13 +140,14 @@ The data use page lists every feature. In short: account details, company detail
 - With your consent: AI, camera, microphone, uploads and marketing emails
 
 ## 4. Photos, video, voice and AI
-We ask for acceptance before first use. Pictures are analysed on our own server. Text for AI goes to an outside provider. We do not use your content to train AI models. Details are on the AI transparency page.
+We ask for acceptance before first use. Pictures are analysed on our own server, except scope files you upload to the HSE project planner. Text for AI goes to an outside provider. We do not use your content to train AI models. Details are on the AI transparency page.
 
 ## 5. Who receives it
 Provider | What for | What they receive
 Railway | Application server, database and uploaded file storage | Account and company records, documents, photos, videos and recordings
 Vercel | Delivers the website and app screens | Technical connection data such as IP address and browser type
-Tencent Cloud TokenHub (DeepSeek model) | Writes and analyses text for AI features | The text you type or the records the AI feature uses. Photos and videos are not sent to it
+Tencent Cloud TokenHub (DeepSeek model) | Writes and analyses text for AI features | The text you type or the records the AI feature uses, and the project planner text when Claude is not available. Photos and videos are not sent to it
+Anthropic (Claude model) | Writes the plans, documents and answers of the HSE project planner | Your project details, scope files (also scans and pictures you upload there), the plan and your questions. Anthropic keeps requests for 30 days under its own terms
 Groq (Whisper model), when voice transcription is switched on | Turns Workplace Voice recordings into text | The voice recording
 Your own browser maker (for example Google in Chrome) | Optional live speech-to-text while you record a Workplace Voice report | Your speech, if your browser supports this feature
 Paystack and PayPal | Payments | Payment details go to them. We keep the amount, plan, reference and status, not full card numbers
@@ -200,9 +201,9 @@ Note: AI can make mistakes. It can miss hazards, invent details or misread photo
 ## Two kinds of AI
  | Text AI | Picture AI
 Used for | Documents, chat, investigations, toolbox talks, translation, exam questions, health and environmental text | PPE and hazard detection in photos, video and cameras
-Where it runs | Outside provider: a DeepSeek model through Tencent Cloud TokenHub | Our own server
+Where it runs | Outside providers: a DeepSeek model through Tencent Cloud TokenHub; Anthropic (Claude) for the HSE project planner | Our own server
 What it receives | What you type plus the records the feature needs, such as incident details | The picture or video frame
-Receives your photos? | No | Yes
+Receives your photos? | No, except pictures and scans you upload as scope files in the project planner | Yes
 Kept by us | Prompts and answers may be kept in your history | Results
 
 ## We ask before you use it
@@ -246,7 +247,7 @@ Send the answer and what is wrong to info@safetrackproglobal.com. Please remove 
 
 ## Questions
 Q: Which AI does SafeTrack Pro use?
-A: Text features use a DeepSeek model through Tencent Cloud TokenHub. Photo and video detection runs on our own server.
+A: Text features use a DeepSeek model through Tencent Cloud TokenHub. The HSE project planner uses Claude from Anthropic, and the DeepSeek model when Claude is not available; the screen shows which one wrote the text. Photo and video detection runs on our own server.
 Q: Can I rely on an AI-written risk assessment?
 A: Only after a competent person has checked it against the real work, site and law and approved it.
 Q: Can I refuse AI?
@@ -263,7 +264,7 @@ Feature by feature: what we collect, why, where it goes, and whether AI touches 
 ## The short version
 - We do not sell your data and we show no third-party adverts
 - We do not use your photos, videos, recordings or documents to train AI models
-- Photos and video are analysed by a detector on our own server, not by a chatbot
+- Photos and video are analysed by a detector on our own server, not by a chatbot. The one exception: scans and pictures you upload as scope files in the HSE project planner go to its AI provider
 - Text used in AI features is sent to an outside AI provider, after you accept a notice
 - Your company controls the records in its workspace
 - You can ask for a copy or deletion at any time
@@ -278,6 +279,7 @@ AI video and photo analysis | The video or photo you upload | To detect PPE and 
 Environmental monitoring | Readings, sites, coordinates, map images, documents | Trends, weather, reports | Your company workspace | Only if you use an AI helper
 Documents, PDF editor, signatures | Files you upload or create, signature images | To edit, review, sign and store | Your company workspace. A signature image can be opened by anyone who has its long random link | Only if you use an AI helper: the text is sent
 AI documents and chat | What you type and the answer | To write the draft and show your history | Database, linked to your account | Yes: the text is sent to the AI text provider
+HSE project planner | Project details, scope files, the plan, documents and questions | To write your HSE plan and project documents | Your company workspace (staff can open it) or your own account; deleted when you delete the project | Yes: they are sent to Anthropic (Claude), or as text to the DeepSeek model when Claude is not available
 Health and hospital tools | Health text or results you choose to enter | To help qualified staff organise information | Database | Yes for AI tools: the text is sent. Remove names and patient numbers first
 Practice exam and certificate | Name, email, answers, score | To grade the practice exam and issue a certificate | Database. A certificate can be checked by anyone who has its ID | Questions are AI-assisted; grading is done by our server
 Free documents and free test | The text, company name and logo you add | To make your PDF | Your draft stays in your browser. It is sent to our server only to build the PDF | No
@@ -304,7 +306,8 @@ We use browser storage, not advertising cookies, to keep you logged in, remember
 Provider | What for | What they receive
 Railway | Application server, database and uploaded file storage | Account and company records, documents, photos, videos and recordings
 Vercel | Delivers the website and app screens | Technical connection data such as IP address and browser type
-Tencent Cloud TokenHub (DeepSeek model) | Writes and analyses text for AI features | The text you type or the records the AI feature uses. Photos and videos are not sent to it
+Tencent Cloud TokenHub (DeepSeek model) | Writes and analyses text for AI features | The text you type or the records the AI feature uses, and the project planner text when Claude is not available. Photos and videos are not sent to it
+Anthropic (Claude model) | Writes the plans, documents and answers of the HSE project planner | Your project details, scope files (also scans and pictures you upload there), the plan and your questions. Anthropic keeps requests for 30 days under its own terms
 Groq (Whisper model), when voice transcription is switched on | Turns Workplace Voice recordings into text | The voice recording
 Your own browser maker (for example Google in Chrome) | Optional live speech-to-text while you record a Workplace Voice report | Your speech, if your browser supports this feature
 Paystack and PayPal | Payments | Payment details go to them. We keep the amount, plan, reference and status, not full card numbers
@@ -744,6 +747,7 @@ Drafts of SOPs, JHAs, risk assessments, checklists and reports with your company
 2. In Step 4, describe your job, site, equipment and special conditions. Keep "Use AI to tailor" ticked: the AI fits the template to what you wrote (1 AI request).
 3. Document not in the list? Type its name under "Document not in the list?", describe it in Step 4 and click "Write this document with AI".
 4. Review the result, edit it, sign it and download the PDF.
+5. Company name and logo: under Company Information tick "Auto-fill from my company profile" (uses the logo saved in your company profile), or turn it off and upload a logo yourself.
 Note: The text you type is sent to our AI text provider after you accept the notice. Names, dates and phone numbers are left blank unless you write them. A competent person must check every draft.
 
 ## Check a site from a photo or video
@@ -764,6 +768,7 @@ Industry workspaces hold the tools for each industry. Oil and gas includes permi
 1. Open HSE Management and choose your industry.
 2. For oil and gas, use the tabs: permits and isolations first; Major hazards for bow-ties; Safety-critical elements for tests; HAZOP / PHA; Methane for leaks and flaring.
 3. A failed test or an open bypass turns the barrier red on the bow-tie and on Today on site.
+4. Before a permit starts, open satellite alerts for its site are checked: a red ground movement alert stops excavation, lifting and work at height, and an active fire nearby stops hot work, until someone reviews the alert or an authorised person overrides with a reason. The site is matched by its name in the permit location; choose it (or switch the check off) in the permit's "hazards and linked records" panel.
 
 ## Inspections, CAPA and audits
 Run checklists on a phone, turn findings into actions and track them to closure.
@@ -804,6 +809,9 @@ Edit text in a PDF, highlight, redact, stamp and sign. Pro plan and company acco
 1. Open Document Management, find the document and click the edit (pencil) button.
 2. Click the full-screen button next to the zoom controls to use the whole screen. Press Esc to leave full screen.
 3. Click a line of text to change it, or use Add text, Highlight, Redact and Sign from the toolbar. Save keeps the previous file as an older version.
+4. Picture: choose a PNG or JPG (logo, photo, scanned signature) and click on the page to place it; drag to move, drag the corner to resize.
+5. Find text: type in the search box next to the page number. Matches are boxed on the page; "Highlight all" adds a highlight on every match.
+6. Page tools: add a watermark (for example DRAFT), page numbers, a header or a footer to every page or a page range, or add the pages of another PDF at the start, the end or after a page. Each is saved as a new version straight away.
 
 ## Site sign-in and roll call
 People sign in at the gate with a QR code; roll call uses the same list in an emergency.
@@ -911,8 +919,19 @@ Reset your password, check your email is verified, or sign in with Google, Micro
 3. Company accounts must be approved by our team and paid before the company tools open.
 4. Still stuck? Email info@safetrackproglobal.com from your account email.
 
+## Plan a whole project with AI (HSE project planner)
+Upload the scope of work and get an HSE plan from mobilisation to close-out, a PPE plan with quantities, and any project document you ask for.
+1. Open HSE Project Planner and press New project. Fill in the dates and the number of workers: they are used for the timeline and the PPE quantities.
+2. On Overview, upload the scope (PDF, Word, Excel, text or picture, up to 5 files of 25 MB) or describe the work in your own words.
+3. Press "Make my HSE plan". It takes a few minutes; you can leave the page and get a notification.
+4. Answer the open questions and press "Update the plan". Ticks and PPE prices stay. "Go back one step" brings back the plan before the update.
+5. PPE tab: change workers, pieces and replacement weeks, set the spare percentage, and enter your own prices to see the budget. The planner never guesses prices.
+6. Documents tab: press "Write it" next to a document the project needs, pick a type, or describe any other document. Change it by hand or ask the AI, then download Word, PDF or Excel, or save it to Document management for approval and signatures.
+7. Download everything in one ZIP. Have a competent person check the plan and every document, and mark them as reviewed.
+8. Each month has a limit for plans, documents and questions, by subscription plan. Failed runs are not counted. In a company, administrators, HSE staff and supervisors share the project list.
+
 ## Your data and AI
-Your company controls its records. Text used in AI features is sent to our AI text provider after you accept a notice; photos and video are analysed on our own server.
+Your company controls its records. Text used in AI features is sent to our AI text providers (DeepSeek; Claude for the project planner) after you accept a notice; photos and video are analysed on our own server.
 1. Read How we use your data for each feature.
 2. Ask for a copy or deletion any time by email.
 
@@ -995,6 +1014,20 @@ The ESG page has a "Value chain (Scope 3)" tab: screen the 15 GHG Protocol categ
 Note: A published year is locked: screening and categories can then only change through a new version (restatement).
 Note: The ESG report PDF now has the double materiality heatmap and the Scope 3 table.
 
+## Monday summary e-mail for managers
+When a company admin switches it on, admins get a short e-mail each Monday with what needs attention: overdue actions, permits ending or still open, last week's incidents, inspections and missing ESG months. Nothing to report means no e-mail.
+1. Open Settings > Notifications and scroll to "Monday summary".
+2. It is off until a company admin switches it on. Admins can also send it to safety officers and managers.
+3. Anyone who gets it can switch "Send it to me" off. If e-mail is off in your notification settings, you do not get it.
+4. Press "Send me this summary now" to see what it looks like.
+
+## Make a simple one-page ESG report (small companies)
+Answer a few questions and get a one-page ESG summary (PDF) to share with clients and lenders. Figures already in your records are used first; what you type is marked "entered" and policies "declared".
+1. Open ESG reporting, choose the year and open the "Simple report (small companies)" tab.
+2. Energy and fuel: enter litres of diesel, petrol and LPG and the kWh on your electricity bills. Outside the UK, add your grid emission factor and where it comes from; without it, electricity emissions are not calculated.
+3. Water and waste, then people (employees, women, training hours). Injuries and near misses come from your incident records.
+4. Policies: answer Yes, Being written or No. Then download the one-page PDF from the summary.
+
 ## See which ESRS disclosures you must report
 ESG reporting > ESRS disclosures lists the disclosure requirements of ESRS Set 1 for your material topics and shows what is already covered.
 1. Score your topics on the Materiality tab. A topic at or above the threshold is material.
@@ -1026,6 +1059,69 @@ ESG reporting > Climate outlook turns your own carbon price paths into a cost pe
 2. On Climate outlook press "Add scenario": name, where the prices come from, prices by year and the share not charged.
 3. The table shows the total cost with your plan, what the plan saves and the peak year as a share of EBITDA (enter EBITDA on Scope 2 & energy).
 Note: The prices are yours, with their source. This is scenario analysis, not a forecast.
+
+## Get ESG figures ready for the auditor
+Reconcile, explain, sign off and approve: the steps auditors check, on the ESG page.
+1. Report tab: every data check has a button. Year-on-year changes get "Explain change": the reason is printed in the PDF.
+2. Reconciliation tab: enter the totals from fuel invoices, payroll and waste manifests. Differences over the tolerance need checking or an explanation.
+3. ESG data tab: import readings from CSV (every row is checked), attach the invoice or meter photo to a reading, see missing months and set who enters each figure (they get a reminder after the 5th).
+4. Report tab: write the narrative with AI, edit the preview and save it. An approver approves it; until then it is marked as a draft in the report.
+5. Versions & audit: each section owner signs off, then the version goes for review. Compare two versions and download the approval record with its verification code.
+6. Frameworks tab: download the XBRL file of the approved version and the validation report for your filing agent. Add your LEI in ESG settings first.
+7. Board view (button at the top): a read-only page of the latest frozen version for directors and investors.
+
+## See what needs doing with your chemicals
+HSE > Chemical > Overview lists what needs doing, from your register, SDS sheets, waste log, spills and exposure results.
+1. Open HSE > Chemical. The top of the Overview shows chemicals in use, SDS coverage, reacting pairs stored together, open spills, exposure results over the limit and labelled containers.
+2. "What needs doing" puts urgent items first (Act now), then this week. Press Open to go to the tab that fixes it.
+3. For an open spill or an exposure result over the limit, press the CAPA button to raise a corrective action. For exposure results the CAPA names the exposure group, not the person.
+4. Each store card shows its hazard mix, reacting pairs and missing spill kit or eyewash. Click a card to open the store planner for it.
+5. Safety staff can press "Responder pack" for a PDF of every store for the fire service: chemicals with UN numbers and amounts, special dangers, and spill kit and eyewash status.
+Note: Act-now and this-week chemical items also appear on the Today on site board. Hazardous waste collected this year is shown so you can enter it in ESG > Data.
+
+## Plan which chemicals can share a cabinet
+The store planner puts each chemical in a cabinet type and splits cabinets so that chemicals that react are not together.
+1. Open HSE > Chemical > Chemicals > Store planner and choose a store, or choose "Plan a new store" and pick the chemicals going into it.
+2. Each chemical gets a cabinet type from the hazards in its SDS: explosive, water-reactive, gas cylinder, flammable, oxidiser, corrosive, toxic, health hazard, environment or general.
+3. When two chemicals of the same type react (EPA compatibility chart), the cabinet is split in two. Oxidisers are always kept from flammables.
+4. "Do not put these cabinets side by side" lists cabinets whose contents react seriously. "Pairs that react" shows each pair and, for an existing store, whether they are kept together now.
+5. Chemicals with no reactivity group and no hazards are listed under "Check first": add the SDS or set the reactivity group.
+Note: A planning guide only. Your country rules, fire officer and the supplier SDS (section 7) come first; cabinet sizes and quantity limits are not checked.
+
+## Track containers with QR labels
+Print a QR label for each container; scanning it records use, receipt, opening, stock counts and moves.
+1. Safety staff open Chemicals > Container QR labels, tick the containers, choose 8 or 21 labels per page and press Print. Stick a label on each container.
+2. Anyone in the company scans the label with the phone camera and signs in. They see the chemical, pictograms, hazards and stock left.
+3. Choose Used, Received, Stock count, Opened or Moved, enter the amount and press Save. Safety staff can also record a disposal.
+4. A move next to a chemical it can react with is stopped and the reason shown. Moving it anyway needs a note on how they are kept apart.
+5. A container whose last peroxide test was over the limit shows Do not use and cannot be recorded as used.
+6. Each chemical in the register shows its usage log, use in the last 30 days and about how many days the stock lasts.
+Note: The QR label is for tracking only. The supplier GHS label must stay on the container.
+
+## Do a chemical stocktake
+Scan every container in a store; the register is updated and containers not found are listed.
+1. A supervisor opens Chemicals > Stocktake, chooses a store (or every store) and presses Start a stocktake.
+2. Staff scan each container QR label with the phone camera, enter the amount and press Count for this stocktake. Containers without a label can be ticked Found on the computer.
+3. A container scanned in a store the register does not have it in is shown as found here. It is moved when the count is closed.
+4. The supervisor presses Close and update the register. Counted amounts become stock counts in the usage log.
+5. Containers not found stay on the chemical overview until they are scanned again or written off with a note.
+
+## Store limits and reorders
+Enter the quantity limits for each store; reorder low stock through New chemical approval.
+1. Open Chemicals > Store limits and press Add a limit. Choose the store, the hazard type (or all chemicals), the largest amount in litres or kilograms and where the limit comes from.
+2. The table shows how much the register holds against each limit. Containers in other units, such as cylinders, are listed as not counted.
+3. A move that takes a store over a limit needs a note. A delivery over it is saved with a warning. A new chemical or reorder over it is blocked until a supervisor approves with conditions.
+4. When a chemical is at its reorder level, press Request a reorder in Low stock and reorders, in the chemical record or on the scan page.
+5. A supervisor approves it in New chemical approval. When it arrives, press It has arrived: record the delivery and the stock goes up.
+Note: The limits are the ones you enter. SafeTrack Pro does not hold legal limits for each country.
+
+## Air monitoring plan, substitution and SDS requests
+Plan when each exposure group is sampled, record safer alternatives for high-hazard chemicals and ask suppliers for the latest SDS.
+1. Chemicals > Air monitoring plan: press Plan sampling, or Plan it on a suggestion made from your results and risk assessments. The next date moves on when a result is recorded for the same group and substance.
+2. Chemicals > Substitution lists chemicals that can cause cancer, genetic or fertility harm, are fatal or sensitise. Start a review, add the alternatives looked at and record the decision.
+3. A decision to replace, reduce or stop can become a CAPA from the chemical overview. A decision to keep it is reviewed again in 12 months and is used as the alternative note on later reorders.
+4. Chemicals > SDS requests lists sheets due for review. Add the supplier e-mail and press E-mail all due, or turn on automatic requests with your reply address.
+5. Chemicals > Reactivity groups shows the suggested groups from SDS hazard codes and PubChem. Check them against SDS section 10 and press Confirm.
 
 ## I cannot sign in
 Most sign-in problems have a clear message on the sign-in page. Here is what each one means.

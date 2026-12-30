@@ -44,6 +44,7 @@ export const PHOTOS = {
 
 // product page slug -> up to 2 photos (first after the highlights, second after the capabilities)
 export const PRODUCT_PHOTOS = {
+  'ai-hse-project-planner': ['boardroom', 'tower-crane'], 'simple-esg-report': ['forklift', 'home-environment'],
   'hse-project-management-software': ['tower-crane', 'boardroom'], 'ai-camera-monitoring': ['ppe-sign', 'home-construction'], 'ehs-software': ['plant-crew', 'boardroom'],
   'incident-reporting-software': ['first-aid', 'plant-crew'], 'permit-to-work-software': ['welding', 'plant-crew'], 'ai-hse-document-generator': ['training', 'boardroom'],
   'document-control-software': ['boardroom', 'home-construction'], 'environmental-monitoring-software': ['water-sampling', 'home-environment'],

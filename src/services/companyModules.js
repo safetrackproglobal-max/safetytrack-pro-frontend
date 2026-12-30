@@ -14,7 +14,7 @@ export const MODULES = [
     ['contractors', 'Contractors', ['/contractors']], ['competence', 'Competence', ['/competence']] ] },
   { group: 'Tools and reports', items: [
     ['ehs_tools', 'EHS tools', ['/ehs-tools']], ['lifting', 'Lifting operations', ['/lifting']], ['analytics', 'Analytics', ['/analytics']],
-    ['ai_documents', 'AI documents', ['/ai-documents']], ['camera', 'Camera monitoring', ['/camera-monitoring']], ['reports', 'Reports', ['/reports']] ] },
+    ['ai_documents', 'AI documents', ['/ai-documents']], ['project_planner', 'HSE project planner', ['/project-planner']], ['camera', 'Camera monitoring', ['/camera-monitoring']], ['reports', 'Reports', ['/reports']] ] },
   { group: 'Big sections', items: [
     ['environmental', 'Environmental', ['/environmental-management']], ['esg', 'ESG reporting', ['/esg']], ['hospital', 'Hospital', ['/hospital-management']] ] },
   { group: 'HSE industry workspaces', items: [

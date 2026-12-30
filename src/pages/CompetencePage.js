@@ -9,6 +9,7 @@ import { CheckCircleFilled, DownloadOutlined, ExclamationCircleFilled, FilePdfOu
 import dayjs from 'dayjs';
 import api from '../services/api';
 import { errorText } from '../services/siteSafetyService';
+import { needParts } from '../services/replyShape';
 import './competence.css';
 
 const { Title, Text, Paragraph } = Typography;
@@ -203,7 +204,7 @@ export default function CompetencePage() {
   const [adding, setAdding] = useState(false);
   const [newType, setNewType] = useState('');
   const load = useCallback(async () => {
-    try { const r = await api.get('/competence'); setD(r.data.data); setErr(null); } catch (e) { setErr(errorText(e)); }
+    try { const r = await api.get('/competence'); setD(needParts(r.data.data, 'rows', 'columns', 'stats')); setErr(null); } catch (e) { setErr(errorText(e)); }
   }, []);
   useEffect(() => { load(); }, [load]);
   const rows = useMemo(() => (d ? d.rows.filter((r) => (kind === 'all' || r.kind === kind) && (!gapsOnly || r.gaps.length || r.expiring.length)

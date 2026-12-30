@@ -6,6 +6,7 @@ import { useHistory, useLocation } from 'react-router-dom';
 import { Alert, Button, Card, Empty, Segmented, Select, Skeleton, Space, Table, Tabs, Tag, Tooltip, Typography, message } from 'antd';
 import { EyeOutlined, FileExcelOutlined, FilePdfOutlined, LockOutlined, SettingOutlined } from '@ant-design/icons';
 import { apiDownload, apiGet } from '../services/api';
+import { needParts } from '../services/replyShape';
 import { EsgCharts, EsgChecks, EsgClimate, EsgReadiness } from './EsgCharts';
 import { EsgNarrativeEditor, EsgReconciliation, LastUpdated } from './EsgPart7';
 import { EsgClimateOutlook, EsgData, EsgFrameworks, EsgMateriality, EsgPlan, EsgSettings, EsgTraceDrawer, EsgVersions } from './EsgAdvanced';
@@ -43,7 +44,7 @@ export default function EsgPage() {
   const [focusLei, setFocusLei] = useState(false);
   const [location, setLocationRaw] = useState(() => { try { return localStorage.getItem('esg:location') || ''; } catch (x) { return ''; } });
   const setLocation = (v) => { setLocationRaw(v); try { localStorage.setItem('esg:location', v); } catch (x) { /* optional */ } };
-  useEffect(() => { setD(null); setE(''); apiGet(`/esg?year=${year}`).then((r) => setD(r.data)).catch((x) => setE(err(x))); }, [year, rev]);
+  useEffect(() => { setD(null); setE(''); apiGet(`/esg?year=${year}`).then((r) => setD(needParts(r.data, 'metrics', 'years'))).catch((x) => setE(err(x))); }, [year, rev]);
   useEffect(() => { setHist(null); apiGet(`/esg/history?year=${year}&n=3`).then((r) => setHist(r.data)).catch(() => setHist(null)); }, [year, rev]);
   const rows = useMemo(() => (d?.metrics || []).filter((m) => pillar === 'all' || m.pillar === pillar).map((m, i) => ({ ...m, key: i })), [d, pillar]);
   const dl = async (fmt_) => { try { await apiDownload(`/esg/export?year=${year}${fmt_ === 'xlsx' ? '&format=xlsx' : ''}`, `esg-${year}.${fmt_}`); } catch (x) { message.error(err(x)); } };

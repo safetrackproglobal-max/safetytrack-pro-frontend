@@ -41,6 +41,11 @@ class DocumentService {
     }
   }
 
+  async compareDocuments(id1, id2) {
+    const response = await api.post('/documents/compare', { document1_id: id1, document2_id: id2 });
+    return response.data;
+  }
+
   /**
    * Get single document by ID
    */
