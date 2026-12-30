@@ -25,3 +25,43 @@ body.ft-embed-body { background: #fff; margin: 0; }
 .ft-embed-head span { display: block; font-size: 13px; color: #475569; margin-top: 2px; }
 .ft-embed-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; }
 .ft-embed-foot a { color: #2563eb; }
+
+/* more words + advanced short view (2026-12-30) */
+.ft-h3 { font-size: 17px; margin: 18px 0 8px; color: var(--mk-text, #1a202c); }
+.ft-list { max-width: 820px; padding-left: 20px; line-height: 1.65; }
+.ft-list li { margin-bottom: 6px; }
+.ft-example { background: #fff; border-left: 4px solid var(--mk-blue, #2563eb); border-radius: 8px; padding: 14px 16px; }
+.ft-adv-strip { max-width: 980px; margin: 12px auto 0; font-size: 14px; color: var(--mk-muted, #4a5568); text-align: center; }
+.ft-adv-strip a, .ft-note a { color: var(--mk-blue, #2563eb); font-weight: 600; }
+.ft-vs { display: grid; grid-template-columns: 1fr; gap: 14px; max-width: 900px; }
+@media (min-width: 640px) { .ft-vs { grid-template-columns: 1fr 1fr; } }
+.ft-vs-card { background: #fff; border: 1px solid var(--mk-border, #e2e8f0); border-radius: 14px; padding: 16px 18px; }
+.ft-vs-card strong { display: block; margin-bottom: 4px; }
+.ft-vs-card p { margin: 0; color: var(--mk-muted, #4a5568); line-height: 1.55; }
+.ft-vs-acc { border-color: #bfdbfe; background: #eff6ff; }
+.ft-adv-eyebrow { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #1d4ed8; background: #dbeafe; border-radius: 999px; padding: 4px 10px; margin: 0 0 8px; }
+.ft-adv { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; margin-top: 8px; }
+@media (min-width: 900px) { .ft-adv { grid-template-columns: 5fr 6fr; } }
+.ft-adv-list { list-style: none; margin: 0; padding: 0; }
+.ft-adv-list li { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--mk-border, #e2e8f0); }
+.ft-adv-list li:last-child { border-bottom: 0; }
+.ft-adv-list strong { display: block; }
+.ft-adv-list span { color: var(--mk-muted, #4a5568); font-size: 14px; line-height: 1.5; }
+.ft-lock { flex: 0 0 auto; align-self: flex-start; font-size: 15px; margin-top: 4px; color: #1d4ed8; }
+.ft-peek { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--mk-border, #e2e8f0); box-shadow: 0 10px 30px rgba(15, 23, 42, .10); background: #fff; min-height: 300px; }
+.ft-peek-screen { filter: blur(0.6px); opacity: 1; pointer-events: none; user-select: none; }
+.ft-peek-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
+.ft-peek-bar span { width: 9px; height: 9px; border-radius: 50%; background: #cbd5e1; }
+.ft-peek-bar b { margin-left: 8px; color: #334155; }
+.ft-peek-table { display: grid; gap: 0; font-size: 11px; }
+.ft-peek-th { padding: 8px; background: #f8fafc; color: #475569; font-weight: 600; border-bottom: 1px solid #e2e8f0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ft-peek-td { padding: 14px 8px; border-bottom: 1px solid #f1f5f9; }
+.ft-peek-td i { display: block; height: 9px; border-radius: 5px; background: #cbd5e1; }
+.ft-peek-td:nth-child(6n+1) i { background: #93c5fd; }
+.ft-peek-lock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 20px;
+  background: rgba(241, 245, 249, .35); }
+.ft-peek-card { display: flex; flex-direction: column; align-items: center; gap: 8px; background: rgba(255,255,255,.96); border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 22px; box-shadow: 0 12px 32px rgba(15, 23, 42, .16); max-width: 380px; }
+.ft-peek-card > span:not(.anticon) { max-width: 340px; color: #334155; font-size: 14px; line-height: 1.5; }
+.ft-peek-icon { font-size: 28px; color: #1d4ed8; }
+.ft-peek-card .ft-embed-btn { text-decoration: none; display: inline-block; }
+.ft-peek-login { font-size: 13px; color: var(--mk-blue, #2563eb); }

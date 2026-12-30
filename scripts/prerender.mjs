@@ -30,6 +30,7 @@ const INDEX = JSON.parse(fs.readFileSync(path.join(here, '../src/data/docLibrary
 const { PRODUCT_EXTRAS, PRODUCT_STORIES } = await load('../src/data/productExtras.js');
 const { productsForDoc } = await load('../src/data/docProductLinks.js');
 const PP = await load('../src/data/pagePhotos.js');
+const FTX = await load('../src/data/freeToolsExtra.js');
 const fig = (key) => { const ph = PP.PHOTOS[key]; return ph ? `<figure><img src="${ph.src}" alt="${esc(ph.alt)}" width="1200" height="675" loading="lazy"><figcaption>${esc(ph.alt)}. Photo: <a href="${esc(ph.source)}">${esc(ph.credit)}</a></figcaption></figure>` : ''; };
 const photosFor = (prefix, slug) => (prefix === '/' ? PP.PRODUCT_PHOTOS[slug] : prefix === '/industries/' ? PP.INDUSTRY_PHOTOS[slug] : PP.COMPLIANCE_PHOTOS[slug]) || [];
 // the same merge the React product page does: own steps first, else the extra steps; extra questions added
@@ -97,10 +98,15 @@ SOLUTIONS.forEach((p) => marketing(withExtras(p), '/', p.name));
 // free public safety tools (the calculator runs in the browser; the prerendered text explains it)
 page({ url: FT.TOOLS_PATH, title: FT.TOOLS_HUB.title, description: FT.TOOLS_HUB.description, keywords: FT.TOOLS_HUB.keywords,
   crumbs: [['Home', '/'], ['Free safety tools', FT.TOOLS_PATH]],
-  body: `<h1>${esc(FT.TOOLS_HUB.h1)}</h1><p>${esc(FT.TOOLS_HUB.lead)}</p>${list(FT.FREE_TOOLS.map((t) => `<a href="${FT.TOOLS_PATH}/${t.slug}">${esc(t.name)}</a> - ${esc(t.short)}`))}` });
-FT.FREE_TOOLS.forEach((t) => page({ url: `${FT.TOOLS_PATH}/${t.slug}`, title: t.title, description: t.description, keywords: t.keywords, faqs: t.faqs,
+  body: `<h1>${esc(FT.TOOLS_HUB.h1)}</h1><p>${esc(FT.TOOLS_HUB.lead)}</p><h2>What these tools are for</h2>${FTX.HUB_EXTRA.intro.map((t) => `<p>${esc(t)}</p>`).join('')}<h2>Free tools and the advanced versions</h2>${list(FTX.HUB_EXTRA.freeVsAccount.map(([h, t]) => `<strong>${esc(h)}</strong> - ${esc(t)}`))}<h2>Pick a tool</h2>${list(FT.FREE_TOOLS.map((t) => `<a href="${FT.TOOLS_PATH}/${t.slug}">${esc(t.name)}</a> - ${esc(t.short)}`))}` });
+const toolAdv = (a) => {
+  if (!a) return '';
+  const pr = SOLUTIONS.find((x) => x.slug === a.product);
+  return `<h2>${esc(a.title)}</h2><p>Advanced version, needs ${a.company ? 'a company account' : 'an account'}. ${esc(a.lead)}</p>${list(a.features.map(([h, x]) => `<strong>${esc(h)}</strong> - ${esc(x)}`))}<p><a href="${a.company ? '/signup?type=admin' : '/signup'}">${a.company ? 'Register your company' : 'Create an account'}</a>${pr ? ` <a href="/${pr.slug}">${esc(pr.name)}</a>` : ''}</p>`;
+};
+FT.FREE_TOOLS.forEach((t) => { const x = FTX.TOOL_EXTRA[t.slug] || {}; const fq = [...t.faqs, ...(x.faqs || [])]; page({ url: `${FT.TOOLS_PATH}/${t.slug}`, title: t.title, description: t.description, keywords: t.keywords, faqs: fq,
   crumbs: [['Home', '/'], ['Free safety tools', FT.TOOLS_PATH], [t.name, `${FT.TOOLS_PATH}/${t.slug}`]],
-  body: `<h1>${esc(t.h1)}</h1><p>${esc(t.short)}</p>${fig(PP.TOOL_PHOTOS[t.slug])}<h2>How it works</h2><p>${esc(t.how)}</p>${list(t.sources.map(([l, u]) => `<a href="${u}">${esc(l)}</a>`))}${faq(t.faqs)}<h2>More free tools</h2>${list(FT.FREE_TOOLS.filter((x) => x.slug !== t.slug).map((x) => `<a href="${FT.TOOLS_PATH}/${x.slug}">${esc(x.name)}</a>`))}<p><a href="/signup">Create a free account</a> <a href="/">Home</a></p>` }));
+  body: `<h1>${esc(t.h1)}</h1><p>${esc(t.short)}</p>${x.intro ? `<h2>What it is for</h2><p>${esc(x.intro)}</p><h3>When to use it</h3>${list((x.when || []).map(esc))}` : ''}${fig(PP.TOOL_PHOTOS[t.slug])}<h2>How it works</h2><p>${esc(t.how)}</p>${list(t.sources.map(([l, u]) => `<a href="${u}">${esc(l)}</a>`))}${x.read ? `<h2>How to read the result</h2>${list(x.read.map(esc))}` : ''}${x.example ? `<h2>Worked example</h2><p>${esc(x.example)}</p>` : ''}${x.mistakes ? `<h2>Common mistakes</h2>${list(x.mistakes.map(esc))}` : ''}${toolAdv(x.advanced)}${faq(fq)}<h2>More free tools</h2>${list(FT.FREE_TOOLS.filter((x) => x.slug !== t.slug).map((x) => `<a href="${FT.TOOLS_PATH}/${x.slug}">${esc(x.name)}</a>`))}<p><a href="/signup">Create a free account</a> <a href="/">Home</a></p>` }); });
 INDUSTRIES.forEach((p) => marketing(p, '/industries/', p.name));
 COMPLIANCE_PAGES.forEach((p) => marketing(p, '/compliance/', p.name || p.code));
 
