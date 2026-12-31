@@ -5,6 +5,7 @@ const P = '/planner';
 export const plannerService = {
   meta: () => apiGet(`${P}/meta`).then((r) => r.data),
   saveCompany: (v) => apiPut(`${P}/company`, v).then((r) => r.data),
+  overview: () => apiGet(`${P}/overview`).then((r) => r.data),
   list: () => apiGet(`${P}/projects`).then((r) => r.data),
   create: (v) => apiPost(`${P}/projects`, v).then((r) => r.data),
   get: (id) => apiGet(`${P}/projects/${Number(id)}`).then((r) => r.data),

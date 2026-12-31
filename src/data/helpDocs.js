@@ -378,7 +378,7 @@ export const HELP_ARTICLES = [
   },
   {
     id: 'project-planner', cat: 'personal', title: 'Plan a whole project with AI (HSE project planner)',
-    keywords: 'project planner hse plan scope of work upload ppe quantities method statement rams mobilisation close-out claude ai document bid tender budget start project daily log progress weekly report monthly report analysis charts safety moment preparations blocked unblock baseline look ahead clash reviewer audit trail version client link close-out lessons photos offline targets ltifr trir import schedule primavera p6 xer microsoft project xml gantt critical path starts after forecast subcontractor cost budget spent simple screen phone supervisor',
+    keywords: 'project planner hse plan scope of work upload ppe quantities method statement rams mobilisation close-out claude ai document bid tender budget start project daily log progress weekly report monthly report analysis charts safety moment preparations blocked unblock baseline look ahead clash reviewer audit trail version client link close-out lessons photos offline targets ltifr trir overview all projects manager portfolio import schedule primavera p6 xer microsoft project xml gantt critical path starts after forecast subcontractor cost budget spent simple screen phone supervisor',
     summary: 'Pro plan and higher. Upload the scope of work and get an HSE plan from mobilisation to close-out, a PPE plan with quantities, and any project document you ask for.',
     steps: [
       'Open HSE Project Planner and press New project. Fill in the dates and the number of workers: they are used for the timeline and the PPE quantities.',
@@ -406,6 +406,7 @@ export const HELP_ARTICLES = [
       'Versions & audit: every change with the person, time and reason, all plan versions and an Excel copy.',
       'Analysis tab: risks, PPE, preparations, documents section by section, and progress on site. Show each chart as bars, lines, area, donut or table, and download its numbers.',
       'Download everything in one ZIP. Have a competent person check the plan and press "Review the plan". Any later change to the plan ends the review. A company administrator can name who may review (button Reviewers).',
+      'Overview of all (tab above your project list): every open project on one page. You see what is stopped, late, over budget or without a daily log, progress against the plan, the time line, permit work of the next 14 days, and projects not started. Press Excel for a copy for your meeting.',
       'Each month has a limit for plans, documents and questions, by subscription plan. Failed runs are not counted. In a company, administrators, HSE staff and supervisors share the project list.'],
     links: [['HSE project planner', '/project-planner'], ['How AI uses your data', '/ai-transparency']],
   },

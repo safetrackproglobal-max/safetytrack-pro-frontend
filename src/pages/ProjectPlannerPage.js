@@ -1,7 +1,7 @@
 // AI HSE project planner: list of projects, project details form, and the project itself (components/planner/ProjectView.js)
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useHistory, useLocation } from 'react-router-dom';
-import { Alert, Button, Checkbox, DatePicker, Form, Input, InputNumber, Modal, Popconfirm, Select, Skeleton, Table, Tag, message } from 'antd';
+import { Alert, Button, Checkbox, DatePicker, Form, Input, InputNumber, Modal, Popconfirm, Select, Skeleton, Table, Tabs, Tag, message } from 'antd';
 import { CheckOutlined, DeleteOutlined, LockOutlined, PlusOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import { plannerService } from '../services/plannerService';
@@ -11,6 +11,7 @@ import { isOffline } from '../services/readyCheckService';
 import { kept } from '../services/plannerOffline';
 import { nice } from '../components/planner/planUtil';
 import ProjectView from '../components/planner/ProjectView';
+import Portfolio from '../components/planner/Portfolio';
 import './projectPlanner.css';
 
 const INDUSTRIES = ['Construction', 'Oil and gas', 'Mining', 'Manufacturing', 'Chemical', 'Power and energy', 'Water and wastewater', 'Transport and logistics', 'Maritime and ports', 'Aviation', 'Healthcare', 'Agriculture', 'Telecom', 'Facilities management', 'Other'];
@@ -72,6 +73,7 @@ export default function ProjectPlannerPage() {
   const history = useHistory();
   const { search } = useLocation();
   const id = Number(new URLSearchParams(search).get('id')) || null;
+  const view = new URLSearchParams(search).get('view') === 'overview' ? 'overview' : 'list';
   const [meta, setMeta] = useState(null);
   const [rows, setRows] = useState(null);
   const [err, setErr] = useState('');
@@ -107,7 +109,8 @@ export default function ProjectPlannerPage() {
               <p>{rows.length ? 'Your earlier projects stay here to read and download. To plan and write again, choose the Pro plan or higher.' : 'With Pro you get, for every project:'}</p>
               <ul className="hp-ticks">{['The full HSE plan from your scope of work, with timeline, risks and controls', 'PPE with quantities and a budget at your prices', 'Any document in Word, PDF, Excel or PowerPoint, with your company details and logo', 'A Word-like editor, versions, and saving to Document management', `${meta.kinds.length - 1} ready document types, or describe your own`].map((x) => <li key={x}><CheckOutlined /> {x}</li>)}</ul></section>
           )}
-          {rows.length === 0 ? (
+          {rows.length > 0 && <Tabs activeKey={view} onChange={(k) => history.push(k === 'overview' ? '/project-planner?view=overview' : '/project-planner')} items={[{ key: 'list', label: `Projects (${rows.length})` }, { key: 'overview', label: 'Overview of all' }]} />}
+          {rows.length > 0 && view === 'overview' ? <Portfolio onNew={meta.pro ? () => setForm({ done: (p) => go(p.id) }) : null} /> : rows.length === 0 ? (
             <ol className="hp-steps"><li><b>Tell us about the project</b>Name, place, dates and number of workers.</li><li><b>Add the scope</b>PDF, Word, Excel or your own words.</li><li><b>Get the plan</b>Phases, risks, PPE, permits, training and more, written with AI or by you. Change any line.</li><li><b>Get the documents</b>HSE plan, method statements, checklists, or any document you describe.</li></ol>
           ) : (
             <section className="hp-sec" data-testid="planner-list"><div className="hp-sec-head"><h3>Your projects ({rows.length})</h3><Select value={state} onChange={setState} style={{ width: 170 }} aria-label="Which projects" options={[{ value: 'all', label: 'All projects' }, ...Object.entries(STATE).map(([value, [, label]]) => ({ value, label }))]} /></div>
