@@ -25,6 +25,27 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
+// Alerts on the phone. The text comes encrypted for this device only.
+self.addEventListener('push', (event) => {
+  let d = {};
+  try { d = event.data.json(); } catch (e) { d = {}; }
+  const url = typeof d.url === 'string' && /^\/(?!\/)/.test(d.url) ? d.url : '/notifications';
+  event.waitUntil(self.registration.showNotification(d.title || 'SafeTrack Pro', {
+    body: d.body || 'Open SafeTrack Pro to read this alert.', icon: '/android-chrome-192x192.png', badge: '/android-chrome-192x192.png', tag: url, renotify: true, requireInteraction: !!d.urgent,
+    vibrate: d.urgent ? [300, 120, 300, 120, 300] : [200], data: { url } }));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const target = new URL(event.notification.data?.url || '/notifications', self.location.origin).href;
+  event.waitUntil((async () => {
+    const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const same = all.find((c) => c.url === target);
+    if (same) return same.focus();
+    return self.clients.openWindow(target);
+  })());
+});
+
 const fromCache = async (req) => (await caches.open(VERSION)).match(req);
 const store = async (req, res) => {
   if (res && res.ok && res.type === 'basic') {

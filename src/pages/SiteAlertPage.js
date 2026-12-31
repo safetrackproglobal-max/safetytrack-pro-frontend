@@ -5,6 +5,7 @@ import { Alert, Button, Checkbox, Input, Popconfirm, Skeleton, Tag, message } fr
 import { plannerService } from '../services/plannerService';
 import { errorText } from '../services/siteSafetyService';
 import { when } from '../components/planner/planUtil';
+import PhoneAlerts from '../components/common/PhoneAlerts';
 import './projectPlanner.css';
 
 const SAID = { acting: 'is acting on it', stopped: 'stopped the work', continue: 'lets the work go on' };
@@ -46,6 +47,7 @@ export default function SiteAlertPage() {
       {over && !a.restarted_at && checks.length > 0 && <section className="hp-card" data-testid="restart"><h2>Before the work starts again</h2><Checkbox.Group className="sw-checks" value={done} onChange={setDone} options={checks.map((c) => ({ label: c, value: c }))} />
         <Button type="primary" size="large" disabled={done.length < checks.length} loading={busy === 'restart'} onClick={() => send('restart', { confirm: true })}>The checks are done</Button></section>}
       {a.others.length > 0 && <section className="hp-card"><h2>Also open at {a.site}</h2><ul className="sw-plain">{a.others.map((o) => <li key={o.id}><Link to={`/site-alert/${o.id}`}>{o.title}</Link></li>)}</ul></section>}
+      <PhoneAlerts compact />
       <section className="hp-card"><h2>What happened</h2><ol className="sw-events">{a.events.map((e, i) => <li key={i}><small>{when(e.at)}</small><span>{e.by ? <b>{e.by} </b> : null}{e.what}</span></li>)}</ol>
         {a.staff && <Link to={`/project-planner?id=${a.project_id}&tab=sites`}>All sites of this project</Link>}</section>
       <p className="hp-dim">Weather comes from a service checked every 15 minutes, fires from satellites a few times a day. Always check on site.</p>

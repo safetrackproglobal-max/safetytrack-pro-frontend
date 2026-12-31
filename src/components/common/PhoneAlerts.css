@@ -1,0 +1,4 @@
+/* Alerts on your phone */
+.pa { background: #eef5fd; border: 1px solid #bcd3ee; border-radius: 12px; padding: 14px 16px; margin: 0 0 14px; } .ant-card .pa { background: none; border: 0; padding: 0; margin: 0; }
+.pa h3 { margin: 0 0 4px; font-size: 16px; color: #0f2a43; } .pa h4 { margin: 14px 0 6px; font-size: 14px; } .pa p { margin: 0 0 10px; color: #3b4a5c; } .pa ul { list-style: none; margin: 0; padding: 0; } .pa li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid #e3eaf2; max-width: 460px; }
+.pa-compact { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between; } .pa-compact > div { flex: 1 1 280px; } .pa-compact p { margin: 0; } .pa .pa-note { font-size: 13px; margin: 12px 0 0; }

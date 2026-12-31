@@ -259,6 +259,7 @@ const IntegrationsPage = lazyPage(() => import('./pages/IntegrationsPage'));
 const TemplatesPage = lazyPage(() => import('./pages/TemplatesPage'));
 const ReportsPage = lazyPage(() => import('./pages/ReportsPage'));
 const ProjectPlannerPage = lazyPage(() => import('./pages/ProjectPlannerPage'));
+const SiteBriefPage = lazyPage(() => import('./pages/SiteBriefPage'));
 const SiteAlertPage = lazyPage(() => import('./pages/SiteAlertPage'));
 const TendersPage = lazyPage(() => import('./pages/TendersPage'));
 const TemplateMarketplacePage = lazyPage(() => import('./pages/TemplateMarketplacePage'));
@@ -498,6 +499,7 @@ const AppContent = () => {
   const { i18n } = useTranslation();
   const { isAuthenticated } = useAuth();
   const [loading, setLoading] = useState(true);
+  useEffect(() => { if (isAuthenticated) import('./services/pushService').then((m) => m.pushSync()).catch(() => null); }, [isAuthenticated]);
 
   useEffect(() => {
     const initLanguage = async () => {
@@ -1633,6 +1635,11 @@ const AppContent = () => {
           <ProtectedRoute path="/project-planner">
             <DashboardLayoutWrapper>
               <ProjectPlannerPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+          <ProtectedRoute path="/site-brief/:id">
+            <DashboardLayoutWrapper>
+              <SiteBriefPage />
             </DashboardLayoutWrapper>
           </ProtectedRoute>
           <ProtectedRoute path="/site-alert/:id">

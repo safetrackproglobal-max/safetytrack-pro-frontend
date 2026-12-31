@@ -464,6 +464,8 @@ export const SOLUTIONS = [
       "Permits, Ready Checks, rain and flood risk and ground movement shown on the activity they concern",
       "Project sites on the map as a point, an area or a pipeline route, each with its own working hours",
       "Live alerts up to 3 hours ahead for wind, storm, heat, rain, flood and fires near the site, matched with the permits and lift plans there",
+      "A morning brief for each site: the work of the day, the best hours for lifting, what to stop and what is missing",
+      "Chemicals, equipment, inspections, contractors, people and documents on the site where they belong, and danger alerts on your phone",
       "Alerts that must be answered: without an answer in 15 minutes the next person is told, and every step is recorded",
       "Two-week look-ahead: the permits, training and PPE each activity still needs, and work that must not run together, grouped by area with the most dangerous first",
       "Links between activities: the expected end date, what pushes it, and later work moved with one button",

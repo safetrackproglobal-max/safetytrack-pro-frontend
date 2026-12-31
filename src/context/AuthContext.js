@@ -920,6 +920,8 @@ const acceptTerms = async ({
   const logout = async () => {
     const currentLanguage = localStorage.getItem('preferredLanguage') || 'en';
 
+    await Promise.race([import('../services/pushService').then((m) => m.pushOff()).catch(() => null), new Promise((r) => { setTimeout(r, 3000); })]);   // no alerts of this person on this device any more
+
     // ✅ Best-effort server-side session revocation
     try {
       await api.post('/auth/logout', {}, { validateStatus: () => true });

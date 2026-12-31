@@ -2,11 +2,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Alert, Button, Checkbox, Collapse, Empty, Input, InputNumber, Modal, Popconfirm, Segmented, Select, Skeleton, Space, Switch, Tag, message } from 'antd';
-import { DeleteOutlined, PlusOutlined, ReloadOutlined, SettingOutlined } from '@ant-design/icons';
+import { DeleteOutlined, FileTextOutlined, PlusOutlined, ReloadOutlined, SettingOutlined } from '@ant-design/icons';
 import { plannerService } from '../../services/plannerService';
 import { errorText } from '../../services/siteSafetyService';
 import { COLOUR, DrawMap, SitesMap, pointsOf, toGeometry } from './SiteMap';
 import { count, when } from './planUtil';
+import SiteRecords from './SiteRecords';
+import PhoneAlerts from '../common/PhoneAlerts';
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label, i) => ({ label, value: String(i) }));
 export const STATE = { stop: 'Danger: stop suggested', warn: 'Warning: get ready', blind: 'Not watched: no fresh data', ok: 'No danger found', rest: 'Outside working hours', off: 'Live watch is off' };
@@ -19,7 +21,7 @@ function SiteDialog({ open, site, data, project, onClose, onDone }) {
   useEffect(() => {
     if (!open) return;
     const s = site || data.suggest; setErr('');
-    setV({ name: site?.name || '', kind: site?.kind || 'station', shape: site?.shape || 'point', hours_from: s.hours_from, hours_to: s.hours_to, days: s.days, always: !!site?.always, works: site?.works || [], people: site ? site.people : s.people, words: site?.words || '',
+    setV({ name: site?.name || '', kind: site?.kind || 'station', shape: site?.shape || 'point', hours_from: s.hours_from, hours_to: s.hours_to, days: s.days, always: !!site?.always, brief: site ? site.brief !== false : true, works: site?.works || [], people: site ? site.people : s.people, words: site?.words || '',
       own: Object.fromEntries(s.limits.filter((l) => l.own !== null).map((l) => [l.key, l.own])) });
     setPts(site ? pointsOf(site.geometry) : []);
   }, [open]); // eslint-disable-line
@@ -31,7 +33,7 @@ function SiteDialog({ open, site, data, project, onClose, onDone }) {
     if (!geometry) { setErr({ point: 'Mark the site on the map.', area: 'Mark at least 3 corners on the map.', route: 'Mark at least 2 points of the route on the map.' }[v.shape]); return; }
     if (!v.always && !v.days) { setErr('Choose at least one working day.'); return; }
     setBusy(true); setErr('');
-    const body = { name: v.name.trim(), kind: v.kind, geometry, hours_from: v.hours_from, hours_to: v.hours_to, days: v.days || '0123456', always: v.always, works: v.works, people: v.people, words: v.words, limits: v.own };
+    const body = { name: v.name.trim(), kind: v.kind, geometry, hours_from: v.hours_from, hours_to: v.hours_to, days: v.days || '0123456', always: v.always, brief: v.brief, works: v.works, people: v.people, words: v.words, limits: v.own };
     try {
       const r = site ? await plannerService.saveSite(site.id, body) : await plannerService.addSite(project.id, body);
       const id = site ? site.id : r.new_id; onDone(r); onClose();
@@ -54,6 +56,7 @@ function SiteDialog({ open, site, data, project, onClose, onDone }) {
       <Checkbox checked={v.always} onChange={(e) => set({ always: e.target.checked })}>Day and night, every day</Checkbox>
       {!v.always && <div className="sw-hours"><label>From<Input type="time" value={v.hours_from} onChange={(e) => set({ hours_from: e.target.value })} /></label><label>To<Input type="time" value={v.hours_to} onChange={(e) => set({ hours_to: e.target.value })} /></label>
         <Checkbox.Group options={DAYS} value={[...v.days]} onChange={(d) => set({ days: [...d].sort().join('') })} /></div>}
+      <div style={{ marginTop: 12 }}><Checkbox checked={v.brief} onChange={(e) => set({ brief: e.target.checked })}>Send a morning brief 45 minutes before the shift: the work, the best hours for lifting, what to stop and what is missing{v.always ? ' (at 06:00 for a site that works day and night)' : ''}</Checkbox></div>
       <Collapse ghost items={[{ key: 'more', label: 'More: who is told, wind and heat limits, usual work', forceRender: true, children: (
         <>
           <label className="hp-label" htmlFor="sw-people">Who is told, in this order</label>
@@ -99,7 +102,7 @@ function AlertRow({ a, tz, reload }) {
   );
 }
 
-function SiteCard({ s, set, reload, edit, sel }) {
+function SiteCard({ s, set, reload, edit, sel, kinds }) {
   const [busy, setBusy] = useState(''); const ref = useRef(null); const st = s.status;
   useEffect(() => { if (sel === s.id) ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, [sel, s.id]);
   const run = async (k, fn, ok) => { setBusy(k); try { set(await fn()); if (ok) message.success(ok); } catch (e) { message.error(errorText(e)); } setBusy(''); };
@@ -109,6 +112,7 @@ function SiteCard({ s, set, reload, edit, sel }) {
       <div className="hp-sec-head"><div><h3>{s.name}</h3><p className="sw-state"><i style={{ background: COLOUR[s.colour] }} aria-hidden="true" />{STATE[s.colour]}</p>
         <small className="hp-dim">{s.kind_text}. {s.always ? 'Watched day and night' : `Watched ${s.hours_from} to ${s.hours_to}, ${[...s.days].map((d) => DAYS[d].label).join(', ')}`} ({s.tz.replace('_', ' ')}).{s.state === 'off' && s.shift[0] && s.watch ? ` Next: ${clock(s.shift[0], s.tz, true)}.` : ''}</small></div>
         <Space wrap><span className="sw-switch"><Switch checked={s.watch} loading={busy === 'watch'} aria-label={`Live watch of ${s.name}`} onChange={(watch) => run('watch', () => plannerService.saveSite(s.id, { watch }))} /> Live watch</span>
+          <Link to={`/site-brief/${s.id}`}><Button type="primary" ghost icon={<FileTextOutlined />}>Morning brief</Button></Link>
           <Button icon={<ReloadOutlined />} loading={busy === 'check'} disabled={!s.watch} onClick={() => run('check', () => plannerService.checkSite(s.id), 'Checked')}>Check now</Button><Button icon={<SettingOutlined />} onClick={() => edit(s)}>Settings</Button>
           <Popconfirm title={`Delete ${s.name} with its alerts?`} onConfirm={() => run('del', () => plannerService.removeSite(s.id), 'Deleted')}><Button icon={<DeleteOutlined />} aria-label={`Delete ${s.name}`} /></Popconfirm></Space></div>
       {s.alerts.length > 0 && <ul className="sw-alerts">{s.alerts.map((a) => <AlertRow key={a.id} a={a} tz={s.tz} reload={reload} />)}</ul>}
@@ -122,6 +126,7 @@ function SiteCard({ s, set, reload, edit, sel }) {
         : <ul className="sw-permits">{s.permits.map((w) => <li key={`${w.kind}${w.ref_id}`}><div><b>{w.name}</b> {w.title}<small>{w.type}. {w.running ? 'Running' : 'Planned'}{w.start && !w.running ? ` from ${clock(w.start, s.tz, true)}` : ''}{w.end ? ` until ${clock(w.end, s.tz, true)}` : ''}.{w.crane ? ` Crane limit ${w.crane} m/s.` : ''}</small>
           {w.outside && <small className="sw-loose">Part of this work is outside the hours that are watched.</small>}{w.gas && <small className="sw-loose">{w.gas}</small>}{w.over && <small className="sw-loose">This permit is past its end and still open.</small>}</div>
           {w.how === 'linked' && <Button size="small" onClick={() => run('l', () => plannerService.linkSite(s.id, w.kind, w.ref_id, false))}>Take off</Button>}</li>)}</ul>}
+      <SiteRecords s={s} kinds={kinds} changed={reload} />
       {s.watch && st && <p className="sw-sources">{st.sources.map((x) => <span key={x.key}><Tag color={x.ok ? 'green' : 'default'}>{x.label}: {x.ok ? (x.at ? clock(x.at, s.tz) : 'no open warning') : 'no data'}</Tag><small>{x.note}</small></span>)}{st.points > 1 && <small>Weather is checked at {st.points} places along this route. The worst one counts.</small>}</p>}
     </section>
   );
@@ -155,10 +160,11 @@ export default function Sites({ p, pro, onCount }) {
         {d.sites.length ? <><SitesMap sites={d.sites} onSelect={(id) => { setSel(null); setTimeout(() => setSel(id), 0); }} /><ul className="sw-key">{Object.entries(STATE).filter(([k]) => d.sites.some((s) => s.colour === k)).map(([k, t]) => <li key={k}><i style={{ background: COLOUR[k] }} aria-hidden="true" />{t}</li>)}</ul></>
           : <Empty description="No site yet. Add the places of this project, for example a station, a plant or a pipeline section. You need a name, a place on the map and the working hours." />}
         <details className="sw-honest"><summary>What this watch can and cannot see</summary><ul><li>Wind, storm, heat and rain come from a weather service, checked every 15 minutes. The wind is for 10 m above the ground. Measure it at the height of the work.</li><li>Fires are seen by NASA satellites a few times a day and can appear hours late.</li><li>Flood risk is a rain and river forecast. Ground and tailings movement comes from satellite radar every 6 to 12 days, for sites in the satellite monitoring.</li><li>Nothing here can see gas or oxygen in a confined space. It uses the gas tests your people record.</li><li>When data is missing, the site says "not watched". It does not replace a competent person, a wind meter or a gas detector.</li></ul></details></section>
+      {d.sites.length > 0 && <PhoneAlerts compact />}
       {d.sites.length > 0 && loose.length > 0 && <section className="hp-card" data-testid="site-loose"><h3>Is this work on one of your sites?</h3><p className="hp-dim">These permits and lift plans are not on a site, so nobody is warned for them.</p>
         <ul className="sw-permits">{loose.map((x) => <li key={`${x.kind}${x.ref_id}`}><div><b>{x.name}</b> {x.title}<small>{x.type}{x.place ? `, ${x.place}` : ''}</small></div><Space wrap><Select aria-label={`Site of ${x.name}`} value={to[`${x.kind}${x.ref_id}`] || x.site_id || d.sites[0].id} onChange={(id) => setTo({ ...to, [`${x.kind}${x.ref_id}`]: id })} options={d.sites.map((s) => ({ value: s.id, label: s.name }))} style={{ minWidth: 160 }} /><Button onClick={() => put(x)}>Put on this site</Button></Space></li>)}</ul></section>}
       {d.sites.length > 0 && rest > 0 && <p className="hp-dim">{count(rest, 'other open permit or lift plan', 'other open permits or lift plans')} of your company do not look like part of this project.</p>}
-      {d.sites.map((s) => <SiteCard key={s.id} s={s} set={set} reload={load} edit={setDlg} sel={sel} />)}
+      {d.sites.map((s) => <SiteCard key={s.id} s={s} set={set} reload={load} edit={setDlg} sel={sel} kinds={d.record_kinds || []} />)}
       {d.sites.length > 0 && <section className="hp-card"><div className="hp-sec-head"><h3>Past alerts</h3><Button onClick={() => setHist(!hist)}>{hist ? 'Hide' : 'Show'}</Button></div>{hist && <History project={p} k={d.sites.map((s) => s.alerts.length).join()} />}</section>}
       <SiteDialog open={!!dlg} site={dlg?.id ? dlg : null} data={d} project={p} onClose={() => setDlg(null)} onDone={set} />
     </div>

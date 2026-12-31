@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import dashboardService from '../services/dashboardService';
 import MySignIns from '../components/account/MySignIns';
 import ManagerWeekly from '../components/account/ManagerWeekly';
+import PhoneAlerts from '../components/common/PhoneAlerts';
 import CompanyModules from '../components/account/CompanyModules';
 import EnterpriseSSO from '../components/enterprise/EnterpriseSSO';
 import AuditTrail from '../components/enterprise/AuditTrail';
@@ -370,7 +371,7 @@ function SettingsPage() {
               </Row>
               <div>
                 <Text strong>How often</Text>
-                <div style={{ marginTop: 6 }}>
+                <div style={{ marginTop: 6, overflowX: 'auto' }}>
                   <Segmented value={prefs.notificationFrequency} onChange={(v) => setPrefs((p) => ({ ...p, notificationFrequency: v }))}
                              options={[{ value: 'realtime', label: 'Right away' }, { value: 'hourly', label: 'Hourly' }, { value: 'daily', label: 'Daily digest' }, { value: 'weekly', label: 'Weekly' }]} />
                 </div>
@@ -396,6 +397,7 @@ function SettingsPage() {
             </Space>
           )}
         </Card>
+        <Card style={{ marginTop: 16 }}><PhoneAlerts /></Card>
         {(user?.company_id || user?.company_name) && <ManagerWeekly />}
         </>
       ),
