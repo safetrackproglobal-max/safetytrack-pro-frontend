@@ -18,6 +18,12 @@
 .su-note { font-size: 13px; color: #b7cadc; margin: 18px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 14px; }
 @media (max-width: 879px) { .su-side { order: 2; } .su-card { order: 1; } .su-side h1 { display: none; } }
 
+/* phone: the side panel is below the form, so the form says what it is */
+.su-mhead { display: none; margin-bottom: 16px; }
+.su-mhead p { margin: 0; font-size: 15px; color: #475569; }
+.su-mhead .su-mtitle { font-size: 22px; font-weight: 800; color: #0f2f4f; line-height: 1.25; }
+@media (max-width: 879px) { .su-mhead { display: block; } }
+
 .su-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(15, 47, 79, 0.08); min-width: 0; }
 @media (min-width: 600px) { .su-card { padding: 32px; } }
 

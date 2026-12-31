@@ -33,6 +33,8 @@ import AdminMfaBanner from './components/account/AdminMfaBanner';
 
 // ✅ SEO marketing pages (solutions, industries, compliance guides, trust, demo)
 import { marketingRoutes } from './pages/marketing/marketingRoutes';
+import AdPage from './pages/marketing/AdPage';
+import { AD_PAGES, adPath } from './data/adPages';
 import './pages/marketing/marketing.css';
 // Dashboard Pages - Role Based
 
@@ -696,6 +698,7 @@ const AppContent = () => {
           {/* route, which would otherwise swallow         */}
           {/* /compliance/osha, /compliance/hipaa, etc.    */}
           {/* ============================================ */}
+          {AD_PAGES.map((p) => <Route key={p.slug} exact path={adPath(p.slug)}><AdPage slug={p.slug} /></Route>)}
           {marketingRoutes.map((r) => (
             <Route key={r.path} exact path={r.path}>
               <MainLayoutWrapper>{r.element}</MainLayoutWrapper>

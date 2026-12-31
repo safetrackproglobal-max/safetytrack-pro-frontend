@@ -276,6 +276,7 @@ export default function LiftPlanPage() {
             {plan.current_rev && <Tag color="geekblue">Rev {plan.current_rev}{plan.status === 'draft' ? ' (changes since)' : ''}</Tag>}
             {dirty && <Tag color="purple">Unsaved changes</Tag>}
             {plan.approved_by_name && <span className="lp-muted">Approved by {plan.approved_by_name}</span>}
+            {plan.approve_hint && <span className="lp-muted">{plan.approve_hint}</span>}
           </div>
         </div>
         <div className="lp-actions">

@@ -54,7 +54,7 @@ const NEXT_SOCIAL = {
   admin: ['Fill in this form', 'Our team approves your company, usually within 24 hours', 'Sign in, choose your company plan and add your people'],
 };
 const GETS = {
-  user: ['Incident and near-miss reporting', 'Risk assessments and toolbox talks', 'Free safety documents with your logo', 'Upgrade any time from Billing'],
+  user: ['Incident and near-miss reporting', 'Risk assessments and toolbox talks', 'Lift planning in 2D and 3D', 'Free safety documents with your logo', 'Upgrade any time from Billing'],
   admin: ['One workspace for all your sites', 'Add employees and contractors', 'Permits, inspections, CAPA and audit pack', 'Company-wide dashboards and analytics'],
 };
 
@@ -249,6 +249,11 @@ function SignupPage() {
         </aside>
 
         <main className="su-card">
+          {!social && (
+            <div className="su-mhead">
+              <p className="su-mtitle">{isAdmin ? 'Register your company' : 'Create your free account'}</p>
+              <p>{isAdmin ? 'Our team checks each company, usually within 24 hours.' : 'Includes 14 days of Pro. No card needed.'}</p>
+            </div>)}
           <div className="su-switch" role="radiogroup" aria-label="Who is this account for?">
             <button type="button" role="radio" aria-checked={!isAdmin} className={!isAdmin ? 'on' : ''} onClick={() => switchType('user')}>
               <UserOutlined aria-hidden="true" /> Just me <small>Free</small>

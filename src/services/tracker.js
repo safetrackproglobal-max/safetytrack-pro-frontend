@@ -11,14 +11,28 @@ const token = () => {
   try { return localStorage.getItem('authToken') || localStorage.getItem('token') || ''; } catch (e) { return ''; }
 };
 
+// The ad a visit came from (utm_* in the link) is kept in memory only, until the page is closed or reloaded; nothing is stored on the device.
+let ad = {};
+const readAd = () => {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get('utm_source')) {
+      const v = (k, n) => (q.get(k) || '').slice(0, n);
+      ad = { us: v('utm_source', 60), um: v('utm_medium', 30), uc: v('utm_campaign', 60), ut: v('utm_content', 60), uk: v('utm_term', 80) };
+    }
+  } catch (e) { /* ignore */ }
+  return ad;
+};
+readAd();
+export const adParams = () => ({ ...readAd() });
+
 export function track(e = 'pv', extra = {}) {
   try {
     const tk = token();
     if (optedOut() && !tk) return;
-    const q = new URLSearchParams(window.location.search);
     const body = JSON.stringify({
       e, p: window.location.pathname, r: document.referrer || '', tz: Intl.DateTimeFormat().resolvedOptions().timeZone || '',
-      l: navigator.language || '', w: window.innerWidth || 0, us: q.get('utm_source') || '', uc: q.get('utm_campaign') || '', ...extra,
+      l: navigator.language || '', w: window.innerWidth || 0, us: '', uc: '', ...readAd(), ...extra,
     });
     const url = `${API_BASE}/t`;
     if (tk) {

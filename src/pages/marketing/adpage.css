@@ -1,0 +1,29 @@
+/* Ad landing pages (/go/...): slim header, compact hero, full-width buttons on a phone */
+.ad-top { background: #fff; border-bottom: 1px solid var(--mk-border); }
+.ad-top-in { display: flex; align-items: center; justify-content: space-between; min-height: 60px; }
+.ad-logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: var(--mk-text); text-decoration: none; min-height: 44px; }
+.ad-logo img { border-radius: 8px; }
+.ad-login { color: var(--mk-blue); font-weight: 600; text-decoration: none; padding: 11px 8px; }
+.mk-hero.ad-hero { padding: 30px 0 34px; }
+.ad-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 20px 0 0; padding: 0; font-size: 14px; color: rgba(255, 255, 255, .95); }
+.ad-facts li::before { content: '✓'; margin-right: 6px; font-weight: 800; }
+.ad-page .mk-section { padding: 34px 0; }
+.ad-page .mk-photo-band { padding: 4px 0; }
+.ad-more { margin: 20px 0 0; }
+.ad-more a, .ad-foot a { color: var(--mk-blue); }
+.ad-foot { padding: 20px 0; font-size: 14px; color: var(--mk-muted); background: var(--mk-bg-alt); }
+.ad-foot .mk-container { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+#demo { scroll-margin-top: 12px; }
+.mk-two-col > * { min-width: 0; }
+.mk-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.mk-form-error { margin: 0; padding: 10px 14px; border-radius: 10px; background: #fef2f2; color: #991b1b; font-size: 14px; }
+.mk-form-small { margin: 0; font-size: 13px; color: var(--mk-muted); }
+.mk-form-done { padding: 24px; border-radius: 16px; background: #ecfdf5; border: 1px solid #a7f3d0; }
+.mk-form-done h3 { margin: 0; font-size: 20px; }
+.mk-form-done p { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .ad-page .mk-hero h1 { font-size: 28px; }
+  .ad-page .mk-lead { font-size: 16px; margin-bottom: 20px; }
+  .ad-page .mk-actions .mk-btn, .ad-page .mk-form .mk-btn { width: 100%; text-align: center; min-height: 48px; }
+}
+@media (min-width: 768px) { .mk-hero.ad-hero { padding: 52px 0 56px; } .ad-page .mk-section { padding: 52px 0; } }

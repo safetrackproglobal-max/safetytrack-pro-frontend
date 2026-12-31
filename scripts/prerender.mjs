@@ -169,6 +169,11 @@ simple('/info/partners', 'Partners | SafeTrack Pro Global', 'Reseller, technolog
 simple('/info/careers', 'Careers | SafeTrack Pro Global', 'Work in HSE technology with SafeTrack Pro Global in Doha, Qatar. Send us your CV and we will contact you when a role that matches your skills opens.', 'Careers', 'Send us your CV and we will contact you when a suitable role opens.', [['Contact', '/contact']], true, `${infoHtml('careers')}${PRODUCT_GROUPS()}`);
 simple('/login', 'Log in | SafeTrack Pro Global', 'Log in to SafeTrack Pro Global to manage incidents, permits, inspections, documents and environmental monitoring for your company and sites.', 'Log in', 'Log in to your account.', [['Create a free account', '/signup']], false);
 
+// ---- pages for paid ads: short, not for search engines (noindex, not in the sitemap)
+const AD = await load('../src/data/adPages.js');
+AD.AD_PAGES.forEach((p) => page({ url: AD.adPath(p.slug), title: p.title, description: p.description, index: false, crumbs: [['Home', '/'], [p.name, AD.adPath(p.slug)]],
+  body: `<h1>${esc(p.h1)}</h1><p>${esc(p.lead)}</p>${list(p.facts.map(esc))}${list(p.tiles.map((t) => `<strong>${esc(t.title)}</strong> - ${esc(t.text)}`))}${fig(p.photo)}<h2>How it works</h2>${list(p.steps.map((x) => `<strong>${esc(x.title)}</strong> ${esc(x.text)}`))}<h2>Also included</h2>${list(p.points.map(esc))}<h2>Questions people ask first</h2>${faq(p.faqs)}<p><a href="/${p.product}">See everything it does</a> <a href="/pricing">Pricing</a> <a href="/signup">Create an account</a> <a href="/privacy">Privacy</a> <a href="/contact">Contact</a></p>` }));
+
 // ---- app.html: shell for every other address (private pages, company reporting pages, unknown pages).
 // It must not be indexed and must not call itself the home page. vercel.json rewrites to it.
 let app = once(shell, /<link rel="canonical" href="[^"]*"\s*\/?>/, '');

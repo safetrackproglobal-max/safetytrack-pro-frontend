@@ -17,7 +17,7 @@ const upsert = (selector, tag, attrs) => {
   return el;
 };
 
-export default function Seo({ title: rawTitle, description: rawDescription, canonical, image, jsonLd, keywords }) {
+export default function Seo({ title: rawTitle, description: rawDescription, canonical, image, jsonLd, keywords, noindex = false }) {
   const title = rawTitle ? fitTitle(rawTitle) : rawTitle;
   const description = rawDescription ? fitDescription(rawDescription) : rawDescription;
   const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : '';
@@ -46,7 +46,7 @@ export default function Seo({ title: rawTitle, description: rawDescription, cano
     }
 
     if (canonical) {
-      upsert('meta[name="robots"]', 'meta', { name: 'robots', content: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' });
+      upsert('meta[name="robots"]', 'meta', { name: 'robots', content: noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' });
       upsert('link[rel="canonical"]', 'link', { rel: 'canonical', href: canonical });
       upsert('meta[property="og:url"]', 'meta', { property: 'og:url', content: canonical });
     }
@@ -68,7 +68,7 @@ export default function Seo({ title: rawTitle, description: rawDescription, cano
     return () => {
       if (script && script.parentNode) script.parentNode.removeChild(script);
     };
-  }, [title, description, canonical, image, jsonLdString, keywords]);
+  }, [title, description, canonical, image, jsonLdString, keywords, noindex]);
 
   return null;
 }

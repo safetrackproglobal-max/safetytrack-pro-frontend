@@ -137,17 +137,17 @@ const CommandCenter = ({ embedded = false }) => {
         </p>
         <Alert
           message="Platform-Wide Oversight"
-          description="All user activity, security events, and system health in one place"
+          description={(
+            <>
+              <div style={{ marginBottom: 10 }}>All user activity, security events, and system health in one place</div>
+              <Space wrap>
+                <Button icon={<ExportOutlined />} onClick={handleExport}>Export</Button>
+                <Button type="primary" icon={<ReloadOutlined />} onClick={handleRefresh} loading={loading}>Refresh</Button>
+              </Space>
+            </>
+          )}
           type="info"
           showIcon
-          action={
-            <Space>
-              <Button icon={<ExportOutlined />} onClick={handleExport}>Export</Button>
-              <Button type="primary" icon={<ReloadOutlined />} onClick={handleRefresh} loading={loading}>
-                Refresh
-              </Button>
-            </Space>
-          }
         />
       </div>
 

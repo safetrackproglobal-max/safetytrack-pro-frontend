@@ -6,6 +6,7 @@ import { MailOutlined } from '@ant-design/icons';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip as RTooltip, XAxis, YAxis } from 'recharts';
 import { apiGet, apiPost } from '../../services/api';
 import IpGeo from '../security/IpGeo';
+import { AdsTab, DemoRequestsTab } from './AdsInsights';
 
 const { Text, Paragraph } = Typography;
 const err = (e) => e?.data?.error || e?.response?.data?.error || e?.message || 'Something went wrong';
@@ -210,6 +211,8 @@ export default function PlatformInsights() {
       <Tabs items={[
         { key: 'traffic', label: 'Visitors', children: <Traffic days={days} /> },
         { key: 'funnel', label: 'Sign-up funnel', children: <Funnel days={days} /> },
+        { key: 'ads', label: 'Ads', children: <AdsTab days={days} /> },
+        { key: 'demos', label: 'Demo requests', children: <DemoRequestsTab /> },
         { key: 'stuck', label: 'Stuck sign-ups', children: <Stuck onUser={setUid} /> },
         { key: 'active', label: 'Active users', children: <Active days={days} onUser={setUid} /> },
         { key: 'help', label: 'Help feedback', children: <HelpFeedbackTab days={days} /> },
