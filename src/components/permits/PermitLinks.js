@@ -6,6 +6,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Alert, Button, Drawer, Empty, Select, Space, Spin, Tag, Typography, message } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
 import { apiGet, apiPut } from '../../services/api';
+import PermitCrew from './PermitCrew';
 
 const { Text, Paragraph, Title } = Typography;
 const KINDS = [
@@ -108,10 +109,11 @@ export default function PermitLinks({ permit, open, onClose, onSaved }) {
   };
   const nSugg = d ? KINDS.reduce((n, [k]) => n + (d.suggestions[k] || []).filter((s) => !links[k].includes(s.id)).length, 0) : 0;
   return (
-    <Drawer open={open} onClose={onClose} width={720} title={permit ? `${permit.permit_number}: hazards and linked records` : ''}
+    <Drawer open={open} onClose={onClose} width={720} title={permit ? `${permit.permit_number}: crew, hazards and linked records` : ''}
       extra={d?.can_edit && <Button type="primary" loading={saving} onClick={save}>Save</Button>} data-testid="permit-links">
       {!d || !links ? <Spin /> : (
         <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+          <section><Title level={5} style={{ marginTop: 0 }}>Crew</Title><PermitCrew permitId={permit.id} onChanged={onSaved} /></section>
           <Paragraph type="secondary" style={{ marginBottom: 0 }}>Link the records this job depends on. Before work starts, the permit checks them: equipment that is not safe to use, an excavation that is not safe to enter or a lift plan that is not approved stops the start.</Paragraph>
           {d.blockers.map((b) => <Alert key={b} type="error" showIcon message={b} />)}
           {d.warnings.map((w) => <Alert key={w} type="warning" showIcon message={w} />)}

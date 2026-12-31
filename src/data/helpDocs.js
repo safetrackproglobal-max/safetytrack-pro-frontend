@@ -378,7 +378,7 @@ export const HELP_ARTICLES = [
   },
   {
     id: 'project-sites', cat: 'company-tools', title: 'Watch the sites of a project and warn the team early',
-    keywords: 'project site sites map pipeline route area live alert alerts wind lifting crane limit heat rain storm lightning flood fire satellite tailings confined space gas test permit working hours monitoring escalation acknowledge all clear restart morning brief phone push notification alert best lifting hours missing chemicals equipment contractors on site',
+    keywords: 'project site sites map pipeline route area live alert alerts wind lifting crane limit heat rain storm lightning flood fire satellite tailings confined space gas test permit working hours monitoring escalation acknowledge all clear restart morning brief phone push notification alert best lifting hours missing chemicals equipment contractors on site crew emergency plan hospital assembly point measured wind anemometer language translation photo',
     summary: 'Pro plan and higher. Mark the places of a project on the map. SafeTrack watches wind, storm, heat, rain, flood, fire and ground movement in the working hours and compares them with the permits and lift plans there.',
     steps: [
       'Open the project in HSE Project Planner and choose the tab "Sites & live alerts". Press "Add a site".',
@@ -386,6 +386,11 @@ export const HELP_ARTICLES = [
       'Set the working hours and days. Alerts come in these hours, with a first check one hour before. Fire, flood and ground movement are told at any time.',
       'Write the name of the site in the location of a permit or lift plan and it is put on the site by itself. Others are shown under "Is this work on one of your sites?".',
       'Limits: leave them on automatic, or set your own under Settings. For a lift the limit of the crane in the lift plan counts when it is lower. Automatic values are cautious start values, not a law; the page shows where each one comes from.',
+      'Crew: press "Crew" on a permit and add the people who do the work. SafeTrack checks their induction, certificates and company, before the start and while the permit runs. Someone with an expired certificate stops the start of the permit.',
+      'Emergency plan: press "Emergency plan" on the site. Write the emergency number, who to call and how people are rescued. Add the assembly point, first aid, hospital and more by clicking the map, by searching the name, or from the list of places nearby. Those places come from OpenStreetMap and can be wrong or closed, so call and check them.',
+      'Measured wind: press "Enter measured wind" on the site and write what your meter shows and at what height. It counts for 30 minutes. The higher of the measured and the reported wind counts, so a calm reading never switches an alert off by itself.',
+      'Photo findings: check a photo with the name of the site as its place and the open findings show on the site, in the brief and as an alert.',
+      'Language: choose "Language of my alerts" under Settings, Notifications. The English text always stays below, and it counts when the two differ.',
       'Alerts come up to 3 hours ahead, in the app and by e-mail, to the first person on the list and the holder of the permit. Press "I\'m acting on it". Without an answer in 15 minutes the next person is told, then all HSE staff.',
       'You can record that the work is stopped, or that it can go on and why. SafeTrack only suggests: it never stops work by itself. While a danger is open, a new permit for that work cannot start without a reason.',
       'When the danger is over for 30 minutes you get an "All clear" with the checks to do before the work starts again. Every step stays under Past alerts.',

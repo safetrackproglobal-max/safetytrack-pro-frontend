@@ -12,6 +12,7 @@ import {
 } from '@ant-design/icons';
 import { apiGet, apiPost } from '../../services/api';
 import PermitLinks from './PermitLinks';
+import { CrewButton } from './PermitCrew';
 import permitService from '../../services/permitService';
 import PermitWizard from './PermitWizard';
 import SubmitForApproval from '../submissions/SubmitForApproval';
@@ -169,7 +170,8 @@ function PermitCenter() {
       render: (_, p) => (
         <Space wrap size={4}>
           <Tooltip title={p.editable ? 'Edit' : 'View'}><Button size="small" icon={<EditOutlined />} onClick={() => openPermit(p.id)} /></Tooltip>
-          <Tooltip title="Hazards and linked records"><Button size="small" icon={<LinkOutlined />} onClick={() => setLinksFor(p)} aria-label="Links" /></Tooltip>
+          <Tooltip title="Crew, hazards and linked records"><Button size="small" icon={<LinkOutlined />} onClick={() => setLinksFor(p)} aria-label="Crew, hazards and linked records" /></Tooltip>
+          {!['closed', 'cancelled'].includes(p.status) && <CrewButton permitId={p.id} name={p.permit_number} crew={p.crew} onChanged={load} />}
           {p.document_id && <Tooltip title="Download permit PDF"><Button size="small" icon={<FilePdfOutlined />} onClick={() => permitService.downloadDocument(p.document_id, `${p.permit_number}.pdf`)} /></Tooltip>}
           {p.editable && p.document_id && <Button size="small" icon={<SendOutlined />} onClick={() => setSubmitDoc({ id: p.document_id, title: `${p.permit_number} — ${p.title}` })}>Send for approval</Button>}
           {['approved', 'suspended'].includes(p.status) && <Button size="small" type="primary" icon={<PlayCircleOutlined />} onClick={() => changeStatus(p, 'activate')}>{p.status === 'suspended' ? 'Resume' : 'Activate'}</Button>}

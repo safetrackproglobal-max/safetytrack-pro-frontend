@@ -45,7 +45,7 @@ export default function SiteCheckPage() {
       <Drawer title="Site check" placement="left" open={menuOpen} onClose={() => setMenuOpen(false)} width={300} rootClassName="hn-drawer">
         <NavList groups={GROUPS} active={tab} onSelect={(g) => go(g.key)} label="Site check sections" />
       </Drawer>
-      {tab === 'check' && <SafetyVisionPanel onOpenIssues={(rid) => history.push(`/site-check?tab=issues&report=${rid}`)} />}
+      {tab === 'check' && <SafetyVisionPanel place={(params.get('location') || '').slice(0, 200)} onOpenIssues={(rid) => history.push(`/site-check?tab=issues&report=${rid}`)} />}
       {tab === 'issues' && <FixList reportId={params.get('report')} focus={params.get('issue')} />}
       {tab === 'readiness' && <Readiness onOpen={(id) => history.push(`/site-check?tab=issues&issue=${id}`)} />}
       {tab === 'reports' && <PastChecks onOpenIssues={(rid) => history.push(`/site-check?tab=issues&report=${rid}`)} />}

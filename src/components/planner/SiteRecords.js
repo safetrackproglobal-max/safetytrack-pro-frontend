@@ -7,7 +7,7 @@ import { plannerService } from '../../services/plannerService';
 import { errorText } from '../../services/siteSafetyService';
 import { count } from './planUtil';
 
-const MANY = { person: 'Employees', worker: 'Contractor workers', contractor: 'Contractors', chemical: 'Chemicals', sds: 'Safety data sheets', equipment: 'Equipment', inspection: 'Inspections', ready_check: 'Ready Checks', incident: 'Incidents', capa: 'Corrective actions', document: 'Documents' };
+const MANY = { person: 'Employees', worker: 'Contractor workers', contractor: 'Contractors', chemical: 'Chemicals', sds: 'Safety data sheets', equipment: 'Equipment', inspection: 'Inspections', vision: 'Photo findings', ready_check: 'Ready Checks', incident: 'Incidents', capa: 'Corrective actions', document: 'Documents' };
 const BURN = { flammable: 'burns', explosive: 'can explode', oxidising: 'feeds a fire', water: 'reacts with water', heat: 'keep cool' };
 
 function AddDialog({ s, kinds, open, onClose, onDone }) {

@@ -8,6 +8,8 @@ import { errorText } from '../../services/siteSafetyService';
 import { COLOUR, DrawMap, SitesMap, pointsOf, toGeometry } from './SiteMap';
 import { count, when } from './planUtil';
 import SiteRecords from './SiteRecords';
+import WindReading, { windText } from './WindReading';
+import { CrewButton } from '../permits/PermitCrew';
 import PhoneAlerts from '../common/PhoneAlerts';
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label, i) => ({ label, value: String(i) }));
@@ -106,7 +108,7 @@ function SiteCard({ s, set, reload, edit, sel, kinds }) {
   const [busy, setBusy] = useState(''); const ref = useRef(null); const st = s.status;
   useEffect(() => { if (sel === s.id) ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, [sel, s.id]);
   const run = async (k, fn, ok) => { setBusy(k); try { set(await fn()); if (ok) message.success(ok); } catch (e) { message.error(errorText(e)); } setBusy(''); };
-  const now = st?.now; const lift = st?.lift_until;
+  const now = st?.now; const lift = st?.lift_until; const own = s.measured ? Math.max(s.measured.gust || 0, s.measured.wind || 0) : 0; const here = !!now && own > now.gust; const gust = here ? own : now?.gust;
   return (
     <section className={`hp-card sw-site ${s.colour}`} ref={ref} data-testid={`site-${s.id}`} aria-label={s.name}>
       <div className="hp-sec-head"><div><h3>{s.name}</h3><p className="sw-state"><i style={{ background: COLOUR[s.colour] }} aria-hidden="true" />{STATE[s.colour]}</p>
@@ -117,15 +119,19 @@ function SiteCard({ s, set, reload, edit, sel, kinds }) {
           <Popconfirm title={`Delete ${s.name} with its alerts?`} onConfirm={() => run('del', () => plannerService.removeSite(s.id), 'Deleted')}><Button icon={<DeleteOutlined />} aria-label={`Delete ${s.name}`} /></Popconfirm></Space></div>
       {s.alerts.length > 0 && <ul className="sw-alerts">{s.alerts.map((a) => <AlertRow key={a.id} a={a} tz={s.tz} reload={reload} />)}</ul>}
       {s.watch && !st && <p className="hp-dim">The first check runs in the next minutes.</p>}
-      {s.watch && now && <><dl className="sw-now"><div className={now.gust >= st.wind_limit.value ? 'bad' : ''}><dt>Gusts now</dt><dd>{n1(now.gust)} m/s</dd><small>limit for lifting {st.wind_limit.value} m/s, {st.wind_limit.source}</small></div>
+      {s.watch && now && <><dl className="sw-now"><div className={gust >= st.wind_limit.value ? 'bad' : ''}><dt>{here ? 'Wind measured on site' : 'Gusts now'}</dt><dd>{n1(gust)} m/s</dd><small>{here ? `at ${clock(utc(s.measured.at), s.tz)}; the weather service says ${n1(now.gust)} m/s; ` : ''}limit for lifting {st.wind_limit.value} m/s, {st.wind_limit.source}</small></div>
         <div><dt>Feels like</dt><dd>{n1(now.feels)} °C</dd><small>{now.sky}</small></div><div><dt>Rain</dt><dd>{n1(now.rain)} mm</dd><small>{now.thunder ? 'thunder now' : 'in the last hour'}</small></div>
         <div className={lift ? '' : 'bad'}><dt>Wind good for lifting</dt><dd>{lift ? `until ${clock(lift, s.tz)}` : 'not now'}</dd><small>by the forecast; measure on site</small></div></dl>
         {st.hours.length > 0 && <Hours st={st} tz={s.tz} />}</>}
+      {s.measured && <p role="status"><b>Measured on site at {clock(utc(s.measured.at), s.tz)}:</b> {windText(s.measured)}{s.measured.by ? ` (${s.measured.by})` : ''}</p>}
+      <div className="sw-tools"><WindReading siteId={s.id} name={s.name} onDone={reload} /><Link to={`/site-check?location=${encodeURIComponent(s.name)}`}><Button>Check a photo of this site</Button></Link></div>
       <h4>Permits and lift plans here now</h4>
       {s.permits.length === 0 ? <p className="hp-dim">None in the next day. Write "{s.name}" in the location of a permit and it appears here.</p>
         : <ul className="sw-permits">{s.permits.map((w) => <li key={`${w.kind}${w.ref_id}`}><div><b>{w.name}</b> {w.title}<small>{w.type}. {w.running ? 'Running' : 'Planned'}{w.start && !w.running ? ` from ${clock(w.start, s.tz, true)}` : ''}{w.end ? ` until ${clock(w.end, s.tz, true)}` : ''}.{w.crane ? ` Crane limit ${w.crane} m/s.` : ''}</small>
           {w.outside && <small className="sw-loose">Part of this work is outside the hours that are watched.</small>}{w.gas && <small className="sw-loose">{w.gas}</small>}{w.over && <small className="sw-loose">This permit is past its end and still open.</small>}</div>
-          {w.how === 'linked' && <Button size="small" onClick={() => run('l', () => plannerService.linkSite(s.id, w.kind, w.ref_id, false))}>Take off</Button>}</li>)}</ul>}
+          {w.kind === 'permit' && <CrewButton permitId={w.ref_id} name={w.name} crew={w.crew} onChanged={reload} />}{w.how === 'linked' && <Button size="small" onClick={() => run('l', () => plannerService.linkSite(s.id, w.kind, w.ref_id, false))}>Take off</Button>}</li>)}</ul>}
+      {s.emergency && <div className="sw-em" data-testid={`emergency-${s.id}`}><div><b>In an emergency</b>{s.emergency.number || s.emergency.assembly || s.emergency.hospital ? <small>{[s.emergency.number && `Call ${s.emergency.number}`, s.emergency.assembly && `meet at ${s.emergency.assembly}`, s.emergency.hospital].filter(Boolean).join(', ')}</small> : null}
+        {s.emergency.missing.length > 0 && <small className="sw-loose">Still open: {s.emergency.missing.join(', ')}</small>}</div><Link to={`/site-emergency/${s.id}`}><Button type={s.emergency.missing.length ? 'primary' : 'default'} ghost={s.emergency.missing.length > 0}>Emergency plan</Button></Link></div>}
       <SiteRecords s={s} kinds={kinds} changed={reload} />
       {s.watch && st && <p className="sw-sources">{st.sources.map((x) => <span key={x.key}><Tag color={x.ok ? 'green' : 'default'}>{x.label}: {x.ok ? (x.at ? clock(x.at, s.tz) : 'no open warning') : 'no data'}</Tag><small>{x.note}</small></span>)}{st.points > 1 && <small>Weather is checked at {st.points} places along this route. The worst one counts.</small>}</p>}
     </section>
@@ -159,7 +165,7 @@ export default function Sites({ p, pro, onCount }) {
         {!pro && <Alert type="info" showIcon message="New sites are part of the Pro plan and higher." />}
         {d.sites.length ? <><SitesMap sites={d.sites} onSelect={(id) => { setSel(null); setTimeout(() => setSel(id), 0); }} /><ul className="sw-key">{Object.entries(STATE).filter(([k]) => d.sites.some((s) => s.colour === k)).map(([k, t]) => <li key={k}><i style={{ background: COLOUR[k] }} aria-hidden="true" />{t}</li>)}</ul></>
           : <Empty description="No site yet. Add the places of this project, for example a station, a plant or a pipeline section. You need a name, a place on the map and the working hours." />}
-        <details className="sw-honest"><summary>What this watch can and cannot see</summary><ul><li>Wind, storm, heat and rain come from a weather service, checked every 15 minutes. The wind is for 10 m above the ground. Measure it at the height of the work.</li><li>Fires are seen by NASA satellites a few times a day and can appear hours late.</li><li>Flood risk is a rain and river forecast. Ground and tailings movement comes from satellite radar every 6 to 12 days, for sites in the satellite monitoring.</li><li>Nothing here can see gas or oxygen in a confined space. It uses the gas tests your people record.</li><li>When data is missing, the site says "not watched". It does not replace a competent person, a wind meter or a gas detector.</li></ul></details></section>
+        <details className="sw-honest"><summary>What this watch can and cannot see</summary><ul><li>Wind, storm, heat and rain come from a weather service, checked every 15 minutes. The wind is for 10 m above the ground. Measure it at the height of the work. A reading you enter counts for 30 minutes, and the higher of the two winds counts.</li><li>Fires are seen by NASA satellites a few times a day and can appear hours late.</li><li>Flood risk is a rain and river forecast. Ground and tailings movement comes from satellite radar every 6 to 12 days, for sites in the satellite monitoring.</li><li>Nothing here can see gas or oxygen in a confined space. It uses the gas tests your people record.</li><li>When data is missing, the site says "not watched". It does not replace a competent person, a wind meter or a gas detector.</li></ul></details></section>
       {d.sites.length > 0 && <PhoneAlerts compact />}
       {d.sites.length > 0 && loose.length > 0 && <section className="hp-card" data-testid="site-loose"><h3>Is this work on one of your sites?</h3><p className="hp-dim">These permits and lift plans are not on a site, so nobody is warned for them.</p>
         <ul className="sw-permits">{loose.map((x) => <li key={`${x.kind}${x.ref_id}`}><div><b>{x.name}</b> {x.title}<small>{x.type}{x.place ? `, ${x.place}` : ''}</small></div><Space wrap><Select aria-label={`Site of ${x.name}`} value={to[`${x.kind}${x.ref_id}`] || x.site_id || d.sites[0].id} onChange={(id) => setTo({ ...to, [`${x.kind}${x.ref_id}`]: id })} options={d.sites.map((s) => ({ value: s.id, label: s.name }))} style={{ minWidth: 160 }} /><Button onClick={() => put(x)}>Put on this site</Button></Space></li>)}</ul></section>}

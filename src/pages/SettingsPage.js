@@ -16,6 +16,7 @@ import dashboardService from '../services/dashboardService';
 import MySignIns from '../components/account/MySignIns';
 import ManagerWeekly from '../components/account/ManagerWeekly';
 import PhoneAlerts from '../components/common/PhoneAlerts';
+import { AlertLanguage } from '../components/common/Words';
 import CompanyModules from '../components/account/CompanyModules';
 import EnterpriseSSO from '../components/enterprise/EnterpriseSSO';
 import AuditTrail from '../components/enterprise/AuditTrail';
@@ -398,6 +399,7 @@ function SettingsPage() {
           )}
         </Card>
         <Card style={{ marginTop: 16 }}><PhoneAlerts /></Card>
+        <div style={{ marginTop: 16 }}><AlertLanguage /></div>
         {(user?.company_id || user?.company_name) && <ManagerWeekly />}
         </>
       ),

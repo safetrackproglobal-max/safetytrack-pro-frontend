@@ -21,10 +21,10 @@ const ReportImage = ({ rid, n }) => {
   return src ? <Image src={src} alt={`Checked picture ${n + 1}`} style={{ borderRadius: 8, maxHeight: 520, objectFit: 'contain' }} /> : <Spin />;
 };
 
-const SafetyVisionPanel = ({ onOpenIssues }) => {
+const SafetyVisionPanel = ({ onOpenIssues, place = '' }) => {
   const [site, setSite] = useState('construction');
   const [ppe, setPpe] = useState(SITE_PPE.construction);
-  const [location, setLocation] = useState('');
+  const [location, setLocation] = useState(place);
   const [busy, setBusy] = useState(false);
   const [rep, setRep] = useState(null);
   const [history, setHistory] = useState([]);
