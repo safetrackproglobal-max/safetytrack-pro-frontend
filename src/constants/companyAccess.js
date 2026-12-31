@@ -8,7 +8,7 @@ export const COMPANY_REQUIRED_TEXT =
 export const COMPANY_ONLY_PATHS = [
   '/today', '/ready-check', '/roll-call', '/site-sign-in', '/inspections', '/capa', '/injury-cases', '/sif', '/satellite',
   '/first-aid', '/ehs-tools', '/contractors', '/competence', '/workplace-voice', '/analytics', '/hse-management', '/esg', '/tasks', '/training',
-  '/chemicals', '/emissions', '/legal-register', '/culture-surveys', '/supplier-evaluation', '/emergency-plans', '/team',
+  '/chemicals', '/emissions', '/legal-register', '/culture-surveys', '/supplier-evaluation', '/emergency-plans', '/team', '/tenders',
 ];
 
 const FREE_TYPES = ['super_admin', 'safetypro', 'safety_pro', 'platform_owner'];

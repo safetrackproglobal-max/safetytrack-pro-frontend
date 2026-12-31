@@ -1,0 +1,32 @@
+.tn-tabs { margin-bottom: 4px; }
+.tn-list { display: grid; gap: 10px; }
+.tn-row { background: #fff; border: 1px solid #dbe4ee; border-radius: 12px; padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr) 150px 220px 36px; gap: 14px; align-items: center; }
+.tn-row > button:first-child { font: inherit; text-align: start; background: none; border: 0; padding: 0; cursor: pointer; color: #1561c9; min-height: 40px; overflow-wrap: anywhere; }
+.tn-row small, .tn-q small, .tn-fact small { display: block; color: #526173; font-size: 12.5px; }
+.tn-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #e6edf5; gap: 2px; margin-bottom: 5px; }
+.tn-bar i { display: block; } .tn-ok { background: #1a7f4b; } .tn-draft { background: #1561c9; } .tn-gap { background: #c2410c; }
+.tn-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-end; margin-bottom: 12px; }
+.tn-top h1 { font-size: 24px; overflow-wrap: anywhere; } .tn-top > div:last-child { display: flex; flex-wrap: wrap; gap: 8px; }
+.tn-filter { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.tn-filter button { font: inherit; background: #fff; border: 1px solid #c3d1e0; border-radius: 12px; padding: 10px 8px; min-height: 64px; cursor: pointer; color: #334155; font-size: 13.5px; }
+.tn-filter b { display: block; font-size: 21px; color: #0f2a43; line-height: 1.2; }
+.tn-filter button[aria-pressed=true] { background: #0f2a43; border-color: #0f2a43; color: #d5e2ef; } .tn-filter button[aria-pressed=true] b { color: #fff; }
+.tn-do { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; } .tn-do p { margin: 0; color: #334155; max-width: 760px; } .tn-do h2 { font-size: 17px; }
+.tn-section { font-size: 16px; margin: 20px 0 8px !important; }
+.tn-q { background: #fff; border: 1px solid #dbe4ee; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+.tn-q header { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; } .tn-q header h3 { font-size: 15.5px; margin: 0; overflow-wrap: anywhere; line-height: 1.45; } .tn-q header h3 span { color: #526173; margin-inline-end: 6px; }
+.tn-q header .ant-tag { margin: 0; flex: none; }
+.tn-answer { white-space: pre-wrap; overflow-wrap: anywhere; color: #1f2d3d; font-size: 15px; line-height: 1.6; margin: 10px 0; }
+.tn-none { color: #526173; margin: 10px 0; }
+.tn-note { border-radius: 8px; padding: 9px 12px; margin: 8px 0; font-size: 14px; overflow-wrap: anywhere; } .tn-miss { background: #fff4e8; color: #7c2d12; } .tn-warn { background: #fdf3d7; color: #5f4500; }
+.tn-note .ant-btn { margin-inline-start: 4px; padding: 0 6px; }
+.tn-src { margin: 6px 0; font-size: 13.5px; } .tn-src summary { cursor: pointer; color: #1561c9; min-height: 26px; } .tn-src ul { margin: 4px 0; padding-inline-start: 18px; color: #334155; } .tn-src li { margin-bottom: 5px; overflow-wrap: anywhere; }
+.tn-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; } .tn-acts small { margin-inline-start: auto; }
+.tn-fact { background: #fff; border: 1px solid #dbe4ee; border-radius: 12px; padding: 12px 16px; display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; } .tn-fact p { margin: 3px 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #1f2d3d; } .tn-fact > div:last-child { flex: none; }
+.tn-hints { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; } .tn-hints .ant-btn { height: auto; min-height: 34px; white-space: normal; text-align: start; }
+.tn-way { margin: 4px 0 12px; } .tn-pages { margin: 14px 0; text-align: center; }
+@media (max-width: 760px) {
+  .tn-row { grid-template-columns: minmax(0, 1fr) 36px; gap: 8px 10px; } .tn-row > :nth-child(1) { grid-area: 1 / 1; } .tn-row > :nth-child(4) { grid-area: 1 / 2; } .tn-row > :nth-child(2), .tn-row > :nth-child(3) { grid-column: 1 / -1; }
+  .tn-filter { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tn-acts .ant-btn { min-height: 40px; } .tn-acts small { margin: 0; width: 100%; }
+  .tn-q header { flex-direction: column-reverse; gap: 6px; }
+}

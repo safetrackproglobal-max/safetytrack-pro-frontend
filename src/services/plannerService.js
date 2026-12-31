@@ -75,7 +75,7 @@ export function saveBlob(blob, name) {
 }
 
 /** Download a file; an error reply arrives as a blob, so its message is read back out. */
-async function fetchFile(call, name) {
+export async function fetchFile(call, name) {
   try {
     saveBlob((await call()).data, name);
   } catch (e) {

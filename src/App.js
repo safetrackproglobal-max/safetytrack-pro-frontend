@@ -259,6 +259,7 @@ const IntegrationsPage = lazyPage(() => import('./pages/IntegrationsPage'));
 const TemplatesPage = lazyPage(() => import('./pages/TemplatesPage'));
 const ReportsPage = lazyPage(() => import('./pages/ReportsPage'));
 const ProjectPlannerPage = lazyPage(() => import('./pages/ProjectPlannerPage'));
+const TendersPage = lazyPage(() => import('./pages/TendersPage'));
 const TemplateMarketplacePage = lazyPage(() => import('./pages/TemplateMarketplacePage'));
 const DocumentControl = lazyPage(() => import('./components/DocumentControl'));
 const DocumentManagementPage = lazyPage(() => import('./pages/DocumentManagementPage'));
@@ -1631,6 +1632,11 @@ const AppContent = () => {
           <ProtectedRoute path="/project-planner">
             <DashboardLayoutWrapper>
               <ProjectPlannerPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+          <ProtectedRoute path="/tenders">
+            <DashboardLayoutWrapper>
+              <TendersPage />
             </DashboardLayoutWrapper>
           </ProtectedRoute>
 
