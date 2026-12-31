@@ -17,11 +17,16 @@ export function InWords({ d, load, children }) {
   const [w, setW] = useState(null); const [state, setState] = useState(''); const k = !d.lang || d.lang === 'en' ? '' : `${d.lang}|${d.title}|${d.text || (d.lines || []).join()}`;
   useEffect(() => {
     if (!k) { setW(null); setState(''); return undefined; }
-    let on = true; setState('wait');
-    load().then((r) => { if (on) { setW(r.words || {}); setState(Object.keys(r.words || {}).length ? 'ok' : 'none'); } }).catch(() => on && setState('none'));
-    return () => { on = false; };
+    let on = true; let t; setState('wait');
+    const ask = (n) => load().then((r) => {
+      if (!on) return;
+      const x = r.words || {}; const more = r.more && n < 3;     // long texts arrive a little later: ask again, at most three times
+      setW(x); setState(more ? 'wait' : Object.keys(x).length ? 'ok' : 'none'); if (more) t = setTimeout(() => ask(n + 1), 6000);
+    }).catch(() => on && setState(n > 1 ? 'ok' : 'none'));
+    ask(1);
+    return () => { on = false; clearTimeout(t); };
   }, [k]); // eslint-disable-line
-  return <Words.Provider value={w}>{state === 'wait' && !w && <p className="hp-dim no-print" role="status">Getting this page in your language. You can read the English now.</p>}{state === 'none' && <Alert className="no-print" type="info" showIcon message="The translation is not available now. This is the English text." style={{ marginBottom: 12 }} />}{children}</Words.Provider>;
+  return <Words.Provider value={w}>{state === 'wait' && <p className="hp-dim no-print" role="status">Getting this page in your language. You can read the English now.</p>}{state === 'none' && <Alert className="no-print" type="info" showIcon message="The translation is not available now. This is the English text." style={{ marginBottom: 12 }} />}{children}</Words.Provider>;
 }
 
 export function AlertLanguage({ onChange }) {
