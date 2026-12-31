@@ -415,7 +415,7 @@ export const HELP_ARTICLES = [
     summary: 'Pro plan and higher, for administrators, HSE staff and supervisors of a company. Upload the questionnaire; the AI answers only from your own records, shows the source of each answer and lists what is missing.',
     steps: [
       'Open Company facts first and write what clients always ask: insurance, certificates, staff numbers, the person responsible for HSE. Give a date to what expires; after it, the fact is no longer used.',
-      'Press New tender. Upload the questionnaire (PDF, Word, Excel, text or picture up to 25 MB) or paste the questions. With one question on each line no AI is needed to read them.',
+      'Press New tender. Upload the questionnaire (PDF, Word, Excel, text or picture up to 25 MB) or paste the questions. A scan is read by our own server; give a clear, straight copy. With one question on each line no AI is needed to read them.',
       'Compare the list with the original. You can change, add and remove questions.',
       'Press "Answer the open questions". Answers come from your company facts, safety figures, record counts, titles of approved documents and earlier confirmed answers. It does not read the inside of your documents.',
       '"Missing information" says what your records do not show. Add it as a company fact and try again, or write the answer yourself.',
@@ -429,7 +429,7 @@ export const HELP_ARTICLES = [
   {
     id: 'data-ai', cat: 'support', title: 'Your data and AI',
     keywords: 'data privacy ai gdpr delete export who sees my data deepseek photos videos',
-    summary: 'Your company controls its records. Text used in AI features is sent to our AI text providers (DeepSeek; Claude for the project planner and the tender helper) after you accept a notice; photos and video are analysed on our own server.',
+    summary: 'Your company controls its records. Text used in AI features is sent to our AI text providers (DeepSeek; Claude for the project planner) after you accept a notice; photos and video are analysed on our own server.',
     steps: ['Read How we use your data for each feature.', 'Ask for a copy or deletion any time by email.'],
     links: [['How we use your data', '/data-use'], ['AI transparency', '/ai-transparency'], ['Privacy policy', '/privacy']],
   },
