@@ -23,7 +23,8 @@ import { live, prepRows, stockOf, when } from './planUtil';
 
 const SiteRun = lazy(() => import('./SiteRun'));          // charts are only loaded when someone opens these tabs
 const Analysis = lazy(() => import('./Analysis'));
-const TABS = ['overview', 'timeline', 'risks', 'ppe', 'control', 'documents', 'site', 'analysis', 'ask', 'audit'];
+const Sites = lazy(() => import('./Sites'));
+const TABS = ['overview', 'timeline', 'risks', 'ppe', 'control', 'documents', 'site', 'sites', 'analysis', 'ask', 'audit'];
 
 const size = (n) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 const money = (n, c) => `${Number(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}${c ? ` ${c}` : ''}`;
@@ -199,6 +200,7 @@ export default function ProjectView({ id, meta, onBack, onEdit, onCompany, refre
   const [offline, setOffline] = useState(null);          // time of the copy on this device, when there is no signal
   const [open, setOpen] = useState(null);                // prep | review | about | share | reviewers
   const [ask, setAsk] = useState(null);
+  const [alerts, setAlerts] = useState(0);                // open live alerts, for the tab
   const [riskOnly, setRiskOnly] = useState('all');
   const [ppeOnly, setPpeOnly] = useState('all');
   const load = useCallback(async () => {
@@ -330,6 +332,7 @@ export default function ProjectView({ id, meta, onBack, onEdit, onCompany, refre
           {TOOL[part] && <p className="hp-tool"><Link to={TOOL[part][0]}>{TOOL[part][1]}</Link></p>}{table(part, part === 'legal' ? { hint: 'The AI can be wrong or out of date about law. Check every line with the authority or a local adviser before you rely on it.' } : {})}</> : none },
         { key: 'documents', label: `Documents${p.documents.length ? ` (${p.documents.length})` : ''}`, children: <Documents p={p} meta={meta} open={setDoc} onProject={setP} refresh={load} ready={ready} seed={seed} /> },
         { key: 'site', label: site?.started_on || p.started_on ? 'Run the project' : 'Start project', children: running },
+        { key: 'sites', label: `Sites & live alerts${alerts ? ` (${alerts})` : ''}`, children: tab === 'sites' && !offline ? <Suspense fallback={<Skeleton active />}><Sites p={p} pro={meta.pro} onCount={setAlerts} /></Suspense> : null },
         { key: 'analysis', label: 'Analysis', children: <Suspense fallback={<Skeleton active />}><Analysis p={p} site={site} openDoc={setDoc} /></Suspense> },
         { key: 'ask', label: 'Ask the planner', children: ready ? <Ask p={p} onProject={setP} toDocument={(text) => { setSeed({ text }); setTab('documents'); }} /> : <Empty description="Add the scope of work first (Overview)." /> },
         { key: 'audit', label: 'Versions & audit', children: tab === 'audit' ? <AuditTab p={p} meta={meta} onProject={setP} locked={readOnly} /> : null },

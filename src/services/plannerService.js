@@ -65,6 +65,15 @@ export const plannerService = {
   schedule: (id, v) => apiPost(`${P}/projects/${Number(id)}/schedule`, v).then((r) => r.data),
   importSchedule: (id, file, options, apply) => { const fd = new FormData(); fd.append('file', file); fd.append('apply', apply ? '1' : '0'); fd.append('options', JSON.stringify(options)); return api.post(`${P}/projects/${Number(id)}/import`, fd, { timeout: 180000 }).then((r) => r.data.data); },
   analysis: (id) => apiGet(`${P}/projects/${Number(id)}/analysis`).then((r) => r.data),
+  sites: (id) => apiGet(`${P}/projects/${Number(id)}/sites`).then((r) => r.data),
+  addSite: (id, v) => apiPost(`${P}/projects/${Number(id)}/sites`, v).then((r) => r.data),
+  saveSite: (sid, v) => apiPut(`${P}/sites/${Number(sid)}`, v).then((r) => r.data),
+  removeSite: (sid) => apiDelete(`${P}/sites/${Number(sid)}`).then((r) => r.data),
+  checkSite: (sid) => api.post(`${P}/sites/${Number(sid)}/check`, {}, { timeout: 90000 }).then((r) => r.data.data),
+  linkSite: (sid, kind, ref_id, on) => (on ? apiPost(`${P}/sites/${Number(sid)}/link`, { kind, ref_id }) : apiDelete(`${P}/sites/${Number(sid)}/link`, { data: { kind, ref_id } })).then((r) => r.data),
+  siteHistory: (id, before) => apiGet(`${P}/projects/${Number(id)}/site-alerts${before ? `?before=${Number(before)}` : ''}`).then((r) => r.data),
+  alert: (aid) => apiGet(`/site-alerts/${Number(aid)}`).then((r) => r.data),
+  answerAlert: (aid, v) => apiPost(`/site-alerts/${Number(aid)}`, v).then((r) => r.data),
   toDocuments: (did) => apiPost(`${P}/documents/${Number(did)}/to-documents`, {}).then((r) => r.data),
 };
 
