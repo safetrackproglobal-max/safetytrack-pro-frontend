@@ -1896,7 +1896,7 @@ async saveAIAssistantMessage(incidentId, message) {
   // ==================== NOTIFICATION MANAGEMENT ====================
 
 
-  async getNotifications() {
+  async getNotifications({ strict = false } = {}) {
   try {
     const response = await api.get('/notifications');
 
@@ -1934,6 +1934,7 @@ async saveAIAssistantMessage(incidentId, message) {
     console.warn('[notifications] Unrecognized response shape:', body);
     return [];
   } catch (error) {
+    if (strict) throw error;
     console.error('❌ Failed to fetch notifications:', error);
     return [];
   }

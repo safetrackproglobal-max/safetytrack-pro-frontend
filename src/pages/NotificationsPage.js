@@ -1,103 +1,43 @@
-// src/pages/NotificationsPage.js
-import React, { useState, useEffect, useCallback } from "react";
-import { useHistory } from "react-router-dom";
-import notificationService from "../services/notificationService";
-import "./NotificationsPage.css"; // Make sure this CSS file exists
+// All notifications: what happened, when, and one press to the page it is about
+import React, { useCallback, useEffect, useState } from 'react';
+import { useHistory } from 'react-router-dom';
+import { Alert, Button, Segmented, Skeleton, Tag } from 'antd';
+import { CheckOutlined, InfoCircleOutlined, WarningOutlined } from '@ant-design/icons';
+import notificationService from '../services/notificationService';
+import './NotificationsPage.css';
+
+const STEP = 30;
+const LEVEL = { critical: ['red', 'Urgent'], high: ['orange', 'Important'] };
+const date = (v) => { const s = String(v || ''); const d = new Date(/Z$|[+-]\d\d:\d\d$/.test(s) ? s : `${s}Z`); return Number.isNaN(d.getTime()) ? null : d; };
+const dayOf = (d) => { const a = new Date(); const b = new Date(a); b.setDate(a.getDate() - 1); return !d ? 'Earlier' : d.toDateString() === a.toDateString() ? 'Today' : d.toDateString() === b.toDateString() ? 'Yesterday' : d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); };
 
 export default function NotificationsPage() {
-  const [notifications, setNotifications] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [rows, setRows] = useState(null); const [err, setErr] = useState(false); const [show, setShow] = useState('all'); const [max, setMax] = useState(STEP); const [busy, setBusy] = useState(false);
   const history = useHistory();
-
-  const fetchNotifications = useCallback(async () => {
-    try {
-      setLoading(true);
-      const data = await notificationService.getNotifications();
-      setNotifications(data || []);
-    } catch (error) {
-      console.error("Failed to fetch notifications:", error);
-      setNotifications([]);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  const markAllAsRead = async () => {
-    try {
-      await notificationService.markAllRead();
-      await fetchNotifications();
-    } catch (error) {
-      console.error("Failed to mark all as read:", error);
-    }
+  const load = useCallback(async () => { setErr(false); try { setRows((await notificationService.getNotifications({ strict: true })) || []); } catch (e) { setErr(true); } }, []);
+  useEffect(() => { load(); }, [load]);
+  const isNew = (n) => !n.read && !n.is_read;
+  const open = (n) => {
+    if (isNew(n)) Promise.resolve(notificationService.markAsRead(n.id)).catch(() => {});
+    history.push(/^\/(?!\/)/.test(n.action_url || '') ? n.action_url : `/notifications/${n.id}`);
   };
-
-  const handleNotificationClick = (notification) => {
-    // Navigate to notification details page
-    history.push(`/notifications/${notification.id}`);
-  };
-
-  useEffect(() => {
-    fetchNotifications();
-  }, [fetchNotifications]);
-
-  const unreadCount = notifications.filter(
-    (n) => !n.read && !n.is_read
-  ).length;
-
-  if (loading) {
-    return <div className="notifications-loading">Loading notifications...</div>;
-  }
-
+  const readAll = async () => { setBusy(true); try { await notificationService.markAllRead(); await load(); } catch (e) { setErr(true); } setBusy(false); };
+  const fresh = (rows || []).filter(isNew).length; const list = (rows || []).filter((n) => show === 'all' || isNew(n)); let day = null;
   return (
-    <div className="notifications-page">
-      <div className="notifications-header">
-        <h1>Notifications</h1>
-        {unreadCount > 0 && (
-          <button onClick={markAllAsRead} className="mark-all-read-btn">
-            Mark all as read ({unreadCount})
-          </button>
-        )}
-      </div>
-
-      {notifications.length === 0 ? (
-        <div className="no-notifications">
-          <p>You don't have any notifications yet.</p>
-        </div>
-      ) : (
-        <div className="notifications-list">
-          {notifications.map((notification) => {
-            const isRead = notification.read || notification.is_read;
-            
-            return (
-              <div
-                key={notification.id}
-                className={`notification-item ${isRead ? "read" : "unread"}`}
-                onClick={() => handleNotificationClick(notification)}
-              >
-                <div className="notification-content">
-                  <div className="notification-header">
-                    <h3>{notification.title}</h3>
-                    {!isRead && <span className="unread-badge">New</span>}
-                  </div>
-                  <p className="notification-message">{notification.message}</p>
-                  <div className="notification-footer">
-                    <span className="notification-date">
-                      {new Date(
-                        notification.created_at || notification.date
-                      ).toLocaleString()}
-                    </span>
-                    {notification.type && (
-                      <span className={`notification-type ${notification.type}`}>
-                        {notification.type}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
+    <div className="nt-page" data-testid="notifications">
+      <div className="nt-head"><h1>Notifications</h1><div>{rows?.length > 0 && <Segmented value={show} onChange={(v) => { setShow(v); setMax(STEP); }} options={[{ value: 'all', label: 'All' }, { value: 'new', label: `New (${fresh})` }]} aria-label="Which notifications" />}
+        {fresh > 0 && <Button icon={<CheckOutlined />} loading={busy} onClick={readAll}>Mark all as read</Button>}</div></div>
+      {err && <Alert type="error" showIcon message="The notifications could not be loaded." action={<Button size="small" onClick={load}>Try again</Button>} style={{ marginBottom: 14 }} />}
+      {!rows ? !err && <Skeleton active paragraph={{ rows: 6 }} /> : !list.length ? <p className="nt-none">{show === 'new' ? 'Nothing new. You have read everything.' : 'No notifications yet.'}</p> : list.slice(0, max).map((n) => {
+        const d = date(n.created_at || n.date); const title = dayOf(d); const head = title !== day; day = title; const [color, word] = LEVEL[n.priority] || []; const warn = n.type === 'warning' || n.type === 'error' || n.priority === 'critical';
+        return (
+          <React.Fragment key={n.id}>{head && <h2>{title}</h2>}
+            <button type="button" className={`nt-row${isNew(n) ? ' new' : ''}${warn ? ' warn' : ''}`} onClick={() => open(n)}>
+              <span className="nt-icon" aria-hidden="true">{warn ? <WarningOutlined /> : <InfoCircleOutlined />}</span>
+              <span className="nt-text"><b>{n.title}</b><span>{n.message}</span></span>
+              <span className="nt-side"><small>{d ? d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }) : ''}</small>{word && <Tag color={color}>{word}</Tag>}{isNew(n) && <Tag color="blue">New</Tag>}</span>
+            </button></React.Fragment>); })}
+      {list.length > max && <Button onClick={() => setMax(max + STEP)} style={{ marginTop: 12 }}>Show older</Button>}
     </div>
   );
 }
