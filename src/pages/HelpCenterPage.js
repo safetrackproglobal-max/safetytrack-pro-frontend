@@ -89,7 +89,7 @@ export default function HelpCenterPage({ embedded = false }) {
           <Card size="small" style={{ marginTop: 16 }}>
             <Text strong>Need a person?</Text>
             <Paragraph style={{ margin: '6px 0 0' }}><MailOutlined /> <a href="mailto:info@safetrackproglobal.com">info@safetrackproglobal.com</a><br />+974 3325 1705<br /><Link to="/contact">Contact form</Link><br /><Link to="/status">System status</Link>: is the service working right now?</Paragraph>
-            <Paragraph type="secondary" style={{ margin: '8px 0 0', fontSize: 12 }}>Response times: we answer every message and reply within 5 minutes. For a problem affecting your whole team, say so in the subject line.</Paragraph>
+            <Paragraph type="secondary" style={{ margin: '8px 0 0', fontSize: 12 }}>Response times: we answer every message and reply within 24 hours. For a problem affecting your whole team, say so in the subject line.</Paragraph>
           </Card>
           <Card size="small" style={{ marginTop: 16 }} title="What's new" data-testid="release-notes">
             <Timeline style={{ marginTop: 8, marginBottom: -16 }} items={RELEASE_NOTES.map(([day, items]) => ({

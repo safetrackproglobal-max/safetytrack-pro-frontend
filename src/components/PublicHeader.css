@@ -21,6 +21,19 @@
 .public-header .mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 46px; height: 46px; border: 1px solid #cfdbe8; border-radius: 6px; background: #fff; color: #0c2340; font-size: 20px; cursor: pointer; }
 .public-header a:focus-visible, .public-header button:focus-visible { outline: 3px solid #e08a00; outline-offset: 2px; }
 
+/* laptops: the same menu, closer together */
+.ph-bar[data-dense="1"] .hn-top { padding: 0 8px; font-size: 14.5px; gap: 5px; }
+.ph-bar[data-dense="1"] .ph-login { padding: 0 8px; }
+.ph-bar[data-dense="2"] .hn-top, .ph-bar[data-dense="3"] .hn-top { padding: 0 7px; font-size: 14px; }
+.ph-bar[data-dense="2"] .hn-caret, .ph-bar[data-dense="3"] .hn-caret { display: none; }
+.ph-bar[data-dense="2"] .ph-logo { font-size: 18px; gap: 7px; }
+.ph-bar[data-dense="2"] .ph-logo img, .ph-bar[data-dense="3"] .ph-logo img { height: 36px; }
+.ph-bar[data-dense="2"] .ph-login, .ph-bar[data-dense="3"] .ph-login { padding: 0 6px; font-size: 14px; }
+.ph-bar[data-dense="2"] .ph-cta, .ph-bar[data-dense="3"] .ph-cta { padding: 0 14px; font-size: 14px; }
+.ph-bar[data-dense="2"] .ph-extra, .ph-bar[data-dense="3"] .ph-extra { gap: 0; }
+.ph-bar[data-dense="2"] .language-selector-btn, .ph-bar[data-dense="3"] .language-selector-btn { padding: 4px 6px; font-size: 14px; }
+.ph-bar[data-dense="3"] .ph-logo > span, .ph-bar[data-dense="3"] .user-name { display: none; }
+
 /* not enough room: logo, one button and the menu button */
 .public-header.compact .mobile-menu-btn { display: inline-flex; }
 .public-header.compact .ph-nav, .public-header.compact .ph-extra, .public-header.tiny .ph-main { position: absolute; top: 0; left: 0; visibility: hidden; pointer-events: none; }

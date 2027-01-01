@@ -4,12 +4,15 @@ import Seo from '../../components/SEO';
 import { SITE_URL } from '../../data/marketingPages';
 import { FREE_TEST } from '../../data/freePracticeTest';
 import { PageHero, Section, FaqList, buildPageJsonLd } from '../marketing/shared';
+import ExamCertificate, { SampleCertificate } from '../marketing/ExamCertificate';
+import { CERT_FAQ, CERT_PLAN, CERT_LIMIT } from '../../data/examCertificate';
 import './library.css';
 
 const PATH = '/csp-practice-exam/free-test';
 export const TEST_FAQS = [
   { q: 'Is this the official CSP exam?', a: 'No. It is an independent practice test. CSP® is a registered mark of BCSP. SafeTrack Pro Global is not affiliated with or endorsed by BCSP, and no credential or CEUs are awarded.' },
-  { q: 'Do I need an account?', a: 'Not for these 10 questions. The full 100-question practice exam is free with an account (one per day). The certificate of completion needs a paid plan.' },
+  { q: 'Do I need an account?', a: 'Not for these 10 questions. The full 100-question practice exam is free with an account (one per day). You also need an account to get the certificate.' },
+  CERT_FAQ,
 ];
 
 export default function PracticeTestPage() {
@@ -33,7 +36,7 @@ export default function PracticeTestPage() {
           <div>
             <b>This page:</b> 10 sample questions with answers, no sign-up.
             <br /><b>With a free account:</b> the full 100-question practice exam (4-hour timer, one attempt per day) with your score for every domain.
-            <br /><b>With a paid plan:</b> a certificate of completion with a QR code anyone can check. It is a practice certificate, not a professional credential.
+            <br /><b>Pass the full exam:</b> get a certificate of completion with a QR code anyone can check. <a href="#certificate">See the certificate</a>
           </div>
           <div className="lib-reg-cta">
             <Link className="lib-btn" to="/signup">Create free account</Link>
@@ -56,13 +59,21 @@ export default function PracticeTestPage() {
             <h2>You scored {score} out of {FREE_TEST.length}</h2>
             <p>{score >= 8 ? 'Strong result. The full exam will show whether you can hold it for four hours.' : 'A good start. The full exam shows your score for every domain.'}</p>
             {weak.length > 0 && <p><b>Study next:</b> {weak.join(', ')}</p>}
-            <p><Link className="lib-btn" to="/signup">Create a free account for the full 100 questions</Link></p>
+            <div className="lib-cert" data-testid="result-certificate">
+              <SampleCertificate />
+              <div>
+                <h3>Want the certificate?</h3>
+                <p>Create a free account and pass the full 100-question exam with 70% or more. This short test gives no certificate.</p>
+                <Link className="lib-btn" to="/signup">Create free account</Link>
+              </div>
+            </div>
             <p>Already registered? <Link to="/exam">Open the full practice exam</Link></p>
-            <p style={{ fontSize: 13, color: '#4a5568' }}>The full exam and your result are free. A certificate of completion is included in paid plans. It is not a professional certification and awards no CEUs.</p>
+            <p style={{ fontSize: 13, color: '#4a5568' }}>{CERT_PLAN} {CERT_LIMIT}</p>
             <p><button type="button" className="lib-btn ghost" onClick={() => { setPicked({}); setI(0); }}>Try again</button></p>
           </div>
         )}
       </Section>
+      <ExamCertificate alt />
       <FaqList faqs={TEST_FAQS} />
     </main>
   );

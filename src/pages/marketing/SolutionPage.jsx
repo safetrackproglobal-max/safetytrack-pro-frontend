@@ -5,6 +5,7 @@ import { productsForDoc } from '../../data/docProductLinks';
 import { PRODUCT_EXTRAS, PRODUCT_STORIES } from '../../data/productExtras';
 import { PHOTOS, PRODUCT_PHOTOS } from '../../data/pagePhotos';
 import Seo from '../../components/SEO';
+import ExamCertificate from './ExamCertificate';
 import YouTubeLite from '../../components/YouTubeLite';
 import {
   SITE_URL,
@@ -81,6 +82,8 @@ export default function SolutionPage({ slug }) {
       />
 
       <Highlights items={page.benefits} title={`Why teams choose ${page.name}`} />
+
+      {slug === 'csp-practice-exam' && <ExamCertificate />}
 
       {page.video && (
         <Section title="See it working">

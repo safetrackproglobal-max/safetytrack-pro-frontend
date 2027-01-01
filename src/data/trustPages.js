@@ -145,7 +145,7 @@ export const TRUST_PAGES = [
         ['Time', 'No limit', '4 hours, then it is submitted automatically'],
         ['How often', 'Any time', 'Free account: one full exam every 24 hours. Paid plans: more, within fair-use limits'],
         ['Result', 'Score and topics to study', 'Score, result band and explanations'],
-        ['Certificate', 'No', 'Certificate of completion with a paid plan, after passing']
+        ['Certificate', 'No', 'Certificate of completion after passing: in your 14 free Professional days or with a paid plan']
       ] } },
       { h: 'How the full exam runs', steps: ['Log in and open AI Documents, then Exams & Verification.', 'Enter the name you want on the result and choose the exam.', 'Answer 100 questions. The timer keeps running; you can move between questions.', 'Submit, or let the timer submit for you.', 'Our server grades the answers. The correct answers are not sent to your browser before you submit.', 'Read the explanations and study the weak topics.'] },
       { h: 'Scoring and result bands', list: ['Pass: 70% or more', 'Bronze: 75% or more', 'Silver: 80% or more', 'Gold: 85% or more', 'Platinum: 90% or more'], p: ['The bands are our own labels for practice results. They are not an industry grade, and they do not predict your score on the real CSP exam.'] },
@@ -156,7 +156,7 @@ export const TRUST_PAGES = [
     ],
     faqs: [
       { q: 'Is this the official CSP exam?', a: 'No. It is an independent practice exam. The official CSP exam is run only by BCSP.' },
-      { q: 'Is the full exam free?', a: 'Yes. A free account can take one full 100-question exam every 24 hours. A paid plan is needed for the certificate of completion.' },
+      { q: 'Is the full exam free?', a: 'Yes. A free account can take one full 100-question exam every 24 hours. The certificate of completion is included in the 14 free Professional days of a new personal account. After that it needs a paid plan.' },
       { q: 'Does the certificate give CEUs?', a: 'No. It is a certificate of completion for a practice exam and carries no CEUs or accreditation.' }
     ],
     links: [['Take the free 10 questions', '/csp-practice-exam/free-test'], ['About the practice exam', '/csp-practice-exam'], ['How AI uses your data', '/ai-transparency']]

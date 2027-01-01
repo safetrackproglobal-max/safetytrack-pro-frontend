@@ -28,10 +28,11 @@ function PublicHeader() {
   // ✅ State for mobile menu drawer
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // The full menu is shown only when everything fits next to each other, in any language and at any zoom.
+  // The full menu is shown whenever everything fits next to each other, in any language and at any zoom.
+  // On laptops it first gets closer together (data-dense 1, 2, 3 in the css); only then the menu button takes over.
   // Otherwise the bar keeps the logo, one button and the menu button, and the rest moves to the side menu.
   const bar = useRef(null);
-  const [small, setSmall] = useState(() => window.innerWidth < 1180);
+  const [small, setSmall] = useState(() => window.innerWidth < 992);
   const [tiny, setTiny] = useState(false); // a very narrow phone with a long word on the button: the button moves to the side menu too
   useLayoutEffect(() => {
     const el = bar.current;
@@ -41,7 +42,13 @@ function PublicHeader() {
       const st = getComputedStyle(el);
       const wide = (p) => Math.ceil(p.getBoundingClientRect().width);
       const edge = parseFloat(st.paddingLeft) + parseFloat(st.paddingRight);
-      setSmall(parts.reduce((w, p) => w + wide(p), 0) + (parts.length - 1) * 12 + edge + 8 > el.clientWidth);
+      const fits = () => parts.reduce((w, p) => w + wide(p), 0) + (parts.length - 1) * 12 + edge + 8 <= el.clientWidth;
+      let dense = 0;
+      el.dataset.dense = '0';
+      while (!fits() && dense < 3) { dense += 1; el.dataset.dense = String(dense); }
+      const ok = fits();
+      if (!ok) el.dataset.dense = '0';
+      setSmall(!ok);
       setTiny(wide(parts[0]) + wide(parts[parts.length - 1]) + 46 + 16 + edge > el.clientWidth);
     };
     fit();
