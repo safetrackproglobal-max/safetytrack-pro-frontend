@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Alert, Button, Card, Checkbox, Col, DatePicker, Empty, Form, Input, InputNumber, Modal, Row, Select, Skeleton, Space, Table, Tag, Typography, message } from 'antd';
 import { AlertOutlined, PlusOutlined, SettingOutlined, TeamOutlined } from '@ant-design/icons';
+import OpRegister from '../../../../components/registers/OpRegister';
 import dayjs from 'dayjs';
 import { apiGet, apiPost, apiPut } from '../../../../services/api';
 
@@ -182,6 +183,13 @@ export const MaritimeSettings = () => {
 };
 
 export const useMaritimeTabs = (enabled) => (enabled ? [
+  { key: 'vessels', label: 'Vessels', children: <OpRegister reg="vessel" /> },
+  { key: 'passage', label: 'Passage plans', children: <OpRegister reg="passage" /> },
+  { key: 'charts', label: 'Charts', children: <OpRegister reg="chart" /> },
+  { key: 'cargo', label: 'Loading and stability', children: <OpRegister reg="cargo" /> },
+  { key: 'ballast', label: 'Ballast water', children: <OpRegister reg="ballast" /> },
+  { key: 'psc', label: 'Port State Control', children: <OpRegister reg="psc" /> },
+  { key: 'rest', label: 'Hours of rest', children: <OpRegister reg="rest" /> },
   { key: 'spaces', label: <span><TeamOutlined /> Enclosed spaces</span>, children: <Spaces /> },
   { key: 'drills', label: <span><AlertOutlined /> Entry & rescue drills</span>, children: <Drills /> },
   { key: 'msettings', label: <span><SettingOutlined /> Limits</span>, children: <MaritimeSettings /> },

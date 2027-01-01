@@ -152,7 +152,12 @@ const solutionLinks = SOLUTIONS.map((p) => [p.name, `/${p.slug}`]);
 page({ url: '/products', title: 'All Safety Software Products | SafeTrack Pro', description: 'Every SafeTrack Pro product in one place: HSE, construction, lifting, permits, inspections, contractors, chemicals, environment, ESG and AI tools, with a page for each.',
   crumbs: [['Home', '/'], ['All products', '/products']],
   body: `<h1>Every SafeTrack Pro product</h1>${H.MODULE_GROUPS.map(([g, slugs]) => `<h2>${esc(g)}</h2>${list(slugs.map((sl) => SOLUTIONS.find((x) => x.slug === sl)).filter(Boolean).map((p) => `<a href="/${p.slug}">${esc(p.name)}</a> - ${esc(p.summary)}`))}`).join('')}<p><a href="/free-safety-tools">Free safety tools</a> <a href="/">Home</a></p>` });
-simple('/features', 'HSE Software Features | SafeTrack Pro Global', 'Every SafeTrack Pro feature: incidents, permits, toolbox talks, worker reporting, documents, AI cameras, environment, compliance and analytics.', 'Features', 'All SafeTrack Pro tools, with a page for each.', solutionLinks);
+const FL = await load('../src/data/featureList.js');
+const flist = (xs) => list(xs.map((f) => `<a href="${f.to}">${esc(f.name)}</a>: ${esc(f.text)}`));
+page({ url: '/features', title: FL.FEATURES_META.title, description: FL.FEATURES_META.description, crumbs: [['Home', '/'], ['Features', '/features']],
+  body: `<h1>${esc(FL.FEATURES_META.h1)}</h1><p>${esc(FL.FEATURES_META.lead)}</p><h2>Core platform features</h2>${FL.CORE_FEATURES.map((f) => `<h3><a href="${f.to}">${esc(f.name)}</a></h3><p>${esc(f.text)}</p><p>${esc(f.details)}</p>${list(f.points.map(esc))}`).join('')}`
+    + `<h2>Made for your industry</h2>${FL.INDUSTRY_FEATURES.map((g) => `<h3><a href="/industries/${g.slug}">${esc(g.name)}</a></h3>${flist(g.items)}`).join('')}<h2>More tools</h2>${flist(FL.MORE_FEATURES)}`
+    + `<h2>Works with the systems you have</h2>${list(FL.INTEGRATIONS.map((x) => `<strong>${esc(x.name)}</strong>: ${esc(x.text)}. ${esc(x.how)}`))}<p>${esc(FL.INTEGRATIONS_NOTE)}</p>${links([['All products', '/products'], ['Pricing', '/pricing'], ['Request a demo', '/demo'], ['Home', '/']])}` });
 // pricing: plan facts come from the maintained help articles (plan cards live in PricingPage.js and depend on the user)
 { const arts = ['plans-prices', 'promo-code'].map((id) => HD.HELP_ARTICLES.find((a) => a.id === id)).filter(Boolean);
   page({ url: '/pricing', title: 'Pricing and Plans | SafeTrack Pro Global', description: 'SafeTrack Pro plans and prices by country, from the free plan to Pro and Enterprise. See what each plan adds: users, AI limits, certificates and support.',

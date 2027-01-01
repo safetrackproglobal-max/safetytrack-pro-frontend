@@ -1,0 +1,29 @@
+.op-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+.op-h { margin: 0 0 4px; font-size: 19px; color: #0f172a; }
+.op-intro { margin: 0; max-width: 74ch; color: #475569; }
+.op-list, .op-sum { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 12px; margin-bottom: 14px; align-items: start; }
+.op-card { padding: 14px 16px; border: 1px solid #dbe3ee; border-left: 5px solid #cbd5e1; border-radius: 10px; background: #fff; color: #334155; min-width: 0; overflow-wrap: anywhere; }
+.op-stop { border-left-color: #cf1322; }
+.op-late { border-left-color: #d46b08; }
+.op-soon { border-left-color: #d4a106; }
+.op-ok { border-left-color: #389e0d; }
+.op-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+.op-head .ant-tag { margin: 0; white-space: normal; flex-shrink: 0; max-width: 60%; }
+.op-title { font-size: 16px; color: #0f172a; }
+.op-says { margin: 0 0 8px; padding-left: 18px; color: #1e293b; }
+.op-says li { margin-bottom: 2px; }
+.op-facts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
+.op-k { color: #616b78; }
+.op-acts { margin-top: 10px; }
+.op-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 12px; }
+.op-tools .ant-input-affix-wrapper { max-width: 320px; }
+.op-label { display: block; margin-bottom: 4px; font-weight: 600; color: #1e293b; }
+.op-small { display: block; font-size: 13px; color: #475569; }
+.op-hint { margin-top: 3px; font-size: 13px; color: #616b78; }
+.op-many { display: grid; gap: 6px; }
+.op-line { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; padding: 10px; border-radius: 8px; background: #f8fafc; }
+.op-line-n { min-width: 20px; padding-top: 26px; font-weight: 700; color: #616b78; }
+.op-table { overflow-x: auto; }
+.op-table table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.op-table th, .op-table td { padding: 5px 8px; border-bottom: 1px solid #e5eaf1; text-align: left; }
+@media (max-width: 600px) { .op-top { flex-direction: column; } .op-line-n { padding-top: 0; } }

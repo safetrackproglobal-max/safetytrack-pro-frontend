@@ -1,6 +1,7 @@
 // CAPA & actions: one tracker for every open action in the platform, the CAPA cycle (problem -> 5 whys / root cause ->
 // corrective + preventive action -> done with evidence -> effectiveness check by someone else) and repeat problems.
 // Audit ready button: one PDF audit pack / ZIP export from the modules the user picks. Data: /api/capa/*, /api/audit-pack*.
+import { WorkOrderLine } from '../components/enterprise/Connections';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 import {
@@ -125,6 +126,7 @@ const CapaDrawer = ({ id, people, onClose, onChanged }) => {
   return (
     <Drawer open onClose={onClose} width={760} title={<span>{c.number} <StateTag s={c.state} /> <Tag color={PRIO[c.priority]}>{c.priority}</Tag>{c.cycles > 1 && <Tag color="volcano">cycle {c.cycles}</Tag>}</span>}>
       <Title level={5} style={{ marginTop: 0 }}>{c.title}</Title>
+      <WorkOrderLine capa={c.id} />
       <Descriptions size="small" column={{ xs: 1, md: 3 }} style={{ marginBottom: 12 }}>
         <Descriptions.Item label="Owner">{c.owner || '-'}</Descriptions.Item>
         <Descriptions.Item label="Due">{fmtD(c.due_date)}</Descriptions.Item>

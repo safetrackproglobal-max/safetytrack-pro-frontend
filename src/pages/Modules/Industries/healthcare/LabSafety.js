@@ -7,6 +7,7 @@ import {
   Space, Statistic, Table, Tabs, Tag, Typography, message,
 } from 'antd';
 import { AlertOutlined, DownloadOutlined, ExperimentOutlined, MedicineBoxOutlined, PlusOutlined, SafetyOutlined } from '@ant-design/icons';
+import OpRegister, { InfectionsPage } from '../../../../components/registers/OpRegister';
 import dayjs from 'dayjs';
 import api, { apiGet, apiPost, apiPut, apiDelete } from '../../../../services/api';
 
@@ -310,6 +311,8 @@ const LabSafety = () => {
 };
 
 export const useHealthcareTabs = (enabled) => (enabled ? [
+  { key: 'infections', label: 'Infections', children: <InfectionsPage /> },
+  { key: 'hand-hygiene', label: 'Hand hygiene', children: <OpRegister reg="hygiene" /> },
   { key: 'lab', label: <span><ExperimentOutlined /> Lab safety</span>, children: <LabSafety /> },
 ] : []);
 

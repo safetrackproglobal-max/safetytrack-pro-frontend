@@ -535,6 +535,66 @@ export const HELP_ARTICLES = [
     links: [['Settings > API & webhooks', '/settings/api']],
   },
   {
+    id: 'registers', cat: 'company-tools', title: 'Ship, aviation, PPE, recall and infection registers',
+    keywords: 'maritime vessel ballast port state control psc stability cargo passage plan chart rest hours aviation pilot currency tool control ppe stock helmet expiry recall hand hygiene infection outbreak register',
+    summary: 'Each register has a built-in check. It works out the result when you save, and tells the HSE team when something gets worse.',
+    steps: [
+      'Ships: open HSE > Maritime. Add each ship under Vessels first. Then add passage plans, charts, loading plans, ballast water, port inspections and hours of rest.',
+      'Aviation: open HSE > Aviation. Log flights and simulator sessions to see who is current. Sign tools out and in under Tool control.',
+      'PPE: open HSE > General Industry > PPE stock. Write what is in the store, then give items out to people.',
+      'Recalls: open Inspections > Recalls and enter the notice. We show the machines in your register that fit. You choose which ones to take out of service.',
+      'Hospitals: open HSE > Healthcare for hand hygiene rounds, infection counts and outbreaks.',
+      'Crew and pilot certificates with end dates are in the competence matrix.',
+    ],
+    notes: [
+      'Stability and under-keel figures are a first check. The approved loading instrument, the stability booklet, official charts and the master decide.',
+      'Pilot currency follows the rule of 3 take-offs and 3 landings in 90 days. Your authority or your operations manual can ask for more.',
+      'Workers see only their own hours of rest, flights and PPE. Write no patient names in the hospital registers.',
+    ],
+    links: [['Maritime', '/hse-management/industry/maritime?tab=vessels'], ['Aviation', '/hse-management/industry/aviation?tab=pilots'], ['PPE', '/hse-management/industry/general?tab=ppe'], ['Recalls', '/inspections?tab=recalls'], ['Infections', '/hse-management/industry/healthcare?tab=infections']],
+  },
+  {
+    id: 'law-updates', cat: 'company-tools', title: 'Follow new laws and legal dates',
+    keywords: 'regulation regulatory update alert law change osha epa msha faa coast guard eu reach uk legislation compliance calendar deadline legal register',
+    summary: 'SafeTrack reads the official publications of the United States, the European Union and the United Kingdom twice a day. It tells your HSE team about new texts on your subjects.',
+    steps: [
+      'Open EHS tools > Legal register > Law updates and press Choose what to follow.',
+      'Choose the sources and subjects. Add words if you always want to see texts with them.',
+      'For each text press Applies to us or Not for us. A text that applies goes into your legal register, ready to evaluate.',
+      'Open Calendar to see evaluations, laws that come into force, comment dates and yearly reports.',
+    ],
+    notes: ['We find texts by publisher, subject and words in the title. A text can be missed, so keep your other sources.', 'For other countries, add the laws to the register yourself.', 'This is not legal advice. Check dates with the authority.'],
+    links: [['Law updates', '/ehs-tools?tab=legal-register&view=updates'], ['Calendar', '/ehs-tools?tab=legal-register&view=calendar']],
+  },
+  {
+    id: 'scheduled-reports', cat: 'company-tools', title: 'Send a report by e-mail on a schedule',
+    keywords: 'automatic report weekly monthly quarterly email pdf stakeholders regulator schedule',
+    summary: 'Supervisors, managers and administrators can have a PDF report made and sent every week, month or quarter.',
+    steps: ['Open Settings > Scheduled reports and press Add.', 'Choose what goes in, how often, and who gets it.', 'Press Send it to me now to check the report first. Only you get this one.'],
+    notes: ['The report goes to every address you write, also outside your company. Check the addresses well.', 'It counts records of the period that ended. It does not hold medical details.'],
+    links: [['Scheduled reports', '/settings/reports']],
+  },
+  {
+    id: 'it-connections', cat: 'it-admin', title: 'Connect chat, HR, ERP, maintenance and badge systems',
+    keywords: 'slack teams google chat channel sap oracle dynamics successfactors business central hr erp cmms work order badge turnstile access control sync integration connection',
+    summary: 'Under Settings > Connections the company administrator links SafeTrack to the systems the company already uses. Chat channels are in every company plan. The other connections are part of the Enterprise plan.',
+    steps: [
+      'Chat: choose Slack, Microsoft Teams or Google Chat, paste the address of the channel and choose the topics. Press Send a test.',
+      'HR and ERP: choose your system, fill in the address and the sign-in details, then press Read a sample. Check which field is which, and choose how often it is read.',
+      'Maintenance: fill in the address that makes a work order. New corrective actions and equipment taken out of service are sent there. If you add the address that shows a work order, we also read its state.',
+      'Badge readers: choose the gate and give the address you get to the people who look after your badge system. Entries and exits become site sign-ins and count in the roll call.',
+    ],
+    notes: [
+      'One event gives one message in a channel, not one for each person. Notices about a person\'s health go out without details, and reports from the anonymous voice line are never sent.',
+      'A list never gives access rights. It can switch off people who left, but never an administrator, and never many people at once.',
+      'Details you change here stay, until they change in the other system.',
+      'When a work order is done in the other system, the person in charge is asked to check the fix. SafeTrack does not close the action by itself.',
+      'The ready-made settings use the standard field names that SAP, Oracle and Microsoft publish. Your system can differ, so read a sample first.',
+      'A connection that fails is tried again. Administrators are told after 3 failures, and it is switched off after 20 in a row.',
+    ],
+    links: [['Settings > Connections', '/settings/connections']],
+  },
+  {
     id: 'it-webhooks', cat: 'it-admin', title: 'Get webhooks when something changes',
     keywords: 'webhook events signature hmac sha256 verify retries deliveries failing paused integration notification push',
     summary: 'SafeTrack sends a signed HTTPS POST to your address when something changes in your company.',
@@ -830,6 +890,14 @@ export const HELP_ARTICLES = [
 
 // What's new: only things that are live. Newest first. Keep each line short and true.
 export const RELEASE_NOTES = [
+  ['2027-01-01', [
+    'Connections: send notices to Slack, Microsoft Teams or Google Chat. Enterprise companies can also link HR and ERP lists, maintenance work orders and badge readers.',
+    'Maritime: vessels, passage plans, charts, loading and stability, ballast water, Port State Control and hours of rest.',
+    'Aviation: pilot log with the 90-day rule, and tool control.',
+    'PPE stock and handing out, equipment recalls, hand hygiene, infections and outbreaks.',
+    'Law updates from official US, EU and UK sources, and a calendar of legal dates.',
+    'Reports by e-mail every week, month or quarter.',
+  ]],
   ['2026-12-28', [
     'AI documents: every document type opens its own full template. Permits for over 60 jobs were rebuilt. There are 22 new forms, such as COSHH, manual handling, lone working, fire risk, Take 5 and lifting plan. Your company name and logo appear on AI-written documents too.',
     'PDF editor: pictures, find text with highlight all, watermark, page numbers, header and footer, and merging another PDF.',

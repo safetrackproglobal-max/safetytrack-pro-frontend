@@ -24,6 +24,8 @@ import CompanyRoles from '../components/enterprise/CompanyRoles';
 import OrgStructure from '../components/enterprise/OrgStructure';
 import BulkImport from '../components/enterprise/BulkImport';
 import ApiAndWebhooks from '../components/enterprise/ApiAndWebhooks';
+import Connections from '../components/enterprise/Connections';
+import OpRegister from '../components/registers/OpRegister';
 
 const { Text, Title, Paragraph } = Typography;
 const TABS = ['general', 'security', 'notifications'];
@@ -56,7 +58,7 @@ function SettingsPage() {
   const history = useHistory();
   const { tab } = useParams();
   const isCompanyAdmin = user?.user_type === 'admin' && !!(user?.company_id || user?.company_name);
-  const activeTab = TABS.includes(tab) || (['sections', 'enterprise', 'roles', 'sites', 'import', 'api', 'audit'].includes(tab) && isCompanyAdmin) ? tab : 'general';
+  const activeTab = TABS.includes(tab) || tab === 'reports' || (['sections', 'enterprise', 'roles', 'sites', 'import', 'connections', 'api', 'audit'].includes(tab) && isCompanyAdmin) ? tab : 'general';
   const [generalForm] = Form.useForm();
   const [passwordForm] = Form.useForm();
   const [savingGeneral, setSavingGeneral] = useState(false);
@@ -404,6 +406,9 @@ function SettingsPage() {
         </>
       ),
     },
+    ...((user?.company_id || user?.company_name) ? [{
+      key: 'reports', label: <span><SaveOutlined /> Scheduled reports</span>, children: <OpRegister reg="report" />,
+    }] : []),
     ...(isCompanyAdmin ? [{
       key: 'sections', label: <span><AppstoreOutlined /> Sections</span>, children: <CompanyModules />,
     }, {
@@ -418,6 +423,9 @@ function SettingsPage() {
     }, {
       key: 'import', label: <span><SaveOutlined /> Import</span>,
       children: <BulkImport />,
+    }, {
+      key: 'connections', label: <span><AppstoreOutlined /> Connections</span>,
+      children: <Connections />,
     }, {
       key: 'api', label: <span><KeyOutlined /> API &amp; webhooks</span>,
       children: <ApiAndWebhooks />,

@@ -1,17 +1,7 @@
-import React, { useState } from "react";
-export default function IntegrationsPage() {
-  const [status, setStatus] = useState({});
-  const connectERP = async () => {
-    // OAuth flow or API key exchange, handled via backend
-    const res = await fetch("/api/integrations/erp/connect", { method: "POST", headers: { Authorization: `Bearer ${localStorage.token}` } });
-    setStatus(s => ({ ...s, erp: res.ok ? "Connected" : "Error" }));
-  };
+// Old address of the connections: they live under Settings > Connections.
+import { Redirect } from 'react-router-dom';
+import React from 'react';
 
-  return (
-    <div>
-      <h2>Third-Party Integrations</h2>
-      <button onClick={connectERP}>Connect ERP</button> <span>{status.erp}</span>
-      {/* Repeat for HR, compliance, etc. */}
-    </div>
-  );
+export default function IntegrationsPage() {
+  return <Redirect to="/settings/connections" />;
 }

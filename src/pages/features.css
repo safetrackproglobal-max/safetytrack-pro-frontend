@@ -1,0 +1,11 @@
+.ft-jump { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 22px; }
+.ft-jump a, .ft-all { color: var(--blue); font-weight: 600; }
+.ft section[id] { scroll-margin-top: 90px; }
+.ft-core { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 18px; }
+.ft .hm-card h3 a { color: var(--navy); text-decoration: none; }
+.ft .hm-card h3 a:hover { text-decoration: underline; }
+.ft-lead { font-weight: 600; color: var(--ink); }
+.ft-points { margin: 10px 0 0; padding-left: 20px; color: var(--ink); }
+.ft-points li { margin-bottom: 3px; }
+.ft-more { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); column-gap: 32px; }
+.ft-note { margin-top: 20px; max-width: 80ch; font-size: 14px; color: var(--soft); }

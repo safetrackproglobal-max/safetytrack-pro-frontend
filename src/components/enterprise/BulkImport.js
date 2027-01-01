@@ -11,6 +11,7 @@ const KINDS = [
   { value: 'sites', label: 'Sites', hint: 'Name is needed. Put regions above their sites; "parent" is the name of the unit it sits under.' },
   { value: 'equipment', label: 'Equipment', hint: 'Name is needed. Each item gets the next tag number and its own QR code.' },
   { value: 'contractors', label: 'Contractors', hint: 'Firm name is needed. Firms are added as pending, for approval as usual.' },
+  { value: 'training', label: 'Training', hint: 'The course and the person are needed (e-mail, staff ID or name). The person must be in SafeTrack already. Records go into the competence matrix.' },
 ];
 
 export default function BulkImport() {
@@ -41,7 +42,7 @@ export default function BulkImport() {
   const cols = shown && shown.rows.length ? Object.keys(shown.rows.reduce((a, r) => ({ ...a, ...r.data }), {})) : [];
   return (
     <Card title="Import from a spreadsheet">
-      <Paragraph type="secondary">Add many people, sites, equipment items or contractors at once from a CSV or Excel file (up to 2000 rows). You see every row checked first; nothing is saved until you press Import. Column names are matched loosely, so your own headings usually work.</Paragraph>
+      <Paragraph type="secondary">Add many people, sites, equipment items, contractors or training records at once from a CSV or Excel file (up to 2000 rows). You see every row checked first; nothing is saved until you press Import. Column names are matched loosely, so your own headings usually work.</Paragraph>
       <Space direction="vertical" style={{ width: '100%' }}>
         <Segmented value={kind} onChange={(v) => { setKind(v); setPreview(null); setDone(null); setFile(null); }} options={KINDS.map(({ value, label }) => ({ value, label }))} />
         <Text type="secondary">{k.hint}</Text>

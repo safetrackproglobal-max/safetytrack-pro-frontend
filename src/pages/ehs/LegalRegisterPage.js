@@ -1,9 +1,11 @@
 // Legal and other requirements: what applies, who owns it, evaluated on a schedule with evidence. A gap becomes a CAPA action.
 // Data: /api/legal*.
 import React, { useCallback, useEffect, useState } from 'react';
-import { Button, Card, Checkbox, Col, Drawer, Form, Input, InputNumber, Modal, Popconfirm, Row, Select, Skeleton, Space, Statistic, Table, Tag, Timeline, Typography, message } from 'antd';
+import { useHistory, useLocation } from 'react-router-dom';
+import { Button, Card, Checkbox, Col, Drawer, Form, Input, InputNumber, Modal, Popconfirm, Row, Select, Skeleton, Space, Statistic, Table, Tabs, Tag, Timeline, Typography, message } from 'antd';
 import { BookOutlined, PlusOutlined } from '@ant-design/icons';
 import { apiDelete, apiGet, apiPost, apiPut } from '../../services/api';
+import { LawUpdates, LegalCalendar } from './LawUpdates';
 import { errText, Flags, fmt, OwnerDue, ownerDuePayload, PageHead, page } from './common';
 
 const { Text, Paragraph } = Typography;
@@ -68,6 +70,9 @@ const EvalModal = ({ rec, meta, onClose, onSaved }) => {
 };
 
 export default function LegalRegisterPage() {
+  const loc = useLocation(); const hist = useHistory();
+  const view = new URLSearchParams(loc.search).get('view') || 'register';
+  const go = (k) => { const p = new URLSearchParams(loc.search); p.set('view', k); hist.replace(`${loc.pathname}?${p}`); };
   const [d, setD] = useState(null);
   const [edit, setEdit] = useState({ open: false, rec: null });
   const [evalRec, setEvalRec] = useState(null);
@@ -85,6 +90,10 @@ export default function LegalRegisterPage() {
     <div style={page}>
       <PageHead icon={<BookOutlined />} title="Legal register" text="The laws and standards that apply to you, evaluated on a schedule with evidence. Gaps become tracked actions."
         extra={d.can_manage && <Space wrap><Button onClick={() => setLib(true)}>Add from library</Button><Button type="primary" icon={<PlusOutlined />} onClick={() => setEdit({ open: true, rec: null })}>Add</Button></Space>} />
+      <Tabs activeKey={['updates', 'calendar'].includes(view) ? view : 'register'} onChange={go} items={[{ key: 'register', label: 'Your requirements' }, { key: 'updates', label: 'Law updates' }, { key: 'calendar', label: 'Calendar' }]} />
+      {view === 'updates' && <LawUpdates onRegister={load} />}
+      {view === 'calendar' && <LegalCalendar />}
+      {!['updates', 'calendar'].includes(view) && <>
       <Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
         <Col xs={12} md={6}><Card size="small"><Statistic title="Requirements" value={d.stats.total || 0} /></Card></Col>
         <Col xs={12} md={6}><Card size="small"><Statistic title="Compliant (of assessed)" value={d.stats.compliance_pct ?? '–'} suffix={d.stats.compliance_pct != null ? '%' : ''} /></Card></Col>
@@ -107,6 +116,7 @@ export default function LegalRegisterPage() {
             <Popconfirm title="Remove from the register?" onConfirm={async () => { await apiDelete(`/legal/${o.id}`).catch((e) => message.error(errText(e))); load(); }}><Button type="link" danger>Remove</Button></Popconfirm>
           </Space> }] : []),
         ]} />
+      </>}
       <EditDrawer open={edit.open} rec={edit.rec} meta={d} onClose={() => setEdit({ open: false, rec: null })} onSaved={() => { setEdit({ open: false, rec: null }); load(); }} />
       <EvalModal rec={evalRec} meta={d} onClose={() => setEvalRec(null)} onSaved={() => { setEvalRec(null); load(); }} />
       <Modal open={lib} onCancel={() => setLib(false)} onOk={addLib} okButtonProps={{ disabled: !picked.length }} okText={`Add ${picked.length || ''}`} title="Starter library" width={760}>

@@ -9,6 +9,7 @@ import {
   CheckCircleFilled, ExclamationCircleFilled, CloseCircleFilled, QuestionCircleFilled, PlusOutlined, AlertOutlined, AuditOutlined, LineChartOutlined,
   SafetyCertificateOutlined, SettingOutlined,
 } from '@ant-design/icons';
+import OpRegister from '../../../../components/registers/OpRegister';
 import dayjs from 'dayjs';
 import { useHistory, useLocation } from 'react-router-dom';
 import api from '../../../../services/api';
@@ -319,6 +320,8 @@ function Tab({ which }) {
 }
 
 export const useAviationTabs = (enabled) => (enabled ? [
+  { key: 'pilots', label: 'Pilot currency', children: <OpRegister reg="flight" /> },
+  { key: 'tools-control', label: 'Tool control', children: <OpRegister reg="tool" /> },
   { key: 'sms', label: <span><SafetyCertificateOutlined /> SMS readiness</span>, children: <Tab which="sms" /> },
   { key: 'sms-reports', label: <span><AlertOutlined /> Safety reports</span>, children: <Tab which="sms-reports" /> },
   { key: 'sms-hazards', label: <span><AuditOutlined /> Hazard register</span>, children: <Tab which="sms-hazards" /> },

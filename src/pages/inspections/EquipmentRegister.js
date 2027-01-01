@@ -9,6 +9,7 @@ import dayjs from 'dayjs';
 import { PlusOutlined, PrinterOutlined, QrcodeOutlined, ReloadOutlined, SafetyOutlined, StopOutlined } from '@ant-design/icons';
 import equipmentService, { eqErr } from '../../services/equipmentRegisterService';
 import { MaintenanceCard, ServiceDueList } from '../../components/equipment/EquipmentMaintenance';
+import { WorkOrderLine } from '../../components/enterprise/Connections';
 
 const { Text, Paragraph } = Typography;
 const LEVEL_COLOR = { green: 'green', orange: 'orange', red: 'red', grey: 'default' };
@@ -103,6 +104,7 @@ const ItemDrawer = ({ id, canManage, onClose, onChanged, onEdit, onOpenInspectio
     <Drawer open onClose={onClose} width={Math.min(760, window.innerWidth)} title={`${e.tag_no} · ${e.name}`}
       extra={canManage && <Button onClick={() => onEdit(e)}>Edit</Button>}>
       <StateBanner e={e} />
+      <WorkOrderLine equipment={e.id} />
       <Space wrap style={{ marginBottom: 12 }}>
         {e.status !== 'retired' && <Button type="primary" icon={<SafetyOutlined />} onClick={inspect}>Inspect now</Button>}
         {e.status === 'in_service' && <Button danger icon={<StopOutlined />} onClick={() => setStop({ status: 'out_of_service', title: 'Take out of service' })}>Take out of service</Button>}

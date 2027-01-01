@@ -1,5 +1,6 @@
 // Inspections & checklists: run a checklist on a phone (autosave, photos, signature), automatic actions for failed items,
 // company checklists, schedules with reminders and insights. Data: /api/inspections/* (company-scoped on the server).
+import OpRegister from '../components/registers/OpRegister';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 import {
@@ -707,6 +708,7 @@ const InspectionsPage = () => {
     { key: 'history', label: <span><UnorderedListOutlined /> Inspections</span>, children: <History refreshKey={refreshKey} staff={staff} onOpen={openInspection} /> },
     { key: 'actions', label: <span><ToolOutlined /> Actions</span>, children: <Actions refreshKey={refreshKey} people={people} onOpenInspection={openInspection} /> },
     { key: 'equipment', label: <span><QrcodeOutlined /> Equipment</span>, children: <EquipmentRegister lib={lib} openEq={openEq} setOpenEq={(id) => setParam('eq', id)} onOpenInspection={openInspection} refreshKey={refreshKey} /> },
+    { key: 'recalls', label: 'Recalls', children: <OpRegister reg="recall" /> },
     { key: 'checklists', label: <span><SnippetsOutlined /> Checklists</span>, children: staff ? <Checklists lib={lib} onReload={loadLib} onUse={startFrom} /> : (
       <Card style={{ borderRadius: 16 }}>
         <Row gutter={[12, 12]}>

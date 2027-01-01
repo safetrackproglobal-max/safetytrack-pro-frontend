@@ -65,6 +65,9 @@ const BY_INDUSTRY = {
     ] },
   ],
   general: [
+    { key: 'g-ppe', label: 'PPE', icon: <SafetyOutlined />, items: [
+      i('ppe', 'PPE stock and handing out', 'Who has what, and until when', <SafetyOutlined />),
+    ] },
     { key: 'g-machines', label: 'Machines', icon: <ToolOutlined />, items: [
       i('lockout', 'Machine lockout', 'Isolation steps per machine', <LockOutlined />),
       i('guarding', 'Guarding', 'Guard checks and findings', <ToolOutlined />),
@@ -127,11 +130,25 @@ const BY_INDUSTRY = {
     { key: 'g-clinical', label: 'Lab and clinical', icon: <MedicineBoxOutlined />, items: [
       i('board', 'Lab readiness', 'What needs attention', <ExperimentOutlined />),
       i('exposures', 'Sharps and exposures', 'Exposure clock and follow-up', <MedicineBoxOutlined />),
+      i('infections', 'Infections and outbreaks', 'Rates, cases and measures', <ExperimentOutlined />),
+      i('hand-hygiene', 'Hand hygiene', 'Observation rounds and compliance', <SafetyOutlined />),
       i('agents', 'Biological agents', 'Agents and containment', <SafetyOutlined />),
       i('lab', 'Lab safety', 'Checks and equipment', <ExperimentOutlined />),
     ] },
   ],
   maritime: [
+    { key: 'g-voyage', label: 'Ship and voyage', icon: <GlobalOutlined />, items: [
+      i('vessels', 'Vessels', 'Ships, limits and certificates', <GlobalOutlined />),
+      i('passage', 'Passage plans', 'Distance, arrival, water under the keel', <AimOutlined />),
+      i('charts', 'Charts and publications', 'Corrected to the last notice', <BookOutlined />),
+      i('cargo', 'Loading and stability', 'Hold limits and GM', <InboxOutlined />),
+    ] },
+    { key: 'g-rules', label: 'Inspections and crew', icon: <AuditOutlined />, items: [
+      i('psc', 'Port State Control', 'Deficiencies until put right', <AuditOutlined />),
+      i('ballast', 'Ballast water', 'Record of every operation', <CloudOutlined />),
+      i('rest', 'Hours of rest', 'Daily and weekly rest of the crew', <TeamOutlined />),
+      { key: 'm-stcw', label: 'STCW certificates', hint: 'Crew certificates and end dates', icon: <SafetyCertificateOutlined />, to: '/competence' },
+    ] },
     { key: 'g-vessel', label: 'Enclosed spaces', icon: <TeamOutlined />, items: [
       i('spaces', 'Enclosed spaces', 'Entry with atmosphere tests', <TeamOutlined />),
       i('drills', 'Entry and rescue drills', 'Drills and due dates', <AlertOutlined />),
@@ -168,6 +185,11 @@ const BY_INDUSTRY = {
     ] },
   ],
   aviation: [
+    { key: 'g-crew', label: 'Pilots and tools', icon: <TeamOutlined />, items: [
+      i('pilots', 'Pilot log and currency', 'Flights, simulator, 90-day rule', <TeamOutlined />),
+      i('tools-control', 'Tool control', 'Signed out, signed in, missing', <ToolOutlined />),
+      { key: 'av-cert', label: 'Licences, medicals and checks', hint: 'End dates for every person', icon: <SafetyCertificateOutlined />, to: '/competence' },
+    ] },
     { key: 'g-sms', label: 'Safety management (SMS)', icon: <SafetyCertificateOutlined />, items: [
       i('sms', 'SMS readiness', 'ICAO elements and their evidence', <SafetyCertificateOutlined />),
       i('sms-reports', 'Safety reports', 'Occurrences and hazards, confidential or anonymous', <AlertOutlined />),

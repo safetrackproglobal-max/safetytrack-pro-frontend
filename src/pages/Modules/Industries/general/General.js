@@ -3,6 +3,7 @@
 // zone with the effect of each control. Data: /api/mfg/* and /api/wh/*; the lifting equation runs in the browser.
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert, Button, Card, Col, DatePicker, Empty, Form, Input, InputNumber, Modal, Radio, Row, Select, Space, Table, Tag, Typography, message } from 'antd';
+import { PpePage } from '../../../../components/registers/OpRegister';
 import dayjs from 'dayjs';
 import { BuildOutlined, CarOutlined, DeleteOutlined, InboxOutlined, LockOutlined, PlusOutlined, ToolOutlined } from '@ant-design/icons';
 import api, { apiGet, apiPost, apiPut } from '../../../../services/api';
@@ -252,6 +253,7 @@ const Traffic = () => {
 };
 
 export const useGeneralTabs = (enabled) => (enabled ? [
+  { key: 'ppe', label: 'PPE stock', children: <PpePage /> },
   { key: 'lockout', label: <span><LockOutlined /> Machine lockout</span>, children: <Lockout /> },
   { key: 'guarding', label: <span><ToolOutlined /> Guarding</span>, children: <Guarding /> },
   { key: 'lifting', label: <span><InboxOutlined /> Manual handling</span>, children: <Lifting /> },

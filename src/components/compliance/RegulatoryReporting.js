@@ -1,4 +1,5 @@
 // src/components/compliance/RegulatoryReporting.js
+import { LegalCalendar } from '../../pages/ehs/LawUpdates';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import {
   Card, Row, Col, Table, Tag, Space, Button, Select, DatePicker,
@@ -698,46 +699,7 @@ const RegulatoryReporting = ({ incidents = [] }) => {
         </TabPane>
 
         <TabPane tab={<span><CalendarOutlined /> Compliance Calendar</span>} key="calendar">
-          <Card>
-            <AntTitle level={5}>Upcoming Filing Deadlines</AntTitle>
-            <List
-              dataSource={[
-                { form: 'OSHA 300A Posting', deadline: dayjs().month(1).date(1), agency: 'OSHA' },
-                { form: 'EPA TRI Report', deadline: dayjs().month(6).date(1), agency: 'EPA' },
-                { form: 'OSHA 300 Annual Summary', deadline: dayjs().month(1).date(1), agency: 'OSHA' },
-                { form: 'MSHA Quarterly Report', deadline: dayjs().add(1, 'quarter').startOf('quarter'), agency: 'MSHA' }
-              ]}
-              renderItem={(item) => {
-                const daysUntil = item.deadline.diff(dayjs(), 'day');
-                return (
-                  <List.Item>
-                    <List.Item.Meta
-                      avatar={
-                        <Avatar 
-                          style={{ 
-                            backgroundColor: daysUntil <= 7 ? '#f5222d' : 
-                                           daysUntil <= 30 ? '#faad14' : '#52c41a'
-                          }}
-                        >
-                          {daysUntil}
-                        </Avatar>
-                      }
-                      title={item.form}
-                      description={
-                        <Space>
-                          <Tag>{item.agency}</Tag>
-                          <Text type="secondary">Due: {item.deadline.format('MMMM DD, YYYY')}</Text>
-                          <Tag color={daysUntil <= 7 ? 'red' : daysUntil <= 30 ? 'orange' : 'green'}>
-                            {daysUntil} days
-                          </Tag>
-                        </Space>
-                      }
-                    />
-                  </List.Item>
-                );
-              }}
-            />
-          </Card>
+          <LegalCalendar />
         </TabPane>
       </Tabs>
 
