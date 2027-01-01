@@ -43,14 +43,8 @@ class PaymentService {
   // Initialize Paystack payment
   static async initializePaystackPayment(paymentData) {
     try {
-      console.log('🔵 PaymentService: Calling apiPost...');
       
       const result = await apiPost('/payment/paystack/initialize', paymentData);
-      
-      console.log('🔵 PaymentService: apiPost returned:', result);
-      console.log('🔵 PaymentService: Result type:', typeof result);
-      console.log('🔵 PaymentService: Result keys:', result ? Object.keys(result) : 'null');
-      console.log('🔵 PaymentService: authorization_url:', result?.authorization_url);
       
       // ✅ Explicitly return the result
       return result;
@@ -67,7 +61,6 @@ class PaymentService {
       const response = await apiPost('/payment/paypal/create', paymentData);
       
       // ✅ Log the response to see what's coming back
-      console.log('🔍 PayPal API Response:', response);
       
       // ✅ Handle different response structures
       if (response && response.data) {
@@ -266,85 +259,24 @@ class PaymentService {
 
   // ============ STATIC FALLBACK DATA ============
 
+  // Only used when the server cannot be reached. Keep equal to COUNTRY_PRICING in the backend (app.py); payments always use the server's price.
   static getStaticPricing(country) {
+    const plan = (currency, method, m, h, y) => ({ "1_month": m, "6_month": h, "1_year": y, currency, payment_method: method });
+    const usd = {
+      free: plan('USD', undefined, 0, 0, 0), basic: plan('USD', 'Paystack (Cards)', 59, 319, 566),
+      pro: plan('USD', 'Paystack (Cards)', 119, 643, 1142), enterprise: plan('USD', 'Bank Transfer / Invoice', 299, 1615, 2870)
+    };
     const staticPricing = {
-      "Ghana": {
-        "free": {"1_month": 0, "6_month": 0, "1_year": 0, "currency": "GHS"},
-        "basic": {
-          "1_month": 100, "6_month": 500, "1_year": 900, "currency": "GHS",
-          "payment_method": "Paystack (MTN MoMo & Cards)"
-        },
-        "pro": {
-          "1_month": 200, "6_month": 1000, "1_year": 1800, "currency": "GHS",
-          "payment_method": "Paystack (MTN MoMo & Cards)"
-        },
-        "enterprise": {
-          "1_month": "Custom", "6_month": "Custom", "1_year": "Custom", "currency": "GHS",
-          "payment_method": "Bank Transfer / Invoice"
-        }
+      Ghana: {
+        free: plan('GHS', undefined, 0, 0, 0), basic: plan('GHS', 'Paystack (MTN MoMo & Cards)', 120, 648, 1152),
+        pro: plan('GHS', 'Paystack (MTN MoMo & Cards)', 240, 1296, 2304), enterprise: plan('GHS', 'Bank Transfer / Invoice', 600, 3240, 5760)
       },
-      "Qatar": {
-        "free": {"1_month": 0, "6_month": 0, "1_year": 0, "currency": "QAR"},
-        "basic": {
-          "1_month": 100, "6_month": 500, "1_year": 900, "currency": "QAR",
-          "payment_method": "QNB / PayPal / Credit Card"
-        },
-        "pro": {
-          "1_month": 300, "6_month": 1500, "1_year": 2700, "currency": "QAR",
-          "payment_method": "QNB / PayPal / Credit Card"
-        },
-        "enterprise": {
-          "1_month": "Custom", "6_month": "Custom", "1_year": "Custom", "currency": "QAR",
-          "payment_method": "QNB Bank Transfer / Invoice"
-        }
-      },
-      "India": {
-        "free": {"1_month": 0, "6_month": 0, "1_year": 0, "currency": "INR"},
-        "basic": {
-          "1_month": 1500, "6_month": 7500, "1_year": 13500, "currency": "INR",
-          "payment_method": "PayPal / Razorpay / UPI"
-        },
-        "pro": {
-          "1_month": 3500, "6_month": 17500, "1_year": 31500, "currency": "INR",
-          "payment_method": "PayPal / Razorpay / UPI"
-        },
-        "enterprise": {
-          "1_month": "Custom", "6_month": "Custom", "1_year": "Custom", "currency": "INR",
-          "payment_method": "Bank Transfer / Invoice"
-        }
-      },
-      "United States": {
-        "free": {"1_month": 0, "6_month": 0, "1_year": 0, "currency": "USD"},
-        "basic": {
-          "1_month": 29, "6_month": 150, "1_year": 270, "currency": "USD",
-          "payment_method": "PayPal / Paystack (Cards)"
-        },
-        "pro": {
-          "1_month": 79, "6_month": 420, "1_year": 756, "currency": "USD",
-          "payment_method": "PayPal / Paystack (Cards)"
-        },
-        "enterprise": {
-          "1_month": "Custom", "6_month": "Custom", "1_year": "Custom", "currency": "USD",
-          "payment_method": "Bank Transfer / Invoice"
-        }
-      },
-      "default": {
-        "free": {"1_month": 0, "6_month": 0, "1_year": 0, "currency": "USD"},
-        "basic": {
-          "1_month": 20, "6_month": 100, "1_year": 180, "currency": "USD",
-          "payment_method": "PayPal / Paystack (Cards)"
-        },
-        "pro": {
-          "1_month": 50, "6_month": 250, "1_year": 450, "currency": "USD",
-          "payment_method": "PayPal / Paystack (Cards)"
-        },
-        "enterprise": {
-          "1_month": "Custom", "6_month": "Custom", "1_year": "Custom", "currency": "USD",
-          "payment_method": "Bank Transfer / Invoice"
-        }
+      Qatar: {
+        free: plan('QAR', undefined, 0, 0, 0), basic: plan('QAR', 'Paystack (Cards)', 120, 648, 1152),
+        pro: plan('QAR', 'Paystack (Cards)', 360, 1944, 3456), enterprise: plan('QAR', 'Bank Transfer / Invoice', 900, 4860, 8640)
       }
     };
-    return staticPricing[country] || staticPricing.default;
+    return staticPricing[country] || usd;
   }
 
   static getAllStaticPricing() {

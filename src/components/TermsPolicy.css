@@ -507,3 +507,21 @@ a.terms-contact-item:hover {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* 2027-01: same look as the home page */
+.terms-section { max-width: 1000px; padding-top: 0; font-size: 17px; }
+.terms-page-header { text-align: start; background: #0c2340; box-shadow: 0 0 0 100vmax #0c2340; clip-path: inset(0 -100vmax); padding: clamp(40px, 5vw, 72px) 0; margin-bottom: 36px; border: 0; }
+.terms-header-icon { display: none; }
+.terms-page-title { color: #fff; font-size: clamp(32px, 4.2vw, 52px); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+.terms-page-subtitle { color: #dbe5f1; font-size: 18px; }
+.terms-meta { justify-content: flex-start; }
+.terms-meta-item { background: none; padding: 0; color: #ffcf82; font-size: 16px; }
+.terms-meta-item .anticon { color: #ffcf82; }
+.terms-nav { background: #f2f6fb; border: 0; border-radius: 10px; }
+.terms-nav a { font-size: 16px; color: #0c2340; border-radius: 6px; }
+.terms-nav a:hover { background: #1558d6; }
+.terms-article h2 { font-size: 25px; color: #0c2340; letter-spacing: -0.015em; border-bottom: 1px solid #b7c6d8; }
+.terms-article p, .terms-list li { font-size: 17px; line-height: 1.65; color: #33445a; }
+.terms-article a, .terms-article a:hover { color: #1558d6; }
+
+.terms-section { background: #fff; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }

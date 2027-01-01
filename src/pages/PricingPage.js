@@ -17,6 +17,7 @@ import { useAuth } from '../context/AuthContext';
 import api, { normalizePlanName } from '../services/api';
 import PaymentService from '../services/paymentService';
 import { PAYMENT_ACCOUNTS } from '../constants/accountFlow';
+import { PageHero } from './marketing/shared';
 import './PricingPage.css';
 
 const { Title, Paragraph, Text } = Typography;
@@ -39,8 +40,6 @@ function PricingPage(props) {
   const history = useHistory();
   
   // Debug: Check if history is available
-  console.log('📋 PricingPage history available:', !!history);
-  console.log('📍 Current path:', window.location.pathname);
 
   // ✅ Check if user is already on select-plan page
   const isOnSelectPlan = window.location.pathname.includes('/select-plan');
@@ -85,7 +84,7 @@ function PricingPage(props) {
       id: 'basic',
       name: 'Basic',
       icon: <SafetyOutlined />,
-      color: '#1890ff',
+      color: '#1558d6',
       features: [
         // Mirrors PLANS['basic'] in the backend — keep in sync
         'All Free features',
@@ -119,7 +118,7 @@ function PricingPage(props) {
       id: 'pro',
       name: isAdmin ? 'Enterprise' : 'Professional',
       icon: <CrownOutlined />,
-      color: '#722ed1',
+      color: '#0c2340',
       features: isAdmin ? [
         'All Professional features',
         'Every company tool: permits, inspections, CAPA, site sign-in, roll call, first aid, competence',
@@ -169,7 +168,7 @@ function PricingPage(props) {
       id: 'enterprise',
       name: isAdmin ? 'Enterprise Plus' : 'Enterprise',
       icon: <RocketOutlined />,
-      color: '#fa8c16',
+      color: '#b45f06',
       features: [
         'All Pro features',
         'Every company tool: permits, inspections, CAPA, site sign-in, roll call, first aid, competence',
@@ -204,7 +203,7 @@ function PricingPage(props) {
     id: 'custom',
     name: 'Custom Enterprise',
     icon: <CrownOutlined />,
-    color: '#722ed1',
+    color: '#0c2340',
     features: [
       'Price agreed for your company size',
       'Every company tool included',
@@ -222,22 +221,17 @@ function PricingPage(props) {
   // ✅ UNIVERSAL NAVIGATION FUNCTION
   // ============================================
   const navigateTo = (path) => {
-    console.log(`🔄 Navigating to: ${path}`);
-    console.log(`📍 Current path: ${window.location.pathname}`);
     
     if (window.location.pathname === path) {
-      console.log('✅ Already on target page');
       return;
     }
     
     try {
       if (history && typeof history.push === 'function') {
         history.push(path);
-        console.log('✅ Navigated using history.push');
         
         setTimeout(() => {
           if (!window.location.pathname.includes(path)) {
-            console.log('⚠️ history.push didn\'t navigate, using fallback');
             window.location.href = path;
           }
         }, 300);
@@ -246,8 +240,6 @@ function PricingPage(props) {
     } catch (e) {
       console.warn('⚠️ history.push failed:', e);
     }
-    
-    console.log('🔄 Using window.location fallback');
     window.location.href = path;
   };
 
@@ -361,8 +353,6 @@ function PricingPage(props) {
         }
       };
       
-      console.log('🔵 Initializing Paystack payment:', paymentData);
-      
       const response = await PaymentService.initializePaystackPayment(paymentData);
       
       const authUrl = response?.authorization_url || 
@@ -420,8 +410,6 @@ function PricingPage(props) {
           isSignup: false
         }
       };
-
-      console.log('🔵 Initializing PayPal payment:', paymentData);
       
       const response = await PaymentService.initializePayPalPayment(paymentData);
       
@@ -497,7 +485,7 @@ function PricingPage(props) {
             contact: user?.phone
           },
           theme: {
-            color: '#1890ff'
+            color: '#1558d6'
           }
         };
         const razorpay = new window.Razorpay(options);
@@ -571,7 +559,7 @@ function PricingPage(props) {
             
             <Descriptions bordered column={1} size="small" style={{ marginBottom: 16 }}>
               <Descriptions.Item label="Amount">
-                <Text strong style={{ fontSize: '16px', color: '#1890ff' }}>
+                <Text strong style={{ fontSize: '16px', color: '#1558d6' }}>
                   {PaymentService.formatCurrency(amount, pricing.currency)}
                 </Text>
               </Descriptions.Item>
@@ -676,7 +664,7 @@ function PricingPage(props) {
             
             <Descriptions bordered column={1} size="small" style={{ marginBottom: 16 }}>
               <Descriptions.Item label="Amount">
-                <Text strong style={{ fontSize: '16px', color: '#1890ff' }}>
+                <Text strong style={{ fontSize: '16px', color: '#1558d6' }}>
                   {PaymentService.formatCurrency(amount, pricing.currency)}
                 </Text>
               </Descriptions.Item>
@@ -803,13 +791,13 @@ function PricingPage(props) {
       case 'paypal':
         return <PayCircleOutlined style={{ color: '#003087', fontSize: '28px' }} />;
       case 'paystack':
-        return <CreditCardOutlined style={{ color: '#1890ff', fontSize: '28px' }} />;
+        return <CreditCardOutlined style={{ color: '#1558d6', fontSize: '28px' }} />;
       case 'razorpay':
         return <QqOutlined style={{ color: '#0B5FFF', fontSize: '28px' }} />;
       case 'mtn_momo_manual':
       case 'telecel_cash_manual':
       case 'at_money_manual':
-        return <MobileOutlined style={{ color: '#52c41a', fontSize: '28px' }} />;
+        return <MobileOutlined style={{ color: '#1f7a4d', fontSize: '28px' }} />;
       case 'bank_transfer':
       case 'qnb':
       case 'gc_bank_manual':
@@ -955,7 +943,7 @@ function PricingPage(props) {
       <div className="pricing-page">
         <div className="container">
           <div style={{ textAlign: 'center', padding: '50px' }}>
-            <LoadingOutlined style={{ fontSize: 48, color: '#1890ff' }} />
+            <LoadingOutlined style={{ fontSize: 48, color: '#1558d6' }} />
             <Paragraph style={{ marginTop: 16 }}>Loading pricing information...</Paragraph>
           </div>
         </div>
@@ -968,7 +956,6 @@ function PricingPage(props) {
   // 2. User is logged in
   // 3. NOT already on select-plan page (prevents loop)
   if (userStage === 'needs_plan' && user && !isOnSelectPlan) {
-    console.log('⚠️ Showing registration alert (not on select-plan)');
     return (
       <div className="pricing-page">
         <div className="container">
@@ -994,22 +981,19 @@ function PricingPage(props) {
   }
 
   // ✅ If on select-plan or stage is complete, render the pricing page normally
-  console.log('📊 Rendering normal pricing page');
   
   // ============================================
   // MAIN RENDER - Shows pricing plans
   // ============================================
   return (
     <div className="pricing-page">
+      <div className="mk-page">
+        <PageHero small actions={false} photo="plant-crew" eyebrow={isAdmin ? 'Company plans' : 'Plans for every team'} breadcrumbs={[{ name: 'Home', to: '/' }, { name: 'Pricing', to: '/pricing' }]}
+          h1={isAdmin ? 'Enterprise Plans' : 'Pricing & Plans'}
+          lead={isAdmin ? 'Choose the perfect enterprise plan for your organization' : 'Choose the perfect plan for your organization with transparent pricing'} />
+      </div>
       <div className="container">
         <div className="page-header">
-          <Title level={1}>{isAdmin ? 'Enterprise Plans' : 'Pricing & Plans'}</Title>
-          <Paragraph>
-            {isAdmin 
-              ? 'Choose the perfect enterprise plan for your organization' 
-              : 'Choose the perfect plan for your organization with transparent pricing'}
-          </Paragraph>
-          
           {user && (
             <Alert
               message={
@@ -1047,11 +1031,11 @@ function PricingPage(props) {
                   style={{ width: 200, marginLeft: 8 }}
                   disabled={loading}
                 >
-                  <Option value="Ghana">Ghana 🇬🇭</Option>
-                  <Option value="Qatar">Qatar 🇶🇦</Option>
-                  <Option value="India">India 🇮🇳</Option>
-                  <Option value="United States">United States 🇺🇸</Option>
-                  <Option value="default">Other Countries 🌍</Option>
+                  <Option value="Ghana">Ghana</Option>
+                  <Option value="Qatar">Qatar</Option>
+                  <Option value="India">India</Option>
+                  <Option value="United States">United States</Option>
+                  <Option value="default">Other Countries</Option>
                 </Select>
               </div>
               
@@ -1081,7 +1065,7 @@ function PricingPage(props) {
               <Card 
                 className="pricing-card featured"
                 style={{
-                  border: '2px solid #722ed1'
+                  border: '2px solid #0c2340'
                 }}
                 actions={[
                   <Button 
@@ -1090,7 +1074,7 @@ function PricingPage(props) {
                     onClick={() => handleGetStarted('enterprise')}
                     loading={loading}
                     block
-                    style={{ background: '#722ed1', borderColor: '#722ed1' }}
+                    style={{ background: '#0c2340', borderColor: '#0c2340' }}
                   >
                     {currentPlanName === 'pro' ? 'Current Plan' : 'Select Enterprise'}
                   </Button>
@@ -1103,11 +1087,11 @@ function PricingPage(props) {
                 </div>
                 
                 <div className="plan-header" style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: 32, color: '#722ed1', marginBottom: 8 }}>
+                  <div style={{ fontSize: 32, color: '#0c2340', marginBottom: 8 }}>
                     <CrownOutlined />
                   </div>
                   <Title level={3}>Enterprise</Title>
-                  <div className="price" style={{ fontSize: '36px', fontWeight: 'bold', color: '#722ed1' }}>
+                  <div className="price" style={{ fontSize: '36px', fontWeight: 'bold', color: '#0c2340' }}>
                     {typeof countryPricing?.enterprise?.[selectedDuration] === 'number'
                       ? PaymentService.formatCurrency(countryPricing.enterprise[selectedDuration], countryPricing.enterprise.currency)
                       : 'See billing page'}
@@ -1124,7 +1108,7 @@ function PricingPage(props) {
                     dataSource={planDefinitions.pro.features}
                     renderItem={(item) => (
                       <List.Item style={{ padding: '4px 0', border: 'none' }}>
-                        <CheckCircleOutlined style={{ color: '#722ed1', marginRight: '8px' }} />
+                        <CheckCircleOutlined style={{ color: '#0c2340', marginRight: '8px' }} />
                         <Text>{item}</Text>
                       </List.Item>
                     )}
@@ -1147,7 +1131,7 @@ function PricingPage(props) {
               <Card 
                 className="pricing-card custom-plan"
                 style={{
-                  border: '2px solid #fa8c16'
+                  border: '2px solid #b45f06'
                 }}
                 actions={[
                   <Button 
@@ -1156,7 +1140,7 @@ function PricingPage(props) {
                     onClick={() => handleGetStarted('custom')}
                     loading={loading}
                     block
-                    style={{ background: '#fa8c16', borderColor: '#fa8c16', color: '#1b1300' }}
+                    className="pr-amber"
                   >
                     Contact Sales
                   </Button>
@@ -1169,11 +1153,11 @@ function PricingPage(props) {
                 </div>
                 
                 <div className="plan-header" style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: 32, color: '#fa8c16', marginBottom: 8 }}>
+                  <div style={{ fontSize: 32, color: '#b45f06', marginBottom: 8 }}>
                     <RocketOutlined />
                   </div>
                   <Title level={3}>Custom Enterprise</Title>
-                  <div className="price" style={{ fontSize: '36px', fontWeight: 'bold', color: '#fa8c16' }}>
+                  <div className="price" style={{ fontSize: '36px', fontWeight: 'bold', color: '#b45f06' }}>
                     Custom Pricing
                   </div>
                   <Text type="secondary">Fully tailored to your needs</Text>
@@ -1188,7 +1172,7 @@ function PricingPage(props) {
                     dataSource={customEnterprisePlan.features}
                     renderItem={(item) => (
                       <List.Item style={{ padding: '4px 0', border: 'none' }}>
-                        <CheckCircleOutlined style={{ color: '#fa8c16', marginRight: '8px' }} />
+                        <CheckCircleOutlined style={{ color: '#b45f06', marginRight: '8px' }} />
                         <Text>{item}</Text>
                       </List.Item>
                     )}
@@ -1215,7 +1199,7 @@ function PricingPage(props) {
                       className={`pricing-card ${planId === 'pro' ? 'featured' : ''} ${isCurrentPlan ? 'current-plan' : ''}`}
                       style={{
                         border: isCurrentPlan ? `2px solid ${planInfo.color}` : 
-                               planId === 'pro' ? '2px solid #1890ff' : undefined,
+                               planId === 'pro' ? '2px solid #1558d6' : undefined,
                         display: 'flex',
                         flexDirection: 'column',
                         height: '100%' // Ensures all cards are the same height
@@ -1260,7 +1244,7 @@ function PricingPage(props) {
                           {planInfo.name} Plan
                         </Title>
                         
-                        <div className="price" style={{ fontSize: '36px', fontWeight: 'bold', color: '#1890ff' }}>
+                        <div className="price" style={{ fontSize: '36px', fontWeight: 'bold', color: '#1558d6' }}>
                           {typeof pricing[selectedDuration] === 'number' 
                             ? PaymentService.formatCurrency(pricing[selectedDuration], pricing.currency)
                             : 'Custom Pricing'}
@@ -1269,14 +1253,14 @@ function PricingPage(props) {
                         {/* ✅ CLEAN "PER MONTH" TEXT */}
                         <div style={{ marginTop: '4px', marginBottom: '8px' }}>
                           <Text type="secondary" style={{ fontSize: '14px' }}>
-                            per month
+                            {{ '1_month': 'per month', '6_month': 'for 6 months', '1_year': 'for 12 months' }[selectedDuration]}
                           </Text>
                         </div>
 
-                        {selectedDuration !== '1_month' && typeof pricing[selectedDuration] === 'number' && pricing['1_month'] && (
+                        {selectedDuration !== '1_month' && typeof pricing[selectedDuration] === 'number' && pricing[selectedDuration] > 0 && (
                           <div style={{ marginTop: '4px' }}>
                             <Text type="secondary" style={{ fontSize: '12px' }}>
-                              Equivalent to {PaymentService.formatCurrency(pricing['1_month'], pricing.currency)}/month
+                              About {PaymentService.formatCurrency(Math.round(pricing[selectedDuration] / (selectedDuration === '1_year' ? 12 : 6)), pricing.currency)} a month, paid at once
                             </Text>
                           </div>
                         )}
@@ -1300,7 +1284,7 @@ function PricingPage(props) {
                             }}>
                               <CheckCircleOutlined 
                                 style={{ 
-                                  color: '#52c41a', 
+                                  color: '#1f7a4d', 
                                   marginRight: '8px', 
                                   marginTop: '3px',
                                   flexShrink: 0 // Prevents icon from shrinking
@@ -1312,6 +1296,9 @@ function PricingPage(props) {
                             </List.Item>
                           )}
                         />
+                        {planInfo.features.length > 6 && (
+                          <details className="pr-more"><summary>See all {planInfo.features.length} features</summary><ul>{planInfo.features.slice(6).map((x) => <li key={x}>{x}</li>)}</ul></details>
+                        )}
                       </div>
 
                       {/* ✅ PLAN LIMITS SECTION */}
@@ -1355,7 +1342,7 @@ function PricingPage(props) {
                         enterprise solutions with dedicated support, custom integrations, and tailored pricing.
                       </Paragraph>
                       <div style={{ marginBottom: 16 }}>
-                        <Title level={2} style={{ margin: 0, color: '#fa8c16' }}>
+                        <Title level={2} style={{ margin: 0 }}>
                           {typeof countryPricing?.enterprise?.['1_month'] === 'number'
                             ? `${PaymentService.formatCurrency(countryPricing.enterprise['1_month'], countryPricing.enterprise.currency)} per month`
                             : 'Company plan'}
@@ -1368,7 +1355,7 @@ function PricingPage(props) {
                           size="large"
                           icon={<RocketOutlined />}
                           onClick={() => handleGetStarted('enterprise')}
-                          style={{ background: '#fa8c16', borderColor: '#fa8c16', color: '#1b1300' }}
+                          className="pr-amber"
                         >
                           Get Enterprise
                         </Button>
@@ -1378,9 +1365,9 @@ function PricingPage(props) {
                     <Col xs={24} md={10}>
                       <div className="enterprise-features">
                         <Title level={5}>Enterprise Features:</Title>
-                        {planDefinitions.enterprise.features.slice(0, 8).map((feature, index) => (
+                        {planDefinitions.enterprise.features.map((feature, index) => (
                           <div key={index} className="enterprise-feature" style={{ padding: '4px 0' }}>
-                            <CheckCircleOutlined style={{ color: '#fa8c16', marginRight: '8px' }} />
+                            <CheckCircleOutlined />
                             {feature}
                           </div>
                         ))}
@@ -1454,7 +1441,7 @@ function PricingPage(props) {
                             </Col>
                             <Col span={12}>
                               <Text type="secondary">Amount to Pay:</Text>
-                              <div><Text strong style={{ fontSize: '24px', color: '#1890ff' }}>
+                              <div><Text strong style={{ fontSize: '24px', color: '#1558d6' }}>
                                 {typeof countryPricing[selectedPlan][selectedDuration] === 'number'
                                   ? PaymentService.formatCurrency(
                                       countryPricing[selectedPlan][selectedDuration], 
@@ -1525,7 +1512,7 @@ function PricingPage(props) {
                               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                                   <div style={{ fontSize: '32px' }}>
-                                    <MobileOutlined style={{ color: '#52c41a', fontSize: '28px' }} />
+                                    <MobileOutlined style={{ color: '#1f7a4d', fontSize: '28px' }} />
                                   </div>
                                   <div>
                                     <Text strong style={{ fontSize: '16px' }}>{method.name}</Text>
@@ -1638,7 +1625,7 @@ function PricingPage(props) {
                     <Text strong>Is there a free trial for paid plans?</Text>
                     <br />
                     <Text type="secondary">
-                      All paid plans come with a 14-day free trial. No credit card required.
+                      Yes. Every new personal account starts with 14 days of the Professional plan, free. No credit card required. After that you stay on the Free plan unless you choose a paid one.
                     </Text>
                   </div>
                 </Col>

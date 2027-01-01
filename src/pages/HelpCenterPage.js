@@ -6,6 +6,7 @@ import { DislikeOutlined, LikeOutlined, MailOutlined, QuestionCircleOutlined, Se
 import api from '../services/api';
 import { HELP_ARTICLES, HELP_CATEGORIES, HELP_META, RELEASE_NOTES, searchHelp } from '../data/helpDocs';
 import HelpAssistant from '../components/HelpAssistant';
+import { PageHero } from './marketing/shared';
 
 const { Title, Paragraph, Text } = Typography;
 
@@ -62,9 +63,13 @@ export default function HelpCenterPage({ embedded = false }) {
   const panel = (a) => ({ key: a.id, label: <span id={`help-${a.id}`}>{a.title}</span>, children: <HelpArticle a={a} page={embedded ? 'app' : 'public'} /> });
 
   return (
-    <div style={{ maxWidth: 1100, margin: '0 auto', padding: embedded ? '8px 4px 40px' : '32px 16px 60px' }} data-testid="help-center">
-      <Title level={1} style={{ marginBottom: 4, fontSize: 30 }}><QuestionCircleOutlined /> {HELP_META.h1}</Title>
-      <Paragraph type="secondary" style={{ fontSize: 15 }}>{HELP_META.lead}</Paragraph>
+    <div data-testid="help-center" style={embedded ? undefined : { background: '#fff' }}>
+      {!embedded && (
+        <div className="mk-page"><PageHero small photo="training" eyebrow="Help" breadcrumbs={[{ name: 'Home', to: '/' }, { name: 'Help centre', to: '/help-center' }]} h1={HELP_META.h1} lead={HELP_META.lead}
+          primary={{ label: 'Contact Us', to: '/contact' }} secondary={{ label: 'Service status', to: '/status' }} /></div>
+      )}
+      <div style={{ maxWidth: embedded ? 1100 : 1280, margin: '0 auto', padding: embedded ? '8px 4px 40px' : '40px 16px 72px' }}>
+      {embedded && <><Title level={1} style={{ marginBottom: 4, fontSize: 30 }}><QuestionCircleOutlined /> {HELP_META.h1}</Title><Paragraph type="secondary" style={{ fontSize: 15 }}>{HELP_META.lead}</Paragraph></>}
       <Row gutter={[16, 16]}>
         <Col xs={24} lg={15}>
           <Input size="large" allowClear prefix={<SearchOutlined />} placeholder="Search help, for example: register my company" value={q}
@@ -93,6 +98,7 @@ export default function HelpCenterPage({ embedded = false }) {
           </Card>
         </Col>
       </Row>
+      </div>
     </div>
   );
 }

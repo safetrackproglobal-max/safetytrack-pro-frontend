@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import Fold from '../components/Fold';
 import Seo from '../components/SEO';
 import { CORE_FEATURES, FEATURES_META, INDUSTRY_FEATURES, INTEGRATIONS, INTEGRATIONS_NOTE, MORE_FEATURES } from '../data/featureList';
+import { PageHero } from './marketing/shared';
 import './HomePage.css';
 import './home.css';
 import './features.css';
@@ -14,14 +15,11 @@ export default function FeaturesPage() {
   return (
     <div className="hm ft">
       <Seo title={FEATURES_META.title} description={FEATURES_META.description} canonical="https://www.safetrackproglobal.com/features" />
-      <section className="hm-sec hm-plain-hero">
-        <div className="hm-wrap">
-          <h1>{FEATURES_META.h1}</h1>
-          <p className="hm-intro">{FEATURES_META.lead}</p>
-          <div className="hm-actions"><Link className="hm-btn" to="/signup">Create a free account</Link><Link className="hm-btn ghost" to="/pricing">Compare plans</Link></div>
-          <nav className="ft-jump" aria-label="On this page"><a href="#core">Core features</a><a href="#industry">By industry</a><a href="#more">More tools</a><a href="#connect">Integrations</a></nav>
-        </div>
-      </section>
+      <div className="mk-page">
+        <PageHero photo="home-oil-and-gas" eyebrow="Features" breadcrumbs={[{ name: 'Home', to: '/' }, { name: 'Features', to: '/features' }]} h1={FEATURES_META.h1} lead={FEATURES_META.lead}
+          primary={{ label: 'Create a free account', to: '/signup' }} secondary={{ label: 'Compare plans', to: '/pricing' }} />
+      </div>
+      <nav className="ft-jump" aria-label="On this page"><a href="#core">Core features</a><a href="#industry">By industry</a><a href="#more">More tools</a><a href="#connect">Integrations</a></nav>
 
       <section className="hm-sec alt" id="core">
         <div className="hm-wrap">

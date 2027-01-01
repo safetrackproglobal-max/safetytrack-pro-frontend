@@ -6,8 +6,8 @@ import Seo from '../../components/SEO';
 import { SITE_URL, SOLUTIONS_BY_SLUG } from '../../data/marketingPages';
 import { HUB_EXTRA, TOOL_EXTRA } from '../../data/freeToolsExtra';
 import { TOOLS_PATH, TOOLS_HUB, FREE_TOOLS, FREE_TOOLS_BY_SLUG } from '../../data/freeTools';
-import { PageHero, PagePhoto, Section, FaqList, CtaBand, buildPageJsonLd } from '../marketing/shared';
-import { PHOTOS, TOOL_PHOTOS } from '../../data/pagePhotos';
+import { PageHero, Section, FaqList, CtaBand, buildPageJsonLd } from '../marketing/shared';
+import { TOOL_PHOTOS } from '../../data/pagePhotos';
 import { TOOL_COMPONENTS } from '../../components/tools/Calculators';
 import './freeTools.css';
 
@@ -17,7 +17,7 @@ const Hub = () => {
     <main className="mk-page">
       <Seo title={TOOLS_HUB.title} description={TOOLS_HUB.description} canonical={`${SITE_URL}${TOOLS_PATH}`} keywords={TOOLS_HUB.keywords.join(', ')}
         jsonLd={buildPageJsonLd({ name: TOOLS_HUB.title, description: TOOLS_HUB.description, path: TOOLS_PATH, breadcrumbs: crumbs })} />
-      <PageHero breadcrumbs={crumbs} eyebrow="Free, no sign-up" h1={TOOLS_HUB.h1} lead={TOOLS_HUB.lead} />
+      <PageHero photo="scaffold" breadcrumbs={crumbs} eyebrow="Free, no sign-up" h1={TOOLS_HUB.h1} lead={TOOLS_HUB.lead} />
       <Section title="What these tools are for">
         {HUB_EXTRA.intro.map((t) => <p key={t.slice(0, 20)} className="ft-how">{t}</p>)}
       </Section>
@@ -126,7 +126,7 @@ const ToolPage = ({ tool }) => {
     <main className="mk-page">
       <Seo title={tool.title} description={tool.description} canonical={`${SITE_URL}${path}`} keywords={tool.keywords.join(', ')}
         jsonLd={buildPageJsonLd({ name: tool.title, description: tool.description, path, breadcrumbs: crumbs, faqs })} />
-      <PageHero breadcrumbs={crumbs} eyebrow="Free safety tool" h1={tool.h1} lead={tool.short} />
+      <PageHero photo={TOOL_PHOTOS[tool.slug]} small breadcrumbs={crumbs} eyebrow="Free safety tool" h1={tool.h1} lead={tool.short} />
       <section className="ft-tool-wrap">
         <div className="ft-tool">{C ? <C /> : null}</div>
         {x.advanced && <p className="ft-adv-strip">Need to keep this result, link it to {x.advanced.company ? 'your people and records' : 'a full assessment'} or print a report? <a href="#advanced">See the advanced version</a></p>}
@@ -137,7 +137,6 @@ const ToolPage = ({ tool }) => {
           {x.when && <><h3 className="ft-h3">When to use it</h3><ul className="ft-list">{x.when.map((t) => <li key={t}>{t}</li>)}</ul></>}
         </Section>
       )}
-      <PagePhoto photo={PHOTOS[TOOL_PHOTOS[tool.slug]]} />
       <Section title="How it works" alt>
         <p className="ft-how">{tool.how}</p>
         {tool.sources.length > 0 && (

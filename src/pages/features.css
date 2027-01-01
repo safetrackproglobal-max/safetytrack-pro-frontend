@@ -9,3 +9,26 @@
 .ft-points li { margin-bottom: 3px; }
 .ft-more { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); column-gap: 32px; }
 .ft-note { margin-top: 20px; max-width: 80ch; font-size: 14px; color: var(--soft); }
+
+/* 2027-01: same look as the home page */
+.hm.ft { --navy: #0c2340; --blue: #1558d6; --ink: #1c2b3d; --soft: #43556c; --line: #dfe7f0; --tint: #f2f6fb; font-family: Inter, 'Segoe UI', system-ui, sans-serif; font-size: 17px; overflow-x: clip; }
+.ft .hm-wrap { max-width: 1280px; padding: 0 24px; }
+.ft .hm-sec { padding: clamp(48px, 6vw, 88px) 0; }
+.ft .hm-sec.alt { background: var(--tint); }
+.ft .hm-h2 { font-size: clamp(26px, 3vw, 40px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+.ft .hm-card { border-radius: 10px; }
+.ft .hm-card:hover { box-shadow: none; }
+.ft .hm-card h3 { font-size: 21px; letter-spacing: -0.012em; }
+.ft .hm-modules strong { font-size: 17px; }
+.ft .hm-modules span { font-size: 15.5px; }
+.ft-points { list-style: none; padding: 0; }
+.ft-points li { margin: 0; padding: 9px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.4; }
+.ft .ft-jump { margin: 0; gap: 0; justify-content: center; border-bottom: 1px solid var(--line); }
+.ft .ft-jump a { padding: 20px 28px; text-decoration: none; }
+.ft .ft-jump a:hover { background: #eef4fc; }
+.ft .hm-btn { border-radius: 6px; background: #ffb43d; border: 1px solid #ffb43d; color: #0c2340; box-shadow: none; min-height: 52px; display: inline-flex; align-items: center; justify-content: center; }
+.ft .hm-btn:hover { transform: none; background: #ffc566; box-shadow: none; }
+.ft .hm-btn.ghost { background: #fff; border-color: #b7c6d8; color: var(--navy); }
+.ft .hm-btn.ghost:hover { background: #eef4fc; color: var(--navy); }
+@media (max-width: 599px) { .ft .hm-wrap { padding: 0 16px; } .ft .ft-jump { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; } .ft .ft-jump a { flex: none; padding: 16px; } }
+

@@ -18,7 +18,7 @@ export default function ProductsPage() {
     <main className="mk-page">
       <Seo title={PRODUCTS_META.title} description={PRODUCTS_META.description} canonical={`${SITE_URL}/products`}
         jsonLd={buildPageJsonLd({ name: PRODUCTS_META.title, description: PRODUCTS_META.description, path: '/products', breadcrumbs: crumbs })} />
-      <PageHero breadcrumbs={crumbs} eyebrow="Products" h1="Every SafeTrack Pro product"
+      <PageHero photo="plant-crew" breadcrumbs={crumbs} eyebrow="Products" h1="Every SafeTrack Pro product"
         lead="One platform for safety, health, environment and quality. Pick a product to see what it does, how it works and the rules it follows." />
       {MODULE_GROUPS.map(([name, slugs]) => <RelatedSolutions key={name} slugs={slugs} title={name} />)}
       {others.length > 0 && <RelatedSolutions slugs={others} title="More tools" />}

@@ -40,7 +40,7 @@ AI used | DeepSeek model through Tencent Cloud TokenHub for text; Claude (Anthro
 - Oil and gas process safety: live bow-ties, safety-critical elements, HAZOP / PHA tracking, methane and flaring
 - ESG reporting with audit trail and ESRS inline XBRL; satellite site and tailings monitoring
 - Construction site diary, falls, permit to dig, silica and vibration; first aid management
-- 164 free editable safety documents
+- 172 free editable safety documents
 
 ## What it is not
 - Not an emergency service
@@ -107,7 +107,7 @@ SafeTrack Pro Global | Field controls linked together (permits, barriers, sign-i
 - Barriers, tests and bypasses are linked, so bow-ties and the Today board show the real state.
 - Calculations show their basis (OSHA, EN, IOGP, HSE L74, IPCC factors) and the figures you entered.
 - Audit trails you can verify: hash-chained ESG change log, signed site diaries, frozen report versions.
-- Free tools and 164 free safety documents with no account.
+- Free tools and 172 free safety documents with no account.
 
 ## Questions
 Q: Is SafeTrack Pro Global cheaper than other EHS software?
@@ -152,7 +152,7 @@ Groq (Whisper model), when voice transcription is switched on | Turns Workplace 
 Your own browser maker (for example Google in Chrome) | Optional live speech-to-text while you record a Workplace Voice report | Your speech, if your browser supports this feature
 Paystack and PayPal | Payments | Payment details go to them. We keep the amount, plan, reference and status, not full card numbers
 WeatherAPI, ipapi.co | Weather and air quality for your area, and the live watch of project sites | Coordinates or city (for a project site its position, rounded to about 1 km), or the IP address to estimate a city
-Open-Meteo and NASA FIRMS | Rain and river forecast, and fires seen by satellites, for places you mark on a map | The position, or a map frame around it. No names
+Open-Meteo and NASA FIRMS | Rain and river forecast, and fires seen by satellites, for places you mark on a map. Also the work weather check on the home page | The position, or a map frame around it. For the home page check, the name of the town you type. No names of people
 Systems your own company connects (for example Slack, Microsoft Teams, Google Chat, an HR, ERP, maintenance or badge system) | Only when your company administrator sets it up | Chat: the text of safety notices of the chosen topics, without details about health. Maintenance: the text of corrective actions and equipment faults. From HR, ERP and badge systems we only receive data
 OpenStreetMap, Esri and other map providers | Map images and place search | The map area you view and your IP address. When you search a place for a project site, our server sends only the name you type or the position of the site
 Google Fonts, cdnjs, unpkg, LaunchIgniter | Fonts, code libraries and one badge image on public pages | IP address and browser type, as with any web request
@@ -275,6 +275,7 @@ Feature by feature: what we collect, why, where it goes, and whether AI touches 
 
 ## Every feature that collects data
 Feature | What we collect | Why | Where it is kept | Does AI use it?
+Work weather check on the home page | The name of the town you type | To show the wind, heat and rain of the day | Nowhere with your name. The forecast of a town is kept for up to a day in the memory of our server | No
 Account and profile | Name, email, phone, country, role, company, profile photo | To log you in and show who did what | Database; photo in file storage. A profile photo can be opened by anyone who has its long random link | No
 Incident and near-miss reports | Description, people involved, location, photos, witness statements | To investigate and track actions | Your company workspace | Only if you use an AI helper: the text is sent
 Workplace Voice (public reporting) | Voice, photo, video, text, language, site. Name and contact only if the worker gives them | To send the concern to the right people | The reported company’s workspace | Text is translated and triaged; photos and video are checked by our own detector; voice may be transcribed
@@ -327,7 +328,7 @@ Groq (Whisper model), when voice transcription is switched on | Turns Workplace 
 Your own browser maker (for example Google in Chrome) | Optional live speech-to-text while you record a Workplace Voice report | Your speech, if your browser supports this feature
 Paystack and PayPal | Payments | Payment details go to them. We keep the amount, plan, reference and status, not full card numbers
 WeatherAPI, ipapi.co | Weather and air quality for your area, and the live watch of project sites | Coordinates or city (for a project site its position, rounded to about 1 km), or the IP address to estimate a city
-Open-Meteo and NASA FIRMS | Rain and river forecast, and fires seen by satellites, for places you mark on a map | The position, or a map frame around it. No names
+Open-Meteo and NASA FIRMS | Rain and river forecast, and fires seen by satellites, for places you mark on a map. Also the work weather check on the home page | The position, or a map frame around it. For the home page check, the name of the town you type. No names of people
 Systems your own company connects (for example Slack, Microsoft Teams, Google Chat, an HR, ERP, maintenance or badge system) | Only when your company administrator sets it up | Chat: the text of safety notices of the chosen topics, without details about health. Maintenance: the text of corrective actions and equipment faults. From HR, ERP and badge systems we only receive data
 OpenStreetMap, Esri and other map providers | Map images and place search | The map area you view and your IP address. When you search a place for a project site, our server sends only the name you type or the position of the site
 Google Fonts, cdnjs, unpkg, LaunchIgniter | Fonts, code libraries and one badge image on public pages | IP address and browser type, as with any web request

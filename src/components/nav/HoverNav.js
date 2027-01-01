@@ -1,5 +1,6 @@
 // Header navigation with see-through dropdowns. Opens on mouse hover, click, tap or keyboard.
-// groups: [{ key, label, icon, accent, to?, items?: [{ key, label, icon, hint, badge, to? }] }]
+// A group may have sections: [[title, items]] next to items: its panel then shows the items in columns under their titles.
+// groups: [{ key, label, icon, accent, to?, sections?, items?: [{ key, label, icon, hint, badge, to? }] }]
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DownOutlined } from '@ant-design/icons';
@@ -126,9 +127,15 @@ export default function HoverNav({ groups, active, onSelect, label = 'Sections',
               </button>
               {isOpen && (
                 <div className={`hn-panel c${cols}`} ref={panel} style={{ '--hn-shift': `${shift}px` }} data-testid={`hn-panel-${g.key}`}>
-                  <div className="hn-grid">
-                    {g.items.map((i) => <Entry key={i.key || i.to} item={i} active={i.key === active || i.to === active} onPick={pick} />)}
-                  </div>
+                  {g.sections ? (
+                    <div className="hn-grid hn-secs">
+                      {g.sections.map(([title, list]) => <div className="hn-sec" key={title}><strong>{title}</strong>{list.map((i) => <Entry key={i.key || i.to} item={i} active={i.key === active || i.to === active} onPick={pick} />)}</div>)}
+                    </div>
+                  ) : (
+                    <div className="hn-grid">
+                      {g.items.map((i) => <Entry key={i.key || i.to} item={i} active={i.key === active || i.to === active} onPick={pick} />)}
+                    </div>
+                  )}
                 </div>
               )}
             </li>

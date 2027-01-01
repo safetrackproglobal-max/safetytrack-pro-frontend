@@ -23,7 +23,7 @@ export const PROVIDERS = [
   ['Your own browser maker (for example Google in Chrome)', 'Optional live speech-to-text while you record a Workplace Voice report', 'Your speech, if your browser supports this feature'],
   ['Paystack and PayPal', 'Payments', 'Payment details go to them. We keep the amount, plan, reference and status, not full card numbers'],
   ['WeatherAPI, ipapi.co', 'Weather and air quality for your area, and the live watch of project sites', 'Coordinates or city (for a project site its position, rounded to about 1 km), or the IP address to estimate a city'],
-  ['Open-Meteo and NASA FIRMS', 'Rain and river forecast, and fires seen by satellites, for places you mark on a map', 'The position, or a map frame around it. No names'],
+  ['Open-Meteo and NASA FIRMS', 'Rain and river forecast, and fires seen by satellites, for places you mark on a map. Also the work weather check on the home page', 'The position, or a map frame around it. For the home page check, the name of the town you type. No names of people'],
   ['Systems your own company connects (for example Slack, Microsoft Teams, Google Chat, an HR, ERP, maintenance or badge system)', 'Only when your company administrator sets it up', 'Chat: the text of safety notices of the chosen topics, without details about health. Maintenance: the text of corrective actions and equipment faults. From HR, ERP and badge systems we only receive data'],
   ['OpenStreetMap, Esri and other map providers', 'Map images and place search', 'The map area you view and your IP address. When you search a place for a project site, our server sends only the name you type or the position of the site'],
   ['Google Fonts, cdnjs, unpkg, LaunchIgniter', 'Fonts, code libraries and one badge image on public pages', 'IP address and browser type, as with any web request'],
@@ -33,6 +33,7 @@ export const PROVIDERS = [
 ];
 
 export const DATA_BY_FEATURE = [
+  ['Work weather check on the home page', 'The name of the town you type', 'To show the wind, heat and rain of the day', 'Nowhere with your name. The forecast of a town is kept for up to a day in the memory of our server', 'No'],
   ['Account and profile', 'Name, email, phone, country, role, company, profile photo', 'To log you in and show who did what', 'Database; photo in file storage. A profile photo can be opened by anyone who has its long random link', 'No'],
   ['Incident and near-miss reports', 'Description, people involved, location, photos, witness statements', 'To investigate and track actions', 'Your company workspace', 'Only if you use an AI helper: the text is sent'],
   ['Workplace Voice (public reporting)', 'Voice, photo, video, text, language, site. Name and contact only if the worker gives them', 'To send the concern to the right people', 'The reported company’s workspace', 'Text is translated and triaged; photos and video are checked by our own detector; voice may be transcribed'],
@@ -356,7 +357,7 @@ export const TRUST_PAGES = [
         'Barriers, tests and bypasses are linked, so bow-ties and the Today board show the real state.',
         'Calculations show their basis (OSHA, EN, IOGP, HSE L74, IPCC factors) and the figures you entered.',
         'Audit trails you can verify: hash-chained ESG change log, signed site diaries, frozen report versions.',
-        'Free tools and 164 free safety documents with no account.'
+        'Free tools and 172 free safety documents with no account.'
       ] }
     ],
     faqs: [
@@ -385,7 +386,7 @@ export const TRUST_PAGES = [
         ['Certifications', 'SafeTrack Pro Global does not hold ISO 45001 or HIPAA certification'],
         ['AI used', 'DeepSeek model through Tencent Cloud TokenHub for text; Claude (Anthropic) for the HSE project planner; our own server for photo and video detection']
       ] } },
-      { h: 'What it does', list: ['Incident and near-miss reporting, investigation and corrective actions', 'Permit to work', 'Daily AI toolbox talks', 'Workplace Voice: worker reporting by QR code or website, with anonymous, protected or named choices', 'AI-assisted safety documents, document control, review and signing', 'AI camera, photo and video checks for PPE and hazards', 'Environmental records and reports', 'CSP-style practice exam', 'Oil and gas process safety: live bow-ties, safety-critical elements, HAZOP / PHA tracking, methane and flaring', 'ESG reporting with audit trail and ESRS inline XBRL; satellite site and tailings monitoring', 'Construction site diary, falls, permit to dig, silica and vibration; first aid management', '164 free editable safety documents'] },
+      { h: 'What it does', list: ['Incident and near-miss reporting, investigation and corrective actions', 'Permit to work', 'Daily AI toolbox talks', 'Workplace Voice: worker reporting by QR code or website, with anonymous, protected or named choices', 'AI-assisted safety documents, document control, review and signing', 'AI camera, photo and video checks for PPE and hazards', 'Environmental records and reports', 'CSP-style practice exam', 'Oil and gas process safety: live bow-ties, safety-critical elements, HAZOP / PHA tracking, methane and flaring', 'ESG reporting with audit trail and ESRS inline XBRL; satellite site and tailings monitoring', 'Construction site diary, falls, permit to dig, silica and vibration; first aid management', '172 free editable safety documents'] },
       { h: 'What it is not', list: ['Not an emergency service', 'Not a certification or accreditation body', 'Not affiliated with BCSP, OSHA, ISO or any regulator', 'Not a medical device', 'Not a replacement for a competent safety professional', 'Not related to SafeStart SafeTrack, MaxAccel SafeTrack, Brady SafeTrak, shipping companies with similar names, or GPS tracking apps'] },
       { h: 'Words we use carefully', p: ['“Helps with” or “based on” a standard means that templates and workflows follow its topics. It does not mean that we, or a customer using our software, are certified or compliant.', 'We do not publish customer counts, accuracy percentages, ratings or testimonials that we cannot prove.'] }
     ],

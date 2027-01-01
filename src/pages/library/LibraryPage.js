@@ -34,7 +34,7 @@ export default function LibraryPage() {
     <main className="mk-page">
       <Seo title={title} description={description} canonical={`${SITE_URL}${LIB_PATH}`}
         jsonLd={buildPageJsonLd({ name: title, description, path: LIB_PATH, breadcrumbs: [{ name: 'Home', to: '/' }, { name: 'Free safety documents', to: LIB_PATH }], faqs: LIB_FAQS })} />
-      <PageHero breadcrumbs={[{ name: 'Home', to: '/' }, { name: 'Free safety documents', to: LIB_PATH }]} eyebrow="Free library"
+      <PageHero photo="ppe-sign" breadcrumbs={[{ name: 'Home', to: '/' }, { name: 'Free safety documents', to: LIB_PATH }]} eyebrow="Free library"
         h1={`${INDEX.length} free safety documents you can edit and download`}
         lead="Risk assessments, job safety analyses, permits, method statements and plans. Add your company name and logo, change any text, and download a PDF. No account needed."
         primary={{ label: 'Create a free account', to: '/signup' }} secondary={{ label: 'Free CSP practice test', to: '/csp-practice-exam/free-test' }} />

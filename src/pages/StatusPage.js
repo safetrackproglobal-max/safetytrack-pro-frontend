@@ -6,6 +6,7 @@ import { CheckCircleFilled, ExclamationCircleFilled, CloseCircleFilled, Question
 import SEO from '../components/SEO';
 import api from '../services/api';
 import { needParts } from '../services/replyShape';
+import { PageHero } from './marketing/shared';
 
 const { Title, Text, Paragraph } = Typography;
 const STATUS = { good: '#0aac23', warning: '#fbb315', serious: '#f18a59', critical: '#dc3c3d', none: '#e5e7eb' };
@@ -33,9 +34,11 @@ export default function StatusPage() {
   const firstDay = measured.length ? measured[0].day : null;
   const span = measured.length >= 90 ? 'last 90 days' : measured.length ? `since ${firstDay} (${measured.length} day${measured.length === 1 ? '' : 's'} measured)` : 'not measured yet';
   return (
-    <div style={{ maxWidth: 900, margin: '0 auto', padding: '32px 16px' }}>
+    <div style={{ background: '#fff' }}>
       <SEO title="Service status | SafeTrack Pro Global" description="Live status of the SafeTrack Pro Global app, database and background jobs, with daily uptime for up to 90 days." canonical="/status" />
-      <Title level={1} style={{ fontSize: 30 }}>Service status</Title>
+      <div className="mk-page"><PageHero small actions={false} photo="control-panel" eyebrow="Live, checked every minute" breadcrumbs={[{ name: 'Home', to: '/' }, { name: 'Service status', to: '/status' }]}
+        h1="Service status" lead="See if every part of SafeTrack Pro is working now, with daily uptime for up to 90 days." /></div>
+      <div style={{ maxWidth: 1000, margin: '0 auto', padding: '40px 16px 72px' }}>
       {err && !d && <Card><Text>We could not reach the service to check its status. If this lasts, the service may be down; e-mail info@safetrackproglobal.com.</Text></Card>}
       {!d && !err && <Skeleton active />}
       {d && (
@@ -78,6 +81,7 @@ export default function StatusPage() {
           </Card>
         </>
       )}
+      </div>
     </div>
   );
 }

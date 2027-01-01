@@ -26,7 +26,7 @@ export default function PracticeTestPage() {
   return (
     <main className="mk-page">
       <Seo title={title} description={description} canonical={`${SITE_URL}${PATH}`} jsonLd={buildPageJsonLd({ name: title, description, path: PATH, breadcrumbs: crumbs, faqs: TEST_FAQS })} />
-      <PageHero breadcrumbs={crumbs} eyebrow="Free practice test" h1="Free CSP practice test: 10 questions" lead="Answer, see the explanation straight away, and find out which topics to study. Practice only - not the official exam."
+      <PageHero photo="training" breadcrumbs={crumbs} eyebrow="Free practice test" h1="Free CSP practice test: 10 questions" lead="Answer, see the explanation straight away, and find out which topics to study. Practice only - not the official exam."
         primary={{ label: 'Full 100-question exam', to: '/signup' }} secondary={{ label: 'Free safety documents', to: '/free-safety-documents' }} />
       <Section>
         <div className="lib-reg" data-testid="test-register">

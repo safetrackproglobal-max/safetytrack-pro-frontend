@@ -1,5 +1,5 @@
 // src/components/PublicHeader.js
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Layout, Button, Dropdown, Avatar, Drawer, Space } from 'antd';
 import { 
   UserOutlined, LoginOutlined, UserAddOutlined, LogoutOutlined,
@@ -15,7 +15,6 @@ import { SOLUTIONS_BY_SLUG, INDUSTRIES, COMPLIANCE_PAGES } from '../data/marketi
 import { MODULE_GROUPS, HEADER_GROUP_COUNT } from '../data/homeContent';
 import { TRUST_PAGES } from '../data/trustPages';
 import './PublicHeader.css';
-import logoImage from '../assets/images/safetrack-logo.jpeg';
 
 const { Header } = Layout;
 
@@ -28,6 +27,30 @@ function PublicHeader() {
   
   // ✅ State for mobile menu drawer
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // The full menu is shown only when everything fits next to each other, in any language and at any zoom.
+  // Otherwise the bar keeps the logo, one button and the menu button, and the rest moves to the side menu.
+  const bar = useRef(null);
+  const [small, setSmall] = useState(() => window.innerWidth < 1180);
+  const [tiny, setTiny] = useState(false); // a very narrow phone with a long word on the button: the button moves to the side menu too
+  useLayoutEffect(() => {
+    const el = bar.current;
+    if (!el) return undefined;
+    const fit = () => {
+      const parts = [...el.querySelectorAll('[data-fit]')];
+      const st = getComputedStyle(el);
+      const wide = (p) => Math.ceil(p.getBoundingClientRect().width);
+      const edge = parseFloat(st.paddingLeft) + parseFloat(st.paddingRight);
+      setSmall(parts.reduce((w, p) => w + wide(p), 0) + (parts.length - 1) * 12 + edge + 8 > el.clientWidth);
+      setTiny(wide(parts[0]) + wide(parts[parts.length - 1]) + 46 + 16 + edge > el.clientWidth);
+    };
+    fit();
+    if (!('ResizeObserver' in window)) { window.addEventListener('resize', fit); return () => window.removeEventListener('resize', fit); }
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    el.querySelectorAll('[data-fit]').forEach((p) => ro.observe(p));
+    return () => ro.disconnect();
+  }, []);
 
   const handleLogout = () => {
     logout();
@@ -45,17 +68,16 @@ function PublicHeader() {
   const page = (label, to, hint) => ({ key: to, label, to, hint });
   const guide = (path) => TRUST_PAGES.find((p) => p.path === path);
   const groups = [
-    { key: 'products', label: tr('products', 'Products'), items: [
-      ...MODULE_GROUPS.slice(0, HEADER_GROUP_COUNT).flatMap(([, slugs]) => slugs).map((slug) => SOLUTIONS_BY_SLUG[slug]).filter(Boolean).map((m) => page(m.name, `/${m.slug}`)),
-      page(tr('allProducts', 'All products'), '/products'),
-      page(tr('features', 'Features'), '/features'),
+    { key: 'products', label: tr('products', 'Products'), sections: [
+      ...MODULE_GROUPS.slice(0, HEADER_GROUP_COUNT).map(([name, slugs]) => [name, slugs.map((slug) => SOLUTIONS_BY_SLUG[slug]).filter(Boolean).map((m) => page(m.name, `/${m.slug}`))]),
+      ['More', [page(tr('allProducts', 'All products'), '/products'), page(tr('features', 'Features'), '/features')]],
     ] },
     { key: 'industries', label: tr('industries', 'Industries'), items: [
       ...INDUSTRIES.map((i) => page(i.name, `/industries/${i.slug}`)),
       ...COMPLIANCE_PAGES.map((c) => page(`${c.code} guide`, `/compliance/${c.slug}`)),
     ] },
     { key: 'free', label: tr('freeTools', 'Free tools'), items: [
-      page('Free safety documents', '/free-safety-documents', '164 templates to edit and download'),
+      page('Free safety documents', '/free-safety-documents', '172 templates to edit and download'),
       page('Free safety calculators', '/free-safety-tools', 'Risk, noise, gas test, lifting, TRIR, chemical compatibility'),
       page('Free CSP practice test', '/csp-practice-exam/free-test', '10 questions with explanations'),
       page('Exam and certificate guide', '/csp-practice-exam/exam-guide', guide('/csp-practice-exam/exam-guide') && 'Rules, scoring and limits'),
@@ -82,6 +104,8 @@ function PublicHeader() {
     ] },
   ];
 
+  groups.forEach((g) => { if (g.sections) g.items = g.sections.flatMap(([, list]) => list); });
+
   // Close mobile menu when a link is clicked
   const handleNavClick = (path) => {
     history.push(path);
@@ -90,80 +114,36 @@ function PublicHeader() {
 
   return (
     <>
-      <Header className={`public-header ${isRTL ? 'rtl' : 'ltr'}`} dir={isRTL ? 'rtl' : 'ltr'}>
-        <div className="header-container">
-          
-          {/* 1. LOGO SECTION */}
-          <div className="logo">
-            <Link to="/" className="logo-link">
-              <img src={logoImage} alt="SafeTrack Pro" className="logo-img" />
-              <span className="logo-text">
-                SafeTrack<span className="logo-pro">Pro</span>
-              </span>
-            </Link>
+      <Header className={`public-header ${isRTL ? 'rtl' : 'ltr'}${small ? ' compact' : ''}${small && tiny ? ' tiny' : ''}`} dir={isRTL ? 'rtl' : 'ltr'}>
+        <div className="ph-bar" ref={bar}>
+          <Link to="/" className="ph-logo logo" aria-label="SafeTrack Pro, home" data-fit>
+            <img src="/img/logo-mark.webp" alt="" width="165" height="108" />
+            <span>SafeTrack<span className="logo-pro">Pro</span></span>
+          </Link>
+
+          {/* Stays in the page when it does not fit (hidden, not focusable), so its width can still be measured */}
+          <div className="ph-nav" data-fit aria-hidden={small || undefined}>
+            <HoverNav className="nav-menu" groups={groups} active={location.pathname} label="Main" />
           </div>
 
-          {/* 2. DESKTOP NAVIGATION LINKS */}
-          <HoverNav className="nav-menu" groups={groups} active={location.pathname} label="Main" />
-
-          {/* 3. HEADER ACTIONS (Desktop & Mobile) */}
-          <div className="header-actions">
-            
-            {/* Language Selector (Hidden on very small screens to save space) */}
-            <div className="desktop-only">
-              <LanguageSelector />
-            </div>
-
+          <div className="ph-extra" data-fit aria-hidden={small || undefined}>
+            <LanguageSelector />
             {user ? (
-              <div className="auth-group desktop-only">
-                <Button 
-                  type="primary" 
-                  icon={<DashboardOutlined />}
-                  onClick={() => history.push('/dashboard')}
-                  className="dashboard-btn"
-                >
-                  {t('navigation.dashboard')}
-                </Button>
-                
-                <Dropdown menu={{ items: userMenuItems }} trigger={['click']} placement="bottomRight">
-                  <div className="user-avatar">
-                    <Avatar size="default" icon={<UserOutlined />} src={user?.avatar} style={{ backgroundColor: '#1890ff' }} />
-                    <span className="user-name">{user?.name || user?.email?.split('@')[0]}</span>
-                  </div>
-                </Dropdown>
-              </div>
-            ) : (
-              <div className="auth-group desktop-only">
-                <Button 
-                  type="text" 
-                  icon={<LoginOutlined />}
-                  onClick={() => history.push('/login')}
-                  className="login-btn"
-                >
-                  {t('navigation.login')}
-                </Button>
-                
-                <Button 
-                  type="primary" 
-                  icon={<UserAddOutlined />}
-                  onClick={() => history.push('/signup')}
-                  className="signup-btn"
-                >
-                  {t('navigation.signup')}
-                </Button>
-              </div>
-            )}
-
-            {/* ✅ Mobile Hamburger Button (Only visible on mobile) */}
-            <Button 
-              type="text" 
-              icon={<MenuOutlined style={{ fontSize: '20px' }} />}
-              aria-label="Open menu"
-              className="mobile-menu-btn"
-              onClick={() => setMobileMenuOpen(true)}
-            />
+              <Dropdown menu={{ items: userMenuItems }} trigger={['click']} placement="bottomRight">
+                <button type="button" className="user-avatar">
+                  <Avatar size="default" icon={<UserOutlined />} src={user?.avatar} style={{ backgroundColor: '#1558d6' }} />
+                  <span className="user-name">{user?.name || user?.email?.split('@')[0]}</span>
+                </button>
+              </Dropdown>
+            ) : <Link to="/login" className="ph-login login-btn">{t('navigation.login')}</Link>}
           </div>
-          
+
+          <div className="ph-main" data-fit>
+            {user
+              ? <Link to="/dashboard" className="ph-cta dashboard-btn">{t('navigation.dashboard')}</Link>
+              : <Link to="/signup" className="ph-cta signup-btn">{t('navigation.signup')}</Link>}
+          </div>
+          <button type="button" className="mobile-menu-btn" aria-label="Open menu" aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(true)}><MenuOutlined /></button>
         </div>
       </Header>
 
@@ -171,14 +151,14 @@ function PublicHeader() {
       <Drawer
         title={
           <div className="drawer-logo">
-            <img src={logoImage} alt="Logo" className="logo-img" />
+            <img src="/img/logo-mark.webp" alt="" width="165" height="108" />
             <span>SafeTrack<span className="logo-pro">Pro</span></span>
           </div>
         }
         placement="right"
         onClose={() => setMobileMenuOpen(false)}
         open={mobileMenuOpen}
-        width={280}
+        width={Math.min(360, window.innerWidth - 40)}
         className="mobile-drawer"
       >
         <div className="mobile-nav-links">

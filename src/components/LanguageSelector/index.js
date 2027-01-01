@@ -53,7 +53,7 @@ const LanguageSelector = () => {
         loading={isLoading}
       >
         <span className="language-selector-label">
-          {currentLang?.flag} {currentLang?.nativeName}
+          {currentLang?.nativeName}
         </span>
       </Button>
     </Dropdown>

@@ -161,7 +161,7 @@ const EmployeeLogin = lazyPage(() => import('./pages/EmployeeLogin'));
 const FeaturesPage = lazyPage(() => import('./pages/FeaturesPage'));
 const PricingPage = lazyPage(() => import('./pages/PricingPage'));
 const TermsPolicy = lazyPage(() => import('./components/TermsPolicy'));
-const ContactBrandInfo = lazyPage(() => import('./components/ContactBrandInfo'));
+const ContactPage = lazyPage(() => import('./pages/ContactPage'));
 const ContactTeamPage = lazyPage(() => import('./pages/ContactTeamPage'));
 const CommandCenter = lazyPage(() => import('./pages/CommandCenter'));
 const InfoPage = lazyPage(() => import('./pages/InfoPage'));
@@ -663,7 +663,7 @@ const AppContent = () => {
 
           <Route path="/contact">
             <MainLayoutWrapper>
-              <ContactBrandInfo headingLevel={1} />
+              <ContactPage />
             </MainLayoutWrapper>
           </Route>
                                                                                                                  

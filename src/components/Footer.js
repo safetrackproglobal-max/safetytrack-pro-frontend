@@ -250,6 +250,8 @@ function Footer() {
             <Link to="/data-use">Data use</Link>
             <span className="footer-separator">•</span>
             <Link to="/ai-transparency">AI can make mistakes: verify results</Link>
+            <span className="footer-separator">•</span>
+            <Link to="/credits">Photo and video credits</Link>
           </div>
         </div>
       </div>

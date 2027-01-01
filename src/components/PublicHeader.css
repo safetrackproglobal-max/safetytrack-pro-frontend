@@ -1,372 +1,63 @@
 /* src/components/PublicHeader.css */
+.public-header { position: fixed; top: 0; width: 100%; z-index: 1000; height: 72px; line-height: 1.4; padding: 0; background: #fff; border-bottom: 1px solid #dfe7f0; font-family: Inter, 'Segoe UI', system-ui, sans-serif; }
+/* no position here: the wide menu panel measures itself from the whole header */
+.ph-bar { display: flex; align-items: center; gap: 12px; max-width: 1400px; height: 100%; margin: 0 auto; padding: 0 24px; white-space: nowrap; }
+.ph-bar > * { flex: none; }
+.ph-logo { display: flex; align-items: center; gap: 10px; margin-inline-end: auto; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: #0c2340; text-decoration: none; direction: ltr; }
+.ph-logo:hover { color: #0c2340; }
+.ph-logo img { display: block; width: auto; height: 42px; }
+.logo-pro { color: #1558d6; }
+.ph-nav { height: 100%; }
+.ph-extra { display: flex; align-items: center; gap: 4px; }
+.public-header .language-selector-btn { height: 44px; color: #0c2340; padding: 4px 10px; }
+.public-header .language-selector-btn:hover { background: #eef4fc; }
+.ph-login { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 6px; color: #0c2340; font-size: 15px; font-weight: 600; text-decoration: none; }
+.ph-login:hover { background: #eef4fc; color: #1558d6; }
+.ph-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 6px; background: #1558d6; color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; }
+.ph-cta:hover { background: #0f47b0; color: #fff; }
+.user-avatar { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 8px; border: 0; border-radius: 22px; background: transparent; cursor: pointer; font: inherit; }
+.user-avatar:hover { background: #eef4fc; }
+.user-name { max-width: 110px; overflow: hidden; text-overflow: ellipsis; font-size: 14px; font-weight: 500; color: #0c2340; }
+.public-header .mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 46px; height: 46px; border: 1px solid #cfdbe8; border-radius: 6px; background: #fff; color: #0c2340; font-size: 20px; cursor: pointer; }
+.public-header a:focus-visible, .public-header button:focus-visible { outline: 3px solid #e08a00; outline-offset: 2px; }
 
-.public-header {
-  background: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  border-bottom: 1px solid #f0f0f0;
-  position: fixed;
-  top: 0;
-  width: 100%;
-  z-index: 1000;
-  height: 72px;
-  line-height: 72px;
-  padding: 0;
-}
+/* not enough room: logo, one button and the menu button */
+.public-header.compact .mobile-menu-btn { display: inline-flex; }
+.public-header.compact .ph-nav, .public-header.compact .ph-extra, .public-header.tiny .ph-main { position: absolute; top: 0; left: 0; visibility: hidden; pointer-events: none; }
+.public-header.compact { overflow: clip; }
+@media (max-width: 480px) { .ph-bar { padding: 0 14px; gap: 8px; } .ph-logo { font-size: 18px; gap: 7px; } .ph-logo img { height: 34px; } .ph-cta { padding: 0 14px; } }
 
-.header-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 24px;
-  height: 100%;
-  flex-wrap: nowrap; /* ✅ Forces items to stay inline */
-}
+/* the menu and its wide white panel */
+.public-header .nav-menu.hn { height: 100%; }
+.public-header .hn-bar, .public-header .hn-bar > li { height: 100%; }
+.public-header .hn-bar { gap: 0; }
+.public-header .hn-bar > li { position: static; display: flex; align-items: center; }
+.public-header .hn-top { height: 44px; padding: 0 10px; border-radius: 6px; font-size: 15px; font-weight: 500; color: #0c2340; }
+.public-header .hn-top:hover, .public-header .hn-top.open { background: #eef4fc; color: #1558d6; }
+.public-header .hn-top.on { color: #1558d6; box-shadow: inset 0 -2px 0 #1558d6; border-radius: 6px 6px 0 0; }
+.public-header .hn-top.accent { color: #a84300; }
+.public-header .hn-panel { left: 0; right: 0; top: 100%; padding: 0; transform: none; background: #fff; border-top: 1px solid #dfe7f0; border-bottom: 1px solid #dfe7f0; box-shadow: 0 24px 40px rgba(12, 35, 64, 0.14); white-space: normal; }
+.public-header .hn-panel .hn-grid { width: auto; max-width: 1400px; margin: 0 auto; padding: 24px; gap: 4px 20px; border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; max-height: calc(100vh - 80px); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.public-header .hn-panel .hn-secs { display: block; columns: 4; column-gap: 24px; }
+.hn-sec { break-inside: avoid; padding-bottom: 14px; }
+.hn-sec > strong { display: block; padding: 4px 10px; font-size: 15px; color: #0c2340; }
+.public-header .hn-item { padding: 9px 10px; border-radius: 6px; }
+.public-header .hn-secs .hn-item { padding: 5px 10px; }
+.public-header .hn-item:hover, .public-header .hn-item:focus-visible { background: #eef4fc; }
+.public-header .hn-label { font-size: 15px; font-weight: 600; color: #1c2b3d; }
+.public-header .hn-secs .hn-label { font-weight: 500; }
+.public-header .hn-hint { font-size: 14px; color: #50627a; }
 
-/* ================================
-   LOGO
-   ================================ */
-.logo-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-}
+/* side menu */
+.mobile-drawer .ant-drawer-header { border-bottom: 1px solid #dfe7f0; }
+.drawer-logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: #0c2340; }
+.drawer-logo img { width: auto; height: 34px; }
+.mobile-nav-links { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.mobile-drawer-actions { margin-top: 24px; display: flex; flex-direction: column; gap: 16px; }
+.drawer-divider { border: none; border-top: 1px solid #dfe7f0; margin: 8px 0; }
 
-.logo-img {
-  width: 40px !important;
-  height: 40px !important;
-  object-fit: contain;
-  border-radius: 8px;
-  display: block;
-  background-color: #ffffff; /* ✅ Forces a white background behind the logo */
-  padding: 2px; /* Gives the logo a tiny bit of breathing room */
-}
+/* Main content adjustment for the fixed header */
+.main-layout .main-content { margin-top: 72px; }
 
-.logo-text {
-  font-size: 22px;
-  font-weight: 700;
-  color: #1f2937;
-  white-space: nowrap;
-}
-
-.logo-pro {
-  color: #1668dc;
-}
-
-/* ================================
-   NAVIGATION LINKS
-   ================================ */
-.nav-menu {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  height: 100%;
-  margin: 0 20px;
-}
-
-.nav-link {
-  color: #6b7280;
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-  position: relative;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  transition: color 0.3s ease;
-}
-
-.nav-link:hover {
-  color: #1668dc;
-}
-
-.nav-link.active {
-  color: #1668dc;
-}
-
-.nav-link.active::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: #1668dc;
-  border-radius: 3px 3px 0 0;
-}
-
-/* ================================
-   ACTION BUTTONS
-   ================================ */
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-shrink: 0;
-}
-
-.auth-group {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-/* Login Button */
-.login-btn {
-  color: #6b7280;
-  font-weight: 500;
-  height: 40px;
-  padding: 0 16px;
-}
-
-.login-btn:hover {
-  color: #1668dc;
-  background: rgba(24, 144, 255, 0.06);
-}
-
-/* Sign Up Button */
-.signup-btn {
-  background: #1668dc;
-  border: none;
-  font-weight: 600;
-  height: 40px;
-  padding: 0 24px;
-  border-radius: 6px;
-  color: white;
-  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
-}
-
-.signup-btn:hover {
-  background: #1260cc !important;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(24, 144, 255, 0.4);
-}
-
-/* Dashboard Button */
-.dashboard-btn {
-  background: #52c41a;
-  border: none;
-  font-weight: 500;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 6px;
-  color: white;
-}
-
-/* User Avatar */
-.user-avatar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 20px;
-}
-
-.user-avatar:hover {
-  background-color: #f5f5f5;
-}
-
-.user-name {
-  font-weight: 500;
-  color: #1f2937;
-  font-size: 14px;
-  max-width: 100px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* ================================
-   RTL SUPPORT
-   ================================ */
-.public-header.rtl .header-container {
-  flex-direction: row-reverse;
-}
-
-.public-header.rtl .logo-link,
-.public-header.rtl .nav-menu,
-.public-header.rtl .header-actions,
-.public-header.rtl .auth-group {
-  flex-direction: row-reverse;
-}
-
-/* ================================
-   RESPONSIVE (MOBILE)
-   ================================ */
-@media (max-width: 991px) {
-  .nav-menu {
-    display: none; /* Hide links on mobile */
-  }
-}
-
-@media (max-width: 768px) {
-  .header-container {
-    padding: 0 16px;
-  }
-  
-  .logo-text {
-    font-size: 18px;
-  }
-  
-  .login-btn span,
-  .signup-btn span,
-  .dashboard-btn span {
-    display: none; /* Hide text, show only icons on mobile */
-  }
-  
-  .login-btn,
-  .signup-btn,
-  .dashboard-btn {
-    padding: 0 12px;
-  }
-  
-  .user-name {
-    display: none;
-  }
-}
-
-/* ============================================================
-   MOBILE FRIENDLY HEADER UPDATES
-   ============================================================ */
-
-/* Hide hamburger menu on desktop */
-.mobile-menu-btn {
-  display: none !important;
-}
-
-/* Desktop-only elements */
-.desktop-only {
-  display: flex;
-  align-items: center;
-}
-
-/* Mobile Drawer Styling */
-.mobile-drawer .ant-drawer-header {
-  border-bottom: 1px solid #f0f0f0;
-}
-
-.drawer-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 20px;
-  font-weight: 700;
-  color: #1f2937;
-}
-
-.mobile-nav-links {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 24px;
-}
-
-.mobile-nav-link {
-  font-size: 16px;
-  font-weight: 500;
-  color: #4b5563;
-  text-decoration: none;
-  padding: 12px 16px;
-  border-radius: 8px;
-  transition: all 0.2s;
-}
-
-.mobile-nav-link:hover {
-  background: #f3f4f6;
-  color: #1668dc;
-}
-
-.mobile-nav-link.active {
-  background: #eff6ff;
-  color: #1668dc;
-  font-weight: 600;
-}
-
-.mobile-drawer-actions {
-  margin-top: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.drawer-divider {
-  border: none;
-  border-top: 1px solid #f0f0f0;
-  margin: 8px 0;
-}
-
-/* ============================================================
-   RESPONSIVE BREAKPOINTS (Tablet & Mobile)
-   ============================================================ */
-
-@media (max-width: 991px) {
-  /* Hide desktop nav links */
-  .nav-menu {
-    display: none !important;
-  }
-
-  /* Hide desktop auth buttons (they move to the drawer) */
-  .desktop-only {
-    display: none !important;
-  }
-
-  /* Show hamburger menu */
-  .mobile-menu-btn {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-  }
-
-  /* Make sure the logo text is a good size */
-  .logo-text {
-    font-size: 20px;
-  }
-}
-
-@media (max-width: 480px) {
-  .logo-text {
-    font-size: 18px;
-  }
-  
-  .logo-img {
-    width: 36px !important;
-    height: 36px !important;
-  }
-  
-  .header-container {
-    padding: 0 16px;
-  }
-}
-
-/* Main content adjustment for fixed header */
-.main-layout .main-content {
-  margin-top: 72px;
-}
-
-/* Add this to the bottom of PublicHeader.css */
-
-/* dark-mode block removed: app uses one light theme (see App.css) */
-
-.nav-link { white-space: nowrap; }
-.nav-link.nav-voice { color: #b45309; font-weight: 700; }
-@media (min-width: 992px) and (max-width: 1279px) {
-  .header-container { padding: 0 14px; }
-  .nav-menu { gap: 14px; margin: 0 10px; }
-  .nav-link { font-size: 14px; }
-  .public-header .logo-text { font-size: 18px; }
-  .header-actions, .auth-group { gap: 8px; }
-}
-@media (min-width: 992px) and (max-width: 1119px) { .public-header .logo-text { display: none; } }
-
-/* Dropdown navigation */
-.public-header { line-height: 1.4; }
-.public-header .header-container { overflow: visible; }
-.public-header .nav-menu.hn { gap: 0; margin: 0 12px; }
-.public-header .nav-menu .hn-bar { height: 100%; }
-@media (min-width: 992px) and (max-width: 1279px) { .public-header .hn-top { padding: 0 8px; font-size: 13.5px; } }
-@media (min-width: 992px) and (max-width: 1119px) { .public-header .hn-top { padding: 0 6px; } .public-header .hn-caret { display: none; } }
+/* used by some app screens */
+.header-actions { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }

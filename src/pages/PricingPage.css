@@ -603,3 +603,41 @@
   justify-content: center;
   text-align: center;
 }
+
+/* 2027-01: same look as the home page */
+.pricing-page { background: #fff; padding: 0 0 72px; font-family: Inter, 'Segoe UI', system-ui, sans-serif; }
+.pricing-page .container { max-width: 1280px; padding: 0 24px; }
+.pricing-page .page-header { margin: 28px 0 0; }
+.pricing-page .selection-section { background: none; box-shadow: none; border-radius: 0; padding: 12px 0 0; margin-bottom: 12px; }
+.pricing-page .pricing-card, .pricing-page .pricing-card.featured { border-radius: 10px; box-shadow: none; transition: none; border-width: 1px !important; }
+.pricing-page .pricing-card:hover, .pricing-page .pricing-card.featured:hover { transform: none; box-shadow: none; }
+.pricing-page .pricing-card.featured { border: 2px solid #1558d6 !important; }
+.pricing-page .pricing-card .price { color: #0c2340 !important; font-size: 44px !important; line-height: 1.1; letter-spacing: -0.03em; }
+.pricing-page .pricing-card h3.ant-typography, .pricing-page .pricing-card h5.ant-typography { color: #0c2340; }
+.pricing-page .pricing-card .ant-list-item, .pricing-page .pricing-card .ant-list-item .ant-typography { font-size: 16px; }
+.pricing-page .pricing-card .ant-card-actions { background: #fff; }
+.pricing-page .pricing-card .ant-card-actions .ant-btn, .pricing-page .enterprise-card .ant-btn { border-radius: 6px; min-height: 50px; font-size: 16.5px; }
+.pricing-page .pricing-card .ant-card-actions .ant-btn-default:not(:disabled) { border-color: #b7c6d8; color: #0c2340; }
+.pricing-page .pricing-card .ant-card-actions .ant-btn-primary { background: #1558d6; }
+.pricing-page .recommended-badge .ant-tag { border-radius: 4px; }
+.pr-more summary { cursor: pointer; padding: 10px 0; color: #1558d6; font-weight: 600; font-size: 16px; }
+.pr-more ul { margin: 0; padding: 0; list-style: none; }
+.pr-more li { padding: 7px 0; border-top: 1px solid #dfe7f0; font-size: 15.5px; line-height: 1.4; }
+.pricing-page .enterprise-card { background: #0c2340; border-radius: 10px; }
+.pricing-page .enterprise-card .ant-card-body { padding: clamp(24px, 4vw, 56px); }
+.pricing-page .enterprise-card .ant-typography { color: #dbe5f1; font-size: 17px; margin-bottom: 18px; }
+.pricing-page .enterprise-card h2.ant-typography { font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.025em; }
+.pricing-page .enterprise-card h5.ant-typography { color: #fff; font-size: 19px; }
+.pricing-page .enterprise-features { gap: 0; }
+.pricing-page .enterprise-feature { padding: 10px 0 !important; border-top: 1px solid #2f4a6b; font-size: 16px; line-height: 1.4; align-items: flex-start; }
+.pricing-page .enterprise-feature .anticon-check-circle { color: #ffcf82; margin-top: 3px; }
+.pricing-page .pr-amber.ant-btn, .pricing-page .pr-amber.ant-btn:hover { background: #ffb43d !important; border-color: #ffb43d !important; color: #0c2340 !important; font-weight: 700; }
+.pricing-page .enterprise-card .ant-btn:not(.pr-amber) { background: transparent; border: 1px solid #a9bbd2; color: #fff; }
+.pricing-page .faq-section { background: none; box-shadow: none; padding: 24px 0 0; margin-top: 56px; }
+.pricing-page .faq-section h3 { text-align: start; font-size: clamp(26px, 3vw, 38px); letter-spacing: -0.025em; color: #0c2340; }
+.pricing-page .faq-section .ant-typography strong { font-size: 18px; color: #0c2340; }
+.pricing-page .faq-section .ant-typography-secondary { font-size: 16.5px; color: #43556c; }
+@media (max-width: 599px) { .pricing-page { padding: 0 0 48px; } .pricing-page .container { padding: 0 16px; } .pricing-page .selection-group { flex-wrap: wrap; } }
+
+.pricing-page .ant-typography, .pricing-page .ant-btn, .pricing-page .ant-select, .pricing-page .ant-card { font-family: inherit; }
+.pr-more { text-align: start; }

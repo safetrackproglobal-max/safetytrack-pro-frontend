@@ -10,7 +10,6 @@ import {
 } from '../../data/marketingPages';
 import {
   PageHero,
-  PagePhoto,
   Section,
   CardGrid,
   CheckList,
@@ -67,13 +66,12 @@ export default function CompliancePage({ slug }) {
         eyebrow={`${page.code} compliance`}
         h1={page.h1}
         lead={`Pre-built workflows aligned with ${page.code}, so your team can track requirements, records, and deadlines in one platform.`}
+        photo={PHOTOS[(COMPLIANCE_PHOTOS[slug] || [])[0]]}
       />
 
       <Section title={`What is ${page.code}?`}>
         <p className="mk-prose">{page.about}</p>
       </Section>
-
-      <PagePhoto photo={PHOTOS[(COMPLIANCE_PHOTOS[slug] || [])[0]]} />
 
       <Section title={`Key ${page.code} focus areas`} alt>
         <CheckList items={page.keyAreas} />

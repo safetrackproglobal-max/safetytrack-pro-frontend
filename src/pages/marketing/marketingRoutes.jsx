@@ -7,6 +7,7 @@ import TrustPage from './TrustPage';
 import DemoPage from './DemoPage';
 import ProductsPage from './ProductsPage';
 import TrustContentPage from './TrustContentPage';
+import CreditsPage from './CreditsPage';
 import { TRUST_PAGES } from '../../data/trustPages';
 
 /**
@@ -31,6 +32,7 @@ export const marketingRoutes = [
   })),
   ...TRUST_PAGES.map((p) => ({ path: p.path, element: <TrustContentPage path={p.path} /> })),
   { path: '/trust', element: <TrustPage /> },
+  { path: '/credits', element: <CreditsPage /> },
   { path: '/demo', element: <DemoPage /> },
   { path: '/products', element: <ProductsPage /> }
 ];

@@ -33,7 +33,7 @@ const CONTACT = {
   address: 'Doha, Qatar'
 };
 
-const ContactBrandInfo = ({ headingLevel = 2 }) => {
+const ContactBrandInfo = ({ headingLevel = 2, ownHeading = true }) => {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
 
@@ -96,18 +96,18 @@ const ContactBrandInfo = ({ headingLevel = 2 }) => {
   const whatsappUrl = `https://wa.me/${CONTACT.whatsapp}?text=${CONTACT.whatsappMessage}`;
 
   return (
-    <div className="contact-brand-page">
+    <div className={`contact-brand-page${ownHeading ? '' : ' cb-page'}`}>
       <div className="contact-container">
 
         {/* ============================================
              PAGE HEADER
              ============================================ */}
-        <div className="contact-page-header">
+        {ownHeading && <div className="contact-page-header">
           <Title level={headingLevel}>Contact Us</Title>
           <Text className="contact-page-description">
             Write, call or use WhatsApp. We answer as soon as we can.
           </Text>
-        </div>
+        </div>}
 
         {/* ============================================
              QUICK CONTACT METHODS

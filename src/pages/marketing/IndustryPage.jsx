@@ -1,6 +1,7 @@
 import React from 'react';
 import Seo from '../../components/SEO';
 import { INDUSTRY_PHOTOS, PHOTOS } from '../../data/pagePhotos';
+import { INDUSTRY_TOOLS } from '../../data/homeContent';
 import {
   SITE_URL,
   INDUSTRIES_BY_SLUG,
@@ -10,9 +11,7 @@ import {
 } from '../../data/marketingPages';
 import {
   PageHero,
-  PagePhoto,
-  Section,
-  CardGrid,
+  PhotoSplit,
   CheckList,
   Chips,
   RelatedSolutions,
@@ -26,6 +25,8 @@ export default function IndustryPage({ slug }) {
   const page = INDUSTRIES_BY_SLUG[slug];
   if (!page) return null;
 
+  const [photoA, photoB] = (INDUSTRY_PHOTOS[slug] || []).map((k) => PHOTOS[k]);
+  const tools = INDUSTRY_TOOLS.find((t) => t.slug === slug);
   const path = industryPath(slug);
   const h1 = `${page.name} HSE Software`;
   const breadcrumbs = [
@@ -69,25 +70,18 @@ export default function IndustryPage({ slug }) {
         })}
       />
 
-      <PageHero breadcrumbs={breadcrumbs} eyebrow="Industry solutions" h1={h1} lead={page.lead} />
-      <Highlights items={(page.highlights || []).map((h) => ({ title: h, text: '' }))} title={`SafeTrack Pro for ${page.name.toLowerCase()}`} />
+      <PageHero breadcrumbs={breadcrumbs} eyebrow="Industry solutions" h1={h1} lead={page.lead} photo={photoA} />
+      <ul className="mk-tagbar" aria-label={`Built for ${page.name.toLowerCase()} teams`}>{page.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+      <Highlights items={page.highlights.map((h) => ({ title: h }))} title={`Built for ${page.name.toLowerCase()} teams`} />
 
-      <PagePhoto photo={PHOTOS[(INDUSTRY_PHOTOS[slug] || [])[0]]} wide />
-
-      <Section title={`Built for ${page.name.toLowerCase()} teams`}>
-        <CardGrid items={page.tags.map((tag) => ({ title: tag, text: '' }))} />
-      </Section>
-
-      <Section title="Standards alignment and highlights" alt>
-        <CheckList items={page.highlights} />
+      <PhotoSplit title={tools ? 'What crews check every day, and the standards behind it' : 'Standards alignment'} photo={photoB} alt>
+        {tools && <CheckList items={tools.points} />}
         {standardGuides.length > 0 && <Chips items={standardGuides} />}
         <p className="mk-note">
           &ldquo;Aligned with&rdquo; means our workflows and controls are designed around these
           standards. It does not imply certification or attestation unless stated on our Trust page.
         </p>
-      </Section>
-
-      <PagePhoto photo={PHOTOS[(INDUSTRY_PHOTOS[slug] || [])[1]]} />
+      </PhotoSplit>
 
       <RelatedSolutions slugs={page.modules} title={`Modules for ${page.name.toLowerCase()}`} />
       <FaqList faqs={faqs} />

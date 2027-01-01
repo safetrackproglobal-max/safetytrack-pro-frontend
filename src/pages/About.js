@@ -1,383 +1,108 @@
-// src/pages/About.js
-import React, { useEffect } from 'react';
+// About page. Same look as the home page: real photos, navy, blue and amber (2027-01).
+import React from 'react';
 import { Link } from 'react-router-dom';
-import {
-  RocketOutlined,
-  SafetyCertificateOutlined,
-  TeamOutlined,
-  GlobalOutlined,
-  CheckCircleOutlined,
-  LineChartOutlined,
-  RobotOutlined,
-  BulbOutlined,
-  SmileOutlined,
-  TrophyOutlined,
-  ClockCircleOutlined,
-  MailOutlined,
-  PhoneOutlined,
-  EnvironmentOutlined,
-  CrownOutlined,
-  ToolOutlined,
-  FireOutlined,
-  ExperimentOutlined,
-  MedicineBoxOutlined,
-  DatabaseOutlined,
-  CloudOutlined,
-  BuildOutlined,
-  CarOutlined,
-  ReadOutlined,
-  StarOutlined
-} from '@ant-design/icons';
+import { PHOTOS } from '../data/pagePhotos';
+import { CardGrid, CheckList, CtaBand, Highlights, PageHero, PhotoSplit, Section } from './marketing/shared';
 import './About.css';
-
-// ============================================================
-// SAFETRACK PRO GLOBAL
-// About Us Page — International Edition
-// No external animation library required
-// ============================================================
 
 const COMPANY = {
   name: 'SafeTrack Pro Global',
-  parent: 'SafeTrack Pro Global',
   tagline: 'The Future of Technology',
   email: 'info@safetrackproglobal.com',
   phone: '+974 3325 1705',
   address: 'Doha, Qatar',
   region: 'Global Operations',
-  website: 'www.safetrackproglobal.com',
 };
 
-// Simple hook: adds .is-visible class to elements with .reveal class
-// when they scroll into view.
-const useScrollReveal = () => {
-  useEffect(() => {
-    const elements = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
-      // Fallback: show everything immediately
-      elements.forEach((el) => el.classList.add('is-visible'));
-      return;
-    }
+const WHAT_WE_DO = [
+  { title: 'HSE Management', text: 'Incident reporting, root cause analysis with AI-powered Fishbone diagrams, permit-to-work systems, safety observations, and predictive risk assessment. Configurable for every industry.' },
+  { title: 'Environmental Intelligence', text: 'Real-time air, water, and emissions monitoring, carbon footprint tracking, ESG scoring, biodiversity monitoring, and sustainability goal management.' },
+  { title: 'Compliance & Documentation', text: 'AI-generated SOPs, JHAs, and permits. Automated regulatory tracking across OSHA, ISO 45001, ISO 14001, EPA, HIPAA, MLC 2006, ICAO SMS, MSHA, REACH, and more.' },
+  { title: 'AI & Camera Monitoring', text: 'Real-time AI camera monitoring for PPE compliance, unsafe behavior, and hazard detection. Predictive analytics, document classification, and automated reporting.' },
+];
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
-    );
+// name, photo, page
+const INDUSTRIES = [
+  ['Construction', 'home-construction', '/industries/construction'], ['Oil & Gas', 'home-oil-and-gas', '/industries/oil-and-gas'], ['Manufacturing', 'machine', '/industries/manufacturing'],
+  ['Healthcare', 'home-healthcare', '/industries/healthcare'], ['Mining', 'home-mining', '/industries/mining'], ['Chemical', 'home-chemical', '/industries/chemical'],
+  ['Aviation', 'aircraft', '/industries/aviation'], ['Maritime', 'home-maritime', '/industries/maritime'], ['Logistics', 'forklift'],
+  ['Agriculture', 'home-environment'], ['Education', 'training', '/industries/education'], ['Energy & Utilities', 'electrician'],
+];
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+const VALUES = [
+  { title: 'Innovation First', text: 'We embrace AI, automation, and modern technology to solve real-world safety challenges across every industry.' },
+  { title: 'Trust & Integrity', text: 'We build tools that professionals can rely on when lives and livelihoods are at stake.' },
+  { title: 'Customer Obsessed', text: 'Every feature, every fix, every improvement starts with listening to our users.' },
+  { title: 'Excellence', text: 'We deliver enterprise-grade quality, from the code we write to the support we provide.' },
+  { title: 'Reliability', text: 'When professionals depend on us, we must be clear about what the software can and cannot do.' },
+  { title: 'Global Accessibility', text: 'We make world-class safety technology affordable and accessible across the Middle East, Africa, Asia, and beyond.' },
+];
+
+const WHY = [
+  'AI-powered incident investigation and root cause analysis',
+  'Real-time AI camera monitoring for PPE and hazard detection',
+  'Multi-industry compliance: OSHA, ISO 45001, ISO 14001, HIPAA, MLC, ICAO SMS, MSHA, REACH',
+  'Live environmental monitoring with ESG and sustainability reporting',
+  'Full document lifecycle: auto-generate, sign, approve, archive',
+  'Configurable for 9+ industries, from construction to healthcare',
+  'Cloud-based: works in any modern browser',
+  'Plain-language pages on security, data and AI',
+];
+
+const Tile = ({ name, photo, to }) => {
+  const body = <><img src={PHOTOS[photo].src} alt={PHOTOS[photo].alt} width="600" height="338" loading="lazy" decoding="async" /><strong>{name}</strong></>;
+  return to ? <Link to={to}>{body}</Link> : <div>{body}</div>;
 };
 
-const About = () => {
-  useScrollReveal();
-
+export default function About() {
   return (
-    <div className="about-page">
-      {/* ============================================================
-          HERO
-      ============================================================ */}
-      <section className="about-hero">
-        <div className="about-container about-hero-inner">
-          <div className="about-hero-badge">
-            <StarOutlined style={{ color: '#C9A84C' }} /> About Us
-          </div>
+    <div className="mk-page ab">
+      <PageHero photo="plant-crew" eyebrow="About us" breadcrumbs={[{ name: 'Home', to: '/' }, { name: 'About', to: '/about' }]}
+        h1="One Platform for Global HSE Excellence"
+        lead={`We are ${COMPANY.name}, an AI-powered HSE, environmental, and compliance platform serving 9+ industries across Qatar, the Middle East, Africa, and beyond.`}
+        primary={{ label: 'Start Free Trial', to: '/signup' }} secondary={{ label: 'Contact Us', to: '/contact' }} />
 
-          <h1 className="about-hero-title">
-            One Platform for<br />Global HSE Excellence
-          </h1>
+      <PhotoSplit title="Our Story" photo={PHOTOS.scaffold}>
+        <div className="ab-story">
+          <p>SafeTrack Pro was born from a simple observation: <strong>HSE professionals, safety officers, and compliance teams across every industry were drowning in spreadsheets</strong>, manual reports, and disconnected tools that could not keep up with modern regulatory demands.</p>
+          <p>We saw incidents go unanalyzed, permits expire unnoticed, compliance gaps slip through the cracks, and environmental metrics tracked by hand. Meanwhile, safety teams in construction, oil &amp; gas, manufacturing, mining, healthcare, aviation, maritime, agriculture, and education all deserved intelligent tools designed for their industries, not generic templates.</p>
+          <p>So we built it. SafeTrack Pro is a complete platform that combines AI-powered risk analysis, real-time camera monitoring, compliance automation, document lifecycle control, and environmental intelligence into one seamless experience, configurable for any industry.</p>
+        </div>
+      </PhotoSplit>
 
-          <p className="about-hero-subtitle">
-            We are {COMPANY.name}, an AI-powered
-            HSE, environmental, and compliance platform serving{' '}
-            <strong>9+ industries</strong> across{' '}
-            <strong>Qatar, the Middle East, Africa, and beyond</strong>.
-          </p>
+      <section className="ab-mission">
+        <div className="mk-container">
+          <h2>Our Mission</h2>
+          <p>To empower every HSE professional, safety officer, and compliance team, in every industry and every region, with technology that saves lives, ensures compliance, and protects the environment.</p>
         </div>
       </section>
 
-      {/* ============================================================
-          OUR STORY
-      ============================================================ */}
-      <section className="about-section">
-        <div className="about-container">
-          <div className="about-story-grid">
-            <div className="reveal">
-              <h2 className="about-h2">Our Story</h2>
-              <p className="about-paragraph">
-                SafeTrack Pro was born from a simple observation: <strong>HSE professionals,
-                safety officers, and compliance teams across every industry were drowning in
-                spreadsheets</strong>, manual reports, and disconnected tools that could not
-                keep up with modern regulatory demands.
-              </p>
-              <p className="about-paragraph">
-                We saw incidents go unanalyzed, permits expire unnoticed, compliance gaps slip
-                through the cracks, and environmental metrics tracked by hand. Meanwhile, safety
-                teams in <strong>construction, oil &amp; gas, manufacturing, mining, healthcare,
-                aviation, maritime, agriculture, and education</strong> all deserved intelligent
-                tools designed for their industries — not generic templates.
-              </p>
-              <p className="about-paragraph">
-                So we built it. SafeTrack Pro is a complete platform that combines{' '}
-                <strong>AI-powered risk analysis, real-time camera monitoring, compliance
-                automation, document lifecycle control, and environmental intelligence</strong>{' '}
-                into one seamless experience — configurable for any industry.
-              </p>
-            </div>
+      <Highlights items={WHAT_WE_DO} title="What we do: four core modules, one intelligent platform" />
 
-            <div className="about-mission-card reveal">
-              <div className="about-mission-emoji">🎯</div>
-              <h3>Our Mission</h3>
-              <p>
-                To empower every HSE professional, safety officer, and compliance team —
-                in every industry, in every region — with technology that saves lives,
-                ensures compliance, and protects the environment.
-              </p>
-            </div>
-          </div>
+      <Section title="Industries We Serve" intro="Purpose-built safety solutions for every major industrial sector, worldwide." alt>
+        <div className="ab-inds">{INDUSTRIES.map(([name, photo, to]) => <Tile key={name} name={name} photo={photo} to={to} />)}</div>
+      </Section>
+
+      <Section title="Our Values" intro="The principles that guide everything we build."><CardGrid items={VALUES} /></Section>
+
+      <PhotoSplit title={`Why Choose ${COMPANY.name}?`} photo={PHOTOS['control-panel']} alt>
+        <p className="mk-intro">Built for professionals in every industry who cannot afford to get it wrong.</p>
+        <CheckList items={WHY} />
+      </PhotoSplit>
+
+      <Section title="Headquartered in Doha. Built for the World.">
+        <div className="ab-reach">
+          <p className="mk-prose">{COMPANY.name} is based in <strong>Doha, Qatar</strong> and available online worldwide. Our mission: bring enterprise-grade HSE, environmental, and compliance technology to organizations of every size, from single-site operations to multi-national enterprises. {COMPANY.name}: {COMPANY.tagline}.</p>
+          <dl>
+            <div><dt>Email</dt><dd><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></dd></div>
+            <div><dt>Phone</dt><dd><a href={`tel:${COMPANY.phone.replace(/\s/g, '')}`}>{COMPANY.phone}</a></dd></div>
+            <div><dt>Headquarters</dt><dd>{COMPANY.address}, {COMPANY.region}</dd></div>
+          </dl>
         </div>
-      </section>
+      </Section>
 
-      {/* ============================================================
-          WHAT WE DO
-      ============================================================ */}
-      <section className="about-section about-section-alt">
-        <div className="about-container">
-          <div className="about-section-header reveal">
-            <h2 className="about-h2">What We Do</h2>
-            <p className="about-section-desc">
-              Four core modules, one intelligent platform — built for every industry
-            </p>
-          </div>
-
-          <div className="about-cards-grid">
-            {[
-              {
-                icon: <SafetyCertificateOutlined />,
-                title: 'HSE Management',
-                desc: 'Incident reporting, root cause analysis with AI-powered Fishbone diagrams, permit-to-work systems, safety observations, and predictive risk assessment — configurable for every industry.'
-              },
-              {
-                icon: <GlobalOutlined />,
-                title: 'Environmental Intelligence',
-                desc: 'Real-time air, water, and emissions monitoring, carbon footprint tracking, ESG scoring, biodiversity monitoring, and sustainability goal management.'
-              },
-              {
-                icon: <ReadOutlined />,
-                title: 'Compliance & Documentation',
-                desc: 'AI-generated SOPs, JHAs, and permits. Automated regulatory tracking across OSHA, ISO 45001, ISO 14001, EPA, HIPAA, MLC 2006, ICAO SMS, MSHA, REACH, and more.'
-              },
-              {
-                icon: <RobotOutlined />,
-                title: 'AI & Camera Monitoring',
-                desc: 'Real-time AI camera monitoring for PPE compliance, unsafe behavior, and hazard detection. Predictive analytics, document classification, and automated reporting.'
-              }
-            ].map((item, i) => (
-              <div className="about-card reveal" key={i} style={{ transitionDelay: `${i * 80}ms` }}>
-                <div className="about-card-icon">{item.icon}</div>
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          INDUSTRIES WE SERVE
-      ============================================================ */}
-      <section className="about-section">
-        <div className="about-container">
-          <div className="about-section-header reveal">
-            <h2 className="about-h2">Industries We Serve</h2>
-            <p className="about-section-desc">
-              Purpose-built safety solutions for every major industrial sector — worldwide
-            </p>
-          </div>
-
-          <div className="about-industries-grid">
-            {[
-              { icon: <BuildOutlined />, label: 'Construction' },
-              { icon: <FireOutlined />, label: 'Oil & Gas' },
-              { icon: <ToolOutlined />, label: 'Manufacturing' },
-              { icon: <MedicineBoxOutlined />, label: 'Healthcare' },
-              { icon: <CrownOutlined />, label: 'Mining' },
-              { icon: <ExperimentOutlined />, label: 'Chemical' },
-              { icon: <RocketOutlined />, label: 'Aviation' },
-              { icon: <CloudOutlined />, label: 'Maritime' },
-              { icon: <CarOutlined />, label: 'Logistics' },
-              { icon: <DatabaseOutlined />, label: 'Agriculture' },
-              { icon: <TeamOutlined />, label: 'Education' },
-              { icon: <LineChartOutlined />, label: 'Energy & Utilities' }
-            ].map((item, i) => (
-              <div
-                className="about-industry-tile reveal"
-                key={i}
-                style={{ transitionDelay: `${i * 40}ms` }}
-              >
-                <div className="about-industry-icon">{item.icon}</div>
-                <span className="about-industry-label">{item.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          OUR VALUES
-      ============================================================ */}
-      <section className="about-section about-section-alt">
-        <div className="about-container">
-          <div className="about-section-header reveal">
-            <h2 className="about-h2">Our Values</h2>
-            <p className="about-section-desc">
-              The principles that guide everything we build
-            </p>
-          </div>
-
-          <div className="about-values-grid">
-            {[
-              { icon: <BulbOutlined />, title: 'Innovation First', desc: 'We embrace AI, automation, and modern technology to solve real-world safety challenges across every industry.' },
-              { icon: <SmileOutlined />, title: 'Trust & Integrity', desc: 'We build tools that professionals can rely on when lives and livelihoods are at stake.' },
-              { icon: <TeamOutlined />, title: 'Customer Obsessed', desc: 'Every feature, every fix, every improvement starts with listening to our users.' },
-              { icon: <TrophyOutlined />, title: 'Excellence', desc: 'We deliver enterprise-grade quality — from the code we write to the support we provide.' },
-              { icon: <ClockCircleOutlined />, title: 'Reliability', desc: 'When professionals depend on us, we must be clear about what the software can and cannot do.' },
-              { icon: <CrownOutlined />, title: 'Global Accessibility', desc: 'We make world-class safety technology affordable and accessible across the Middle East, Africa, Asia, and beyond.' }
-            ].map((value, i) => (
-              <div
-                className="about-value-card reveal"
-                key={i}
-                style={{ transitionDelay: `${i * 60}ms` }}
-              >
-                <div className="about-value-icon">{value.icon}</div>
-                <h3>{value.title}</h3>
-                <p>{value.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          WHY CHOOSE US
-      ============================================================ */}
-      <section className="about-why-section">
-        <div className="about-container">
-          <div className="about-section-header about-section-header-light reveal">
-            <h2 className="about-h2">Why Choose {COMPANY.name}?</h2>
-            <p className="about-section-desc">
-              Built for professionals in every industry who cannot afford to get it wrong
-            </p>
-          </div>
-
-          <div className="about-why-grid">
-            {[
-              'AI-powered incident investigation and root cause analysis',
-              'Real-time AI camera monitoring for PPE and hazard detection',
-              'Multi-industry compliance: OSHA, ISO 45001, ISO 14001, HIPAA, MLC, ICAO SMS, MSHA, REACH',
-              'Live environmental monitoring with ESG and sustainability reporting',
-              'Full document lifecycle: auto-generate, sign, approve, archive',
-              'Configurable for 9+ industries — from construction to healthcare',
-              'Cloud-based: works in any modern browser',
-              'Plain-language pages on security, data and AI'
-            ].map((point, i) => (
-              <div
-                className="about-why-item reveal"
-                key={i}
-                style={{ transitionDelay: `${i * 50}ms` }}
-              >
-                <CheckCircleOutlined className="about-why-check" />
-                <span>{point}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          OUR REACH
-      ============================================================ */}
-      <section className="about-section">
-        <div className="about-container">
-          <div className="about-reach reveal">
-            <h2 className="about-h2">
-              Headquartered in Doha.<br />Built for the World.
-            </h2>
-            <p className="about-reach-desc">
-              {COMPANY.name} is based in{' '}
-              <strong>Doha, Qatar</strong> and available online worldwide. Our mission: bring enterprise-grade HSE, environmental, and
-              compliance technology to organizations of every size — from single-site
-              operations to multi-national enterprises.
-            </p>
-
-            <div className="about-reach-card">
-              <div className="about-reach-emoji">🌍</div>
-              <h3>{COMPANY.name}</h3>
-              <p className="about-reach-tagline">{COMPANY.tagline}</p>
-              <p className="about-reach-sub">
-                {COMPANY.address}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          CTA
-      ============================================================ */}
-      <section className="about-section about-section-alt">
-        <div className="about-container">
-          <div className="about-cta reveal">
-            <h2 className="about-cta-title">Ready to Transform Your HSE Program?</h2>
-            <p className="about-cta-desc">
-              Try {COMPANY.name} free, read how we handle your data, and decide with the facts.
-            </p>
-
-            <div className="about-cta-actions">
-              <Link to="/signup" className="about-cta-btn about-cta-btn-primary">
-                Start Free Trial <RocketOutlined />
-              </Link>
-              <Link to="/contact" className="about-cta-btn about-cta-btn-secondary">
-                Contact Us
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          CONTACT
-      ============================================================ */}
-      <section className="about-section about-contact-section">
-        <div className="about-container">
-          <div className="about-contact-grid">
-            <div className="about-contact-item">
-              <MailOutlined className="about-contact-icon" />
-              <h4>Email</h4>
-              <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
-            </div>
-            <div className="about-contact-item">
-              <PhoneOutlined className="about-contact-icon" />
-              <h4>Phone</h4>
-              <span>{COMPANY.phone}</span>
-            </div>
-            <div className="about-contact-item">
-              <EnvironmentOutlined className="about-contact-icon" />
-              <h4>Headquarters</h4>
-              <span>{COMPANY.address}</span>
-              <span className="about-contact-sub">{COMPANY.region}</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CtaBand title={`Ready to transform your HSE program? Try ${COMPANY.name} free, read how we handle your data, and decide with the facts.`}
+        primary={{ label: 'Start Free Trial', to: '/signup' }} secondary={{ label: 'Contact Us', to: '/contact' }} />
     </div>
   );
-};
-
-export default About;
+}

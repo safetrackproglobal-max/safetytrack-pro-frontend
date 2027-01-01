@@ -1,7 +1,7 @@
 import React from 'react';
 import Seo from '../../components/SEO';
 import { SITE_URL, CONTACT } from '../../data/marketingPages';
-import { Breadcrumbs, buildPageJsonLd } from './shared';
+import { Breadcrumbs, HeroPhoto, buildPageJsonLd } from './shared';
 import DemoForm from './DemoForm';
 import './adpage.css';
 
@@ -26,7 +26,8 @@ export default function DemoPage() {
         jsonLd={buildPageJsonLd({ name: TITLE, description: DESCRIPTION, path, breadcrumbs })}
       />
 
-      <section className="mk-hero">
+      <section className="mk-hero has-pic">
+        <HeroPhoto photo="boardroom" />
         <div className="mk-container">
           <Breadcrumbs items={breadcrumbs} />
           <span className="mk-eyebrow">Demo</span>

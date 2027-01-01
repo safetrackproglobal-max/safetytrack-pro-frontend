@@ -748,3 +748,30 @@
     width: auto;
   }
 }
+
+/* 2027-01: same look as the home page */
+.contact-brand-page { background: #fff; font-family: Inter, 'Segoe UI', system-ui, sans-serif; }
+.contact-brand-page.cb-page { padding: 0 0 72px; }
+.cb-page .contact-container { max-width: 1280px; padding: 40px 24px 0; }
+.quick-contact-card { border-radius: 10px; box-shadow: none; padding: 24px; animation: none; }
+.quick-contact-card::before { display: none; }
+.quick-contact-card:hover { transform: none; border-color: #1558d6; box-shadow: 0 10px 26px rgba(12, 35, 64, 0.12); }
+.quick-contact-card .quick-icon, .quick-contact-card .quick-icon.whatsapp-icon, .quick-contact-card:hover .quick-icon, .quick-contact-card.whatsapp:hover .whatsapp-icon { border-radius: 8px; background: #e6eefb; color: #1558d6; transform: none; }
+.quick-label { font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: #50627a; }
+.quick-value, .quick-contact-card.email .quick-value { font-size: 17px; color: #0c2340; }
+.quick-hint { font-size: 15px; color: #50627a; }
+.contact-divider .divider-text { background: #fff; font-size: 16px; letter-spacing: 0; text-transform: none; color: #43556c; }
+.contact-form-card { border-radius: 10px; box-shadow: none; border-color: #dfe7f0; animation: none; max-width: 860px; }
+.contact-form .ant-form-item-label > label { font-size: 16px; color: #0c2340; }
+.submit-button.ant-btn, .submit-button.ant-btn:hover { background: #ffb43d !important; color: #0c2340 !important; border-radius: 6px; box-shadow: none; transform: none; font-size: 17px; font-weight: 700; min-height: 52px; }
+.submit-button.ant-btn:hover { background: #ffc566 !important; }
+.form-icon { display: none; }
+.form-header { text-align: start; }
+@media (max-width: 599px) { .cb-page .contact-container { padding: 28px 16px 0; } }
+
+.contact-form textarea.ant-input { height: auto !important; min-height: 150px; padding: 12px; }
+.contact-form .ant-input { font-size: 16.5px; }
+.contact-form .ant-input-affix-wrapper { height: auto; min-height: 50px; align-items: center; }
+.contact-form .ant-input-affix-wrapper .ant-input { height: auto; min-height: 0; border: 0; }
+.contact-form .ant-input-textarea-affix-wrapper textarea.ant-input { min-height: 150px; }
+.contact-form .ant-input::placeholder { font-size: 16px; color: #66768a; }

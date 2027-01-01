@@ -3,9 +3,8 @@ import { Link } from 'react-router-dom';
 import Seo from '../../components/SEO';
 import { SITE_URL, CONTACT } from '../../data/marketingPages';
 import { AD_PAGES, adPath } from '../../data/adPages';
-import { PHOTOS } from '../../data/pagePhotos';
 import { track } from '../../services/tracker';
-import { CheckList, FaqList, Highlights, PagePhoto, Section, Steps } from './shared';
+import { CheckList, FaqList, Highlights, HeroPhoto, Section, Steps } from './shared';
 import DemoForm from './DemoForm';
 import './adpage.css';
 
@@ -33,7 +32,8 @@ export default function AdPage({ slug }) {
           <Link to="/login" className="ad-login">Log in</Link>
         </div>
       </header>
-      <section className="mk-hero ad-hero">
+      <section className="mk-hero ad-hero has-pic">
+        <HeroPhoto photo={page.photo} />
         <div className="mk-container">
           <span className="mk-eyebrow">{page.name}</span>
           <h1>{page.h1}</h1>
@@ -46,7 +46,6 @@ export default function AdPage({ slug }) {
         </div>
       </section>
       <Highlights items={page.tiles} title="What you get" />
-      <PagePhoto photo={PHOTOS[page.photo]} />
       <Section title="How it works"><Steps steps={page.steps} /></Section>
       <Section title="Also included" alt>
         <CheckList items={page.points} />

@@ -25,6 +25,7 @@ export default function TrustPage() {
       <PageHero
         breadcrumbs={breadcrumbs}
         eyebrow="Trust centre"
+        photo="control-panel"
         h1="Clear answers about your data, AI and security"
         lead="What we do with your information, what AI does with it and what protects it."
         primary={{ label: 'How we use your data', to: '/data-use' }}

@@ -964,3 +964,16 @@
   .footer .footer-bottom-links .footer-separator { display: none; }
 }
 .footer .footer-bottom-links a { display: inline-flex; align-items: center; min-height: 32px; }
+
+/* 2027-01: same navy and type as the rest of the public pages */
+.main-footer { background: #081930 !important; font-family: Inter, 'Segoe UI', system-ui, sans-serif; }
+.main-footer::before { display: none; }
+.main-footer .footer-bottom { background: none !important; box-shadow: none; padding-left: 0; padding-right: 0; }
+.main-footer .footer-logo-highlight { background: none; -webkit-text-fill-color: #8fb8ff; color: #8fb8ff; }
+.main-footer .footer-brand-description, .main-footer .link-group a { color: #c3d0e0; font-size: 15px; }
+.main-footer .link-group a:hover { color: #fff; }
+.main-footer .footer-heading, .main-footer .link-group h3 { text-transform: none; letter-spacing: 0; font-size: 16px; }
+.main-footer .contact-label { text-transform: none; letter-spacing: 0; font-size: 14px; color: #a9bbd2; }
+.main-footer .contact-value { font-size: 15px; }
+.main-footer .contact-icon, .main-footer .footer-social a { background: #14304f; border-color: #2a3f5c; color: #fff; }
+.main-footer .footer-contact-item:hover .contact-icon, .main-footer .footer-social a:hover { background: #1558d6; transform: none; box-shadow: none; }

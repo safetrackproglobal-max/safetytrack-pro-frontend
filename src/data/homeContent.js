@@ -6,10 +6,69 @@ export const HOME_H1 = 'Safety management your workers and managers can trust';
 export const HOME_LEAD =
   'Report hazards, control permits and isolations, inspect from a phone, find root causes and prove every fix worked. When the auditor comes, download the audit pack in one click.';
 
+export const HOME_ALERT = 'SafeTrack checks the forecast against your open permits and warns the team up to 3 hours before.';
+
+// Sliding pictures at the top: first the AI video, then real work photos (keys of pagePhotos.js)
+export const HERO_SLIDES = [
+  { video: 'site-check-demo', caption: 'SafeTrack AI checks real site footage. It marks only the problems.', to: '/site-check-software', label: 'How the site check works' },
+  { photo: 'mobile-crane', caption: 'Wind is checked against every open lift permit.', to: '/weather-safety-alerts', label: 'How the warnings work' },
+  { photo: 'plant-crew', caption: 'Workers report by voice, in their own language.', to: '/anonymous-safety-reporting', label: 'About Workplace Voice' },
+  { photo: 'manhole', caption: 'No entry when the gas test is missing or too old.', to: '/gas-testing-software', label: 'About gas testing' },
+  { photo: 'home-oil-and-gas', caption: 'Your project files become a safety plan.', to: '/ai-hse-project-planner', label: 'See the project planner' },
+  { photo: 'home-mining', caption: 'Slow ground movement is checked by satellite.', to: '/satellite-environmental-monitoring', label: 'About satellite monitoring' }
+];
+
+// Example warnings (marked as examples on the page)
+export const WARNINGS = [
+  { name: 'Wind', photo: 'mobile-crane', site: 'Crane lift', level: 'High', tone: 'high', head: 'Wind will pass your limit in 2 hours', rows: [['Open work', 'Lift permit, until 16:00'], ['Forecast', '13 m/s. Your limit is 10 m/s'], ['What to do', 'Land the load and park the crane']] },
+  { name: 'Heat', photo: 'heat-meter', site: 'Outdoor crew', level: 'Medium', tone: 'mid', head: 'The afternoon will be too hot for a full pace', rows: [['Open work', 'Concrete work, 14 people'], ['Forecast', 'Hottest from 12:00 to 15:00'], ['What to do', 'More breaks, water and shade. Start heavy work earlier']] },
+  { name: 'Flood', photo: 'flood', site: 'River crossing', level: 'High', tone: 'high', head: 'The river may rise tonight', rows: [['Open work', 'Trench next to the water'], ['Forecast', 'Heavy rain upstream'], ['What to do', 'Move plant to high ground and close the trench']] },
+  { name: 'Confined space', photo: 'manhole', site: 'Tank entry', level: 'Stop and check', tone: 'high', head: 'The gas test is more than 2 hours old', rows: [['Open work', 'Entry permit, 2 people inside'], ['Last test', 'Recorded at 08:10'], ['What to do', 'Bring the people out and test again']] }
+];
+export const WARNINGS_NOTE = 'Example warnings. Weather comes from a forecast service that is checked every 15 minutes. Gas results come from the tests your people record.';
+export const TOWN_NOTE = 'A forecast is not a site measurement. Check the wind at the crane before you lift. We send only the name of the town to the forecast service, and we do not save it with your name.';
+
+export const STORIES = [
+  { photo: 'home-oil-and-gas', title: 'Bring the project you already have', text: 'Give SafeTrack your files. It finds the dates, the work and the places, and you check them before anything is saved.', points: ['PowerPoint, Word, PDF and Excel', 'Primavera P6 and Microsoft Project', 'Sites from Google Earth, straight on the map'], to: '/ai-hse-project-planner', cta: 'See the project planner' },
+  { photo: 'plant-crew', title: 'Hear from the people who see the danger first', text: 'A worker scans a code, speaks and sends. The right person gets it, and the worker can follow what happens next.', points: ['No account and no app to install', 'In the worker’s own language', 'Anonymous, protected or with a name'], to: '/anonymous-safety-reporting/how-it-works', cta: 'How Workplace Voice works' },
+  { photo: 'mewp', title: 'No permit starts with a missing check', text: 'The permit looks at the gas test, the isolation, the training of the crew and the weather. When something is missing, it says what.', points: ['Second person confirms each isolation', 'Crew certificates checked by name', 'A full record of who approved what'], to: '/permit-to-work-software', cta: 'How permits work' }
+];
+
+export const SAMPLES = [
+  { file: '/samples/example-hse-plan.pdf', title: 'HSE plan', text: 'For a quay extension, from the scope to the toolbox talks.', sub: 'Berth 3 quay deck extension', head: ['Work', 'Main danger', 'Control'], rows: [['Piling', 'Struck by the rig', 'Fenced swing area'], ['Lifting beams', 'Falling beam', 'Lift plan, wind limit'], ['Scaffold over water', 'Drowning', 'Guard rails, life jackets'], ['Deck slab', 'Collapse', 'Permit to load'], ['Rebar fixing', 'Heat illness', 'Shade and breaks']] },
+  { file: '/samples/example-audit-pack.pdf', title: 'Audit pack', text: 'Every action and permit in one file, ready for the auditor.', sub: 'January to March', head: ['Action', 'Owner', 'Result'], rows: [['Lock the pump switch', 'Site lead', 'Closed, it worked'], ['Train 12 operators', 'HSE', 'Closed, it worked'], ['Safety knives', 'Stores', 'Closed, it worked'], ['New fuel hoses', 'Workshop', 'Closed, it worked'], ['Move the gate barrier', 'Workshop', 'Open']] },
+  { file: '/samples/example-weekly-report.pdf', title: 'Weekly report', text: 'What happened, what is open and what comes next.', sub: 'Blending facility, one week', head: ['Topic', 'This week', 'Last week'], rows: [['Permits', '14', '11'], ['Near misses', '2', '1'], ['Toolbox talks', '6', '5'], ['Inspections', '9', '8'], ['People, highest day', '46', '41']] }
+];
+
+export const ROLES = [
+  { title: 'Safety manager', text: 'See every risk, action and deadline.', photo: 'training', links: [['Incident reporting', '/incident-reporting-software'], ['HSE project planner', '/ai-hse-project-planner'], ['CAPA and audit pack', '/capa-software'], ['Document control', '/document-control-software'], ['ISO 45001 guide', '/compliance/iso-45001']] },
+  { title: 'Site supervisor', text: 'Start the day safely, from a phone.', photo: 'electrician', links: [['Permit to work', '/permit-to-work-software'], ['Ready Check', '/ready-check-software'], ['Toolbox talks', '/toolbox-talk-generator'], ['Inspections', '/safety-inspection-software'], ['Site sign-in', '/visitor-sign-in-app']] },
+  { title: 'Company owner', text: 'Know that the work is under control.', photo: 'boardroom', links: [['Weather warnings for your sites', '/weather-safety-alerts'], ['Dashboards and reports', '/hse-dashboard-software'], ['Training matrix', '/training-matrix-software'], ['Contractor management', '/contractor-management-software'], ['ESG reporting', '/esg-reporting-software']] }
+];
+
+export const CONNECTIONS = ['SharePoint', 'OneDrive', 'Google Drive', 'Dropbox', 'Outlook', 'Microsoft Teams', 'Slack', 'DocuSign', 'Power BI', 'SAP', 'Oracle', 'Single sign-on'];
+
+// Plans on the home page. Fixed US dollar prices are shown until the live prices arrive.
+export const HOME_PLANS = [
+  { key: 'free', name: 'Free', text: 'To try the tools on your own', month: 0, year: 0, points: ['1 person', 'Basic incident reporting', '10 AI requests a month', '5 document uploads a month'], cta: 'Create a free account', to: '/signup' },
+  { key: 'basic', name: 'Basic', text: 'For individuals getting started', month: 59, year: 566, points: ['Up to 10 team members', 'PDF, Word and Excel files', 'Root cause analysis', '150 AI requests a month'], cta: 'Choose Basic', to: '/pricing' },
+  { key: 'pro', name: 'Professional', text: 'For individual safety professionals', month: 119, year: 1142, points: ['HSE project planner', 'AI camera checks for PPE', 'Document approvals', 'Up to 50 team members'], cta: 'Choose Professional', to: '/pricing' },
+  { key: 'enterprise', name: 'Enterprise', text: 'For companies with one or more sites', month: 299, year: 2870, points: ['Every company tool, with permits and site warnings', 'No limit on team members', 'Single sign-on and audit trail', 'Help with the setup'], cta: 'Choose Enterprise', to: '/pricing' }
+];
+
+// Industry cards on the home page: all nine, the tool points come from INDUSTRY_TOOLS below
+export const INDUSTRY_CARDS = [
+  ['oil-and-gas', 'Isolations, gas tests and barriers', 'refinery'], ['construction', 'Scaffolds, excavations and lifts', 'home-construction'],
+  ['mining', 'Critical controls and ground movement', 'home-mining'], ['maritime', 'Enclosed spaces, drills and rest hours', 'home-maritime'],
+  ['manufacturing', 'Lockout, guarding and noise', 'machine'], ['healthcare', 'Sharps, laboratory and infections', 'home-healthcare'],
+  ['chemical', 'Storage, exposure and waste', 'hazmat'], ['aviation', 'Safety management and tool control', 'aircraft'],
+  ['education', 'Laboratories, workshops and training', 'first-aid']
+];
+
 export const DOORS = [
   { title: 'I want to report a concern', text: 'Tell your company about a hazard by voice, photo or text. No account needed.', to: '/voice', cta: 'Report a concern' },
   { title: 'I manage safety', text: 'Run incidents, permits, actions and documents in one place. Start on the free plan.', to: '/signup', cta: 'Create a free account' },
-  { title: 'I need a safety document', text: '164 editable templates. Add your logo and download a PDF.', to: '/free-safety-documents', cta: 'Open free documents' },
+  { title: 'I need a safety document', text: '172 editable templates. Add your logo and download a PDF.', to: '/free-safety-documents', cta: 'Open free documents' },
   { title: 'I am studying safety', text: 'Ten free CSP-style questions with explanations. Practice only.', to: '/csp-practice-exam/free-test', cta: 'Take the free test' }
 ];
 
@@ -90,6 +149,11 @@ export const STEPS = [
 export const HOME_FAQS = [
   { q: 'What is SafeTrack Pro Global?', a: 'Web-based health, safety and environment (HSE) software. It covers incident and near-miss reporting, permit to work, toolbox talks, worker reporting, documents, risk assessment, AI camera checks, environmental records and compliance tracking.' },
   { q: 'Can workers report without an account?', a: 'Yes. Workplace Voice works from a QR code or the website by voice, photo, video or text. The worker chooses anonymous, protected or named.' },
+  { q: 'Which plan does a company need?', a: 'Enterprise. It has the company tools, such as permits, sites, inspections and sign-in. For many sites or special terms, ask for a Custom price.' },
+  { q: 'Can we bring our Excel files and project plans?', a: 'Yes. You can bring in Excel, PowerPoint, Word, PDF, Primavera P6, Microsoft Project (saved as XML) and Google Earth files. You check everything before it is saved.' },
+  { q: 'Does it work without signal?', a: 'Some parts do. The lift day screen and projects you keep on your device work without signal. Readings, daily logs and photos wait on the device and are sent when you are back online. Saved safety data sheets open without signal too.' },
+  { q: 'How long does it take to start?', a: 'Sign up, confirm your email and your dashboard opens. The video on this page shows a full company setup in three and a half minutes.' },
+  { q: 'Can we get a copy of our data, or have it deleted?', a: 'Yes. Write to us from your account email and say what you need: a copy, a correction or deletion.' },
   { q: 'What happens to my photos and videos?', a: 'They are analysed on our own server, not by a chatbot. Live camera frames are not saved as images by live analysis, uploaded analysis videos are deleted after analysis, and evidence photos are kept with the record.' },
   { q: 'Which AI do you use, and can it be wrong?', a: 'Text features use a DeepSeek model through Tencent Cloud, and the HSE project planner uses Claude from Anthropic. Photo and video detection runs on our own server. AI can make mistakes, so a competent person must check every result independently.' },
   { q: 'Are you HIPAA certified?', a: 'No. Do not enter identifiable patient data. The trust centre lists the security measures that exist.' },
@@ -100,6 +164,6 @@ export const HOME_FAQS = [
 ];
 
 export const OTHER_PAGES = [
-  ['Free tools', [['Free safety documents', '/free-safety-documents'], ['Free CSP practice test', '/csp-practice-exam/free-test'], ['Report a concern', '/voice'], ['Track a report', '/voice/track']]],
-  ['Company', [['Features', '/features'], ['Pricing', '/pricing'], ['About', '/about'], ['Contact', '/contact'], ['Request a demo', '/demo'], ['Terms', '/terms']]]
+  ['Free tools', [['Free safety documents', '/free-safety-documents'], ['Free safety calculators', '/free-safety-tools'], ['Free CSP practice test', '/csp-practice-exam/free-test'], ['Report a concern', '/voice'], ['Track a report', '/voice/track']]],
+  ['Company', [['Features', '/features'], ['Pricing', '/pricing'], ['About', '/about'], ['Contact', '/contact'], ['Request a demo', '/demo'], ['Help centre', '/help-center'], ['Terms', '/terms'], ['Photo and video credits', '/credits']]]
 ];

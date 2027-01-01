@@ -17,9 +17,8 @@ import {
 } from '../../data/marketingPages';
 import {
   PageHero,
-  PagePhoto,
+  PhotoSplit,
   Section,
-  CardGrid,
   CheckList,
   Steps,
   Chips,
@@ -78,28 +77,23 @@ export default function SolutionPage({ slug }) {
         h1={page.h1}
         lead={page.lead}
         primary={page.cta}
+        photo={photoA}
       />
 
-      <Highlights items={page.benefits} title={`${page.name} at a glance`} />
-      <PagePhoto photo={photoA} />
+      <Highlights items={page.benefits} title={`Why teams choose ${page.name}`} />
 
       {page.video && (
         <Section title="See it working">
           <div className="mk-video">
-            <YouTubeLite id={page.video.id} title={page.video.title} />
+            <YouTubeLite id={page.video.id} title={page.video.title} poster={photoA?.src} />
             {page.video.note && <p>{page.video.note} <a href={`https://youtu.be/${page.video.id}`} target="_blank" rel="noopener noreferrer">Open on YouTube</a></p>}
           </div>
         </Section>
       )}
 
-      <Section title={`Why teams choose ${page.name}`}>
-        <CardGrid items={page.benefits} />
-      </Section>
-
-      <Section title={`${page.name} capabilities`} alt>
+      <PhotoSplit title={`${page.name} capabilities`} photo={photoB} alt>
         <CheckList items={page.capabilities} />
-      </Section>
-      <PagePhoto photo={photoB} />
+      </PhotoSplit>
 
       {page.steps && page.steps.length > 0 && (
         <Section title="How it works">
@@ -109,7 +103,7 @@ export default function SolutionPage({ slug }) {
 
       {story && (
         <Section title="Who it is for and how it looks in practice" alt>
-          <div data-testid="product-story">
+          <div className="mk-story" data-testid="product-story">
             <p><strong>Who it is for:</strong> {story.who}</p>
             <p><strong>An example:</strong> {story.example}</p>
           </div>

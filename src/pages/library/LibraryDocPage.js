@@ -4,12 +4,12 @@ import Seo from '../../components/SEO';
 import INDEX from '../../data/docLibraryIndex.json';
 import { INDUSTRIES_BY_SLUG, SITE_URL, SOLUTIONS_BY_SLUG } from '../../data/marketingPages';
 import { productsForDoc } from '../../data/docProductLinks';
-import { PHOTOS, docPhoto } from '../../data/pagePhotos';
+import { docPhoto } from '../../data/pagePhotos';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
 import { sanitizeHtml } from '../../utils/sanitizeHtml';
 import { importGeneratedDocument } from '../../components/submissions/SendToDocumentControl';
-import { PageHero, PagePhoto, Section, buildPageJsonLd } from '../marketing/shared';
+import { PageHero, Section, buildPageJsonLd } from '../marketing/shared';
 import { LIB_PATH } from './LibraryPage';
 import './library.css';
 
@@ -122,7 +122,7 @@ export default function LibraryDocPage() {
   return (
     <main className="mk-page">
       <Seo title={seoTitle} description={meta.description} canonical={`${SITE_URL}${path}`} jsonLd={buildPageJsonLd({ name: seoTitle, description: meta.description, path, breadcrumbs: crumbs })} />
-      <PageHero breadcrumbs={crumbs} eyebrow={`${meta.industry} · ${meta.type}`} h1={`${meta.title} template`} lead={meta.description}
+      <PageHero photo={docPhoto(meta)} small breadcrumbs={crumbs} eyebrow={`${meta.industry} · ${meta.type}`} h1={`${meta.title} template`} lead={meta.description}
         primary={{ label: 'All free documents', to: LIB_PATH }} secondary={{ label: 'Write one with AI', to: '/ai-hse-document-generator' }} />
       <Section>
         {!loggedIn && (
@@ -175,7 +175,6 @@ export default function LibraryDocPage() {
           </aside>
         </div>
       </Section>
-      {meta && <PagePhoto photo={PHOTOS[docPhoto(meta)]} />}
       {appCards.length > 0 && (
         <Section title="Do this in SafeTrack Pro">
           <div data-testid="lib-in-app">
