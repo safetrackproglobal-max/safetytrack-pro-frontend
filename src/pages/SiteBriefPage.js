@@ -8,6 +8,7 @@ import { errorText } from '../services/siteSafetyService';
 import { count, when } from '../components/planner/planUtil';
 import PhoneAlerts from '../components/common/PhoneAlerts';
 import { clock } from '../components/planner/Sites';
+import SiteAhead from '../components/planner/SiteAhead';
 import WindReading from '../components/planner/WindReading';
 import { AlertLanguage, InWords, T } from '../components/common/Words';
 import './projectPlanner.css';
@@ -50,6 +51,7 @@ export default function SiteBriefPage() {
           <details open={x.level === 'stop'}><summary><T t="What to do" short /></summary><ol className="sw-plain">{x.todo.map((t) => <li key={t}><T t={t} /></li>)}</ol></details></article>)}
         {w && <p className="hp-dim">In this shift: {[w.gust !== null && `gusts up to ${n1(w.gust)} m/s`, w.feels !== null && `feels like up to ${n1(w.feels)} °C`, w.rain !== null && `${n1(w.rain)} mm of rain`, w.thunder && 'thunder'].filter(Boolean).join(', ')}.</p>}
       </section>
+      {d.staff && <section className="hp-card no-print"><SiteAhead site={{ id: d.site_id }} auto={false} /></section>}
       {d.lifting && <section className="hp-card" data-testid="lift-hours"><h2><T t="Best hours for lifting" /></h2><p><T t={d.lift_line} /></p>
         {d.lift?.known_to && <><div className="sb-bar" aria-hidden="true">{d.lift.good.map((g) => <i key={g.from} style={{ insetInlineStart: `${(100 * (g.from - a)) / span}%`, width: `${(100 * (g.to - g.from)) / span}%` }}>{g.to - g.from >= span / 6 ? `${c(g.from)} to ${c(g.to)}` : ''}</i>)}</div><div className="sb-ends"><small>{c(a)}</small><small>{c(b) === '00:00' ? '24:00' : c(b)}</small></div></>}
         <p className="hp-dim">Limit {n1(d.limit.value)} m/s: {d.limit.source}. The forecast is for 10 m above the ground. The wind measured at the crane decides.</p>{d.staff && <div className="no-print"><WindReading siteId={d.site_id} name={d.site} onDone={load} /></div>}</section>}

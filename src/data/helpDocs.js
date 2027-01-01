@@ -378,7 +378,7 @@ export const HELP_ARTICLES = [
   },
   {
     id: 'project-sites', cat: 'company-tools', title: 'Watch the sites of a project and warn the team early',
-    keywords: 'project site sites map pipeline route area live alert alerts wind lifting crane limit heat rain storm lightning flood fire satellite tailings confined space gas test permit working hours monitoring escalation acknowledge all clear restart morning brief phone push notification alert best lifting hours missing chemicals equipment contractors on site crew emergency plan hospital assembly point measured wind anemometer language translation photo weekly look back review answer time repeat trend',
+    keywords: 'project site sites map pipeline route area live alert alerts wind lifting crane limit heat rain storm lightning flood fire satellite tailings confined space gas test permit working hours monitoring escalation acknowledge all clear restart morning brief phone push notification alert best lifting hours missing chemicals equipment contractors on site crew emergency plan hospital assembly point measured wind anemometer language translation photo weekly look back review answer time repeat trend next 7 days forecast look-ahead better day score compare sites',
     summary: 'Pro plan and higher. Mark the places of a project on the map. SafeTrack watches wind, storm, heat, rain, flood, fire and ground movement in the working hours and compares them with the permits and lift plans there.',
     steps: [
       'Open the project in HSE Project Planner and choose the tab "Sites & live alerts". Press "Add a site".',
@@ -402,6 +402,8 @@ export const HELP_ARTICLES = [
       'Morning brief: 45 minutes before the shift, the people of the site get one message. It has the work of the day, the best hours for lifting, what to stop and what is missing. Open it with the button "Morning brief", print it, and press "I have read it". Switch it off in the settings of the site.',
       'Look back at the week: every Monday the HSE staff of the site get one message when there is something to report. The page shows the alerts of each day, how fast people answered, what came back, what stood on the morning brief for days and what to change. Write your decision, or press "Make it an action" to give it to a person with a date. The action then stands on the site and shows in the morning brief when it is late. The weekly and monthly project reports also get these numbers.',
       'Get alerts on your phone: press "Switch on for this device" on the sites tab or under Settings, Notifications. On an iPhone first add SafeTrack Pro to the home screen. A phone without signal or on silent does not ring, so keep the radio and the call list.',
+      'Next 7 days: each site shows the days that go over a limit, the planned permits, lifts and activities they hit, and a day that looks better. It also shows the good hours for lifting. The morning brief has one line about the coming days. After 3 days a forecast is less certain, so look again before the work. Without a forecast the page says that nothing is known.',
+      'Score of each site: HSE staff see a score from 0 to 100 for each site, from the records of the last 4 weeks. It counts answers to alerts, morning briefs, permits, actions, inspections, checks and incidents. The sites that need help first stand on top, with what to do. Under "Overview of all" you compare the sites of every project. A site with too few records gets no score. The score never ranks people and does not predict accidents.',
       'Know the limits. Weather is checked every 15 minutes, and wind is for 10 m above the ground. Satellites see fires a few times a day, and ground movement every 6 to 12 days. When data is missing the site says "not watched". Keep measuring on site.'],
     links: [['HSE project planner', '/project-planner'], ['Data use', '/data-use']],
   },
@@ -410,6 +412,7 @@ export const HELP_ARTICLES = [
     keywords: 'project planner hse plan scope of work upload ppe quantities method statement rams mobilisation close-out claude ai document bid tender budget start project daily log progress weekly report monthly report analysis charts safety moment preparations blocked unblock baseline look ahead clash reviewer audit trail version client link close-out lessons photos offline targets ltifr trir overview all projects manager portfolio import schedule primavera p6 xer microsoft project xml gantt critical path starts after forecast subcontractor cost budget spent simple screen phone supervisor',
     summary: 'Pro plan and higher. Upload the scope of work and get an HSE plan from mobilisation to close-out, a PPE plan with quantities, and any project document you ask for.',
     steps: [
+      'In a hurry? Press "Start from a template". Choose one of 8 kinds of project, such as a tank farm, a pipeline or a road, or copy one of your own projects. You get phases, activities, risks, permits, training and PPE without AI. The sites of that kind of project wait under "Sites & live alerts" until you mark them on the map. It is a starting point: a competent person must fit it to your site and country.',
       'Open HSE Project Planner and press New project. Fill in the dates and the number of workers: they are used for the timeline and the PPE quantities.',
       'On Overview, upload the scope (PDF, Word, PowerPoint, Excel, text or picture, up to 10 files of 25 MB) or describe the work in your own words.',
       'To plan without AI, press "Start from a general frame" or "Start empty" and fill in the tables yourself.',
@@ -946,6 +949,8 @@ export const HELP_ARTICLES = [
 // What's new: only things that are live. Newest first. Keep each line short and true.
 export const RELEASE_NOTES = [
   ['2027-01-01', [
+    'Project sites: the next 7 days against your planned work, a score to compare sites, and a safety summary of each site for the client if you choose it.',
+    'Start a project from one of 8 templates, or copy one of your own projects.',
     'Import a project from PowerPoint, Word, PDF, Excel, Primavera P6, Microsoft Project or a map file.',
     'Document control connects to SharePoint, OneDrive, Google Drive, Dropbox, Outlook, Gmail, DocuSign, Adobe Acrobat Sign, Salesforce and HubSpot.',
     'A private reporting address for Power BI, Tableau and Excel, and reminders before a document expires.',

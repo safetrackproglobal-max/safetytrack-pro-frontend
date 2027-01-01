@@ -2,7 +2,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useHistory, useLocation } from 'react-router-dom';
 import { Alert, Button, Checkbox, DatePicker, Form, Input, InputNumber, Modal, Popconfirm, Select, Skeleton, Table, Tabs, Tag, message } from 'antd';
-import { CheckOutlined, DeleteOutlined, ImportOutlined, LockOutlined, PlusOutlined } from '@ant-design/icons';
+import { AppstoreOutlined, CheckOutlined, DeleteOutlined, ImportOutlined, LockOutlined, PlusOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import { plannerService } from '../services/plannerService';
 import { errorText } from '../services/siteSafetyService';
@@ -13,6 +13,7 @@ import { nice } from '../components/planner/planUtil';
 import ProjectView from '../components/planner/ProjectView';
 import { ImportProject } from '../components/planner/ImportProject';
 import Portfolio from '../components/planner/Portfolio';
+import Templates from '../components/planner/Templates';
 import './projectPlanner.css';
 
 const INDUSTRIES = ['Construction', 'Oil and gas', 'Mining', 'Manufacturing', 'Chemical', 'Power and energy', 'Water and wastewater', 'Transport and logistics', 'Maritime and ports', 'Aviation', 'Healthcare', 'Agriculture', 'Telecom', 'Facilities management', 'Other'];
@@ -81,6 +82,7 @@ export default function ProjectPlannerPage() {
   const [form, setForm] = useState(null);           // { initial?, done }
   const [state, setState] = useState('all');
   const [bring, setBring] = useState(new URLSearchParams(search).get('import') === '1');
+  const [ready, setReady] = useState(new URLSearchParams(search).get('template') === '1');
   const loadMeta = useCallback(async () => {
     try { const m = await plannerService.meta(); needParts(m, 'kinds', 'sections', 'allowance', 'provider', 'languages', 'types', 'formats', 'company'); setMeta(m); } catch (e) {
       const copy = isOffline(e) && id ? await kept(id) : null;
@@ -102,7 +104,7 @@ export default function ProjectPlannerPage() {
         <>
           <header className="hp-hero">
             <div><h1>HSE project planner</h1><p>Upload your scope of work. Get the HSE plan from mobilisation to close-out, PPE with quantities, and every document the project needs.</p>
-              {meta.pro ? <><Button type="primary" size="large" icon={<PlusOutlined />} onClick={() => setForm({ done: (p) => go(p.id) })}>New project</Button><Button size="large" ghost icon={<ImportOutlined />} style={{ marginInlineStart: 10 }} onClick={() => setBring(true)}>Import a project</Button></>
+              {meta.pro ? <><Button type="primary" size="large" icon={<PlusOutlined />} onClick={() => setForm({ done: (p) => go(p.id) })}>New project</Button><Button size="large" ghost icon={<ImportOutlined />} style={{ marginInlineStart: 10 }} onClick={() => setBring(true)}>Import a project</Button><Button size="large" ghost icon={<AppstoreOutlined />} style={{ marginInlineStart: 10 }} onClick={() => setReady(true)}>Start from a template</Button></>
                 : <Link to="/subscription"><Button type="primary" size="large" icon={<LockOutlined />}>Get the Pro plan</Button></Link>}</div>
             {meta.pro && <dl><div><dt>Plans left this month</dt><dd>{left('plan')} of {a.plan.limit}</dd></div><div><dt>Documents left</dt><dd>{left('document')} of {a.document.limit}</dd></div><div><dt>Questions left</dt><dd>{left('ask')} of {a.ask.limit}</dd></div><div><dt>Plan without AI</dt><dd>No limit</dd></div></dl>}
           </header>
@@ -113,7 +115,7 @@ export default function ProjectPlannerPage() {
           )}
           {rows.length > 0 && <Tabs activeKey={view} onChange={(k) => history.push(k === 'overview' ? '/project-planner?view=overview' : '/project-planner')} items={[{ key: 'list', label: `Projects (${rows.length})` }, { key: 'overview', label: 'Overview of all' }]} />}
           {rows.length > 0 && view === 'overview' ? <Portfolio onNew={meta.pro ? () => setForm({ done: (p) => go(p.id) }) : null} /> : rows.length === 0 ? (
-            <ol className="hp-steps"><li><b>Tell us about the project</b>Name, place, dates and number of workers.</li><li><b>Add the scope</b>PDF, Word, PowerPoint, Excel or your own words. Or import the whole project at once.</li><li><b>Get the plan</b>Phases, risks, PPE, permits, training and more, written with AI or by you. Change any line.</li><li><b>Get the documents</b>HSE plan, method statements, checklists, or any document you describe.</li></ol>
+            <ol className="hp-steps"><li><b>Tell us about the project</b>Name, place, dates and number of workers.</li><li><b>Add the scope</b>PDF, Word, PowerPoint, Excel or your own words. Or import the whole project at once, or start from a template.</li><li><b>Get the plan</b>Phases, risks, PPE, permits, training and more, written with AI or by you. Change any line.</li><li><b>Get the documents</b>HSE plan, method statements, checklists, or any document you describe.</li></ol>
           ) : (
             <section className="hp-sec" data-testid="planner-list"><div className="hp-sec-head"><h3>Your projects ({rows.length})</h3><Select value={state} onChange={setState} style={{ width: 170 }} aria-label="Which projects" options={[{ value: 'all', label: 'All projects' }, ...Object.entries(STATE).map(([value, [, label]]) => ({ value, label }))]} /></div>
               <Table rowKey="id" className="hp-projects" dataSource={rows.filter((p) => state === 'all' || p.state === state)} pagination={{ pageSize: 25, hideOnSinglePage: true }} scroll={{ x: 1080 }} columns={[
@@ -129,6 +131,7 @@ export default function ProjectPlannerPage() {
         </>
       )}
       <ImportProject open={bring && !id && meta.pro} maxFiles={meta.max_files} onClose={() => setBring(false)} onDone={(n, file) => { setBring(false); loadMeta(); history.push(`/project-planner?id=${n}${file ? `&tab=site&bring=${file}` : ''}`); }} />
+      <Templates open={ready && !id && meta.pro} onClose={() => setReady(false)} onDone={(n) => { setReady(false); go(n); }} />
       <Details open={!!form} initial={form?.initial} languages={meta.languages} places={meta.places || []} onClose={() => setForm(null)} onSaved={(p) => { const f = form; setForm(null); f.done(p); }} />
     </div>
   );

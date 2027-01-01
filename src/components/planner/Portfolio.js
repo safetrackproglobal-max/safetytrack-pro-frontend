@@ -8,6 +8,7 @@ import { plannerDownload, plannerService } from '../../services/plannerService';
 import { errorText } from '../../services/siteSafetyService';
 import { needParts } from '../../services/replyShape';
 import { count, nice, short } from './planUtil';
+import SiteScores from './SiteScores';
 
 const num = (v) => (v === null || v === undefined ? 'Not recorded' : Number(v).toLocaleString());
 const START = { draft: ['default', 'No plan yet'], review: ['orange', 'Plan to review'], ready: ['cyan', 'Ready to start'] };
@@ -59,6 +60,7 @@ export default function Portfolio({ onNew }) {
             <dt>Workers</dt><dd>{r.last_log ? `${r.workers === null ? 'Not recorded' : r.workers} (log of ${short(r.last_log)})` : 'No daily log yet'}</dd>
             <dt>Hours worked</dt><dd>{num(r.hours)}</dd><dt>Near misses</dt><dd>{num(r.near_misses)}</dd>
             {r.spent !== null && <><dt>HSE cost</dt><dd>{Math.round(r.spent).toLocaleString()}{r.budget !== null && ` of ${Math.round(r.budget).toLocaleString()}`} {r.currency || ''}</dd></>}</dl></article>))}</section>}
+      <SiteScores />
       <TimeLine today={o.today} rows={[...o.running, ...o.waiting.map((w) => ({ ...w, waiting: true }))]} />
       {o.running.length > 0 && <section className="hp-card" data-testid="portfolio-coming"><h2>Work with a permit or a check that starts in the next 14 days</h2>
         {o.coming.length === 0 ? <p>None.</p> : <ul className="hp-pf-list">{o.coming.map((x) => <li key={`${x.project_id}${x.title}${x.start}`}><b>{short(x.start)}</b><div><Link to={`/project-planner?id=${x.project_id}&tab=site`}>{x.title}</Link><span>{[x.project, x.area, x.permit && `permit: ${x.permit}`, x.needs_check && 'Ready Check', x.people && count(x.people, 'person', 'people'), x.owner].filter(Boolean).join(' · ')}</span></div>{x.blocked && <Tag color="red">Stopped</Tag>}</li>)}</ul>}

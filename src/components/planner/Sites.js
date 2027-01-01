@@ -9,6 +9,8 @@ import { DrawMap, SitesMap, pointsOf, toGeometry } from './SiteMap';
 import { AlertRow, STATE, clock, utc } from './SiteAlerts';
 import { COLOUR, count, when } from './planUtil';
 import SiteRecords from './SiteRecords';
+import SiteAhead from './SiteAhead';
+import SiteScores from './SiteScores';
 import { ImportSites } from './ImportProject';
 import WindReading, { windText } from './WindReading';
 import { CrewButton } from '../permits/PermitCrew';
@@ -18,12 +20,12 @@ const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label, i) =>
 export { STATE, clock };
 const n1 = (v) => (v === null || v === undefined ? 'no value' : Number(v).toLocaleString(undefined, { maximumFractionDigits: 1 }));
 
-function SiteDialog({ open, site, data, project, onClose, onDone }) {
+function SiteDialog({ open, site, idea, data, project, onClose, onDone }) {
   const [v, setV] = useState({}); const [pts, setPts] = useState([]); const [busy, setBusy] = useState(false); const [err, setErr] = useState('');
   useEffect(() => {
     if (!open) return;
     const s = site || data.suggest; setErr('');
-    setV({ name: site?.name || '', kind: site?.kind || 'station', shape: site?.shape || 'point', hours_from: s.hours_from, hours_to: s.hours_to, days: s.days, always: !!site?.always, brief: site ? site.brief !== false : true, weekly: site ? site.weekly !== false : true, plan_watch: site ? site.plan_watch !== false : true, works: site?.works || [], people: site ? site.people : s.people, words: site?.words || '',
+    setV({ name: site?.name || idea?.name || '', kind: site?.kind || idea?.kind || 'station', shape: site?.shape || idea?.shape || 'point', hours_from: s.hours_from, hours_to: s.hours_to, days: s.days, always: !!site?.always, brief: site ? site.brief !== false : true, weekly: site ? site.weekly !== false : true, plan_watch: site ? site.plan_watch !== false : true, works: site?.works || idea?.works || [], people: site ? site.people : s.people, words: site?.words || '',
       own: Object.fromEntries(s.limits.filter((l) => l.own !== null).map((l) => [l.key, l.own])) });
     setPts(site ? pointsOf(site.geometry) : []);
   }, [open]); // eslint-disable-line
@@ -37,7 +39,7 @@ function SiteDialog({ open, site, data, project, onClose, onDone }) {
     setBusy(true); setErr('');
     const body = { name: v.name.trim(), kind: v.kind, geometry, hours_from: v.hours_from, hours_to: v.hours_to, days: v.days || '0123456', always: v.always, brief: v.brief, weekly: v.weekly, plan_watch: v.plan_watch, works: v.works, people: v.people, words: v.words, limits: v.own };
     try {
-      const r = site ? await plannerService.saveSite(site.id, body) : await plannerService.addSite(project.id, body);
+      const r = site ? await plannerService.saveSite(site.id, body) : await plannerService.addSite(project.id, idea ? { ...body, idea: idea.key } : body);
       const id = site ? site.id : r.new_id; onDone(r); onClose();
       if (!site || site.watch) onDone(await plannerService.checkSite(id).catch(() => plannerService.sites(project.id)));
     } catch (e) { setErr(errorText(e)); }
@@ -95,7 +97,7 @@ function Hours({ st, tz }) {
   );
 }
 
-function SiteCard({ s, set, reload, edit, sel, kinds, noSite }) {
+function SiteCard({ s, set, reload, edit, sel, kinds, noSite, few }) {
   const [busy, setBusy] = useState(''); const ref = useRef(null); const st = s.status;
   useEffect(() => { if (sel === s.id) ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, [sel, s.id]);
   const run = async (k, fn, ok) => { setBusy(k); try { set(await fn()); if (ok) message.success(ok); } catch (e) { message.error(errorText(e)); } setBusy(''); };
@@ -117,6 +119,7 @@ function SiteCard({ s, set, reload, edit, sel, kinds, noSite }) {
         {st.hours.length > 0 && <Hours st={st} tz={s.tz} />}</>}
       {s.measured && <p role="status"><b>Measured on site at {clock(utc(s.measured.at), s.tz)}:</b> {windText(s.measured)}{s.measured.by ? ` (${s.measured.by})` : ''}</p>}
       <div className="sw-tools"><WindReading siteId={s.id} name={s.name} onDone={reload} /><Link to={`/site-check?location=${encodeURIComponent(s.name)}`}><Button>Check a photo of this site</Button></Link></div>
+      <SiteAhead site={s} auto={few} />
       <h4>Permits and lift plans here now</h4>
       {s.permits.length === 0 ? <p className="hp-dim">None in the next day. Write "{s.name}" in the location of a permit and it appears here.</p>
         : <ul className="sw-permits">{s.permits.map((w) => <li key={`${w.kind}${w.ref_id}`}><div><b>{w.name}</b> {w.title}<small>{w.type}. {w.running ? 'Running' : 'Planned'}{w.start && !w.running ? ` from ${clock(w.start, s.tz, true)}` : ''}{w.end ? ` until ${clock(w.end, s.tz, true)}` : ''}.{w.crane ? ` Crane limit ${w.crane} m/s.` : ''}</small>
@@ -161,14 +164,17 @@ export default function Sites({ p, pro, onCount }) {
         {d.sites.length ? <><SitesMap sites={d.sites} onSelect={(id) => { setSel(null); setTimeout(() => setSel(id), 0); }} /><ul className="sw-key">{Object.entries(STATE).filter(([k]) => d.sites.some((s) => s.colour === k)).map(([k, t]) => <li key={k}><i style={{ background: COLOUR[k] }} aria-hidden="true" />{t}</li>)}</ul></>
           : <Empty description="No site yet. Add the places of this project, for example a station, a plant or a pipeline section. You need a name, a place on the map and the working hours." />}
         <details className="sw-honest"><summary>What this watch can and cannot see</summary><ul><li>Wind, storm, heat and rain come from a weather service, checked every 15 minutes. The wind is for 10 m above the ground. Measure it at the height of the work. A reading you enter counts for 30 minutes, and the higher of the two winds counts.</li><li>Fires are seen by NASA satellites a few times a day and can appear hours late.</li><li>Flood risk is a rain and river forecast. Ground and tailings movement comes from satellite radar every 6 to 12 days, for sites in the satellite monitoring.</li><li>Nothing here can see gas or oxygen in a confined space. It uses the gas tests your people record.</li><li>When data is missing, the site says "not watched". It does not replace a competent person, a wind meter or a gas detector.</li></ul></details></section>
+      {d.ideas?.length > 0 && <section className="hp-card" data-testid="site-ideas"><h3>Sites of this kind of project</h3><p className="hp-dim">They come from the template. Mark the ones you have on the map, and the live watch starts.</p>
+        <ul className="sw-permits">{d.ideas.map((x) => <li key={x.key}><div><b>{x.name}</b><small>{d.kinds.find((k) => k.key === x.kind)?.label}{x.works.length ? `. Usual work: ${x.works.map((w) => d.work_types.find((y) => y.key === w)?.label.toLowerCase()).filter(Boolean).join(', ')}` : ''}</small></div><Space wrap><Button type="primary" ghost disabled={off} onClick={() => setDlg(x)}>Mark on the map</Button><Button aria-label={`We have no ${x.name}`} onClick={async () => { try { set(await plannerService.dropIdea(p.id, x.key)); } catch (e) { message.error(errorText(e)); } }}>We do not have it</Button></Space></li>)}</ul></section>}
       {d.sites.length > 0 && <PhoneAlerts compact />}
       {d.sites.length > 0 && loose.length > 0 && <section className="hp-card" data-testid="site-loose"><h3>Is this work on one of your sites?</h3><p className="hp-dim">These permits and lift plans are not on a site, so nobody is warned for them.</p>
         <ul className="sw-permits">{loose.map((x) => <li key={`${x.kind}${x.ref_id}`}><div><b>{x.name}</b> {x.title}<small>{x.type}{x.place ? `, ${x.place}` : ''}</small></div><Space wrap><Select aria-label={`Site of ${x.name}`} value={to[`${x.kind}${x.ref_id}`] || x.site_id || d.sites[0].id} onChange={(id) => setTo({ ...to, [`${x.kind}${x.ref_id}`]: id })} options={d.sites.map((s) => ({ value: s.id, label: s.name }))} style={{ minWidth: 160 }} /><Button onClick={() => put(x)}>Put on this site</Button></Space></li>)}</ul></section>}
       {d.sites.length > 0 && rest > 0 && <p className="hp-dim">{count(rest, 'other open permit or lift plan', 'other open permits or lift plans')} of your company do not look like part of this project.</p>}
-      {d.sites.map((s) => <SiteCard key={s.id} s={s} set={set} reload={load} edit={setDlg} sel={sel} kinds={d.record_kinds || []} noSite={d.no_site || 0} />)}
+      {d.sites.map((s) => <SiteCard key={s.id} s={s} set={set} reload={load} edit={setDlg} sel={sel} kinds={d.record_kinds || []} noSite={d.no_site || 0} few={d.sites.length <= 4 && !d.finished} />)}
+      {d.sites.length > 0 && <SiteScores project={p.id} k={d.sites.length} />}
       {d.sites.length > 0 && <section className="hp-card"><div className="hp-sec-head"><h3>Past alerts</h3><Button onClick={() => setHist(!hist)}>{hist ? 'Hide' : 'Show'}</Button></div>{hist && <History project={p} k={d.sites.map((s) => s.alerts.length).join()} />}</section>}
       <ImportSites open={bring} pid={p.id} near={p.location || p.country} onClose={() => setBring(false)} onDone={load} />
-      <SiteDialog open={!!dlg} site={dlg?.id ? dlg : null} data={d} project={p} onClose={() => setDlg(null)} onDone={set} />
+      <SiteDialog open={!!dlg} site={dlg?.id ? dlg : null} idea={dlg?.key ? dlg : null} data={d} project={p} onClose={() => setDlg(null)} onDone={set} />
     </div>
   );
 }
