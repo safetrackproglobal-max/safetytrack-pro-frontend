@@ -411,7 +411,7 @@ export const HELP_ARTICLES = [
     summary: 'Pro plan and higher. Upload the scope of work and get an HSE plan from mobilisation to close-out, a PPE plan with quantities, and any project document you ask for.',
     steps: [
       'Open HSE Project Planner and press New project. Fill in the dates and the number of workers: they are used for the timeline and the PPE quantities.',
-      'On Overview, upload the scope (PDF, Word, Excel, text or picture, up to 5 files of 25 MB) or describe the work in your own words.',
+      'On Overview, upload the scope (PDF, Word, PowerPoint, Excel, text or picture, up to 10 files of 25 MB) or describe the work in your own words.',
       'To plan without AI, press "Start from a general frame" or "Start empty" and fill in the tables yourself.',
       'Press "Make my HSE plan". It takes a few minutes; you can leave the page and get a notification.',
       'Answer the open questions and press "Update the plan". Ticks, PPE prices and stock stay. Every earlier version stays in Versions & audit and can be put back.',
@@ -438,6 +438,61 @@ export const HELP_ARTICLES = [
       'Overview of all (tab above your project list): every open project on one page. You see what is stopped, late, over budget or without a daily log. You see progress against the plan, the time line, permit work of the next 14 days, and projects not started. Press Excel for a copy for your meeting.',
       'Each month has a limit for plans, documents and questions, by subscription plan. Failed runs are not counted. In a company, administrators, HSE staff and supervisors share the project list.'],
     links: [['HSE project planner', '/project-planner'], ['How AI uses your data', '/ai-transparency']],
+  },
+  {
+    id: 'project-import', cat: 'personal', title: 'Import a project from PowerPoint, Excel, Primavera P6 or Microsoft Project',
+    keywords: 'import project upload schedule primavera p6 xer microsoft project mpp xml excel csv powerpoint pptx word docx pdf google earth kml kmz geojson sites activities bring existing plan',
+    summary: 'Do you already have the project in another program? Give SafeTrack the files and it fills in the details, the schedule and the sites. You check everything before it is saved.',
+    steps: [
+      'Open HSE Project Planner and press "Import a project". Choose up to 10 files together.',
+      'You can use PowerPoint (.pptx), Word (.docx), PDF, Excel and CSV. Primavera P6 (.xer or .xml), Microsoft Project (.xml) and maps (.kml, .kmz, .geojson) work too.',
+      'Look at what was found: the name, client, place, dates, activities and sites. Correct what is wrong.',
+      'If something stands only inside sentences, press "Read with AI". It uses one of your planner questions of the month.',
+      'For a site without a place on the map, search its name and pick the right one.',
+      'Press the button to make the project. The files stay with the project, and you can then make the HSE plan from them.',
+      'For a project you already have: import a schedule on the "Start project" tab, and sites on the "Sites" tab.',
+    ],
+    notes: [
+      'A Microsoft Project file (.mpp) cannot be read directly. In Microsoft Project choose Save as, then XML.',
+      'Old files (.ppt, .doc) must be saved as .pptx, .docx or PDF first. Slides that are only pictures have no text: save them as PDF.',
+      'Without "Read with AI", the files are read on our own server and no text goes to an AI provider.',
+    ],
+    links: [['HSE project planner', '/project-planner'], ['Data use', '/data-use']],
+  },
+  {
+    id: 'doc-links', cat: 'it-admin', title: 'Connect document control to SharePoint, cloud drives, mail, e-signature and dashboards',
+    keywords: 'sharepoint onedrive google drive dropbox outlook gmail docusign adobe acrobat sign salesforce hubspot power bi tableau excel odata integration hub connect document management sync folder attachment signature crm reporting address',
+    summary: 'Open Document control, then Integrations. A company administrator connects each system once. HSE staff can then use it. Part of the Pro plan and higher.',
+    steps: [
+      'Press Connect on the card of your system. The form shows where you find each value in that system. Press "Test" before you switch it on.',
+      'SharePoint, OneDrive, Google Drive and Dropbox: choose a folder and the direction. New files come in as documents, approved documents go out, or both.',
+      'Outlook and Gmail: attachments that arrive in the mailbox or folder you choose become documents.',
+      'DocuSign and Adobe Acrobat Sign: choose a document, fill in who must sign and press send. The signed copy comes back by itself.',
+      'Salesforce and HubSpot: put an approved document on the customer record it belongs to.',
+      'Power BI, Tableau and Excel: make a private reporting address and paste it as an OData source or a web CSV.',
+      'Open a card to see what came in and went out, and what went wrong.',
+    ],
+    notes: [
+      'Your company makes its own app or key in the other system. We do not have a shared one, so you can withdraw it at any time.',
+      'Sign-in details are stored encrypted and are never shown again. Confidential documents are not sent.',
+      'The first round sends all approved documents. Choose an empty folder when you start.',
+      'OneDrive needs a work or school account. Sending to Google Drive needs a shared drive.',
+      'Whoever has the reporting address can read the figures. Make a new one if it was shared by mistake.',
+      'A connection that fails is tried again, and the administrators are told.',
+    ],
+    links: [['Document control, Integrations', '/document-management?tab=integrations'], ['Settings > Connections', '/settings/connections'], ['Data use', '/data-use']],
+  },
+  {
+    id: 'expiry-reminders', cat: 'company-tools', title: 'Get a reminder before a document expires',
+    keywords: 'expiry expiration reminder document renew review date auto reminder environmental deadline submit report',
+    summary: 'The owner of a document is told before it expires, and once more on the day itself. HSE staff choose the days.',
+    steps: [
+      'Open Document control, Expiry, and press "Auto-Reminders".',
+      'Switch it on and choose when: for example 3 months, 1 month and 1 week before.',
+      'If you like, tell the company administrators too, and send it by e-mail.',
+      'Environmental reports have the same: open the compliance automation and set the rules there.',
+    ],
+    links: [['Document control', '/document-management']],
   },
   {
     id: 'tender-helper', cat: 'company-tools', title: 'Answer a client\'s HSE questionnaire (Tender helper)',
@@ -891,6 +946,10 @@ export const HELP_ARTICLES = [
 // What's new: only things that are live. Newest first. Keep each line short and true.
 export const RELEASE_NOTES = [
   ['2027-01-01', [
+    'Import a project from PowerPoint, Word, PDF, Excel, Primavera P6, Microsoft Project or a map file.',
+    'Document control connects to SharePoint, OneDrive, Google Drive, Dropbox, Outlook, Gmail, DocuSign, Adobe Acrobat Sign, Salesforce and HubSpot.',
+    'A private reporting address for Power BI, Tableau and Excel, and reminders before a document expires.',
+    'New public pages: documentation, guides by industry, short articles and an API reference with a box to try it.',
     'Connections: send notices to Slack, Microsoft Teams or Google Chat. Enterprise companies can also link HR and ERP lists, maintenance work orders and badge readers.',
     'Maritime: vessels, passage plans, charts, loading and stability, ballast water, Port State Control and hours of rest.',
     'Aviation: pilot log with the 90-day rule, and tool control.',

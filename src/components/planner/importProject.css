@@ -1,0 +1,35 @@
+.ip h4 { margin: 20px 0 8px; font-size: 16px; }
+.ip small { font-size: 13px; }
+.ip-kinds { margin-top: 14px; }
+.ip-kinds ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+.ip-kinds b { display: inline-block; min-width: 190px; }
+.ip-files, .ip-sites { list-style: none; margin: 12px 0 0; padding: 0; }
+.ip-files li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid #e5e9ef; }
+.ip-files li > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ip-files li small { display: block; color: #4b5563; }
+.ip-files li > .anticon { color: #237804; margin-top: 4px; }
+.ip-files li.bad > .anticon, .ip-files li.bad small { color: #a8071a; }
+.ip-ai { display: flex; gap: 12px; align-items: center; margin-top: 12px; padding: 12px; border: 1px solid #b7d3f5; border-radius: 10px; background: #f2f8ff; }
+.ip-ai > .anticon { font-size: 22px; color: #1561c9; }
+.ip-ai > div { flex: 1; }
+.ip-ai small { display: block; color: #374151; }
+.ip-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.ip-form label { display: block; font-weight: 600; }
+.ip-form label .ant-input, .ip-form label .ant-picker, .ip-form label .ant-input-number { margin-top: 4px; width: 100%; font-weight: 400; }
+.ip-form .wide { grid-column: 1 / -1; }
+.ip-src { display: block; font-weight: 400; color: #4b5563; overflow-wrap: anywhere; }
+.ip-sites { max-height: 320px; overflow: auto; border: 1px solid #e5e9ef; border-radius: 10px; }
+.ip-sites li { display: flex; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #eef1f5; }
+.ip-sites li > div { flex: 1; min-width: 0; }
+.ip-row { display: flex; gap: 8px; margin-bottom: 4px; }
+.ip-row .ant-select { width: 190px; flex: none; }
+.ip-find .ant-radio-group { display: grid; gap: 4px; margin-top: 6px; }
+.ip-first { display: grid; gap: 6px; }
+@media (max-width: 640px) {
+  .ip-form { grid-template-columns: 1fr; }
+  .ip-ai { flex-wrap: wrap; }
+  .ip-row { flex-wrap: wrap; }
+  .ip-row .ant-select { width: 100%; }
+  .ip-kinds b { display: block; }
+}
+@media (max-width: 600px) { .ip-ai { flex-wrap: wrap; } .ip-ai > div { flex: 1 1 200px; } }

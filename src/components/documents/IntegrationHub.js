@@ -1,6 +1,6 @@
 // src/components/documents/IntegrationHub.jsx
-// External system connectors: SharePoint, Google Drive, Slack, DocuSign,
-// Salesforce, SAP, Okta, and custom webhooks
+// External system connectors. Channels and webhooks live here; files, mail, signatures, customer systems and reporting in DocLinks.js;
+// sign-in, HR / ERP lists and API keys on their own pages under Settings.
 
 import React, { useState, useEffect, useCallback } from 'react';
 import {
@@ -33,6 +33,9 @@ import {
 } from '@ant-design/icons';
 import documentService from '../../services/documentService';
 import { useAuth } from '../../context/AuthContext';
+import { useHistory } from 'react-router-dom';
+import DocLinkDrawer, { useDocLinks, FEEDS, LINK_STATE } from './DocLinks';
+import ApiAndWebhooks from '../enterprise/ApiAndWebhooks';
 import './IntegrationHub.css';
 
 const { Title, Text, Paragraph } = Typography;
@@ -56,9 +59,12 @@ const INTEGRATION_CATEGORIES = {
   custom: { label: 'Custom & API', icon: <CodeOutlined />, color: '#616b78' }
 };
 
-// Connectors that work today: they post events to an address the customer pastes (no OAuth app needed).
-// The others need an OAuth app registered with each vendor and show as "Coming soon".
-const LIVE_CONNECTORS = ['webhook', 'slack', 'teams', 'zapier', 'make'];
+// Cards whose set-up is a page of its own
+const ELSEWHERE = {
+  okta: ['/settings/enterprise', 'Set up sign-in'], azure_ad: ['/settings/enterprise', 'Set up sign-in'], auth0: ['/settings/enterprise', 'Set up sign-in'],
+  sap: ['/settings/connections', 'Set up lists'], oracle: ['/settings/connections', 'Set up lists'], rest_api: ['/settings/api', 'Make a key'],
+};
+const isLink = (key) => !!FEEDS[key] || ['sharepoint', 'onedrive', 'google_drive', 'dropbox', 'outlook', 'gmail', 'docusign', 'adobe_sign', 'salesforce', 'hubspot'].includes(key);
 const URL_HELP = {
   slack: 'Slack: Apps > Incoming Webhooks > Add to a channel, then copy the Webhook URL.',
   teams: 'Microsoft Teams: channel > Workflows > "Post to a channel when a webhook request is received", then copy the URL.',
@@ -72,7 +78,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'sharepoint',
     name: 'SharePoint',
     category: 'storage',
-    description: 'Microsoft SharePoint document sync',
+    description: 'Files from a SharePoint library come in as drafts. Approved documents go back.',
     icon: <FileWordOutlined />,
     color: '#0078d4',
     popularity: 95
@@ -81,7 +87,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'google_drive',
     name: 'Google Drive',
     category: 'storage',
-    description: 'Google Drive file synchronization',
+    description: 'Keep a Drive folder and your documents in step',
     icon: <CloudServerOutlined />,
     color: '#4285f4',
     popularity: 90
@@ -90,7 +96,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'dropbox',
     name: 'Dropbox',
     category: 'storage',
-    description: 'Dropbox file storage integration',
+    description: 'Keep a Dropbox folder and your documents in step',
     icon: <FolderOutlined />,
     color: '#0061ff',
     popularity: 75
@@ -99,7 +105,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'onedrive',
     name: 'OneDrive',
     category: 'storage',
-    description: 'Microsoft OneDrive sync',
+    description: 'Keep a OneDrive folder and your documents in step',
     icon: <CloudOutlined />,
     color: '#0078d4',
     popularity: 85
@@ -108,7 +114,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'slack',
     name: 'Slack',
     category: 'communication',
-    description: 'Slack notifications and commands',
+    description: 'Document news in a Slack channel',
     icon: <MessageOutlined />,
     color: '#4a154b',
     popularity: 88
@@ -117,7 +123,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'teams',
     name: 'Microsoft Teams',
     category: 'communication',
-    description: 'Teams notifications and tabs',
+    description: 'Document news in a Teams channel',
     icon: <TeamOutlined />,
     color: '#6264a7',
     popularity: 82
@@ -126,7 +132,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'gmail',
     name: 'Gmail',
     category: 'communication',
-    description: 'Gmail add-in for document access',
+    description: 'Attachments under a Gmail label become draft documents',
     icon: <MailOutlined />,
     color: '#ea4335',
     popularity: 70
@@ -135,7 +141,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'outlook',
     name: 'Outlook',
     category: 'communication',
-    description: 'Outlook add-in integration',
+    description: 'Attachments in an Outlook folder become draft documents',
     icon: <MailOutlined />,
     color: '#0078d4',
     popularity: 80
@@ -144,7 +150,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'docusign',
     name: 'DocuSign',
     category: 'esignature',
-    description: 'Electronic signature platform',
+    description: 'Send a document for signature. The signed PDF comes back.',
     icon: <FileProtectOutlined />,
     color: '#ffc82e',
     popularity: 92
@@ -153,7 +159,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'adobe_sign',
     name: 'Adobe Sign',
     category: 'esignature',
-    description: 'Adobe document signing',
+    description: 'Send a document for signature. The signed PDF comes back.',
     icon: <FileProtectOutlined />,
     color: '#ff0000',
     popularity: 78
@@ -162,7 +168,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'salesforce',
     name: 'Salesforce',
     category: 'crm',
-    description: 'CRM document integration',
+    description: 'Put documents on accounts, deals and other records',
     icon: <TeamOutlined />,
     color: '#00a1e0',
     popularity: 85
@@ -171,7 +177,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'hubspot',
     name: 'HubSpot',
     category: 'crm',
-    description: 'Marketing and sales platform',
+    description: 'Put documents on contacts, companies and deals',
     icon: <TeamOutlined />,
     color: '#ff7a59',
     popularity: 72
@@ -180,7 +186,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'sap',
     name: 'SAP',
     category: 'erp',
-    description: 'SAP ERP integration',
+    description: 'People, suppliers and equipment come in from SAP',
     icon: <BankOutlined />,
     color: '#0faaff',
     popularity: 88
@@ -189,7 +195,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'oracle',
     name: 'Oracle',
     category: 'erp',
-    description: 'Oracle NetSuite integration',
+    description: 'People, suppliers and equipment come in from Oracle',
     icon: <DatabaseOutlined />,
     color: '#f80000',
     popularity: 75
@@ -198,16 +204,16 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'okta',
     name: 'Okta',
     category: 'identity',
-    description: 'Single sign-on and MFA',
+    description: 'Your people sign in with their Okta account',
     icon: <KeyOutlined />,
     color: '#007dc1',
     popularity: 90
   },
   azure_ad: {
     id: 'azure_ad',
-    name: 'Azure AD',
+    name: 'Microsoft Entra ID (Azure AD)',
     category: 'identity',
-    description: 'Microsoft identity platform',
+    description: 'Your people sign in with their Microsoft work account',
     icon: <SafetyOutlined />,
     color: '#0078d4',
     popularity: 92
@@ -216,7 +222,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'auth0',
     name: 'Auth0',
     category: 'identity',
-    description: 'Authentication platform',
+    description: 'Your people sign in through Auth0',
     icon: <KeyOutlined />,
     color: '#eb5424',
     popularity: 78
@@ -225,7 +231,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'zapier',
     name: 'Zapier',
     category: 'productivity',
-    description: 'Automation with 5000+ apps',
+    description: 'Start a Zap when a document changes',
     icon: <ThunderboltOutlined />,
     color: '#ff4f00',
     popularity: 82
@@ -234,7 +240,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'make',
     name: 'Make (Integromat)',
     category: 'productivity',
-    description: 'Visual automation platform',
+    description: 'Start a scenario when a document changes',
     icon: <RocketOutlined />,
     color: '#6d00cc',
     popularity: 70
@@ -243,7 +249,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'tableau',
     name: 'Tableau',
     category: 'productivity',
-    description: 'Business intelligence & analytics',
+    description: 'Safety figures in your Tableau dashboards',
     icon: <FundOutlined />,
     color: '#e97627',
     popularity: 75
@@ -252,16 +258,25 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'power_bi',
     name: 'Power BI',
     category: 'productivity',
-    description: 'Microsoft BI platform',
+    description: 'Safety figures in your Power BI reports',
     icon: <FundOutlined />,
     color: '#f2c811',
     popularity: 80
+  },
+  excel: {
+    id: 'excel',
+    name: 'Excel',
+    category: 'productivity',
+    description: 'Safety figures in a workbook that updates itself',
+    icon: <FileExcelOutlined />,
+    color: '#107c41',
+    popularity: 79
   },
   webhook: {
     id: 'webhook',
     name: 'Custom Webhook',
     category: 'custom',
-    description: 'Custom HTTP webhooks',
+    description: 'Document news to any address of yours',
     icon: <ApiOutlined />,
     color: '#616b78',
     popularity: 65
@@ -270,7 +285,7 @@ const AVAILABLE_INTEGRATIONS = {
     id: 'rest_api',
     name: 'REST API',
     category: 'custom',
-    description: 'REST API integration',
+    description: 'Read and write records from your own programs',
     icon: <ApiIcon />,
     color: '#616b78',
     popularity: 88
@@ -295,6 +310,11 @@ const IntegrationHub = ({
   onUpdate = null
 }) => {
   const { user } = useAuth();
+  const history = useHistory();
+  const [links, loadLinks] = useDocLinks();
+  const [linkId, setLinkId] = useState(null);
+  const isAdmin = user?.user_type === 'admin' && !!user?.company_id;
+  const mayChange = !user?.company_id || isAdmin;
 
   // ============================================================
   // STATE
@@ -307,18 +327,15 @@ const IntegrationHub = ({
   const [searchText, setSearchText] = useState('');
   const [integrations, setIntegrations] = useState([]);
   const [webhooks, setWebhooks] = useState([]);
-  const [apiKeys, setApiKeys] = useState([]);
   const [activity, setActivity] = useState([]);
   const [stats, setStats] = useState({});
   
   // UI State
   const [configModalVisible, setConfigModalVisible] = useState(false);
   const [webhookModalVisible, setWebhookModalVisible] = useState(false);
-  const [apiKeyModalVisible, setApiKeyModalVisible] = useState(false);
   const [detailDrawerVisible, setDetailDrawerVisible] = useState(false);
   const [selectedIntegration, setSelectedIntegration] = useState(null);
   const [selectedWebhook, setSelectedWebhook] = useState(null);
-  const [newApiKey, setNewApiKey] = useState(null);
   
   // Config form state
   const [configValues, setConfigValues] = useState({});
@@ -326,7 +343,6 @@ const IntegrationHub = ({
   // Forms
   const [configForm] = Form.useForm();
   const [webhookForm] = Form.useForm();
-  const [apiKeyForm] = Form.useForm();
 
   // ============================================================
   // DATA FETCHING
@@ -338,20 +354,17 @@ const IntegrationHub = ({
       const [
         integrationsData,
         webhooksData,
-        apiKeysData,
         activityData,
         statsData
       ] = await Promise.all([
         documentService.getIntegrations({ company_id: companyId }),
         documentService.getWebhooks({ company_id: companyId }),
-        documentService.getApiKeys({ company_id: companyId }),
         documentService.getIntegrationActivity({ company_id: companyId, limit: 50 }),
         documentService.getIntegrationStats({ company_id: companyId })
       ]);
       
       setIntegrations(integrationsData.integrations || []);
       setWebhooks(webhooksData.webhooks || []);
-      setApiKeys(apiKeysData.api_keys || []);
       setActivity(activityData.activities || []);
       setStats(statsData);
       
@@ -374,8 +387,9 @@ const IntegrationHub = ({
     
     // Load existing config
     const existing = integrations.find(i => i.integration_id === integrationId);
+    configForm.resetFields();
     if (existing) {
-      configForm.setFieldsValue(existing.config || {});
+      configForm.setFieldsValue({ events: existing.config?.events });
     }
   };
   
@@ -413,7 +427,7 @@ const IntegrationHub = ({
       
     } catch (error) {
       console.error('Failed to connect:', error);
-      message.error(error.message || 'Failed to connect integration');
+      message.error(error.response?.data?.error || error.message || 'Failed to connect integration');
     } finally {
       setConnecting(false);
     }
@@ -457,18 +471,6 @@ const IntegrationHub = ({
     }
   };
   
-  const handleSyncNow = async (integrationId) => {
-    try {
-      await documentService.triggerIntegrationSync(integrationId, { 
-        company_id: companyId 
-      });
-      message.success('Sync triggered');
-      loadData();
-    } catch (error) {
-      message.error('Failed to trigger sync');
-    }
-  };
-  
   const handleCreateWebhook = async (values) => {
     try {
       await documentService.createWebhook({
@@ -480,7 +482,7 @@ const IntegrationHub = ({
       webhookForm.resetFields();
       loadData();
     } catch (error) {
-      message.error('Failed to create webhook');
+      message.error(error.response?.data?.error || 'Failed to create webhook');
     }
   };
   
@@ -490,7 +492,7 @@ const IntegrationHub = ({
       message.success('Webhook deleted');
       loadData();
     } catch (error) {
-      message.error('Failed to delete webhook');
+      message.error(error.response?.data?.error || 'Failed to delete webhook');
     }
   };
   
@@ -503,49 +505,6 @@ const IntegrationHub = ({
     }
   };
   
-  const handleCreateApiKey = async (values) => {
-    try {
-      const result = await documentService.createApiKey({
-        name: values.name,
-        scopes: values.scopes,
-        expires_in_days: values.expires_in_days,
-        company_id: companyId
-      });
-      
-      setNewApiKey(result);
-      message.success('API key created - copy it now, it won\'t be shown again');
-      loadData();
-      
-    } catch (error) {
-      message.error('Failed to create API key');
-    }
-  };
-  
-  const handleRevokeApiKey = async (keyId) => {
-    Modal.confirm({
-      title: 'Revoke API Key',
-      content: 'This key will immediately stop working. Continue?',
-      okText: 'Revoke',
-      okType: 'danger',
-      onOk: async () => {
-        try {
-          await documentService.revokeApiKey(keyId);
-          message.success('API key revoked');
-          loadData();
-        } catch (error) {
-          message.error('Failed to revoke API key');
-        }
-      }
-    });
-  };
-  
-  const handleCopyApiKey = () => {
-    if (newApiKey?.key) {
-      navigator.clipboard.writeText(newApiKey.key);
-      message.success('API key copied to clipboard');
-    }
-  };
-
   // ============================================================
   // EFFECTS
   // ============================================================
@@ -561,6 +520,15 @@ const IntegrationHub = ({
   const getIntegrationStatus = (integrationId) => {
     const connected = integrations.find(i => i.integration_id === integrationId);
     return connected?.status || 'disconnected';
+  };
+  
+  // the connection behind a card of DocLinks: the one that needs attention first
+  const linksOf = (key) => ((links && links.data) || []).filter((c) => (FEEDS[key] ? c.kind === 'feed' : c.provider === key));
+  const connectedCount = integrations.filter(i => i.status === 'connected').length + ((links && links.data) || []).filter((c) => c.active).length;
+  const openCard = (key, integration) => {
+    if (isLink(key)) setLinkId(key);
+    else if (ELSEWHERE[key]) { if (isAdmin) history.push(ELSEWHERE[key][0]); else message.info('An administrator of your company sets this up in Settings.'); }
+    else { setSelectedIntegration(integration); setDetailDrawerVisible(true); }
   };
   
   const getStatusConfig = (status) => CONNECTION_STATUS[status] || CONNECTION_STATUS.disconnected;
@@ -602,7 +570,7 @@ const IntegrationHub = ({
         <Card size="small" className="integration-stat-card">
           <AntStat
             title="Connected"
-            value={integrations.filter(i => i.status === 'connected').length}
+            value={connectedCount}
             prefix={<LinkOutlined />}
             valueStyle={{ color: '#237804' }}
           />
@@ -631,8 +599,8 @@ const IntegrationHub = ({
       <Col xs={24} sm={12} md={6}>
         <Card size="small" className="integration-stat-card">
           <AntStat
-            title="API Calls Today"
-            value={stats.api_calls_today || 0}
+            title="Documents moved"
+            value={stats.documents_moved || 0}
             prefix={<ThunderboltOutlined />}
             valueStyle={{ color: '#874d00' }}
           />
@@ -685,7 +653,9 @@ const IntegrationHub = ({
         {getFilteredIntegrations().map(([key, integration]) => {
           const status = getIntegrationStatus(key);
           const statusConfig = getStatusConfig(status);
-          const connected = status === 'connected';
+          const mine = isLink(key) ? linksOf(key) : [];
+          const connected = status === 'connected' || mine.length > 0;
+          const worst = ['problem', 'off', 'new', 'ok'].find((x) => mine.some((c) => (c.state || 'ok') === x));
           
           return (
             <Col xs={24} sm={12} lg={8} xl={6} key={key}>
@@ -693,10 +663,7 @@ const IntegrationHub = ({
                 hoverable
                 size="small"
                 className={`integration-card ${connected ? 'connected' : ''}`}
-                onClick={() => {
-                  setSelectedIntegration(integration);
-                  setDetailDrawerVisible(true);
-                }}
+                onClick={() => openCard(key, integration)}
               >
                 <div style={{ display: 'flex', gap: 12, marginBottom: 12 }}>
                   <div 
@@ -730,27 +697,21 @@ const IntegrationHub = ({
                 </Text>
                 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <Tag color={statusConfig.color} icon={statusConfig.icon}>
-                    {statusConfig.label}
-                  </Tag>
-                  {!LIVE_CONNECTORS.includes(key) && !connected ? (
-                    <Tag color="default">Coming soon</Tag>
-                  ) : (
+                  {mine.length > 0 ? <Tag color={LINK_STATE[worst][0]}>{LINK_STATE[worst][1]}</Tag>
+                    : ELSEWHERE[key] ? <Tag>In Settings</Tag>
+                      : <Tag color={statusConfig.color} icon={statusConfig.icon}>{statusConfig.label}</Tag>}
                   <Button
                     size="small"
-                    type={connected ? 'default' : 'primary'}
+                    type={connected || ELSEWHERE[key] ? 'default' : 'primary'}
+                    aria-label={`${integration.name}: ${ELSEWHERE[key] ? ELSEWHERE[key][1] : connected ? 'Manage' : 'Connect'}`}
                     onClick={(e) => {
                       e.stopPropagation();
-                      if (connected) {
-                        handleDisconnect(key);
-                      } else {
-                        handleConnect(key);
-                      }
+                      if (isLink(key) || ELSEWHERE[key] || connected || !mayChange) openCard(key, integration);
+                      else handleConnect(key);
                     }}
                   >
-                    {connected ? 'Manage' : 'Connect'}
+                    {ELSEWHERE[key] ? ELSEWHERE[key][1] : connected ? 'Manage' : 'Connect'}
                   </Button>
-                  )}
                 </div>
               </Card>
             </Col>
@@ -804,6 +765,8 @@ const IntegrationHub = ({
                     type="text"
                     size="small"
                     icon={<HistoryOutlined />}
+                    aria-label="Logs"
+                    onClick={() => setActiveTab('activity')}
                   />
                 </Tooltip>,
                 <Popconfirm
@@ -873,146 +836,9 @@ const IntegrationHub = ({
     </Card>
   );
   
-  const renderApiKeysTab = () => (
-    <Card
-      title={
-        <Space>
-          <KeyOutlined />
-          <span>API Keys</span>
-          <Badge count={apiKeys.length} style={{ backgroundColor: '#1890ff' }} />
-        </Space>
-      }
-      size="small"
-      extra={
-        <Button
-          type="primary"
-          size="small"
-          icon={<PlusOutlined />}
-          onClick={() => setApiKeyModalVisible(true)}
-        >
-          Create API Key
-        </Button>
-      }
-    >
-      {newApiKey && (
-        <Alert
-          message="API Key Created - Save It Now!"
-          description={
-            <div>
-              <Text>This key will only be shown once:</Text>
-              <div style={{
-                marginTop: 8,
-                padding: 8,
-                background: '#f5f5f5',
-                borderRadius: 4,
-                fontFamily: 'monospace',
-                fontSize: 12,
-                wordBreak: 'break-all'
-              }}>
-                {newApiKey.key}
-              </div>
-              <Space style={{ marginTop: 8 }}>
-                <Button 
-                  size="small" 
-                  type="primary"
-                  icon={<CopyOutlined />}
-                  onClick={handleCopyApiKey}
-                >
-                  Copy Key
-                </Button>
-                <Button 
-                  size="small" 
-                  onClick={() => setNewApiKey(null)}
-                >
-                  I've Saved It
-                </Button>
-              </Space>
-            </div>
-          }
-          type="success"
-          showIcon
-          style={{ marginBottom: 16 }}
-        />
-      )}
-      
-      {apiKeys.length > 0 ? (
-        <Table
-          rowKey="id"
-          dataSource={apiKeys}
-          pagination={false}
-          columns={[
-            {
-              title: 'Name',
-              dataIndex: 'name',
-              key: 'name',
-              render: (name, record) => (
-                <Space>
-                  <KeyOutlined />
-                  <div>
-                    <div style={{ fontWeight: 500 }}>{name}</div>
-                    <Text type="secondary" style={{ fontSize: 12 }}>
-                      {record.prefix}...
-                    </Text>
-                  </div>
-                </Space>
-              )
-            },
-            {
-              title: 'Scopes',
-              dataIndex: 'scopes',
-              key: 'scopes',
-              render: (scopes) => (
-                <Space size={[4, 4]} wrap>
-                  {(scopes || []).slice(0, 3).map(scope => (
-                    <Tag key={scope} style={{ fontSize: 12 }}>{scope}</Tag>
-                  ))}
-                  {(scopes || []).length > 3 && (
-                    <Tag>+{scopes.length - 3}</Tag>
-                  )}
-                </Space>
-              )
-            },
-            {
-              title: 'Created',
-              dataIndex: 'created_at',
-              key: 'created_at',
-              render: (date) => formatDate(date)
-            },
-            {
-              title: 'Last Used',
-              dataIndex: 'last_used_at',
-              key: 'last_used_at',
-              render: (date) => date ? formatDate(date) : 'Never'
-            },
-            {
-              title: 'Expires',
-              dataIndex: 'expires_at',
-              key: 'expires_at',
-              render: (date) => date ? (
-                <Tag color={new Date(date) < new Date() ? 'red' : 'green'}>
-                  {formatDate(date)}
-                </Tag>
-              ) : <Tag>Never</Tag>
-            },
-            {
-              title: 'Actions',
-              key: 'actions',
-              render: (_, record) => (
-                <Popconfirm
-                  title="Revoke this API key?"
-                  onConfirm={() => handleRevokeApiKey(record.id)}
-                >
-                  <Button type="text" size="small" icon={<DeleteOutlined />} danger />
-                </Popconfirm>
-              )
-            }
-          ]}
-        />
-      ) : (
-        <Empty description="No API keys created" />
-      )}
-    </Card>
-  );
+  const renderApiKeysTab = () => (isAdmin ? <ApiAndWebhooks /> : (
+    <Alert type="info" showIcon message="API keys belong to a company" description="An administrator of your company makes them here or in Settings, API and webhooks." />
+  ));
   
   const renderActivityTab = () => (
     <Card title="Integration Activity" size="small">
@@ -1021,7 +847,7 @@ const IntegrationHub = ({
           items={activity.map((item) => ({
             color: 
               item.status === 'success' ? 'green' :
-              item.status === 'error' ? 'red' : 'blue',
+              item.status !== 'success' ? 'red' : 'blue',
             children: (
               <div>
                 <Space>
@@ -1035,7 +861,7 @@ const IntegrationHub = ({
                   <Text strong>{item.integration_name || item.integration_id}</Text>
                   <Tag color={
                     item.status === 'success' ? 'green' :
-                    item.status === 'error' ? 'red' : 'blue'
+                    item.status !== 'success' ? 'red' : 'blue'
                   }>
                     {item.action}
                   </Tag>
@@ -1081,8 +907,8 @@ const IntegrationHub = ({
         <>
           <Alert
             message={selectedIntegration.description}
-            description={URL_HELP[selectedIntegration.id] || 'This connector is not available yet.'}
-type="info"
+            description={URL_HELP[selectedIntegration.id]}
+            type="info"
             showIcon
             style={{ marginBottom: 16 }}
           />
@@ -1215,65 +1041,6 @@ type="info"
     </Modal>
   );
   
-  const renderApiKeyModal = () => (
-    <Modal
-      title="Create API Key"
-      open={apiKeyModalVisible}
-      onCancel={() => setApiKeyModalVisible(false)}
-      footer={null}
-    >
-      <Form
-        form={apiKeyForm}
-        layout="vertical"
-        onFinish={handleCreateApiKey}
-      >
-        <Form.Item
-          name="name"
-          label="Key Name"
-          rules={[{ required: true }]}
-        >
-          <Input placeholder="e.g., Production API Key" />
-        </Form.Item>
-        
-        <Form.Item
-          name="scopes"
-          label="Permissions"
-          rules={[{ required: true, message: 'Select at least one scope' }]}
-        >
-          <Checkbox.Group>
-            <Space direction="vertical">
-              <Checkbox value="documents:read">Read documents</Checkbox>
-              <Checkbox value="documents:write">Create/update documents</Checkbox>
-              <Checkbox value="documents:delete">Delete documents</Checkbox>
-              <Checkbox value="signatures:read">Read signatures</Checkbox>
-              <Checkbox value="signatures:write">Create signatures</Checkbox>
-              <Checkbox value="webhooks:manage">Manage webhooks</Checkbox>
-              <Checkbox value="users:read">Read users</Checkbox>
-              <Checkbox value="admin">Full admin access</Checkbox>
-            </Space>
-          </Checkbox.Group>
-        </Form.Item>
-        
-        <Form.Item
-          name="expires_in_days"
-          label="Expires In (days)"
-          initialValue={365}
-        >
-          <InputNumber min={1} max={3650} style={{ width: '100%' }} addonAfter="days" />
-        </Form.Item>
-        
-        <Form.Item>
-          <Space style={{ width: '100%', justifyContent: 'flex-end' }}>
-            <Button onClick={() => setApiKeyModalVisible(false)}>Cancel</Button>
-            <Button type="primary" htmlType="submit" icon={<KeyOutlined />}>
-              Create API Key
-            </Button>
-          </Space>
-        </Form.Item>
-      </Form>
-    </Modal>
-  );
-  
   const renderDetailDrawer = () => {
     if (!selectedIntegration) return null;
     
@@ -1301,14 +1068,8 @@ type="info"
               <>
                 <Button 
                   size="small"
-                  icon={<PlayCircleOutlined />}
-                  onClick={() => handleSyncNow(selectedIntegration.id)}
-                >
-                  Sync Now
-                </Button>
-                <Button 
-                  size="small"
                   danger
+                  disabled={!mayChange}
                   onClick={() => handleDisconnect(selectedIntegration.id)}
                 >
                   Disconnect
@@ -1318,6 +1079,7 @@ type="info"
               <Button 
                 type="primary"
                 size="small"
+                disabled={!mayChange}
                 onClick={() => {
                   setDetailDrawerVisible(false);
                   handleConnect(selectedIntegration.id);
@@ -1329,6 +1091,7 @@ type="info"
           </Space>
         }
       >
+        {!mayChange && <Alert type="info" showIcon style={{ marginBottom: 12 }} message="An administrator of your company can change this." />}
         <Descriptions bordered column={1} size="small">
           <Descriptions.Item label="Category">
             <Tag color={INTEGRATION_CATEGORIES[selectedIntegration.category]?.color}>
@@ -1348,10 +1111,10 @@ type="info"
               <Descriptions.Item label="Connected At">
                 {formatDate(existing?.connected_at)}
               </Descriptions.Item>
-              <Descriptions.Item label="Last Sync">
+              <Descriptions.Item label="Last message">
                 {formatDate(existing?.last_sync_at)}
               </Descriptions.Item>
-              <Descriptions.Item label="Documents Synced">
+              <Descriptions.Item label="Messages sent">
                 {existing?.documents_synced || 0}
               </Descriptions.Item>
             </>
@@ -1371,13 +1134,7 @@ type="info"
               </Button>
               <Button 
                 block 
-                icon={<SyncOutlined />}
-                onClick={() => handleSyncNow(selectedIntegration.id)}
-              >
-                Force Sync
-              </Button>
-              <Button 
-                block 
+                disabled={!mayChange}
                 icon={<SettingOutlined />}
                 onClick={() => {
                   setDetailDrawerVisible(false);
@@ -1431,13 +1188,13 @@ type="info"
             <Space>
               <Button 
                 icon={<SettingOutlined />}
-                onClick={() => message.info('Global settings coming soon')}
+                onClick={() => history.push('/settings/connections')}
               >
-                Settings
+                All connections
               </Button>
               <Button 
                 icon={<ReloadOutlined />} 
-                onClick={loadData}
+                onClick={() => { loadData(); loadLinks(); }}
                 loading={loading}
               >
                 Refresh
@@ -1462,7 +1219,7 @@ type="info"
                 <AppstoreOutlined />
                 Integrations
                 <Badge 
-                  count={integrations.filter(i => i.status === 'connected').length} 
+                  count={connectedCount} 
                   style={{ backgroundColor: '#52c41a' }} 
                 />
               </Space>
@@ -1488,9 +1245,6 @@ type="info"
               <Space>
                 <KeyOutlined />
                 API Keys
-                {apiKeys.length > 0 && (
-                  <Badge count={apiKeys.length} style={{ backgroundColor: '#1890ff' }} />
-                )}
               </Space>
             ),
             children: renderApiKeysTab()
@@ -1511,7 +1265,7 @@ type="info"
       {/* Modals */}
       {renderConfigModal()}
       {renderWebhookModal()}
-      {renderApiKeyModal()}
+      <DocLinkDrawer id={linkId} meta={links} load={loadLinks} onClose={() => { setLinkId(null); loadData(); }} />
       {renderDetailDrawer()}
     </div>
   );

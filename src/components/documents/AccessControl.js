@@ -25,6 +25,7 @@ import {
   EyeInvisibleOutlined, BlockOutlined ,
 } from '@ant-design/icons';
 import documentService from '../../services/documentService';
+import PeopleSelect, { personName } from '../common/PeopleSelect';
 import { useAuth } from '../../context/AuthContext';
 import './AccessControl.css';
 
@@ -192,8 +193,8 @@ const AccessControl = ({
       const newPermission = {
         document_id: documentId,
         principal_type: values.principal_type,
-        principal_id: values.principal_id,
-        principal_name: values.principal_name,
+        principal_id: values.principal_id || values.principal_type,
+        principal_name: values.principal_type === 'user' ? await personName(values.principal_id) : values.principal_id || PRINCIPAL_TYPES[values.principal_type]?.label,
         access_level: values.access_level,
         permissions: values.permissions || [],
         expires_at: values.expires_at || null,
@@ -994,25 +995,16 @@ const AccessControl = ({
           />
         </Form.Item>
         
-        <Form.Item
-          name="principal_id"
-          label="Select Principal"
-          rules={[{ required: true, message: 'Please select a principal' }]}
-        >
-          <Select
-            placeholder="Search and select..."
-            showSearch
-            optionFilterProp="children"
-            style={{ width: '100%' }}
-          >
-            {/* These would be populated from API based on principal_type */}
-            <Option value="user_1">John Smith (john@company.com)</Option>
-            <Option value="user_2">Jane Doe (jane@company.com)</Option>
-            <Option value="group_1">HSE Team</Option>
-            <Option value="group_2">Safety Committee</Option>
-            <Option value="dept_1">Operations Department</Option>
-            <Option value="role_1">Approvers</Option>
-          </Select>
+        <Form.Item noStyle shouldUpdate={(a, b) => a.principal_type !== b.principal_type}>
+          {({ getFieldValue }) => {
+            const type = getFieldValue('principal_type');
+            if (type === 'organization' || type === 'public') return <Alert style={{ marginBottom: 16 }} type="info" showIcon message={type === 'public' ? 'Everyone with the link' : 'Everyone in your company'} />;
+            return (
+              <Form.Item key={type} name="principal_id" label={type === 'user' ? 'Person' : `Name of the ${type}`} rules={[{ required: true, message: type === 'user' ? 'Choose a person' : 'Fill in the name' }]}>
+                {type === 'user' ? <PeopleSelect asText /> : <Input placeholder={{ group: 'For example Safety committee', department: 'For example Operations', role: 'For example Supervisor' }[type]} />}
+              </Form.Item>
+            );
+          }}
         </Form.Item>
         
         <Form.Item

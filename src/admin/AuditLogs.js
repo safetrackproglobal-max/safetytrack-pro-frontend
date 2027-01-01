@@ -30,6 +30,7 @@ import {
 } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import { getAuditLogs, getUsers } from '../services/adminService';
+import { exportRows } from '../utils/exportRows';
 
 const { Title, Text } = Typography;
 const { Option } = Select;
@@ -251,7 +252,7 @@ const AuditLogs = () => {
           <Button 
             icon={<DownloadOutlined />} 
             disabled={filteredLogs.length === 0}
-            onClick={() => message.info('Export functionality coming soon')}
+            onClick={() => exportRows('audit-log', [{ name: 'Audit log', rows: filteredLogs.map(({ id, timestamp, created_at, user, action, details, ...more }) => ({ Time: timestamp || created_at || '', User: user || '', Action: ACTION_TYPES[action]?.label || action || '', Details: details || '', ...more })) }]).catch(() => message.error('The file could not be made.'))}
           >
             Export
           </Button>

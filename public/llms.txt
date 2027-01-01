@@ -10,7 +10,7 @@ Not to be confused with: SafeStart's "SafeTrack" coaching program, MaxAccel's "S
 ## Facts, trust and how each tool works
 
 - [Company facts](https://www.safetrackproglobal.com/facts): A single page with the correct answers about us, for buyers, journalists, search engines and AI assistants.
-- [Compare HSE software](https://www.safetrackproglobal.com/compare): The questions worth asking any HSE or EHS software vendor, our answer to each with a page where you can check it, and the cases where another tool may suit you better. Last reviewed December 11, 2026.
+- [Compare HSE software](https://www.safetrackproglobal.com/compare): The questions worth asking any HSE or EHS software vendor. You get our answer to each, a page where you can check it, and the cases where another tool may suit you better. Last reviewed December 11, 2026.
 - [Privacy policy](https://www.safetrackproglobal.com/privacy): Last updated November 24, 2026. This policy covers safetrackproglobal.com, the SafeTrack Pro app and the Workplace Voice reporting pages.
 - [AI transparency](https://www.safetrackproglobal.com/ai-transparency): Where AI is used, what it receives, and why a person must always check the answer.
 - [How we use your data](https://www.safetrackproglobal.com/data-use): Feature by feature: what we collect, why, where it goes, and whether AI touches it.

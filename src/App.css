@@ -383,7 +383,7 @@ h1, h2, h3, h4, h5 {
   }
   
   /* Breadcrumb — hide intermediate items on mobile */
-  .ant-breadcrumb li:not(:first-child):not(:last-child) {
+  .ant-breadcrumb li:not(:first-child):not(:nth-child(2)):not(:last-child) {
     display: none;
   }
   

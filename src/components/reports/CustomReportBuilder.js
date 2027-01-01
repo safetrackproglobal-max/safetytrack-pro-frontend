@@ -41,6 +41,7 @@ import {
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import notificationService from '../../services/notificationService';
+import { DocumentReport, ExportHistory, noteExport } from './DocumentReport';
 import * as XLSX from 'xlsx';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -121,6 +122,8 @@ export default function CustomReportBuilder() {
   const [showSavedReports, setShowSavedReports] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState(null);
   const [form] = Form.useForm();
+  const [docStart, setDocStart] = useState({});
+  const noteIt = (format) => noteExport({ type: 'incidents', format, rows: reportData.reports.length, filters: Object.fromEntries(Object.entries(reportData.filters || {}).filter(([k, v]) => v && k !== 'templateName' && k !== 'reportType').map(([k, v]) => [k, k === 'dateRange' ? v.map((d) => d.format('YYYY-MM-DD')) : v])) });
   const [activeTab, setActiveTab] = useState('filters');
   const [chartView, setChartView] = useState('summary');
   const [previewDrawerVisible, setPreviewDrawerVisible] = useState(false);
@@ -512,6 +515,7 @@ export default function CustomReportBuilder() {
       XLSX.writeFile(wb, fileName);
       
       message.success('Report exported as Excel');
+      noteIt('excel');
     } catch (error) {
       console.error('Excel export failed:', error);
       message.error('Failed to export Excel');
@@ -625,6 +629,7 @@ export default function CustomReportBuilder() {
       doc.save(fileName);
       
       message.success('Report exported as PDF');
+      noteIt('pdf');
     } catch (error) {
       console.error('PDF export failed:', error);
       message.error('Failed to export PDF');
@@ -648,7 +653,9 @@ export default function CustomReportBuilder() {
         return;
       }
 
-      const tableRows = reportData.reports.map(incident => `
+      noteIt('print');
+      const safe = (v) => String(v ?? '').replace(/[&<>"']/g, (x) => `&#${x.charCodeAt(0)};`);        // words typed by people must stay words in the printed page
+      const tableRows = reportData.reports.map((row) => Object.fromEntries(Object.entries(row).map(([k, v]) => [k, typeof v === 'string' ? safe(v) : v]))).map(incident => `
         <tr>
           <td>${incident.incident_number || incident.incidentNumber || incident.id || 'N/A'}</td>
           <td>${formatDate(incident.date_occurred || incident.date || incident.created_at)}</td>
@@ -970,8 +977,8 @@ export default function CustomReportBuilder() {
               <Option value="incidents">
                 <AlertOutlined /> Incident Reports
               </Option>
-              <Option value="documents" disabled>
-                <FileTextOutlined /> Document Reports (Coming Soon)
+              <Option value="documents">
+                <FileTextOutlined /> Document Reports
               </Option>
             </Select>
           </Form.Item>
@@ -1598,8 +1605,12 @@ export default function CustomReportBuilder() {
             } 
             key="filters"
           >
-            {renderFilterForm()}
-            {renderSavedReports()}
+            {reportType === 'documents' ? (
+              <>
+                <div style={{ marginBottom: 16 }}><Text strong>Report Type </Text><Select style={{ width: 240 }} value={reportType} onChange={setReportType} aria-label="Report type" options={[{ value: 'incidents', label: 'Incident Reports' }, { value: 'documents', label: 'Document Reports' }]} /></div>
+                <DocumentReport key={docStart.id || 'new'} start={docStart.filters} />
+              </>
+            ) : (<>{renderFilterForm()}{renderSavedReports()}</>)}
           </TabPane>
 
           <TabPane 
@@ -1630,12 +1641,14 @@ export default function CustomReportBuilder() {
             } 
             key="history"
           >
-            <Alert
-              message="Export History"
-              description="Your recent report exports will appear here. (Coming Soon)"
-              type="info"
-              showIcon
-            />
+            {activeTab === 'history' && <ExportHistory onAgain={(r) => {
+              setActiveTab('filters');
+              setReportType(r.type);
+              if (r.type === 'documents') { setDocStart(r); return; }
+              const f = { ...r.filters, reportType: 'incidents', dateRange: r.filters.dateRange ? r.filters.dateRange.map((d) => dayjs(d)) : undefined };
+              form.setFieldsValue(f);
+              handleGenerateReport(f);
+            }} />}
           </TabPane>
         </Tabs>
 
@@ -1657,7 +1670,7 @@ export default function CustomReportBuilder() {
         )}
 
         {/* Report Results */}
-        {reportData && !loading && renderReportResults()}
+        {reportType === 'incidents' && reportData && !loading && renderReportResults()}
       </Card>
 
       {/* Incident Preview Drawer */}

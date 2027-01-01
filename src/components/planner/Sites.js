@@ -2,13 +2,14 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Alert, Button, Checkbox, Collapse, Empty, Input, InputNumber, Modal, Popconfirm, Segmented, Select, Skeleton, Space, Switch, Tag, message } from 'antd';
-import { BarChartOutlined, DeleteOutlined, FileTextOutlined, PlusOutlined, ReloadOutlined, SettingOutlined } from '@ant-design/icons';
+import { BarChartOutlined, DeleteOutlined, FileTextOutlined, ImportOutlined, PlusOutlined, ReloadOutlined, SettingOutlined } from '@ant-design/icons';
 import { plannerService } from '../../services/plannerService';
 import { errorText } from '../../services/siteSafetyService';
 import { DrawMap, SitesMap, pointsOf, toGeometry } from './SiteMap';
 import { AlertRow, STATE, clock, utc } from './SiteAlerts';
 import { COLOUR, count, when } from './planUtil';
 import SiteRecords from './SiteRecords';
+import { ImportSites } from './ImportProject';
 import WindReading, { windText } from './WindReading';
 import { CrewButton } from '../permits/PermitCrew';
 import PhoneAlerts from '../common/PhoneAlerts';
@@ -144,7 +145,7 @@ function History({ project, k }) {
 }
 
 export default function Sites({ p, pro, onCount }) {
-  const [d, setD] = useState(null); const [err, setErr] = useState(''); const [dlg, setDlg] = useState(null); const [sel, setSel] = useState(null); const [hist, setHist] = useState(false); const [to, setTo] = useState({});
+  const [d, setD] = useState(null); const [err, setErr] = useState(''); const [dlg, setDlg] = useState(null); const [sel, setSel] = useState(null); const [hist, setHist] = useState(false); const [bring, setBring] = useState(false); const [to, setTo] = useState({});
   const set = useCallback((r) => { if (r?.sites) { setD(r); setErr(''); onCount(r.sites.reduce((n, s) => n + s.alerts.filter((a) => a.status === 'open').length, 0)); } }, [onCount]);
   const load = useCallback(() => plannerService.sites(p.id).then(set).catch((e) => setErr(errorText(e))), [p.id, set]);
   useEffect(() => { load(); const t = setInterval(() => { if (!document.hidden) load(); }, 60000); return () => clearInterval(t); }, [load]);
@@ -155,7 +156,7 @@ export default function Sites({ p, pro, onCount }) {
     <div className="sw" data-testid="planner-sites">
       {err && <Alert type="warning" showIcon message={`The page could not be refreshed: ${err}`} style={{ marginBottom: 12 }} />}
       <section className="hp-card"><div className="hp-sec-head"><div><h3>Sites and live alerts</h3><p className="hp-dim">Each site is watched in its working hours for wind, storm, heat, rain, flood, fire and ground movement, and compared with the permits, lift plans and planned activities there. SafeTrack warns up to 3 hours ahead and suggests. People on site decide.</p></div>
-        <Button type="primary" icon={<PlusOutlined />} disabled={off} onClick={() => setDlg({})}>Add a site</Button></div>
+        <Space wrap><Button icon={<ImportOutlined />} disabled={off} onClick={() => setBring(true)}>Import sites</Button><Button type="primary" icon={<PlusOutlined />} disabled={off} onClick={() => setDlg({})}>Add a site</Button></Space></div>
         {!pro && <Alert type="info" showIcon message="New sites are part of the Pro plan and higher." />}
         {d.sites.length ? <><SitesMap sites={d.sites} onSelect={(id) => { setSel(null); setTimeout(() => setSel(id), 0); }} /><ul className="sw-key">{Object.entries(STATE).filter(([k]) => d.sites.some((s) => s.colour === k)).map(([k, t]) => <li key={k}><i style={{ background: COLOUR[k] }} aria-hidden="true" />{t}</li>)}</ul></>
           : <Empty description="No site yet. Add the places of this project, for example a station, a plant or a pipeline section. You need a name, a place on the map and the working hours." />}
@@ -166,6 +167,7 @@ export default function Sites({ p, pro, onCount }) {
       {d.sites.length > 0 && rest > 0 && <p className="hp-dim">{count(rest, 'other open permit or lift plan', 'other open permits or lift plans')} of your company do not look like part of this project.</p>}
       {d.sites.map((s) => <SiteCard key={s.id} s={s} set={set} reload={load} edit={setDlg} sel={sel} kinds={d.record_kinds || []} noSite={d.no_site || 0} />)}
       {d.sites.length > 0 && <section className="hp-card"><div className="hp-sec-head"><h3>Past alerts</h3><Button onClick={() => setHist(!hist)}>{hist ? 'Hide' : 'Show'}</Button></div>{hist && <History project={p} k={d.sites.map((s) => s.alerts.length).join()} />}</section>}
+      <ImportSites open={bring} pid={p.id} near={p.location || p.country} onClose={() => setBring(false)} onDone={load} />
       <SiteDialog open={!!dlg} site={dlg?.id ? dlg : null} data={d} project={p} onClose={() => setDlg(null)} onDone={set} />
     </div>
   );

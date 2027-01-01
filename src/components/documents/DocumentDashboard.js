@@ -169,25 +169,13 @@ const DocumentDashboard = ({ companyId = null }) => {
       ];
       setReviewStatus(reviewData);
       
-      // Generate document trend (mock data for now)
-      const trendData = [];
-      const now = new Date();
-      for (let i = 29; i >= 0; i--) {
-        const date = new Date(now);
-        date.setDate(date.getDate() - i);
-        trendData.push({
-          date: date.toLocaleDateString(),
-          count: Math.floor(Math.random() * 5) + 1
-        });
-      }
-      setDocumentTrend(trendData);
-      
-      // Top contributors (mock)
-      setTopContributors([
-        { name: 'John Smith', count: 12 },
-        { name: 'Jane Doe', count: 8 },
-        { name: 'Bob Johnson', count: 5 }
-      ]);
+      // New documents per day and the people who made most of them, from the company's own records
+      const from = new Date(Date.now() - 29 * 864e5);
+      const span = { company_id: companyId, start_date: from.toISOString(), end_date: new Date().toISOString() };
+      const [trend, people] = await Promise.all([documentService.getBITrends(span).catch(() => ({})), documentService.getBITopContributors({ ...span, limit: 5 }).catch(() => ({}))]);
+      const perDay = Object.fromEntries((trend.data || []).map((t) => [String(t.date).slice(0, 10), t.count ?? t.created ?? 0]));
+      setDocumentTrend(Array.from({ length: 30 }, (_, i) => { const d = new Date(from.getTime() + i * 864e5); return { date: d.toLocaleDateString(), count: perDay[d.toISOString().slice(0, 10)] || 0 }; }));
+      setTopContributors((people.contributors || []).map((p) => ({ name: p.name || p.user_name || 'Unknown', count: p.count ?? p.documents ?? p.total ?? 0 })));
       
     } catch (error) {
       console.error('Failed to load dashboard data:', error);

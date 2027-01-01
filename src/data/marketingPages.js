@@ -446,7 +446,8 @@ export const SOLUTIONS = [
       }
     ],
     "capabilities": [
-      "Scope upload: PDF, Word, Excel, text, scans and pictures (up to 5 files per project)",
+      "Import a project you already have: PowerPoint, Word, PDF, Excel, Primavera P6, Microsoft Project (XML) and map files",
+      "Scope upload: PDF, Word, PowerPoint, Excel, text, scans and pictures (up to 10 files per project)",
       "Project phases with a timeline, hold points and HSE deliverables, from mobilisation to demobilisation and close-out",
       "Risk register with scores before and after, and controls in the order of the hierarchy of controls",
       "PPE plan per activity: specification, standard to check, workers, pieces, replacement interval, quantities and budget at your prices",
@@ -765,6 +766,9 @@ export const SOLUTIONS = [
       "Review and expiry dates with reminders",
       "Document intake that suggests the type from keyword rules and text recognition",
       "Search and an assistant that answers from your own documents",
+      "Connections to SharePoint, OneDrive, Google Drive and Dropbox: files come in, approved documents go out",
+      "Send a document for signature with DocuSign or Adobe Acrobat Sign, and get the signed copy back",
+      "Attachments from Outlook or Gmail as documents, and a reporting address for Power BI, Tableau and Excel",
       "Audit log of views, downloads and changes, and webhook connectors"
     ],
     "steps": [

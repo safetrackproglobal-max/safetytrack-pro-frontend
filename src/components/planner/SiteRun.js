@@ -29,7 +29,7 @@ function StartCard({ p, meta, save, busy, toReview, onImport }) {
   const [on, setOn] = useState(p.start_date ? dayjs(p.start_date) : dayjs());
   const [wd, setWd] = useState([0, 1, 2, 3, 4]);
   const bring = (text) => <div className="hp-any hp-card" style={{ marginTop: 16, marginBottom: 0 }}><div><b>Do you already have a schedule?</b><p>{text}</p></div><Button icon={<ImportOutlined />} disabled={!meta.pro} onClick={onImport}>Take over a schedule</Button></div>;
-  if (!p.plan) return <section className="hp-card" data-testid="planner-start"><h3>Start the project</h3><p>Make the plan first (Overview). Its phases and activities become your daily work list.</p>{bring('Primavera, Microsoft Project, Excel or CSV. The project can start with it, also without an HSE plan.')}</section>;
+  if (!p.plan) return <section className="hp-card" data-testid="planner-start"><h3>Start the project</h3><p>Make the plan first (Overview). Its phases and activities become your daily work list.</p>{bring('Primavera, Microsoft Project, Excel, PowerPoint, Word, PDF or CSV. The project can start with it, also without an HSE plan.')}</section>;
   const n = p.plan.phases.reduce((s, x) => s + Math.max(1, x.activities?.length || 0), 0);
   return (
     <section className="hp-card hp-start" data-testid="planner-start">
@@ -41,7 +41,7 @@ function StartCard({ p, meta, save, busy, toReview, onImport }) {
       <span className="hp-label">Working days</span><Checkbox.Group value={wd} onChange={setWd} options={WEEK.map((label, value) => ({ label, value }))} />
       <div style={{ marginTop: 16 }}><Button type="primary" size="large" icon={<PlayCircleOutlined />} loading={busy} disabled={!meta.pro || !wd.length || p.job.status === 'working'} onClick={() => save(() => plannerService.startSite(p.id, { start_on: on.format(ISO), work_days: wd }), 'The project has started')}>Start the project</Button></div>
       {!meta.pro && <p className="hp-dim">Part of the Pro plan and higher.</p>}
-      {bring('Primavera, Microsoft Project, Excel or CSV. Its activities, dates and links are used instead of the activities of the plan.')}
+      {bring('Primavera, Microsoft Project, Excel, PowerPoint, Word, PDF or CSV. Its activities, dates and links are used instead of the activities of the plan.')}
     </section>
   );
 }
@@ -206,7 +206,7 @@ export default function SiteRun({ p, meta, site, setSite, openDoc, refresh, go, 
   const [only, setOnly] = useState(ask0 === 'late' ? 'late' : 'all');
   const [blocked, setBlocked] = useState(ask0 === 'blocked');
   const [edit, setEdit] = useState(null); const [ask, setAsk] = useState(null); const [forAct, setForAct] = useState(null);
-  const [busy, setBusy] = useState(false); const [move, setMove] = useState(null); const [bring, setBring] = useState(false);
+  const [busy, setBusy] = useState(false); const [move, setMove] = useState(null); const startWith = Number(query.get('bring')) || null; const [bring, setBring] = useState(!!startWith);
   const [queue, setQueue] = useState([]); const [onDevice, setOnDevice] = useState(false);
   useEffect(() => { if (ask0 === 'blocked') setBlocked(true); if (ask0 === 'late') { setView('all'); setOnly('late'); } }, [ask0]);
   const writing = !!site?.days?.some((d) => d.job?.status === 'working');
@@ -230,7 +230,7 @@ export default function SiteRun({ p, meta, site, setSite, openDoc, refresh, go, 
   const phases = useMemo(() => [...new Set([...(p.plan?.phases || []).map((x) => x.name), ...(site?.activities || []).map((a) => a.phase)])], [p.plan, site]);
   const areas = useMemo(() => [...new Set((site?.activities || []).map((a) => a.area).filter(Boolean))], [site]);
   if (!site) return <Spin />;
-  const importer = <ImportSchedule open={bring} onClose={() => setBring(false)} pid={p.id} onDone={(r) => { setSite(r); refresh(); }} />;
+  const importer = <ImportSchedule open={bring} onClose={() => setBring(false)} pid={p.id} kept={p.files} start={startWith} onDone={(r) => { setSite(r); refresh(); }} />;
   if (!site.started_on) return <><StartCard p={p} meta={meta} save={async (...a) => { const r = await save(...a); if (r) refresh(); return r; }} busy={busy} toReview={toReview} onImport={() => setBring(true)} />{importer}</>;
   const s = site; const locked = !!s.finished_on || offline;
   const acts = live(s); const stuck = acts.filter((a) => isStopped(a, s.today)).length;

@@ -38,6 +38,9 @@ import {
   ResponsiveContainer, Cell, Treemap
 } from 'recharts';
 import documentService from '../../services/documentService';
+import dayjs from 'dayjs';
+import PeopleSelect, { personName } from '../common/PeopleSelect';
+import { exportRows, measures } from '../../utils/exportRows';
 import { useAuth } from '../../context/AuthContext';
 import './QualityManagement.css';
 
@@ -242,6 +245,18 @@ const QualityManagement = ({
     
     setSaving(true);
     try {
+      if (editRecord) {
+        await documentService.updateQualityRecord(editRecord.id, {
+          type: values.type, title: values.title.trim(), description: values.description, severity: values.severity, department: values.department || null,
+          assigned_to: values.assigned_to || null, assigned_to_name: values.assigned_to ? await personName(values.assigned_to) : null, due_date: values.due_date ? values.due_date.format('YYYY-MM-DD') : null, source: values.source || null
+        });
+        message.success('Saved');
+        closeForm();
+        loadData();
+        loadRecordDetail(editRecord.id);
+        if (onUpdate) onUpdate();
+        return;
+      }
       const recordData = {
         type: values.type,
         title: values.title.trim(),
@@ -249,6 +264,7 @@ const QualityManagement = ({
         severity: values.severity,
         department: values.department,
         assigned_to: values.assigned_to,
+        assigned_to_name: await personName(values.assigned_to),
         due_date: values.due_date,
         source: values.source,
         attachments: values.attachments || [],
@@ -335,6 +351,7 @@ const QualityManagement = ({
         action_type: values.action_type,
         description: values.description,
         assigned_to: values.assigned_to,
+        assigned_to_name: await personName(values.assigned_to),
         due_date: values.due_date,
         priority: values.priority
       });
@@ -388,6 +405,15 @@ const QualityManagement = ({
     }
   };
   
+  const [editRecord, setEditRecord] = useState(null);
+  const closeForm = () => { setCreateModalVisible(false); setEditRecord(null); form.resetFields(); resetForm(); };
+  const openEdit = (r) => {
+    setEditRecord(r);
+    form.setFieldsValue({ type: r.type, title: r.title, description: r.description, severity: r.severity, department: r.department || undefined, assigned_to: r.assigned_to || undefined, due_date: r.due_date ? dayjs(r.due_date) : null, source: r.source });
+    setDetailDrawerVisible(false);
+    setCreateModalVisible(true);
+  };
+
   const resetForm = () => {
     setRecordTitle('');
     setRecordDescription('');
@@ -1001,13 +1027,9 @@ const QualityManagement = ({
   
   const renderCreateModal = () => (
     <Modal
-      title="Create Quality Record"
+      title={editRecord ? 'Edit quality record' : 'Create Quality Record'}
       open={createModalVisible}
-      onCancel={() => {
-        setCreateModalVisible(false);
-        form.resetFields();
-        resetForm();
-      }}
+      onCancel={closeForm}
       footer={null}
       width={700}
       destroyOnClose
@@ -1114,14 +1136,7 @@ const QualityManagement = ({
               name="assigned_to"
               label="Assign To"
             >
-              <Select 
-                placeholder="Select assignee"
-                showSearch
-              >
-                <Option value="user_1">John Smith</Option>
-                <Option value="user_2">Jane Doe</Option>
-                <Option value="user_3">Bob Johnson</Option>
-              </Select>
+              <PeopleSelect />
             </Form.Item>
           </Col>
           <Col xs={24} sm={12}>
@@ -1144,7 +1159,7 @@ const QualityManagement = ({
           <Input placeholder="e.g., Internal Audit, Customer Complaint" />
         </Form.Item>
         
-        <Form.Item label="Attachments">
+        {!editRecord && <Form.Item label="Attachments">
           <Dragger
             beforeUpload={() => false}
             multiple
@@ -1159,15 +1174,11 @@ const QualityManagement = ({
               Max 5 files, up to 10MB each
             </p>
           </Dragger>
-        </Form.Item>
+        </Form.Item>}
         
         <Form.Item>
           <Space style={{ width: '100%', justifyContent: 'flex-end' }}>
-            <Button onClick={() => {
-              setCreateModalVisible(false);
-              form.resetFields();
-              resetForm();
-            }}>
+            <Button onClick={closeForm}>
               Cancel
             </Button>
             <Button 
@@ -1176,7 +1187,7 @@ const QualityManagement = ({
               loading={saving}
               icon={<PlusOutlined />}
             >
-              Create Record
+              {editRecord ? 'Save' : 'Create Record'}
             </Button>
           </Space>
         </Form.Item>
@@ -1204,7 +1215,7 @@ const QualityManagement = ({
         <Space>
           <Button 
             icon={<EditOutlined />}
-            onClick={() => message.info('Edit coming soon')}
+            onClick={() => openEdit(selectedRecord)}
           >
             Edit
           </Button>
@@ -1593,10 +1604,7 @@ const QualityManagement = ({
         <Row gutter={16}>
           <Col span={12}>
             <Form.Item name="assigned_to" label="Assign To">
-              <Select placeholder="Select assignee">
-                <Option value="user_1">John Smith</Option>
-                <Option value="user_2">Jane Doe</Option>
-              </Select>
+              <PeopleSelect />
             </Form.Item>
           </Col>
           <Col span={12}>
@@ -1706,7 +1714,13 @@ const QualityManagement = ({
             <Space>
               <Button 
                 icon={<ExportOutlined />}
-                onClick={() => message.info('Export coming soon')}
+                onClick={async () => {
+                  const plain = ['record_number', 'type', 'title', 'severity', 'status', 'department', 'assigned_to_name', 'due_date', 'source', 'description', 'created_at'];
+                  try {
+                    const made = await exportRows('quality-records', [{ name: 'Records', rows: records.map((r) => Object.fromEntries(plain.map((k) => [k.replace(/_/g, ' '), r[k] ?? '']))) }, { name: 'Figures', rows: measures(metrics) }, { name: 'By month', rows: trends }]);
+                    if (!made) message.info('There are no records to export yet.');
+                  } catch (e) { message.error('The file could not be made.'); }
+                }}
               >
                 Export
               </Button>

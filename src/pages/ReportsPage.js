@@ -2270,7 +2270,7 @@ function ReportsPage() {
           <Row gutter={[24, 24]}>
             <Col span={24}>
               <Card>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                   <h2 style={{ margin: 0 }}>Safety Reports & Incident Management</h2>
                   <Button type="primary" danger icon={<AlertOutlined />} onClick={showIncidentModal} size="large">
                     Report Safety Incident

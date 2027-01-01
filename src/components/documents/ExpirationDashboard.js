@@ -38,6 +38,8 @@ import {
   InfoCircleOutlined
 } from '@ant-design/icons';
 import documentService from '../../services/documentService';
+import api from '../../services/api';
+import ReminderRules from '../common/ReminderRules';
 import './ExpirationDashboard.css';
 
 const { Title, Text, Paragraph } = Typography;
@@ -69,6 +71,7 @@ const ExpirationDashboard = ({ companyId = null, embedded = false }) => {
   const [extendModalVisible, setExtendModalVisible] = useState(false);
   const [detailDrawerVisible, setDetailDrawerVisible] = useState(false);
   const [searchText, setSearchText] = useState('');
+  const [rulesOpen, setRulesOpen] = useState(false);
   const [filters, setFilters] = useState({
     status: 'all',
     assigned_to: 'all'
@@ -657,7 +660,7 @@ const ExpirationDashboard = ({ companyId = null, embedded = false }) => {
             <Space style={{ width: '100%', justifyContent: 'flex-end' }}>
               <Button 
                 icon={<SettingOutlined />} 
-                onClick={() => message.info('Settings coming soon')}
+                onClick={() => setRulesOpen(true)}
               >
                 Auto-Reminders
               </Button>
@@ -678,6 +681,8 @@ const ExpirationDashboard = ({ companyId = null, embedded = false }) => {
       {renderOverdue()}
 
       {/* Modals & Drawers */}
+      <ReminderRules open={rulesOpen} title="Expiry reminders" what="The owner of a document is told before it expires." load={() => api.get('/dm-documents/expiry-reminders').then((r) => r.data.data)}
+        save={(b) => api.put('/dm-documents/expiry-reminders', b)} onClose={(saved) => { setRulesOpen(false); if (saved) message.success('Saved'); }} />
       {renderExtendModal()}
       {renderDetailDrawer()}
     </div>

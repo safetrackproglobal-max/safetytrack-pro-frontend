@@ -1,0 +1,15 @@
+.dl-field { margin-bottom: 14px; }
+.dl-label { margin-bottom: 4px; font-weight: 600; color: #1e293b; }
+.dl-hint { margin-top: 4px; font-size: 13px; color: #616b78; }
+.dl-h { margin: 18px 0 8px; font-size: 16px; font-weight: 700; color: #0f172a; }
+.dl-steps { margin: 0 0 14px; padding-left: 20px; }
+.dl-steps li { margin-bottom: 6px; line-height: 1.5; }
+.dl-list { margin: 0; padding-left: 18px; }
+.dl-box { margin: 12px 0; padding: 14px 16px; border: 1px solid #dbe3ee; border-radius: 12px; background: #fff; }
+.dl-box .dl-box { background: #f8fafc; }
+.dl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 16px; }
+.dl-item { padding: 10px 0; border-bottom: 1px solid #eef2f7; }
+.dl-pair { display: grid; grid-template-columns: 1fr 1.3fr auto; gap: 6px; margin-bottom: 6px; }
+.dl-addr { padding: 8px 10px; border-radius: 8px; background: #f1f5f9; font-family: ui-monospace, Consolas, monospace; font-size: 13px; word-break: break-all; }
+.dl-foot { margin-top: 18px; font-size: 13px; }
+@media (max-width: 520px) { .dl-pair { grid-template-columns: 1fr auto; } .dl-pair > :nth-child(2) { grid-row: 2; grid-column: 1 / -1; } .dl-box { padding: 12px; } }

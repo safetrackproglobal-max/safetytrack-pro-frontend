@@ -39,6 +39,7 @@ import {
   FunnelChart, RadialBarChart, RadialBar
 } from 'recharts';
 import documentService from '../../services/documentService';
+import { exportRows, measures } from '../../utils/exportRows';
 import { useAuth } from '../../context/AuthContext';
 import './DocumentBI.css';
 
@@ -1098,7 +1099,16 @@ const DocumentBI = ({
               
               <Button 
                 icon={<ExportOutlined />}
-                onClick={() => message.info('Export coming soon')}
+                onClick={async () => {
+                  try {
+                    const made = await exportRows('document-figures', [
+                      { name: 'Figures', rows: measures(kpis) }, { name: 'By day', rows: trendData },
+                      ...['status', 'module', 'type'].map((k) => ({ name: `By ${k}`, rows: Array.isArray(distributionData[k]) ? distributionData[k] : [] })),
+                      { name: 'People', rows: userMetrics }, { name: 'Costs', rows: measures(costMetrics) }, { name: 'Waiting', rows: bottlenecks }, { name: 'Most active', rows: topContributors }
+                    ]);
+                    if (!made) message.info('There are no figures to export yet.');
+                  } catch (e) { message.error('The file could not be made.'); }
+                }}
               >
                 Export
               </Button>

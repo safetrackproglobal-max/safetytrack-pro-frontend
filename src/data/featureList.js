@@ -82,6 +82,7 @@ export const MORE_FEATURES = [
 ];
 export const INTEGRATIONS = [
   {name: "ERP Systems", text: "SAP, Oracle, Microsoft Dynamics", how: "Read people and suppliers from your system on a schedule."},
+  {name: "Document Systems", text: "SharePoint, OneDrive, Google Drive, Dropbox, e-signature", how: "Files come in, approved documents go out, signed copies come back."},
   {name: "CMMS", text: "Maintenance connection, asset tracking", how: "Send work orders and read back their state."},
   {name: "IoT Sensors", text: "Environmental monitoring, equipment sensors", how: "Each device sends readings with its own key."},
   {name: "HR Systems", text: "Employee records, training data sync", how: "Keep people and training up to date. People who left are switched off."},

@@ -1,17 +1,19 @@
-// Take over a schedule from Primavera P6 (.xer), Microsoft Project (.xml), Excel or CSV. First a preview, nothing is saved before the user agrees.
+// Take over a schedule from Primavera P6 (.xer, .xml), Microsoft Project (.xml), Excel, CSV, PowerPoint, Word or PDF. First a preview, nothing is saved before the user agrees.
 import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Button, Checkbox, DatePicker, Input, Modal, Radio, Select, Spin, Table, Upload, message } from 'antd';
 import { InboxOutlined } from '@ant-design/icons';
 import { plannerService } from '../../services/plannerService';
 import { errorText } from '../../services/siteSafetyService';
 import { ISO, count, nice, short } from './planUtil';
+import { SCHEDULE_TYPES } from './ImportProject';
 
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label, value) => ({ label, value }));
 const FRESH = { percent: true, links: true, drop_old: false, open_only: false, skip: [], map: {}, work_days: [0, 1, 2, 3, 4], reason: '' };
 
-export default function ImportSchedule({ open, onClose, pid, onDone }) {
+export default function ImportSchedule({ open, onClose, pid, onDone, kept = [], start }) {
   const [file, setFile] = useState(null); const [o, setO] = useState(FRESH); const [d, setD] = useState(null); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false); const [all, setAll] = useState(false);
-  const turn = useRef(0);
+  const turn = useRef(0); const mine = kept.filter((f) => SCHEDULE_TYPES.some((t) => f.filename.toLowerCase().endsWith(t)));
+  useEffect(() => { const f = open && start ? mine.find((x) => x.id === start) : null; if (f) setFile({ keptId: f.id, name: f.filename }); }, [open, start]); // eslint-disable-line
   const reset = () => { setFile(null); setO(FRESH); setD(null); setErr(''); setAll(false); };
   const { reason, work_days: wd, percent, links, drop_old: drop, ...look } = o;                       // only these change what the preview shows
   const key = JSON.stringify({ ...look, percent });
@@ -33,8 +35,9 @@ export default function ImportSchedule({ open, onClose, pid, onDone }) {
   return (
     <Modal open={open} width={900} title="Take over a schedule" onCancel={() => { reset(); onClose(); }} footer={file ? [<Button key="b" onClick={reset}>Another file</Button>, <Button key="g" type="primary" disabled={no} loading={busy} onClick={go}>{d?.started ? 'Update the work list' : 'Start the project with it'}</Button>] : null}>
       <div data-testid="planner-import">
-        {!file && <><Upload.Dragger accept=".xer,.xml,.xlsx,.csv" showUploadList={false} beforeUpload={(f) => { setFile(f); return false; }}><p className="ant-upload-drag-icon"><InboxOutlined /></p><p>Drop the schedule here or click to choose</p><p className="hp-dim">Primavera P6 (.xer), Microsoft Project (.xml), Excel (.xlsx) or CSV, up to 25 MB</p></Upload.Dragger>
-          <p className="hp-dim" style={{ marginTop: 10 }}>A Microsoft Project .mpp file: open it there and use Save As, XML Format. You see what will change first. Nothing is saved before you agree, and the file itself is not kept.</p></>}
+        {!file && <><Upload.Dragger accept={[...SCHEDULE_TYPES, '.mpp'].join(',')} showUploadList={false} beforeUpload={(f) => { setFile(f); return false; }}><p className="ant-upload-drag-icon"><InboxOutlined /></p><p>Drop the schedule here or click to choose</p><p className="hp-dim">Primavera P6 (.xer or .xml), Microsoft Project (.xml), Excel, CSV, PowerPoint, Word or PDF, up to 25 MB</p></Upload.Dragger>
+          {mine.length > 0 && <div style={{ marginTop: 12 }} data-testid="planner-import-kept"><b>Or use a file of this project</b><div className="hp-daybar">{mine.map((f) => <Button key={f.id} onClick={() => setFile({ keptId: f.id, name: f.filename })}>{f.filename}</Button>)}</div></div>}
+          <p className="hp-dim" style={{ marginTop: 10 }}>A Microsoft Project .mpp file: open it there and use Save As, XML Format. You see what will change first. Nothing is saved before you agree. A file you drop here is not kept.</p></>}
         {err && <Alert type="error" showIcon message={err} />}
         {file && !d && !err && <p><Spin size="small" /> Reading {file.name}</p>}
         {d && (

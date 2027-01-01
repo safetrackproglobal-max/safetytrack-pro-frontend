@@ -26,6 +26,7 @@ import {
   GlobalOutlined,
   ThunderboltOutlined
 } from '@ant-design/icons';
+import InfoExtra from '../components/common/InfoExtra';
 
 const { Title, Paragraph, Text } = Typography;
 
@@ -36,14 +37,16 @@ const SECTIONS = {
     icon: <BookOutlined />,
     tagline: 'Product guides and how each tool works.',
     description:
-      'Public guides explain the practice exam, AI cameras, environmental monitoring, Workplace Voice, data use and AI. More help is inside the app.',
+      'Step-by-step help for every part of SafeTrack Pro. Start with the first steps, or go straight to the tool you need.',
     bullets: [
       'Getting started guide for new teams',
       'Module-by-module configuration walkthroughs',
       'Regulatory framework mapping (OSHA, ISO, HIPAA, MSHA, REACH)',
       'Admin, security, and integration reference'
     ],
-    status: 'coming-soon',
+    status: 'available',
+    ctaText: 'Open the help centre',
+    ctaLink: '/help-center',
     related: ['guides', 'api-docs', 'support']
   },
   guides: {
@@ -51,7 +54,7 @@ const SECTIONS = {
     icon: <ReadOutlined />,
     tagline: 'Practical guides for HSE professionals.',
     description:
-      'Industry-specific playbooks — from scaffolding inspections to HAZOP studies and incident investigations. Built by HSE practitioners, for HSE practitioners.',
+      'Guides by industry, from scaffold inspections to HAZOP studies. Built by HSE practitioners, for HSE practitioners.',
     bullets: [
       'Construction: fall protection, scaffolding, excavation safety',
       'Oil & Gas: HAZOP, permit-to-work, H2S procedures',
@@ -59,22 +62,26 @@ const SECTIONS = {
       'Healthcare: infection control, patient handling',
       'Mining: ventilation, blasting, ground control'
     ],
-    status: 'coming-soon',
+    status: 'available',
+    ctaText: 'Free safety documents',
+    ctaLink: '/free-safety-documents',
     related: ['documentation', 'blog', 'support']
   },
   blog: {
     title: 'Insights & Blog',
     icon: <FileTextOutlined />,
-    tagline: 'Safety articles are planned.',
+    tagline: 'Short reading for people who look after safety.',
     description:
-      'Planned articles on regulatory changes, AI in HSE and lessons from the field.',
+      'Short articles on rules in different regions, AI in HSE and lessons from the field. Each one names its official source.',
     bullets: [
       'Regulatory updates across regions',
       'Practical lessons from the field',
       'AI and automation in HSE',
       'Compliance strategy and best practices'
     ],
-    status: 'coming-soon',
+    status: 'available',
+    ctaText: 'Free safety tools',
+    ctaLink: '/free-safety-tools',
     related: ['guides', 'documentation', 'compliance']
   },
   'api-docs': {
@@ -82,14 +89,16 @@ const SECTIONS = {
     icon: <ApiOutlined />,
     tagline: 'Build on the SafeTrack Pro platform.',
     description:
-      'REST endpoints, webhooks, and SDKs for integrating SafeTrack Pro with your existing systems. Full OpenAPI specification, interactive playground, and code samples in multiple languages.',
+      'Connect SafeTrack Pro to your own systems with REST addresses and webhooks. Below you find the OpenAPI file, a box to try it, and sample code.',
     bullets: [
       'REST API reference with interactive examples',
       'Authentication',
       'Webhooks for incidents, documents, and compliance events',
       'Sample SDKs: Python, Node.js, cURL'
     ],
-    status: 'coming-soon',
+    status: 'available',
+    ctaText: 'Make an API key',
+    ctaLink: '/settings/api',
     related: ['documentation', 'partners', 'security']
   },
   support: {
@@ -235,9 +244,7 @@ const SECTIONS = {
 
 // Status pill style helper
 const STATUS_META = {
-  available: { color: 'green', label: 'Available Now' },
-  'coming-soon': { color: 'orange', label: 'Coming Soon' },
-  'in-progress': { color: 'blue', label: 'In Progress' }
+  available: { color: 'green', label: 'Available Now' }
 };
 
 // ============================================================
@@ -245,7 +252,7 @@ const STATUS_META = {
 // ============================================================
 const SectionView = ({ sectionKey }) => {
   const sec = SECTIONS[sectionKey];
-  const statusMeta = STATUS_META[sec.status] || STATUS_META['coming-soon'];
+  const statusMeta = STATUS_META[sec.status] || STATUS_META.available;
 
   // Pick related sections — explicit if provided, otherwise fallback to next 4
   const relatedKeys = useMemo(() => {
@@ -355,7 +362,7 @@ const SectionView = ({ sectionKey }) => {
             <div style={{ marginBottom: 32 }}>
               <Title level={5} style={{ color: '#1A2A6C', marginBottom: 16, fontSize: 15 }}>
                 <RocketOutlined style={{ marginRight: 8 }} />
-                What to expect
+                What you find here
               </Title>
               <Space direction="vertical" size={12} style={{ width: '100%' }}>
                 {sec.bullets.map((b, i) => (
@@ -382,26 +389,6 @@ const SectionView = ({ sectionKey }) => {
                   </div>
                 ))}
               </Space>
-            </div>
-          )}
-
-          {sec.eta && sec.status !== 'available' && (
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 8,
-                padding: '8px 16px',
-                background: '#fff7ed',
-                border: '1px solid #fed7aa',
-                borderRadius: 20,
-                color: '#9a3412',
-                fontSize: 13,
-                fontWeight: 600,
-                marginBottom: 24
-              }}
-            >
-              <ClockCircleOutlined /> Estimated launch: {sec.eta}
             </div>
           )}
 
@@ -448,6 +435,8 @@ const SectionView = ({ sectionKey }) => {
               </Space>
             </div>
           )}
+
+          <InfoExtra sectionKey={sectionKey} />
 
           <Divider style={{ margin: '24px 0' }} />
 
@@ -593,7 +582,7 @@ const IndexView = () => (
     <div style={{ maxWidth: 1200, margin: '0 auto', padding: '60px 24px' }}>
       <Row gutter={[24, 24]}>
         {Object.entries(SECTIONS).map(([key, sec]) => {
-          const statusMeta = STATUS_META[sec.status] || STATUS_META['coming-soon'];
+          const statusMeta = STATUS_META[sec.status] || STATUS_META.available;
           return (
             <Col xs={24} sm={12} lg={8} key={key}>
               <Link to={`/info/${key}`} style={{ textDecoration: 'none' }}>
@@ -729,10 +718,11 @@ const InfoPage = () => {
 
   const isValidSection = section && SECTIONS[section];
 
-  // Scroll to top on section change
+  // Scroll to top on section change (an address with #article goes to that article instead)
   useEffect(() => {
+    if (location.hash) return;
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   // Update document title for SEO
   useEffect(() => {

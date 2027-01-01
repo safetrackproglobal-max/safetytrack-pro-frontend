@@ -1236,8 +1236,13 @@ const PTWIntegration = ({
             {selectedRowKeys.length > 0 && (
               <Popconfirm
                 title={`Delete ${selectedRowKeys.length} PTW documents?`}
-                onConfirm={() => {
-                  message.info('Bulk delete coming soon');
+                onConfirm={async () => {
+                  const res = await Promise.allSettled(selectedRowKeys.map((id) => documentService.deleteDocument(id)));
+                  const bad = res.filter((r) => r.status === 'rejected').length;
+                  if (bad) message.error(`${bad} of ${res.length} could not be deleted.`); else message.success(`${res.length} deleted`);
+                  setSelectedRowKeys([]);
+                  loadPTWDocuments();
+                  if (onUpdate) onUpdate();
                 }}
                 okText="Yes"
                 cancelText="No"

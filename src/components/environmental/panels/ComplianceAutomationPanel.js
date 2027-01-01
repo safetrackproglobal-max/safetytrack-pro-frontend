@@ -19,13 +19,18 @@ import {
   PieChart as RechartsPie, Cell
 } from 'recharts';
 import advancedEnvironmentalService from '../../../services/advancedEnvironmentalService';
+import ReminderRules from '../../common/ReminderRules';
 
 const { TabPane } = Tabs;
 
 const ComplianceAutomationPanel = ({ data, onSettingsUpdate }) => {
   const [automationData, setAutomationData] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [autoMode, setAutoMode] = useState(true);
+  const [autoMode, setAutoMode] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
+  const readRules = async () => { const r = await advancedEnvironmentalService.getComplianceAutomation(); return (r.automation || (r.data && r.data.automation) || {}).rules || {}; };
+  const saveRules = async (rules) => { await advancedEnvironmentalService.updateAutomationSettings({ rules }); setAutoMode(rules.active); };
+  useEffect(() => { let on = true; readRules().then((r) => { if (on) setAutoMode(!!r.active); }).catch(() => {}); return () => { on = false; }; }, []);
   const [chartData, setChartData] = useState({
     complianceTrend: [],
     violationTypes: [],
@@ -120,10 +125,9 @@ const ComplianceAutomationPanel = ({ data, onSettingsUpdate }) => {
   const handleAutomationToggle = async (enabled) => {
     setAutoMode(enabled);
     try {
-      await advancedEnvironmentalService.updateAutomationSettings({
-        automation_enabled: enabled
-      });
-      message.success(`Automation ${enabled ? 'enabled' : 'disabled'}`);
+      const now = await readRules();
+      await saveRules({ active: enabled, days: now.days || [30, 7, 1], admins: now.admins !== false, email: now.email !== false });
+      message.success(enabled ? 'Deadline warnings are on' : 'Deadline warnings are off');
       if (onSettingsUpdate) {
         onSettingsUpdate();
       }
@@ -557,11 +561,12 @@ const ComplianceAutomationPanel = ({ data, onSettingsUpdate }) => {
           type="primary" 
           icon={<SettingOutlined />}
           onClick={() => {
-            message.info('Automation configuration panel coming soon');
+            setRulesOpen(true);
           }}
         >
           Configure Automation Rules
         </Button>
+        <ReminderRules open={rulesOpen} title="Automation rules" what="The person who made an environmental report is told before it must be submitted." load={readRules} save={saveRules} onClose={(saved) => { setRulesOpen(false); if (saved) message.success('Saved'); }} />
       </div>
     </Card>
   );

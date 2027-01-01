@@ -56,7 +56,7 @@ function Scope({ p, meta, onProject }) {
       {p.files.length < meta.max_files && (
         <Upload.Dragger accept={meta.types.join(',')} showUploadList={false} disabled={up} beforeUpload={(f) => { upload(f); return false; }}>
           <p className="ant-upload-drag-icon">{up ? <Spin /> : <InboxOutlined />}</p><p>{up ? 'Reading the file' : 'Drop a file here or click to choose'}</p>
-          <p className="hp-dim">PDF, Word, Excel, text or picture. Up to {meta.max_files} files of 25 MB. The whole file is read, or you are told why it cannot be.</p>
+          <p className="hp-dim">PDF, Word, PowerPoint, Excel, a P6 or Microsoft Project schedule, text or picture. Up to {meta.max_files} files of 25 MB. The whole file is read, or you are told why it cannot be.</p>
         </Upload.Dragger>
       )}
       <label htmlFor="hp-scope" className="hp-label">Or describe the work in your own words</label>

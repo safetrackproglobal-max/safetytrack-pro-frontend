@@ -32,6 +32,7 @@ import {
   ZoomInOutlined, ZoomOutOutlined
 } from '@ant-design/icons';
 import documentService from '../../services/documentService';
+import PeopleSelect from '../common/PeopleSelect';
 import './WorkflowBuilder.css';
 
 const { Title, Text, Paragraph } = Typography;
@@ -1020,20 +1021,15 @@ const WorkflowBuilder = ({
               </Form.Item>
               
               <Form.Item label="Assignees">
-                <Select
+                <PeopleSelect
                   mode="multiple"
+                  asText
                   placeholder="Select assignees"
                   value={selectedNode.config?.assignees || []}
                   onChange={(v) => updateNode(selectedNode.id, {
                     config: { ...selectedNode.config, assignees: v }
                   })}
-                  style={{ width: '100%' }}
-                >
-                  <Option value="user_1">John Smith</Option>
-                  <Option value="user_2">Jane Doe</Option>
-                  <Option value="role_manager">Manager Role</Option>
-                  <Option value="dept_hse">HSE Department</Option>
-                </Select>
+                />
               </Form.Item>
               
               <Form.Item label="Approval Mode">
