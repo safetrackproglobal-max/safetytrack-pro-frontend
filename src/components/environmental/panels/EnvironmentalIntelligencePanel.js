@@ -383,7 +383,7 @@ const EnvironmentalIntelligencePanel = ({ data: initialData, onRefresh, loading:
               title="Environmental Health"
               value={data.environmental_health_score ?? 'No data'}
               suffix={data.environmental_health_score == null ? '' : '/100'}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
             />
             <Progress
               percent={data.environmental_health_score ?? 0}
@@ -399,7 +399,7 @@ const EnvironmentalIntelligencePanel = ({ data: initialData, onRefresh, loading:
               title="Carbon Footprint"
               value={data.carbon_footprint ?? 'No data'}
               suffix={data.carbon_footprint == null ? '' : 'tons CO₂'}
-              valueStyle={{ color: '#faad14' }}
+              valueStyle={{ color: '#874d00' }}
             />
           </Card>
         </Col>
@@ -409,7 +409,7 @@ const EnvironmentalIntelligencePanel = ({ data: initialData, onRefresh, loading:
               title="Sustainability Index"
               value={data.sustainability_index ?? 'No data'}
               suffix={data.sustainability_index == null ? '' : '/100'}
-              valueStyle={{ color: '#1890ff' }}
+              valueStyle={{ color: '#1260cc' }}
             />
             <Progress
               percent={data.sustainability_index ?? 0}
@@ -576,7 +576,7 @@ const EnvironmentalIntelligencePanel = ({ data: initialData, onRefresh, loading:
                     format={(p) => (
                       <div>
                         <div style={{ fontSize: 18, fontWeight: 600 }}>{p}%</div>
-                        <div style={{ fontSize: 10, color: '#8c8c8c' }}>{getScoreStatus(value)}</div>
+                        <div style={{ fontSize: 12, color: '#616b78' }}>{getScoreStatus(value)}</div>
                       </div>
                     )}
                   />

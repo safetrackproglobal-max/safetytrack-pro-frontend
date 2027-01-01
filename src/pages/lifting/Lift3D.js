@@ -1480,7 +1480,7 @@ export default function Lift3D({ scene: sc, height = 520, dark: darkProp = true,
         )}
         {twin && twinPose && twinPose.alarm && <Tag color="red" data-testid="l3d-twin-alarm">STOP: {twinPose.alarm}</Tag>}
         {twin && <Tag color={twinPose && twinPose.live ? 'green' : 'orange'} data-testid="l3d-twin">{twinPose ? (twinPose.live ? `Live: slew ${Math.round(twinPose.slew_deg ?? 0)}°, radius ${twinPose.radius_m ?? '-'} m, hook ${twinPose.hook_m ?? '-'} m` : `Last pose ${twinPose.age_seconds}s ago`) : 'Waiting for the crane'}</Tag>}
-        {site && site.attribution && showSite && <span className="lp-muted" style={{ fontSize: 11 }}>{site.attribution}</span>}
+        {site && site.attribution && showSite && <span className="lp-muted" style={{ fontSize: 12 }}>{site.attribution}</span>}
         {siteNote && <span style={{ color: '#b45309', fontSize: 12 }}>{siteNote}</span>}
         <span className="ld-sp" />
         <Tooltip title="Reset view"><Button size="small" icon={<ReloadOutlined />} aria-label="Reset view" onClick={() => { setSlew(0); setSpin(false); frame('iso'); }} /></Tooltip>

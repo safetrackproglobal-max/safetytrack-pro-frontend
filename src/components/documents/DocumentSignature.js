@@ -395,7 +395,7 @@ const DocumentSignature = ({
             title="Signed"
             value={signatureStatus.signed || 0}
             prefix={<CheckCircleOutlined />}
-            valueStyle={{ color: '#52c41a' }}
+            valueStyle={{ color: '#237804' }}
           />
         </Card>
       </Col>
@@ -405,7 +405,7 @@ const DocumentSignature = ({
             title="Pending"
             value={signatureStatus.pending || 0}
             prefix={<ClockCircleOutlined />}
-            valueStyle={{ color: '#faad14' }}
+            valueStyle={{ color: '#874d00' }}
           />
         </Card>
       </Col>
@@ -496,7 +496,7 @@ const DocumentSignature = ({
                 description={
                   <div>
                     <div>{item.comment || 'No comment'}</div>
-                    <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       {formatDate(item.signed_at || item.created_at)}
                       {item.ip_address && ` • IP: ${item.ip_address}`}
                     </div>
@@ -754,7 +754,7 @@ const DocumentSignature = ({
                       {item.details}
                     </div>
                   )}
-                  <div style={{ fontSize: 12, color: '#8c8c8c', marginTop: 4 }}>
+                  <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
                     {formatDate(item.created_at)}
                   </div>
                 </div>
@@ -794,7 +794,7 @@ const DocumentSignature = ({
           </Text>
         </div>
         <div style={{ marginTop: 16, padding: 8, background: '#f5f5f5', borderRadius: 4 }}>
-          <Text code style={{ fontSize: 11, wordBreak: 'break-all' }}>{qrData}</Text>
+          <Text code style={{ fontSize: 12, wordBreak: 'break-all' }}>{qrData}</Text>
         </div>
       </div>
     </Modal>

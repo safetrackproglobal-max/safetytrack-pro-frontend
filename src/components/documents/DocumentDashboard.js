@@ -325,7 +325,7 @@ const DocumentDashboard = ({ companyId = null }) => {
         
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, marginTop: 16 }}>
           <span>❓ Never Reviewed</span>
-          <span style={{ color: '#8c8c8c' }}>{reviewStatus.find(r => r.key === 'never_reviewed')?.value || 0}</span>
+          <span style={{ color: '#616b78' }}>{reviewStatus.find(r => r.key === 'never_reviewed')?.value || 0}</span>
         </div>
         <Progress 
           percent={Math.round(((reviewStatus.find(r => r.key === 'never_reviewed')?.value || 0) / (stats.total || 1)) * 100)} 
@@ -360,7 +360,7 @@ const DocumentDashboard = ({ companyId = null }) => {
                 description={
                   <Space>
                     <Tag color={STATUS_COLORS[item.status] || '#d9d9d9'}>{item.status}</Tag>
-                    <span style={{ fontSize: 12, color: '#8c8c8c' }}>
+                    <span style={{ fontSize: 12, color: '#616b78' }}>
                       {item.updated_at ? new Date(item.updated_at).toLocaleDateString() : 'N/A'}
                     </span>
                   </Space>
@@ -387,7 +387,7 @@ const DocumentDashboard = ({ companyId = null }) => {
             >
               <div>
                 <div style={{ fontWeight: 500 }}>{task.title}</div>
-                <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                <div style={{ fontSize: 12, color: '#616b78' }}>
                   {task.description || 'No description'} • Due: {task.due_date ? new Date(task.due_date).toLocaleDateString() : 'N/A'}
                 </div>
               </div>
@@ -422,7 +422,7 @@ const DocumentDashboard = ({ companyId = null }) => {
                       <Tag color={days <= 7 ? 'red' : days <= 14 ? 'orange' : 'blue'}>
                         {days} days left
                       </Tag>
-                      <span style={{ fontSize: 12, color: '#8c8c8c' }}>
+                      <span style={{ fontSize: 12, color: '#616b78' }}>
                         Expires: {new Date(item.expires_at).toLocaleDateString()}
                       </span>
                     </Space>

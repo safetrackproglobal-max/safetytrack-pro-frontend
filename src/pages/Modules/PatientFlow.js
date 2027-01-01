@@ -572,7 +572,7 @@ const PatientAdmissionForm = ({ visible, onCancel, onSuccess, editingPatient, be
                       <Avatar size="small" icon={<UserOutlined />} style={{ backgroundColor: '#1890ff' }} />
                       <span>{doc.name || `${doc.first_name} ${doc.last_name}`}</span>
                       <Tag color="blue">Doctor</Tag>
-                      {doc.specialty && <Tag color="purple" style={{ fontSize: 10 }}>{doc.specialty}</Tag>}
+                      {doc.specialty && <Tag color="purple" style={{ fontSize: 12 }}>{doc.specialty}</Tag>}
                     </Space>
                   </Option>
                 ))}
@@ -599,7 +599,7 @@ const PatientAdmissionForm = ({ visible, onCancel, onSuccess, editingPatient, be
                       <Avatar size="small" icon={<UserOutlined />} style={{ backgroundColor: '#52c41a' }} />
                       <span>{nurse.name || `${nurse.first_name} ${nurse.last_name}`}</span>
                       <Tag color="green">Nurse</Tag>
-                      {nurse.specialty && <Tag color="cyan" style={{ fontSize: 10 }}>{nurse.specialty}</Tag>}
+                      {nurse.specialty && <Tag color="cyan" style={{ fontSize: 12 }}>{nurse.specialty}</Tag>}
                     </Space>
                   </Option>
                 ))}
@@ -1041,22 +1041,22 @@ const BedManagementDashboard = ({ beds, onBedSelect, onRefresh }) => {
         </Col>
         <Col span={5}>
           <Card size="small">
-            <Statistic title="Available" value={stats.available} valueStyle={{ color: '#52c41a' }} prefix={<CheckCircleOutlined />} />
+            <Statistic title="Available" value={stats.available} valueStyle={{ color: '#237804' }} prefix={<CheckCircleOutlined />} />
           </Card>
         </Col>
         <Col span={5}>
           <Card size="small">
-            <Statistic title="Occupied" value={stats.occupied} valueStyle={{ color: '#ff4d4f' }} prefix={<UserOutlined />} />
+            <Statistic title="Occupied" value={stats.occupied} valueStyle={{ color: '#cf1322' }} prefix={<UserOutlined />} />
           </Card>
         </Col>
         <Col span={5}>
           <Card size="small">
-            <Statistic title="Maintenance" value={stats.maintenance} valueStyle={{ color: '#faad14' }} prefix={<Tooltip />} />
+            <Statistic title="Maintenance" value={stats.maintenance} valueStyle={{ color: '#874d00' }} prefix={<Tooltip />} />
           </Card>
         </Col>
         <Col span={5}>
           <Card size="small">
-            <Statistic title="Reserved" value={stats.reserved} valueStyle={{ color: '#1890ff' }} prefix={<ClockCircleOutlined />} />
+            <Statistic title="Reserved" value={stats.reserved} valueStyle={{ color: '#1260cc' }} prefix={<ClockCircleOutlined />} />
           </Card>
         </Col>
       </Row>
@@ -1114,7 +1114,7 @@ const BedManagementDashboard = ({ beds, onBedSelect, onRefresh }) => {
                     <span style={{ fontWeight: 500 }}>{bed.patient_name}</span>
                   </Space>
                 ) : (
-                  <span style={{ color: '#999' }}>Available</span>
+                  <span style={{ color: '#616b78' }}>Available</span>
                 )}
               </div>
               <div className="bed-department" style={{ fontSize: 12, color: '#666', marginTop: 4 }}>

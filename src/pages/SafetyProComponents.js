@@ -358,7 +358,7 @@ export const UserDetailsDrawer = ({ visible, user, onClose, onAction }) => {
                 <Timeline.Item key={idx} color={log.type === 'error' ? 'red' : 'blue'}>
                   <p><strong>{log.action}</strong></p>
                   <p>{log.description}</p>
-                  <p style={{ fontSize: 12, color: '#999' }}>{new Date(log.timestamp).toLocaleString()}</p>
+                  <p style={{ fontSize: 12, color: '#616b78' }}>{new Date(log.timestamp).toLocaleString()}</p>
                 </Timeline.Item>
               )) || <Empty description="No activity logs" />}
             </Timeline>

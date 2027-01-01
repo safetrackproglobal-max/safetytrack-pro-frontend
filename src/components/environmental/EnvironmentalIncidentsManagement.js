@@ -265,14 +265,14 @@ const EnvironmentalIncidentsManagement = () => {
             <Statistic 
               title="Open" 
               value={incidents.filter(i => i.status === 'reported' || i.status === 'investigating').length}
-              valueStyle={{ color: '#faad14' }}
+              valueStyle={{ color: '#874d00' }}
             />
           </Col>
           <Col span={6}>
             <Statistic 
               title="Resolved" 
               value={incidents.filter(i => i.status === 'resolved').length}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
             />
           </Col>
           <Col span={6} style={{ textAlign: 'right' }}>

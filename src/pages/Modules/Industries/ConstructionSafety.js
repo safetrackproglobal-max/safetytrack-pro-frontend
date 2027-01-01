@@ -2397,7 +2397,7 @@ const handleConstructionError = (error) => {
                           title="Total Work Hours"
                           value={ltiData.totalWorkHours}
                           suffix="hours"
-                          valueStyle={{ color: '#1890ff' }}
+                          valueStyle={{ color: '#1260cc' }}
                         />
                       </Card>
                     </Col>
@@ -2493,7 +2493,7 @@ const handleConstructionError = (error) => {
                   ) : (
                     <div style={{ textAlign: 'center', padding: '40px' }}>
                       <ToolOutlined style={{ fontSize: '48px', color: '#d9d9d9', marginBottom: '16px' }} />
-                      <p style={{ color: '#999', marginBottom: '16px' }}>No equipment data available</p>
+                      <p style={{ color: '#616b78', marginBottom: '16px' }}>No equipment data available</p>
                       <Button 
   type="primary" 
   icon={<PlusOutlined />}
@@ -2526,7 +2526,7 @@ const handleConstructionError = (error) => {
                           <Statistic 
                             title="Maintenance Due" 
                             value={siteInventory.filter(e => e.status === 'Maintenance').length} 
-                            valueStyle={{ color: '#faad14' }} 
+                            valueStyle={{ color: '#874d00' }} 
                           />
                         </Card>
                       </Col>

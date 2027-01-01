@@ -410,7 +410,7 @@
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 @media (min-width: 768px) {
@@ -485,7 +485,7 @@
 }
 
 .notifications-empty h4 {
-  color: #8c8c8c;
+  color: #616b78;
   margin-bottom: 8px;
   font-size: 18px;
 }

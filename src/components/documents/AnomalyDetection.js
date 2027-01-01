@@ -343,7 +343,7 @@ const AnomalyDetection = ({
   const getTypeConfig = (type) => ANOMALY_TYPES[type] || {
     label: type,
     icon: <WarningOutlined />,
-    color: '#8c8c8c',
+    color: '#616b78',
     description: ''
   };
   
@@ -370,7 +370,7 @@ const AnomalyDetection = ({
             title="Total Anomalies"
             value={stats.total || 0}
             prefix={<WarningOutlined />}
-            valueStyle={{ color: '#faad14' }}
+            valueStyle={{ color: '#874d00' }}
           />
         </Card>
       </Col>
@@ -400,7 +400,7 @@ const AnomalyDetection = ({
             title="Resolved"
             value={stats.resolved || 0}
             prefix={<CheckCircleOutlined />}
-            valueStyle={{ color: '#52c41a' }}
+            valueStyle={{ color: '#237804' }}
           />
         </Card>
       </Col>
@@ -596,7 +596,7 @@ const AnomalyDetection = ({
             <Avatar size="small" icon={<UserOutlined />} />
             <div>
               <div style={{ fontWeight: 500 }}>{name || 'Unknown'}</div>
-              <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+              <div style={{ fontSize: 12, color: '#616b78' }}>
                 {record.user_email}
               </div>
             </div>
@@ -833,7 +833,7 @@ const AnomalyDetection = ({
                 description={
                   <div>
                     <div>{rule.description}</div>
-                    <div style={{ fontSize: 11, color: '#8c8c8c', marginTop: 4 }}>
+                    <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
                       Condition: <code>{rule.condition}</code>
                       {rule.triggered_count > 0 && (
                         <span> • Triggered {rule.triggered_count} times</span>
@@ -875,7 +875,7 @@ const AnomalyDetection = ({
                 <Avatar size="small" icon={<UserOutlined />} />
                 <div>
                   <div style={{ fontWeight: 500 }}>{name}</div>
-                  <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                  <div style={{ fontSize: 12, color: '#616b78' }}>
                     {record.user_email}
                   </div>
                 </div>
@@ -1032,11 +1032,11 @@ const AnomalyDetection = ({
                 <div>
                   <Space>
                     <Text strong>{event.action}</Text>
-                    <Text type="secondary" style={{ fontSize: 11 }}>
+                    <Text type="secondary" style={{ fontSize: 12 }}>
                       {formatDate(event.timestamp)}
                     </Text>
                   </Space>
-                  <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                  <div style={{ fontSize: 12, color: '#616b78' }}>
                     {event.details}
                   </div>
                 </div>
@@ -1201,7 +1201,7 @@ const AnomalyDetection = ({
               1: 'High'
             }}
           />
-          <Text type="secondary" style={{ fontSize: 11 }}>
+          <Text type="secondary" style={{ fontSize: 12 }}>
             Higher sensitivity = More alerts but more false positives
           </Text>
         </Form.Item>

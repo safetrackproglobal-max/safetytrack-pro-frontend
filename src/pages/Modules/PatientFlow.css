@@ -36,7 +36,7 @@
 
 .patient-status-card .status-label {
   font-size: 14px;
-  color: #8c8c8c;
+  color: #616b78;
   margin-top: 4px;
 }
 
@@ -66,7 +66,7 @@
 
 .patient-timeline .timeline-event .event-time {
   font-size: 12px;
-  color: #999;
+  color: #616b78;
 }
 
 .patient-timeline .timeline-event .event-type {
@@ -109,7 +109,7 @@
 
 .bed-card .bed-department {
   font-size: 12px;
-  color: #999;
+  color: #616b78;
 }
 
 /* Patient Admission Form */

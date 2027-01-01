@@ -256,7 +256,7 @@ const DocumentCompare = ({
                 title="Added"
                 value={stats.added || 0}
                 prefix={<PlusOutlined />}
-                valueStyle={{ color: '#52c41a' }}
+                valueStyle={{ color: '#237804' }}
               />
             </Card>
           </Col>
@@ -276,7 +276,7 @@ const DocumentCompare = ({
                 title="Modified"
                 value={stats.modified || 0}
                 prefix={<EditOutlined />}
-                valueStyle={{ color: '#faad14' }}
+                valueStyle={{ color: '#874d00' }}
               />
             </Card>
           </Col>
@@ -536,19 +536,19 @@ const DocumentCompare = ({
                 <Timeline>
                   <Timeline.Item color="green">
                     Document 1: {comparisonResult.document1?.title} (v{comparisonResult.document1?.version})
-                    <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       {comparisonResult.document1?.updated_at}
                     </div>
                   </Timeline.Item>
                   <Timeline.Item color="blue">
                     Document 2: {comparisonResult.document2?.title} (v{comparisonResult.document2?.version})
-                    <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       {comparisonResult.document2?.updated_at}
                     </div>
                   </Timeline.Item>
                   <Timeline.Item color="orange">
                     Changes Detected
-                    <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       {comparisonResult.stats?.change_percentage || 0}% of document changed
                     </div>
                   </Timeline.Item>

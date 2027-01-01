@@ -801,7 +801,7 @@ const RiskAssessmentTable = ({ dataSource = [], loading = false, onRefresh, onDe
             {record.priority === 'critical' && <FireOutlined style={{ color: '#ff4d4f', marginRight: 8 }} />}
             {text}
           </div>
-          <div style={{ fontSize: 12, color: '#999' }}>
+          <div style={{ fontSize: 12, color: '#616b78' }}>
             {record.assessment_number}
             {record.template_type && (
               <Tag size="small" style={{ marginLeft: 8 }}>
@@ -850,7 +850,7 @@ const RiskAssessmentTable = ({ dataSource = [], loading = false, onRefresh, onDe
             format={() => `${score || 0}/25`}
             strokeColor={riskColors[record.risk_level]}
           />
-          <div style={{ fontSize: 11, marginTop: 4 }}>
+          <div style={{ fontSize: 12, marginTop: 4 }}>
             Prob: {record.probability || 0}/5 | Impact: {record.impact || 0}/5
           </div>
         </div>
@@ -1355,7 +1355,7 @@ const RiskAssessmentTable = ({ dataSource = [], loading = false, onRefresh, onDe
         </Col>
         <Col xs={12} sm={6}>
           <Card>
-            <Statistic title="High/Critical Risk" value={stats.highRisk} valueStyle={{ color: '#ff4d4f' }} prefix={<ExclamationCircleOutlined />} />
+            <Statistic title="High/Critical Risk" value={stats.highRisk} valueStyle={{ color: '#cf1322' }} prefix={<ExclamationCircleOutlined />} />
           </Card>
         </Col>
         <Col xs={12} sm={6}>
@@ -1365,7 +1365,7 @@ const RiskAssessmentTable = ({ dataSource = [], loading = false, onRefresh, onDe
         </Col>
         <Col xs={12} sm={6}>
           <Card>
-            <Statistic title="Overdue" value={stats.overdue} valueStyle={{ color: '#fa8c16' }} prefix={<WarningOutlined />} />
+            <Statistic title="Overdue" value={stats.overdue} valueStyle={{ color: '#ad4e00' }} prefix={<WarningOutlined />} />
           </Card>
         </Col>
       </Row>

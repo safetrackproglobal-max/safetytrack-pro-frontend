@@ -155,17 +155,17 @@ export default function IncidentPage({ hospitalId }) {
       <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
         <Col span={6}>
           <Card size="small">
-            <Statistic title="Total Incidents" value={stats.total} prefix={<WarningOutlined />} valueStyle={{ color: '#1890ff' }} />
+            <Statistic title="Total Incidents" value={stats.total} prefix={<WarningOutlined />} valueStyle={{ color: '#1260cc' }} />
           </Card>
         </Col>
         <Col span={6}>
           <Card size="small">
-            <Statistic title="Active" value={stats.active} prefix={<ClockCircleOutlined />} valueStyle={{ color: '#faad14' }} />
+            <Statistic title="Active" value={stats.active} prefix={<ClockCircleOutlined />} valueStyle={{ color: '#874d00' }} />
           </Card>
         </Col>
         <Col span={6}>
           <Card size="small">
-            <Statistic title="Resolved" value={stats.resolved} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#52c41a' }} />
+            <Statistic title="Resolved" value={stats.resolved} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#237804' }} />
           </Card>
         </Col>
         <Col span={6}>

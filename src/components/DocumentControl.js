@@ -110,7 +110,7 @@ const { RangePicker } = DatePicker;
 
 const DOCUMENT_TYPES = {
   report: { label: 'Report', icon: <FileTextOutlined />, color: '#1890ff' },
-  policy: { label: 'Policy/Procedure', icon: <FileTextOutlined />, color: '#faad14' },
+  policy: { label: 'Policy/Procedure', icon: <FileTextOutlined />, color: '#ad6800' },
   record: { label: 'Record/Log', icon: <HistoryOutlined />, color: '#722ed1' },
   hse_report: { label: 'HSE Report', icon: <SafetyCertificateOutlined />, color: '#faad14' },
   incident_report: { label: 'Incident Report', icon: <WarningOutlined />, color: '#fa541c' },
@@ -881,22 +881,22 @@ const DocumentControl = ({
       </Col>
       <Col xs={24} sm={12} md={4}>
         <Card size="small" className="stat-card stat-review">
-          <Statistic title="In Review" value={stats.review || 0} prefix={<ClockCircleOutlined />} valueStyle={{ color: '#1890ff' }} />
+          <Statistic title="In Review" value={stats.review || 0} prefix={<ClockCircleOutlined />} valueStyle={{ color: '#1260cc' }} />
         </Card>
       </Col>
       <Col xs={24} sm={12} md={4}>
         <Card size="small" className="stat-card stat-approved">
-          <Statistic title="Approved" value={stats.approved || 0} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#52c41a' }} />
+          <Statistic title="Approved" value={stats.approved || 0} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#237804' }} />
         </Card>
       </Col>
       <Col xs={24} sm={12} md={4}>
         <Card size="small" className="stat-card stat-published">
-          <Statistic title="Published" value={stats.published || 0} prefix={<SafetyCertificateOutlined />} valueStyle={{ color: '#1890ff' }} />
+          <Statistic title="Published" value={stats.published || 0} prefix={<SafetyCertificateOutlined />} valueStyle={{ color: '#1260cc' }} />
         </Card>
       </Col>
       <Col xs={24} sm={12} md={4}>
         <Card size="small" className="stat-card stat-archived">
-          <Statistic title="Archived" value={stats.archived || 0} prefix={<FolderOutlined />} valueStyle={{ color: '#faad14' }} />
+          <Statistic title="Archived" value={stats.archived || 0} prefix={<FolderOutlined />} valueStyle={{ color: '#874d00' }} />
         </Card>
       </Col>
     </Row>
@@ -1014,7 +1014,7 @@ const DocumentControl = ({
             {getFileIcon(record.file_name)}
             <div>
               <div style={{ fontWeight: 500 }}>{title}</div>
-              <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+              <div style={{ fontSize: 12, color: '#616b78' }}>
                 {record.file_name || 'No file'}
                 {record.version ? ` • v${record.version}` : ''}
                 {record.file_size ? ` • ${formatFileSize(record.file_size)}` : ''}
@@ -1195,7 +1195,7 @@ const DocumentControl = ({
                 <Space direction="vertical" size={2} style={{ fontSize: 12 }}>
                   <div>{getDocumentTypeTag(doc.document_type)}</div>
                   <div>{getStatusTag(doc.status)}</div>
-                  <div style={{ color: '#8c8c8c' }}>{formatDate(doc.updated_at)}</div>
+                  <div style={{ color: '#616b78' }}>{formatDate(doc.updated_at)}</div>
                 </Space>
               }
             />
@@ -1447,7 +1447,7 @@ const DocumentControl = ({
                         <strong>Version {v.version}</strong>
                         {v.is_current && <Tag color="green">Current</Tag>}
                       </Space>
-                      <div style={{ fontSize: 12, color: '#8c8c8c', marginTop: 4 }}>{v.changes || 'No changes recorded'}</div>
+                      <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>{v.changes || 'No changes recorded'}</div>
                       <div style={{ fontSize: 12, color: '#bfbfbf' }}>{formatDate(v.created_at)}{v.created_by && ` • By ${v.created_by}`}</div>
                     </div>
                   </Timeline.Item>
@@ -1473,7 +1473,7 @@ const DocumentControl = ({
                 <strong>v{v.version}</strong>
                 {v.is_current && <Tag color="green">Current</Tag>}
               </Space>
-              <div style={{ fontSize: 12, color: '#8c8c8c', marginTop: 4 }}>{v.changes || 'No changes'}</div>
+              <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>{v.changes || 'No changes'}</div>
               <div style={{ fontSize: 12, color: '#bfbfbf' }}>{formatDate(v.created_at)}</div>
             </Timeline.Item>
           ))}
@@ -1497,7 +1497,7 @@ const DocumentControl = ({
                     description={
                       <div>
                         <div>{c.content}</div>
-                        <div style={{ fontSize: 11, color: '#8c8c8c' }}>{formatDate(c.created_at)}</div>
+                        <div style={{ fontSize: 12, color: '#616b78' }}>{formatDate(c.created_at)}</div>
                       </div>
                     }
                   />
@@ -1528,7 +1528,7 @@ const DocumentControl = ({
     >
       <Alert message={`Applying tags to ${selectedRowKeys.length} document(s)`} type="info" showIcon style={{ marginBottom: 16 }} />
       <Input placeholder="Enter tags separated by commas" value={bulkTags} onChange={(e) => setBulkTags(e.target.value)} onPressEnter={handleBulkAssignTags} autoFocus />
-      <div style={{ marginTop: 8, fontSize: 12, color: '#8c8c8c' }}>Example: compliance, 2024, q1, urgent</div>
+      <div style={{ marginTop: 8, fontSize: 12, color: '#616b78' }}>Example: compliance, 2024, q1, urgent</div>
     </Modal>
   );
 

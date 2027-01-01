@@ -102,7 +102,7 @@ function ResultForm({ point, onClose, onSaved }) {
         <Row gutter={10}>
           {point.params.map((p) => (
             <Col xs={12} md={8} key={p.key}>
-              <Form.Item name={`r_${p.key}`} label={`${p.label}${p.unit ? ` (${p.unit})` : ''}`} extra={<span style={{ fontSize: 11 }}>{limitText(p)}</span>}>
+              <Form.Item name={`r_${p.key}`} label={`${p.label}${p.unit ? ` (${p.unit})` : ''}`} extra={<span style={{ fontSize: 12 }}>{limitText(p)}</span>}>
                 <InputNumber style={{ width: '100%' }} step={0.01} />
               </Form.Item>
             </Col>))}
@@ -248,7 +248,7 @@ export default function MonitoringPlan() {
                 </CircleMarker>))}
             </MapContainer>
           </div>
-          <Space size={14} style={{ fontSize: 11, color: INK, marginTop: 6 }}>{Object.values(STATE).map(([l, , c]) => <span key={l}><span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 5, background: c, marginRight: 4 }} />{l}</span>)}</Space>
+          <Space size={14} style={{ fontSize: 12, color: INK, marginTop: 6 }}>{Object.values(STATE).map(([l, , c]) => <span key={l}><span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 5, background: c, marginRight: 4 }} />{l}</span>)}</Space>
         </Card>}
       </>}
       {edit && <PointForm initial={edit.id ? edit : null} presets={presets} people={people} onClose={() => setEdit(null)} onSaved={load} />}

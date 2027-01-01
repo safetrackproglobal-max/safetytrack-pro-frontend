@@ -338,7 +338,7 @@ const ComplianceAutomationPanel = ({ data, onSettingsUpdate }) => {
               title="Overall Compliance" 
               value={automationData.overall_compliance ?? 'No data'} 
               suffix="%"
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
               prefix={<CheckCircleOutlined />}
             />
           </Card>
@@ -348,7 +348,7 @@ const ComplianceAutomationPanel = ({ data, onSettingsUpdate }) => {
             <Statistic 
               title="Upcoming Deadlines" 
               value={automationData.upcoming_deadlines ?? 'No data'} 
-              valueStyle={{ color: '#faad14' }}
+              valueStyle={{ color: '#874d00' }}
               prefix={<ClockCircleOutlined />}
             />
           </Card>
@@ -368,7 +368,7 @@ const ComplianceAutomationPanel = ({ data, onSettingsUpdate }) => {
             <Statistic 
               title="Automated Tasks" 
               value={automationData.automated_tasks ?? 'No data'} 
-              valueStyle={{ color: '#1890ff' }}
+              valueStyle={{ color: '#1260cc' }}
               prefix={<SettingOutlined />}
             />
           </Card>
@@ -482,7 +482,7 @@ const ComplianceAutomationPanel = ({ data, onSettingsUpdate }) => {
                   title="Automation Coverage" 
                   value={85} 
                   suffix="%"
-                  valueStyle={{ color: '#52c41a' }}
+                  valueStyle={{ color: '#237804' }}
                 />
                 <Progress percent={85} strokeColor="#52c41a" />
               </Card>
@@ -493,7 +493,7 @@ const ComplianceAutomationPanel = ({ data, onSettingsUpdate }) => {
                   title="Risk Reduction" 
                   value={32} 
                   suffix="%"
-                  valueStyle={{ color: '#1890ff' }}
+                  valueStyle={{ color: '#1260cc' }}
                 />
                 <Progress percent={32} strokeColor="#1890ff" />
               </Card>
@@ -530,7 +530,7 @@ const ComplianceAutomationPanel = ({ data, onSettingsUpdate }) => {
                       Due: {new Date(report.due_date).toLocaleDateString()}
                     </div>
                     {report.ai_confidence && (
-                      <div style={{ fontSize: '11px', color: '#999' }}>
+                      <div style={{ fontSize: '12px', color: '#616b78' }}>
                         AI Confidence: {Math.round(report.ai_confidence * 100)}%
                       </div>
                     )}

@@ -549,7 +549,7 @@ const RealtimeCollaborativeEditor = ({
         borderRadius: 8,
         marginBottom: 12
       }}>
-        <TeamOutlined style={{ color: '#8c8c8c' }} />
+        <TeamOutlined style={{ color: '#616b78' }} />
         <Text type="secondary" style={{ fontSize: 12 }}>
           {allUsers.length} {allUsers.length === 1 ? 'person' : 'people'} editing
         </Text>

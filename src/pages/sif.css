@@ -41,7 +41,7 @@
 .sif-stack { width: 100%; max-width: 26px; display: flex; flex-direction: column-reverse; gap: 2px; border-bottom: 1px solid #e5e7eb; }
 .sif-seg { display: block; width: 100%; min-height: 3px; }
 .sif-stack .sif-seg:last-child { border-radius: 4px 4px 0 0; }
-.sif-mlab { font-size: 11px; color: #6b7280; margin-top: 4px; }
+.sif-mlab { font-size: 12px; color: #6b7280; margin-top: 4px; }
 i.sif-c-sif, .sif-seg.sif-c-sif { background: #b91c1c; }
 i.sif-c-psif, .sif-seg.sif-c-psif { background: #ea580c; }
 i.sif-c-control, .sif-seg.sif-c-control { background: #16a34a; }

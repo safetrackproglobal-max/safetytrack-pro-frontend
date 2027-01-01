@@ -341,7 +341,7 @@ const SharePortal = ({
             title="Active Shares"
             value={shares.filter(s => s.status === 'active').length}
             prefix={<ShareAltOutlined />}
-            valueStyle={{ color: '#1890ff' }}
+            valueStyle={{ color: '#1260cc' }}
           />
         </Card>
       </Col>
@@ -351,7 +351,7 @@ const SharePortal = ({
             title="Total Views"
             value={analytics?.total_views || 0}
             prefix={<EyeOutlined />}
-            valueStyle={{ color: '#52c41a' }}
+            valueStyle={{ color: '#237804' }}
           />
         </Card>
       </Col>
@@ -371,7 +371,7 @@ const SharePortal = ({
             title="Unique Visitors"
             value={analytics?.unique_visitors || 0}
             prefix={<UserOutlined />}
-            valueStyle={{ color: '#faad14' }}
+            valueStyle={{ color: '#874d00' }}
           />
         </Card>
       </Col>
@@ -397,7 +397,7 @@ const SharePortal = ({
               <div style={{ fontWeight: 500 }}>
                 {recipient || record.recipient_email || 'Share Link'}
               </div>
-              <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+              <div style={{ fontSize: 12, color: '#616b78' }}>
                 Created {formatDate(record.created_at)}
               </div>
             </div>
@@ -420,7 +420,7 @@ const SharePortal = ({
             {record.expires_at && (
               <Text 
                 type={new Date(record.expires_at) < new Date() ? 'danger' : 'secondary'}
-                style={{ fontSize: 10 }}
+                style={{ fontSize: 12 }}
               >
                 {getTimeRemaining(record.expires_at)}
               </Text>
@@ -690,7 +690,7 @@ const SharePortal = ({
                         </Tag>
                       )}
                     </Space>
-                    <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       {item.ip_address && `IP: ${item.ip_address} • `}
                       {formatDate(item.created_at)}
                     </div>
@@ -737,7 +737,7 @@ const SharePortal = ({
                 <Tooltip title={value.description}>
                   <Space size={4}>
                     {value.icon}
-                    <span style={{ fontSize: 11 }}>{value.label}</span>
+                    <span style={{ fontSize: 12 }}>{value.label}</span>
                   </Space>
                 </Tooltip>
               ),
@@ -772,7 +772,7 @@ const SharePortal = ({
                       {value.icon}
                       <div>
                         <div style={{ fontSize: 12, fontWeight: 500 }}>{value.label}</div>
-                        <div style={{ fontSize: 10, color: '#8c8c8c' }}>{value.description}</div>
+                        <div style={{ fontSize: 12, color: '#616b78' }}>{value.description}</div>
                       </div>
                     </Space>
                   </Radio.Button>

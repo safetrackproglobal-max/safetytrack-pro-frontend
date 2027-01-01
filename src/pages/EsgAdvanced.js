@@ -140,15 +140,15 @@ export const EsgVersions = ({ year, onChanged, locked }) => {
         {!log ? <Skeleton active /> : log.length === 0 ? <Empty description="No changes recorded yet" /> : (
           <Table size="small" rowKey="id" dataSource={log.filter((r) => (logWhat === 'all' || r.entity === logWhat) && (!logQ || `${r.summary} ${r.hash} ${r.by}`.toLowerCase().includes(logQ.toLowerCase())))} pagination={{ pageSize: 15, hideOnSinglePage: true }} scroll={{ x: 800 }}
             expandable={{ rowExpandable: (r) => !!(r.before || r.after), expandedRowRender: (r) => (
-              <Row gutter={12}><Col span={12}><Text strong>Before</Text><pre style={{ fontSize: 11, whiteSpace: 'pre-wrap' }}>{r.before ? JSON.stringify(r.before, null, 1) : '-'}</pre></Col>
-                <Col span={12}><Text strong>After</Text><pre style={{ fontSize: 11, whiteSpace: 'pre-wrap' }}>{r.after ? JSON.stringify(r.after, null, 1) : '-'}</pre></Col></Row>) }}
+              <Row gutter={12}><Col span={12}><Text strong>Before</Text><pre style={{ fontSize: 12, whiteSpace: 'pre-wrap' }}>{r.before ? JSON.stringify(r.before, null, 1) : '-'}</pre></Col>
+                <Col span={12}><Text strong>After</Text><pre style={{ fontSize: 12, whiteSpace: 'pre-wrap' }}>{r.after ? JSON.stringify(r.after, null, 1) : '-'}</pre></Col></Row>) }}
             columns={[
               { title: 'When', dataIndex: 'at', width: 170, render: when },
               { title: 'Who', dataIndex: 'by', width: 150 },
               { title: 'What', dataIndex: 'entity', width: 120, render: (x) => <Tag>{x.replace('_', ' ')}</Tag> },
               { title: 'Action', dataIndex: 'action', width: 90 },
               { title: 'Summary', dataIndex: 'summary' },
-              { title: 'Hash', dataIndex: 'hash', width: 110, render: (h) => <Text type="secondary" style={{ fontFamily: 'monospace', fontSize: 11 }}>{h}</Text> },
+              { title: 'Hash', dataIndex: 'hash', width: 110, render: (h) => <Text type="secondary" style={{ fontFamily: 'monospace', fontSize: 12 }}>{h}</Text> },
             ]} />
         )}
       </Card>
@@ -251,7 +251,7 @@ export const EsgXbrl = ({ year, onLei }) => {
           <Text strong>{d.tagged.length} figures tagged</Text>
           <Table size="small" rowKey="concept" pagination={{ pageSize: 8, hideOnSinglePage: true }} scroll={{ x: 600 }} dataSource={d.tagged}
             columns={[{ title: 'ESRS', dataIndex: 'esrs', width: 70 }, { title: 'Figure', dataIndex: 'figure' }, { title: 'Value', dataIndex: 'value', render: (v, r) => `${fmt(v)}${r.kind === 'pct' ? ' %' : ''}` },
-              { title: 'XBRL element', dataIndex: 'concept', render: (c) => <Text style={{ fontSize: 11, wordBreak: 'break-all' }}>{c}</Text> }]} />
+              { title: 'XBRL element', dataIndex: 'concept', render: (c) => <Text style={{ fontSize: 12, wordBreak: 'break-all' }}>{c}</Text> }]} />
         </Col>
         <Col xs={24} lg={10}>
           <Text strong>Not tagged ({d.untagged.length})</Text>
@@ -304,7 +304,7 @@ export const EsgData = ({ year, onChanged }) => {
           { title: 'Evidence', dataIndex: 'evidence', render: (v, r) => <div>{v}{r.has_file
             ? <div><Button type="link" size="small" style={{ padding: 0 }} icon={<PaperClipOutlined />} onClick={() => apiDownload(`/esg/data/${r.id}/evidence-file`, `evidence-${r.id}`).catch((x) => message.error(err(x)))}>Open file</Button></div>
             : !d.locked && <div><Upload accept="application/pdf,image/png,image/jpeg" showUploadList={false} beforeUpload={(f) => attach(r.id, f)}><Button type="link" size="small" style={{ padding: 0 }} icon={<UploadOutlined />}>Attach invoice / photo</Button></Upload></div>}</div> },
-          { title: 'By', dataIndex: 'by', width: 150, render: (v, r) => <div>{v}<div><Text type="secondary" style={{ fontSize: 11 }}>Entered {r.created_at ? dayjs(r.created_at).format('D MMM YYYY HH:mm') : '-'}</Text></div></div> },
+          { title: 'By', dataIndex: 'by', width: 150, render: (v, r) => <div>{v}<div><Text type="secondary" style={{ fontSize: 12 }}>Entered {r.created_at ? dayjs(r.created_at).format('D MMM YYYY HH:mm') : '-'}</Text></div></div> },
           { title: '', width: 90, render: (_, r) => !d.locked && <Space>
             <Button size="small" icon={<EditOutlined />} onClick={() => { form.setFieldsValue(r); setEdit(r); }} aria-label="Edit" />
             <Popconfirm title="Delete this reading? The change log keeps a record." onConfirm={() => del(r.id)}><Button size="small" danger icon={<DeleteOutlined />} aria-label="Delete" /></Popconfirm></Space> },

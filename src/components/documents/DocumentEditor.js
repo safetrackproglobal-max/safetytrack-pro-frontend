@@ -1306,7 +1306,7 @@ const DocumentEditor = ({
                 description={
                   <div>
                     <div>{c.content}</div>
-                    <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       {c.created_at ? new Date(c.created_at).toLocaleString() : ''}
                     </div>
                   </div>
@@ -1359,7 +1359,7 @@ const DocumentEditor = ({
                   description={
                     <div>
                       <div>{v.changes || 'No changes recorded'}</div>
-                      <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                      <div style={{ fontSize: 12, color: '#616b78' }}>
                         {v.created_at ? new Date(v.created_at).toLocaleString() : ''}
                       </div>
                     </div>

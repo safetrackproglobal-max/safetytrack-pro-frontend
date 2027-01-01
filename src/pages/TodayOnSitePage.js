@@ -116,7 +116,7 @@ export default function TodayOnSitePage() {
           <Text type="secondary">{dateText} · updated {hhmm(d.generated_at)}</Text>
         </div>
         <div className="tos-tools">
-          <span className="tos-tog"><Switch size="small" checked={auto} onChange={setAuto} /> Update every minute</span>
+          <span className="tos-tog"><Switch size="small" aria-label="Update every minute" checked={auto} onChange={setAuto} /> Update every minute</span>
           <Tooltip title="Refresh now"><Button icon={<ReloadOutlined spin={busy} />} onClick={() => { load(); loadWx(); }} aria-label="Refresh" /></Tooltip>
           <Button type={screen ? 'primary' : 'default'} icon={screen ? <FullscreenExitOutlined /> : <FullscreenOutlined />} onClick={toggleScreen}>{screen ? 'Exit screen mode' : 'Screen mode'}</Button>
           {!screen && <Button onClick={() => history.push('/site-index')}>Site safety index</Button>}

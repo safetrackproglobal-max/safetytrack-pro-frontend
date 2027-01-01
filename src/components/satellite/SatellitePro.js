@@ -113,7 +113,7 @@ function Flood({ pro, refresh, saveSite }) {
             <div key={d.date} style={{ border: `2px solid ${LVL_COL[d.level]}`, borderRadius: 8, padding: '4px 8px', minWidth: 92, textAlign: 'center', background: '#fff' }}>
               <div style={{ fontSize: 12, fontWeight: 600 }}>{d.d}</div>
               <div style={{ fontSize: 12 }}>{fmt(d.rain_mm)} mm{d.chance_pct != null ? ` · ${d.chance_pct}%` : ''}</div>
-              {storageMode && <div style={{ fontSize: 11, color: '#55697f' }}>storage {fmt(d.storage_used_pct, 0)}%</div>}
+              {storageMode && <div style={{ fontSize: 12, color: '#55697f' }}>storage {fmt(d.storage_used_pct, 0)}%</div>}
               {lvlTag(d.level)}
             </div>))}
         </div>
@@ -196,7 +196,7 @@ function Flood({ pro, refresh, saveSite }) {
             </div>
           </Col>
         </Row>
-        <Text type="secondary" style={{ fontSize: 11 }}>{a.basis} Day-by-day prediction: water held from one day to the next, less pumping; it ignores evaporation and seepage.</Text>
+        <Text type="secondary" style={{ fontSize: 12 }}>{a.basis} Day-by-day prediction: water held from one day to the next, less pumping; it ignores evaporation and seepage.</Text>
       </>)}
       <Modal open={edit} title="Site water settings" onCancel={() => setEdit(false)} okText="Save" destroyOnClose
         onOk={async () => { const v = await form.validateFields(); if (await saveSite(v)) setEdit(false); }}>
@@ -288,7 +288,7 @@ function Ground({ pro, sid, reload, saveSite, startPick, picked, mapTo }) {
             { title: 'State', dataIndex: 'state', render: (v) => <Tag color={RSTATE[v].color}>{RSTATE[v].text}</Tag> },
             { title: 'Pairs', dataIndex: 'measured_pairs' },
             { title: '', key: 'x', width: 40, render: (t) => <Popconfirm title="Delete this point?" onConfirm={(e) => { e?.stopPropagation(); del(t.id); }}><Button size="small" danger icon={<DeleteOutlined />} aria-label="Delete point" onClick={(e) => e.stopPropagation()} /></Popconfirm> }]} />
-        <Text type="secondary" style={{ fontSize: 11 }}>{pro.methods.insar} Rates are least-squares fits through an unbroken chain of Sentinel-1 pairs; the ± is one standard error. {pro.attribution.insar}</Text>
+        <Text type="secondary" style={{ fontSize: 12 }}>{pro.methods.insar} Rates are least-squares fits through an unbroken chain of Sentinel-1 pairs; the ± is one standard error. {pro.attribution.insar}</Text>
       </div>
       <Modal open={!!add} title="New measurement point" onCancel={() => setAdd(null)} onOk={save} okText="Add" destroyOnClose>
         <Form form={form} layout="vertical">
@@ -344,7 +344,7 @@ function Zones({ pro, sid, reload, refresh }) {
         <Upload accept=".geojson,.json,.kml" showUploadList={false} beforeUpload={readFile}><Button size="small" icon={<UploadOutlined />}>Upload an area</Button></Upload>
       </Space>
       <Table size="small" rowKey="id" dataSource={pro.zones} pagination={{ pageSize: 8, hideOnSinglePage: true }} locale={{ emptyText: 'No protected areas found within 10 km yet' }}
-        columns={[{ title: 'Area', dataIndex: 'name', render: (v, z) => <span>{v}<div><Tag>{z.kind_text}</Tag><Text type="secondary" style={{ fontSize: 11 }}>{z.source === 'osm' ? 'OpenStreetMap' : 'uploaded'}{z.designation ? ` · ${z.designation}` : ''}</Text></div></span> },
+        columns={[{ title: 'Area', dataIndex: 'name', render: (v, z) => <span>{v}<div><Tag>{z.kind_text}</Tag><Text type="secondary" style={{ fontSize: 12 }}>{z.source === 'osm' ? 'OpenStreetMap' : 'uploaded'}{z.designation ? ` · ${z.designation}` : ''}</Text></div></span> },
           { title: 'Distance', dataIndex: 'distance_m', render: (v, z) => <span>{km(v)}{z.overlap_ha ? <div><Text type="danger" style={{ fontSize: 12 }}>{fmt(z.overlap_ha)} ha of the site inside</Text></div> : null}</span> },
           { title: 'Newly disturbed', key: 'd', render: (z) => { const d = dist[String(z.id)]; return d ? <span style={{ fontSize: 12 }}>{d.inside_ha ? <Text type="danger">{fmt(d.inside_ha)} ha inside</Text> : null}{d.inside_ha && d.near_ha ? <br /> : null}{d.near_ha ? `${fmt(d.near_ha)} ha within ${d.within_m} m` : null}{!d.inside_ha && !d.near_ha ? 'none' : null}</span> : '-'; } },
           { title: 'Alert within', dataIndex: 'alert_m', render: (v, z) => <InputNumber size="small" min={0} max={20000} step={250} defaultValue={v} onBlur={(e) => { const n = Number(e.target.value); if (n !== v) toggle(z, { alert_m: n }); }} addonAfter="m" style={{ width: 120 }} /> },
@@ -410,7 +410,7 @@ function Emissions({ pro, sid, reload, refresh, saveSite, startPick, picked, map
                   { title: 'Signal', dataIndex: 'mean_drop_pct', render: (v) => `${fmt(v)}%` }]} />}
               <div style={{ marginTop: 4 }}><Text type="secondary" style={{ fontSize: 12 }}>Checked passes: {ch4.map((x) => `${dayjs(x.day).format('D MMM')}${x.data.plumes?.length ? ' (!)' : ''}`).join(', ')}</Text></div>
             </div>)}
-          <Paragraph type="secondary" style={{ fontSize: 11, marginTop: 4 }}>{pro.methods.methane}</Paragraph>
+          <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 4 }}>{pro.methods.methane}</Paragraph>
         </Col>
         <Col xs={24} lg={12}>
           <Text strong>Oil slicks (Sentinel-1 radar)</Text>
@@ -424,7 +424,7 @@ function Emissions({ pro, sid, reload, refresh, saveSite, startPick, picked, map
                   { title: 'Size', dataIndex: 'area_ha', render: (v, p) => `${fmt(v)} ha, ${fmt(p.length_m, 0)} m long` },
                   { title: 'Darker by', dataIndex: 'contrast_db', render: (v) => `${fmt(v)} dB` }]} />}
             </div>)}
-          <Paragraph type="secondary" style={{ fontSize: 11, marginTop: 4 }}>{pro.methods.slick}</Paragraph>
+          <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 4 }}>{pro.methods.slick}</Paragraph>
         </Col>
       </Row>
       <div style={{ marginTop: 8 }}>

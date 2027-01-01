@@ -296,7 +296,7 @@ export const VoiceRewards = () => {
             <div className="wv-card">
               {data.history.map((h, i) => (
                 <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderBottom: '1px solid #f3f4f6' }}>
-                  <span>{h.label}{h.tracking_code && <> · <Link to={`/voice/track/${h.tracking_code}`}>{h.tracking_code}</Link></>}<div style={{ fontSize: 11, color: '#6b7280' }}>{utc(h.at).toLocaleDateString()}</div></span>
+                  <span>{h.label}{h.tracking_code && <> · <Link to={`/voice/track/${h.tracking_code}`}>{h.tracking_code}</Link></>}<div style={{ fontSize: 12, color: '#6b7280' }}>{utc(h.at).toLocaleDateString()}</div></span>
                   <b style={{ color: h.points < 0 ? '#b91c1c' : '#16a34a' }}>{h.points > 0 ? '+' : ''}{h.points}</b>
                 </div>
               ))}
@@ -699,7 +699,7 @@ export const VoiceTrack = () => {
               {data.updates.map((u, i) => (
                 <div key={i} className={`wv-msg ${u.by}`}>
                   {u.type === 'question' && <b>❓ </b>}{u.text}
-                  <div style={{ fontSize: 11, color: '#6b7280' }}>{utc(u.at).toLocaleString()}</div>
+                  <div style={{ fontSize: 12, color: '#6b7280' }}>{utc(u.at).toLocaleString()}</div>
                 </div>
               ))}
             </div>

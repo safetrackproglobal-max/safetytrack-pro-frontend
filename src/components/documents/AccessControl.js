@@ -392,7 +392,7 @@ const AccessControl = ({
             title="Explicit Permissions"
             value={permissions.length}
             prefix={<KeyOutlined />}
-            valueStyle={{ color: '#1890ff', fontSize: 20 }}
+            valueStyle={{ color: '#1260cc', fontSize: 20 }}
           />
         </Card>
       </Col>
@@ -418,7 +418,7 @@ const AccessControl = ({
               ipRestrictions.length > 0
             ].filter(Boolean).length}
             prefix={<LockOutlined />}
-            valueStyle={{ color: '#faad14', fontSize: 20 }}
+            valueStyle={{ color: '#874d00', fontSize: 20 }}
           />
         </Card>
       </Col>
@@ -444,7 +444,7 @@ const AccessControl = ({
             />
             <div>
               <div style={{ fontWeight: 500 }}>{name || record.principal_id}</div>
-              <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+              <div style={{ fontSize: 12, color: '#616b78' }}>
                 {getPrincipalTypeTag(record.principal_type)}
               </div>
             </div>
@@ -654,7 +654,7 @@ const AccessControl = ({
             size="small"
           />
           <Tooltip title="When enabled, this document inherits permissions from its parent folder">
-            <InfoCircleOutlined style={{ color: '#8c8c8c' }} />
+            <InfoCircleOutlined style={{ color: '#616b78' }} />
           </Tooltip>
         </Space>
       }
@@ -681,10 +681,10 @@ const AccessControl = ({
                 }
                 description={
                   <div>
-                    <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       Inherited from: <Tag color="purple">{item.source || 'Parent Folder'}</Tag>
                     </div>
-                    <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       Effective: {formatDate(item.effective_from)}
                     </div>
                   </div>
@@ -724,7 +724,7 @@ const AccessControl = ({
                   <Option key={key} value={key}>
                     <div>
                       <div style={{ fontWeight: 500 }}>{value.label}</div>
-                      <div style={{ fontSize: 11, color: '#8c8c8c' }}>{value.description}</div>
+                      <div style={{ fontSize: 12, color: '#616b78' }}>{value.description}</div>
                     </div>
                   </Option>
                 ))}
@@ -744,7 +744,7 @@ const AccessControl = ({
                 checkedChildren="Restricted"
                 unCheckedChildren="Allowed"
               />
-              <div style={{ fontSize: 11, color: '#8c8c8c', marginTop: 4 }}>
+              <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
                 Prevent users from downloading the original file
               </div>
             </Form.Item>
@@ -757,7 +757,7 @@ const AccessControl = ({
                 checkedChildren="Restricted"
                 unCheckedChildren="Allowed"
               />
-              <div style={{ fontSize: 11, color: '#8c8c8c', marginTop: 4 }}>
+              <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
                 Prevent users from printing
               </div>
             </Form.Item>
@@ -773,7 +773,7 @@ const AccessControl = ({
                 checkedChildren="Enabled"
                 unCheckedChildren="Disabled"
               />
-              <div style={{ fontSize: 11, color: '#8c8c8c', marginTop: 4 }}>
+              <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
                 Apply dynamic watermark with user info
               </div>
             </Form.Item>
@@ -929,7 +929,7 @@ const AccessControl = ({
                   </Space>
                   <Text>{log.description || `Action: ${log.action}`}</Text>
                   {log.ip_address && (
-                    <Text type="secondary" style={{ fontSize: 11 }}>
+                    <Text type="secondary" style={{ fontSize: 12 }}>
                       IP: {log.ip_address}
                       {log.user_agent && ` • ${log.user_agent.substring(0, 50)}...`}
                     </Text>
@@ -1201,7 +1201,7 @@ const AccessControl = ({
     return (
       <div className="access-control" style={{ padding: embedded ? 0 : 24 }}>
         <Result
-          icon={<LockOutlined style={{ color: '#8c8c8c' }} />}
+          icon={<LockOutlined style={{ color: '#616b78' }} />}
           title="Select a Document"
           subTitle="Choose a document to manage its access control settings"
         />

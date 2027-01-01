@@ -210,7 +210,7 @@ const OCRProcessor = ({
       {loading && (
         <div style={{ marginTop: 16 }}>
           <Progress percent={progress} status="active" />
-          <p style={{ textAlign: 'center', marginTop: 8, color: '#8c8c8c' }}>
+          <p style={{ textAlign: 'center', marginTop: 8, color: '#616b78' }}>
             {progress < 100 ? 'Processing document...' : 'Finalizing OCR...'}
           </p>
         </div>

@@ -1122,8 +1122,8 @@ const PDFEditor = forwardRef(({
         <textarea className="pe-note-input" autoFocus value={o.text} placeholder="Type your note…"
           onChange={(e) => updateObject(o.id, { text: e.target.value }, false)}
           onBlur={finishEditing} onPointerDown={(e) => e.stopPropagation()}
-          style={{ fontSize: 10 * scale }} />
-      ) : <span style={{ fontSize: 10 * scale }}>{o.text || 'Double-click to type'}</span>;
+          style={{ fontSize: 12 * scale }} />
+      ) : <span style={{ fontSize: 12 * scale }}>{o.text || 'Double-click to type'}</span>;
     }
     return (
       <div key={o.id} className={`${cls} ${isSel ? 'pe-selected' : ''}`} style={style2}
@@ -1665,8 +1665,8 @@ const PDFEditor = forwardRef(({
                 title={<Space><Text strong>{r.certificate_number}</Text>{r.verified_no_leaks ? <Tag color="green">Verified</Tag> : <Tag color="orange">Review</Tag>}</Space>}
                 description={<div style={{ fontSize: 12 }}>
                   <div>{r.region_count} region(s) · v{r.before_version} → v{r.after_version}</div>
-                  <div style={{ color: '#8c8c8c' }}>{r.redacted_by_name} · {new Date(r.created_at).toLocaleString()}</div>
-                  <div style={{ color: '#8c8c8c' }}>Basis: {r.legal_basis}</div>
+                  <div style={{ color: '#616b78' }}>{r.redacted_by_name} · {new Date(r.created_at).toLocaleString()}</div>
+                  <div style={{ color: '#616b78' }}>Basis: {r.legal_basis}</div>
                 </div>}
               />
             </List.Item>

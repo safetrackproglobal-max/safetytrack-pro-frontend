@@ -108,7 +108,7 @@ const SecurityCenter = () => {
                   <Tooltip key={d} title={`${d}: ${n}`}>
                     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
                       <div style={{ width: '100%', height: `${Math.max(4, (n / maxDay) * 96)}px`, background: '#ff7875', borderRadius: 4 }} />
-                      <Text type="secondary" style={{ fontSize: 10 }}>{d.slice(5)}</Text>
+                      <Text type="secondary" style={{ fontSize: 12 }}>{d.slice(5)}</Text>
                     </div>
                   </Tooltip>
                 ))}
@@ -143,7 +143,7 @@ const SecurityCenter = () => {
             </Space.Compact>
             {(data?.blocked_ips || []).length ? (data.blocked_ips.map((b) => (
               <div key={b.ip} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 0' }}>
-                <span><Badge status="error" /> {b.ip} <GeoTag geo={b.geo} showOrg={false} /> <Text type="secondary" style={{ fontSize: 11 }}>until {new Date(b.until).getFullYear() > new Date().getFullYear() + 5 ? 'permanent' : new Date(b.until).toLocaleString()}</Text></span>
+                <span><Badge status="error" /> {b.ip} <GeoTag geo={b.geo} showOrg={false} /> <Text type="secondary" style={{ fontSize: 12 }}>until {new Date(b.until).getFullYear() > new Date().getFullYear() + 5 ? 'permanent' : new Date(b.until).toLocaleString()}</Text></span>
                 <Button size="small" icon={<UnlockOutlined />} onClick={() => setBlock(b.ip, 'unblock')}>Unblock</Button>
               </div>
             ))) : <Text type="secondary">No IP is blocked right now</Text>}

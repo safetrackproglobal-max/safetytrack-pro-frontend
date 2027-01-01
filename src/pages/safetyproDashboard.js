@@ -323,7 +323,7 @@ const SafetyProDashboard = () => {
         <Space direction="vertical" size={0}>
           <Space>
             <UserOutlined /> <strong>{record.name}</strong>
-            {record.is_verified && <Tag color="green" style={{ fontSize: 10 }}>Verified</Tag>}
+            {record.is_verified && <Tag color="green" style={{ fontSize: 12 }}>Verified</Tag>}
           </Space>
           <div style={{ fontSize: 12, color: '#666', marginLeft: 20 }}>
             <MailOutlined style={{ marginRight: 4 }} /> {record.email}
@@ -629,7 +629,7 @@ const SafetyProDashboard = () => {
             <UserOutlined style={{ marginRight: 8 }} />
             <strong>{text}</strong>
             {record.is_verified && (
-              <Tag color="green" style={{ marginLeft: 8, fontSize: 10 }}>
+              <Tag color="green" style={{ marginLeft: 8, fontSize: 12 }}>
                 Verified
               </Tag>
             )}

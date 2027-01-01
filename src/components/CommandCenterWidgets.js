@@ -48,12 +48,12 @@ export const ActivityKPICards = ({ stats }) => (
   <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
     <Col xs={24} sm={12} md={6}>
       <Card className="command-kpi-card">
-        <Statistic title="Events (24h)" value={stats?.total_events_24h || 0} prefix={<EyeOutlined />} valueStyle={{ color: '#1890ff' }} />
+        <Statistic title="Events (24h)" value={stats?.total_events_24h || 0} prefix={<EyeOutlined />} valueStyle={{ color: '#1260cc' }} />
       </Card>
     </Col>
     <Col xs={24} sm={12} md={6}>
       <Card className="command-kpi-card">
-        <Statistic title="Active Users (24h)" value={stats?.active_users_24h || 0} prefix={<TeamOutlined />} valueStyle={{ color: '#52c41a' }} />
+        <Statistic title="Active Users (24h)" value={stats?.active_users_24h || 0} prefix={<TeamOutlined />} valueStyle={{ color: '#237804' }} />
       </Card>
     </Col>
     <Col xs={24} sm={12} md={6}>
@@ -81,7 +81,7 @@ export const SecondaryKPIs = ({ stats }) => (
     </Col>
     <Col xs={24} sm={8}>
       <Card>
-        <Statistic title="Total Companies" value={stats?.total_companies || 0} prefix={<BuildOutlined />} valueStyle={{ color: '#fa8c16' }} />
+        <Statistic title="Total Companies" value={stats?.total_companies || 0} prefix={<BuildOutlined />} valueStyle={{ color: '#ad4e00' }} />
       </Card>
     </Col>
     <Col xs={24} sm={8}>
@@ -145,7 +145,7 @@ export const LiveActivityFeed = ({ refreshInterval = 10000 }) => {
                   <span style={{ fontSize: 16 }}>{getActivityIcon(item.activity_type)}</span>
                   <div>
                     <div style={{ fontSize: 13 }}><strong>{item.user_name || item.user_email || 'System'}</strong>{' '}<span style={{ color: '#666' }}>{item.activity_type?.replace(/_/g, ' ')}</span></div>
-                    <div style={{ fontSize: 11, color: '#888' }}>{item.created_at ? new Date(item.created_at).toLocaleTimeString() : '—'}{item.company_name && ` • ${item.company_name}`}</div>
+                    <div style={{ fontSize: 12, color: '#888' }}>{item.created_at ? new Date(item.created_at).toLocaleTimeString() : '—'}{item.company_name && ` • ${item.company_name}`}</div>
                   </div>
                 </Space>
               </List.Item>
@@ -193,8 +193,8 @@ export const ActiveSessionsPanel = () => {
         <div style={{ maxHeight: 300, overflowY: 'auto' }}>
           {sessions.map((s, idx) => (
             <div key={s.id || s.session_id || idx} style={{ padding: 8, borderBottom: '1px solid #f0f0f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <Space><Avatar size="small" icon={<UserOutlined />} /><div><div style={{ fontSize: 13 }}>{s.user_name || s.email || 'User'}</div><div style={{ fontSize: 11, color: '#888' }}>{getDeviceIcon(s.device_type)} {s.ip_address || s.ip || '—'}</div></div></Space>
-              <div style={{ textAlign: 'right', fontSize: 11, color: '#888' }}><div>{s.last_seen_at ? new Date(s.last_seen_at).toLocaleTimeString() : '—'}</div></div>
+              <Space><Avatar size="small" icon={<UserOutlined />} /><div><div style={{ fontSize: 13 }}>{s.user_name || s.email || 'User'}</div><div style={{ fontSize: 12, color: '#888' }}>{getDeviceIcon(s.device_type)} {s.ip_address || s.ip || '—'}</div></div></Space>
+              <div style={{ textAlign: 'right', fontSize: 12, color: '#888' }}><div>{s.last_seen_at ? new Date(s.last_seen_at).toLocaleTimeString() : '—'}</div></div>
             </div>
           ))}
         </div>
@@ -237,7 +237,7 @@ export const SecurityAlertsPanel = () => {
                 <List.Item.Meta
                   avatar={<Badge status={item.severity === 'critical' ? 'error' : 'warning'} />}
                   title={<Space><span style={{ fontSize: 12 }}>{item.activity_type?.replace(/_/g, ' ').toUpperCase()}</span><Tag color={item.severity === 'critical' ? 'magenta' : 'red'}>{item.severity?.toUpperCase() || 'ALERT'}</Tag></Space>}
-                  description={<div><div style={{ fontSize: 12 }}>{item.description || '—'}</div><div style={{ fontSize: 11, color: '#888' }}>{item.user_name || 'System'} • {item.created_at ? new Date(item.created_at).toLocaleString() : '—'}</div></div>}
+                  description={<div><div style={{ fontSize: 12 }}>{item.description || '—'}</div><div style={{ fontSize: 12, color: '#888' }}>{item.user_name || 'System'} • {item.created_at ? new Date(item.created_at).toLocaleString() : '—'}</div></div>}
                 />
               </List.Item>
             )}
@@ -286,8 +286,8 @@ export const ActivityChart = () => {
             <Tooltip key={i} title={`${d.date}: ${d.count} events`}>
               <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%', justifyContent: 'flex-end' }}>
                 <div style={{ width: '100%', height: `${(d.count / maxCount) * 100}%`, background: 'linear-gradient(180deg, #1890ff, #40a9ff)', borderRadius: 4, minHeight: 4, transition: 'all 0.3s' }} />
-                <div style={{ fontSize: 10, color: '#666', marginTop: 4 }}>{d.date ? new Date(d.date).toLocaleDateString('en', { weekday: 'short' }) : '—'}</div>
-                <div style={{ fontSize: 11, fontWeight: 600, color: '#1890ff' }}>{d.count}</div>
+                <div style={{ fontSize: 12, color: '#666', marginTop: 4 }}>{d.date ? new Date(d.date).toLocaleDateString('en', { weekday: 'short' }) : '—'}</div>
+                <div style={{ fontSize: 12, fontWeight: 600, color: '#1890ff' }}>{d.count}</div>
               </div>
             </Tooltip>
           ))}
@@ -391,7 +391,7 @@ export const TopActiveUsers = () => {
                 <Avatar size="small" icon={<UserOutlined />} />
                 <div>
                   <div style={{ fontSize: 13 }}>{user.user_name || user.name || user.email || 'User'}</div>
-                  <div style={{ fontSize: 11, color: '#888' }}>{user.count ?? user.total ?? 0} actions</div>
+                  <div style={{ fontSize: 12, color: '#888' }}>{user.count ?? user.total ?? 0} actions</div>
                 </div>
               </Space>
             </List.Item>
@@ -435,7 +435,7 @@ export const RecentErrors = () => {
               <List.Item.Meta
                 avatar={<CloseCircleOutlined style={{ color: '#ff4d4f' }} />}
                 title={<span style={{ fontSize: 12 }}>{item.activity_type?.replace(/_/g, ' ') || 'Error'}</span>}
-                description={<div><div style={{ fontSize: 12 }}>{item.description || item.message || '—'}</div><div style={{ fontSize: 11, color: '#888' }}>{item.user_name || 'System'} • {item.created_at ? new Date(item.created_at).toLocaleString() : '—'}</div></div>}
+                description={<div><div style={{ fontSize: 12 }}>{item.description || item.message || '—'}</div><div style={{ fontSize: 12, color: '#888' }}>{item.user_name || 'System'} • {item.created_at ? new Date(item.created_at).toLocaleString() : '—'}</div></div>}
               />
             </List.Item>
           )}
@@ -566,14 +566,14 @@ export const ActivityTable = ({ activities, loading, pagination, onPageChange, o
                   {name || 'Anonymous (No Auth)'}
                   {r.is_suspicious && ' 🚨'}
                 </div>
-                <div style={{ fontSize: 11, color: '#888' }}>{r.user_email || r.ip_address || '—'}</div>
+                <div style={{ fontSize: 12, color: '#888' }}>{r.user_email || r.ip_address || '—'}</div>
               </a>
             );
           }
         },
-        { title: 'Context', key: 'context', width: 180, render: (_, r) => (<div>{r.company_name && <div style={{ fontSize: 12 }}><BuildOutlined /> {r.company_name}</div>}{r.hospital_name && <div style={{ fontSize: 11, color: '#888' }}>{r.hospital_name}</div>}</div>) },
+        { title: 'Context', key: 'context', width: 180, render: (_, r) => (<div>{r.company_name && <div style={{ fontSize: 12 }}><BuildOutlined /> {r.company_name}</div>}{r.hospital_name && <div style={{ fontSize: 12, color: '#888' }}>{r.hospital_name}</div>}</div>) },
         { title: 'Description', dataIndex: 'description', ellipsis: true, render: (d) => d || '—' },
-        { title: 'IP / Device', dataIndex: 'ip_address', width: 150, render: (ip, r) => (<div><div style={{ fontSize: 12 }}>{ip || '—'}</div><div style={{ fontSize: 11, color: '#888' }}>{r.device_type || '—'}</div></div>) },
+        { title: 'IP / Device', dataIndex: 'ip_address', width: 150, render: (ip, r) => (<div><div style={{ fontSize: 12 }}>{ip || '—'}</div><div style={{ fontSize: 12, color: '#888' }}>{r.device_type || '—'}</div></div>) },
         { title: 'Status', dataIndex: 'status', width: 100, render: (s) => <Badge status={getStatusBadge(s)} text={s?.toUpperCase() || '—'} /> },
         { title: 'Severity', dataIndex: 'severity', width: 100, render: (s) => s ? <Tag color={getSeverityColor(s)}>{s.toUpperCase()}</Tag> : '—' },
         {
@@ -674,7 +674,7 @@ export const UserDrillDownDrawer = ({ visible, userRecord, onClose }) => {
                   description={
                     <div>
                       <div style={{ fontSize: 12 }}>{item.description || '—'}</div>
-                      <div style={{ fontSize: 11, color: '#888' }}>
+                      <div style={{ fontSize: 12, color: '#888' }}>
                         {item.created_at ? new Date(item.created_at).toLocaleString() : '—'}
                       </div>
                     </div>

@@ -347,7 +347,7 @@ const LessonsLearned = ({
                     <Tag color="orange"><LinkOutlined /> {lesson.sourceIncident}</Tag>
                   </Tooltip>
                 )}
-                <Text type="secondary" style={{ fontSize: 11 }}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
                   {dayjs(lesson.publishedAt || lesson.createdAt).fromNow()}
                 </Text>
               </Space>
@@ -374,9 +374,9 @@ const LessonsLearned = ({
       {/* Stats */}
       <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
         <Col xs={12} sm={6}><Card size="small"><Statistic title="Total Lessons" value={stats.total} prefix={<BulbOutlined />} valueStyle={{ color: '#722ed1' }} /></Card></Col>
-        <Col xs={12} sm={6}><Card size="small"><Statistic title="Published" value={stats.published} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#52c41a' }} /></Card></Col>
-        <Col xs={12} sm={6}><Card size="small"><Statistic title="Total Views" value={stats.totalViews} prefix={<EyeOutlined />} valueStyle={{ color: '#1890ff' }} /></Card></Col>
-        <Col xs={12} sm={6}><Card size="small"><Statistic title="Total Shares" value={stats.totalShares} prefix={<ShareAltOutlined />} valueStyle={{ color: '#13c2c2' }} /></Card></Col>
+        <Col xs={12} sm={6}><Card size="small"><Statistic title="Published" value={stats.published} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#237804' }} /></Card></Col>
+        <Col xs={12} sm={6}><Card size="small"><Statistic title="Total Views" value={stats.totalViews} prefix={<EyeOutlined />} valueStyle={{ color: '#1260cc' }} /></Card></Col>
+        <Col xs={12} sm={6}><Card size="small"><Statistic title="Total Shares" value={stats.totalShares} prefix={<ShareAltOutlined />} valueStyle={{ color: '#006d75' }} /></Card></Col>
       </Row>
 
       {/* Loading */}

@@ -86,7 +86,7 @@
 
 .intel-stat-card .ant-statistic-title {
   font-size: 13px;
-  color: #8c8c8c;
+  color: #616b78;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -157,7 +157,7 @@
 
 .intel-stat-card .stat-subtitle {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
   margin-top: 4px;
 }
 
@@ -215,7 +215,7 @@
 .intel-alert .alert-confidence .ant-tag {
   border-radius: 12px;
   padding: 2px 10px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
 }
 
@@ -281,7 +281,7 @@
 
 .metric-circle .metric-value {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
   margin-top: 2px;
 }
 
@@ -330,7 +330,7 @@
 
 .timeline-prediction-item .prediction-time {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 .timeline-prediction-item .prediction-details {
@@ -408,7 +408,7 @@
   }
   
   .intel-stat-card .ant-statistic-title {
-    font-size: 11px;
+    font-size: 12px;
   }
   
   .metric-circle .ant-progress {
@@ -417,7 +417,7 @@
   }
   
   .metric-circle .metric-label {
-    font-size: 11px;
+    font-size: 12px;
   }
   
   .intel-alert .ant-alert-message {
@@ -452,7 +452,7 @@
   }
   
   .intel-stat-card .ant-statistic-title {
-    font-size: 10px;
+    font-size: 12px;
   }
   
   .metric-circle .ant-progress {
@@ -465,7 +465,7 @@
   }
   
   .metric-circle .metric-label {
-    font-size: 10px;
+    font-size: 12px;
   }
   
   .intel-alert .ant-alert-message {
@@ -473,7 +473,7 @@
   }
   
   .intel-alert .ant-alert-description {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 
@@ -634,7 +634,7 @@
 
 .ai-confidence-bar .confidence-label {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 .ai-confidence-bar .confidence-value {

@@ -427,7 +427,7 @@ const RetentionPolicy = ({
               title="Retention Period"
               value={RETENTION_SCHEDULES[retentionSchedule]?.label || 'Not Set'}
               prefix={<ClockCircleOutlined />}
-              valueStyle={{ color: '#1890ff', fontSize: 16 }}
+              valueStyle={{ color: '#1260cc', fontSize: 16 }}
             />
           </Card>
         </Col>
@@ -556,7 +556,7 @@ const RetentionPolicy = ({
                 checkedChildren="Enabled"
                 unCheckedChildren="Disabled"
               />
-              <div style={{ fontSize: 11, color: '#8c8c8c', marginTop: 4 }}>
+              <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
                 Automatically archive when inactive
               </div>
             </Form.Item>
@@ -569,7 +569,7 @@ const RetentionPolicy = ({
                 checkedChildren="Enabled"
                 unCheckedChildren="Disabled"
               />
-              <div style={{ fontSize: 11, color: '#8c8c8c', marginTop: 4 }}>
+              <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
                 Automatically dispose when retention expires
               </div>
             </Form.Item>
@@ -588,7 +588,7 @@ const RetentionPolicy = ({
                   <Option key={key} value={key}>
                     <div>
                       <div style={{ fontWeight: 500 }}>{value.label}</div>
-                      <div style={{ fontSize: 11, color: '#8c8c8c' }}>{value.description}</div>
+                      <div style={{ fontSize: 12, color: '#616b78' }}>{value.description}</div>
                     </div>
                   </Option>
                 ))}
@@ -685,7 +685,7 @@ const RetentionPolicy = ({
             <FileTextOutlined style={{ color: '#1890ff' }} />
             <div>
               <div style={{ fontWeight: 500 }}>{title}</div>
-              <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+              <div style={{ fontSize: 12, color: '#616b78' }}>
                 {record.document_type || 'Document'}
               </div>
             </div>
@@ -841,7 +841,7 @@ const RetentionPolicy = ({
                 description={
                   <div>
                     <div>{hold.reason}</div>
-                    <div style={{ fontSize: 12, color: '#8c8c8c', marginTop: 4 }}>
+                    <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
                       Custodian: {hold.custodian || 'N/A'} • 
                       Applied: {formatDate(hold.created_at)} • 
                       Documents: {hold.document_count || 1}
@@ -913,7 +913,7 @@ const RetentionPolicy = ({
                 description={
                   <div>
                     <div>{cert.document_title}</div>
-                    <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       Disposed: {formatDate(cert.disposed_at)} • 
                       Method: {DISPOSAL_METHODS[cert.disposal_method]?.label} • 
                       By: {cert.disposed_by_name}
@@ -1141,7 +1141,7 @@ const RetentionPolicy = ({
                   <Radio key={key} value={key} style={{ display: 'block', marginBottom: 8 }}>
                     <div>
                       <div style={{ fontWeight: 500 }}>{value.label}</div>
-                      <div style={{ fontSize: 11, color: '#8c8c8c' }}>{value.description}</div>
+                      <div style={{ fontSize: 12, color: '#616b78' }}>{value.description}</div>
                     </div>
                   </Radio>
                 ))}
@@ -1203,7 +1203,7 @@ const RetentionPolicy = ({
     return (
       <div className="retention-policy" style={{ padding: embedded ? 0 : 24 }}>
         <Result
-          icon={<ClockCircleOutlined style={{ color: '#8c8c8c' }} />}
+          icon={<ClockCircleOutlined style={{ color: '#616b78' }} />}
           title="Select a Document"
           subTitle="Choose a document to manage its retention policy"
         />

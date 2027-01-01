@@ -265,7 +265,7 @@ function Sidebar({ collapsed, userType, userModule, currentPath, onNavigate, onC
 
   // People without a company see company tools with a lock; clicking explains how to get a company account
   const menuItems = hasCompany(user) ? getMenuItems().filter((it) => !(it && isHiddenPath(it.key, hiddenMods))) : getMenuItems().map((it) => (it && it.key && needsCompany(it.key)
-    ? { ...it, label: <span title="Company account required">{it.label} <LockOutlined style={{ fontSize: 11, opacity: 0.6 }} aria-label="company account required" /></span> }
+    ? { ...it, label: <span title="Company account required">{it.label} <LockOutlined style={{ fontSize: 12, opacity: 0.6 }} aria-label="company account required" /></span> }
     : it));
 
   // ✅ FIXED: Proper header title based on role

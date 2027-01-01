@@ -94,7 +94,7 @@ export const HOME_FAQS = [
   { q: 'Which AI do you use, and can it be wrong?', a: 'Text features use a DeepSeek model through Tencent Cloud, and the HSE project planner uses Claude from Anthropic. Photo and video detection runs on our own server. AI can make mistakes, so a competent person must check every result independently.' },
   { q: 'Are you HIPAA certified?', a: 'No. Do not enter identifiable patient data. The trust centre lists the security measures that exist.' },
   { q: 'Is the practice exam the official CSP exam?', a: 'No. It is an independent practice exam. It is not affiliated with BCSP and does not award the CSP credential or CEUs.' },
-  { q: 'Can I plan crane lifts?', a: 'Yes. Lift plans cover 20 machine types with 2D CAD and 3D rigging drawings, your own crane load charts, capacity along the slew, clash and ground checks, lifting permits, revisions with a QR code and a phone screen for the lift day.' },
+  { q: 'Can I plan crane lifts?', a: 'Yes. Lift plans cover 20 machine types, with 2D CAD and 3D rigging drawings. They use your own crane load charts and check capacity along the slew, clashes and the ground. You also get lifting permits, revisions with a QR code and a phone screen for the lift day.' },
   { q: 'Is there a free plan?', a: 'Yes. You can start free and see current paid plans on the pricing page. The free documents and free practice test need no account.' },
   { q: 'Where are you based?', a: 'Doha, Qatar. Email info@safetrackproglobal.com or call +974 3325 1705.' }
 ];

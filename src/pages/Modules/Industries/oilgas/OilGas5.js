@@ -27,23 +27,23 @@ const Box = ({ it }) => {
   return (
     <div style={{ border: `2px solid ${s ? s[0] : '#d9d9d9'}`, background: s ? s[1] : '#fff', borderRadius: 8, padding: '6px 8px', marginBottom: 6, fontSize: 12 }}>
       <div style={{ fontWeight: 600 }}>{it.text}</div>
-      {it.state && <div><StateTag s={it.state} /><Text type="secondary" style={{ fontSize: 11 }}>{it.kind_text}</Text></div>}
-      {it.state_text && <div style={{ fontSize: 11, color: '#55697f' }}>{it.state_text}</div>}
-      {it.sces?.length > 0 && <div style={{ marginTop: 2 }}>{it.sces.map((e) => <Tag key={e.id} style={{ fontSize: 10, marginBottom: 2 }} color={e.state === 'ok' ? 'green' : e.state === 'degraded' ? 'gold' : 'red'}>{e.tag}</Tag>)}</div>}
+      {it.state && <div><StateTag s={it.state} /><Text type="secondary" style={{ fontSize: 12 }}>{it.kind_text}</Text></div>}
+      {it.state_text && <div style={{ fontSize: 12, color: '#55697f' }}>{it.state_text}</div>}
+      {it.sces?.length > 0 && <div style={{ marginTop: 2 }}>{it.sces.map((e) => <Tag key={e.id} style={{ fontSize: 12, marginBottom: 2 }} color={e.state === 'ok' ? 'green' : e.state === 'degraded' ? 'gold' : 'red'}>{e.tag}</Tag>)}</div>}
     </div>
   );
 };
 
 const BowTie = ({ m }) => {
   const col = (side) => m.items.filter((i) => i.side === side);
-  const head = (t) => <div style={{ fontSize: 11, fontWeight: 700, color: '#55697f', textTransform: 'uppercase', marginBottom: 6 }}>{t}</div>;
+  const head = (t) => <div style={{ fontSize: 12, fontWeight: 700, color: '#55697f', textTransform: 'uppercase', marginBottom: 6 }}>{t}</div>;
   return (
     <div style={{ overflowX: 'auto' }} data-testid="bowtie">
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(140px,1fr) minmax(160px,1.2fr) minmax(150px,0.9fr) minmax(160px,1.2fr) minmax(140px,1fr)', gap: 10, minWidth: 820, alignItems: 'start' }}>
         <div>{head('Threats')}{col('threat').map((i) => <Box key={i.id} it={i} />)}</div>
         <div>{head('Prevention barriers')}{col('prevent').map((i) => <Box key={i.id} it={i} />)}</div>
         <div style={{ textAlign: 'center', alignSelf: 'center' }}>
-          <div style={{ background: '#17324d', color: '#fff', borderRadius: 60, padding: '18px 10px' }}><div style={{ fontSize: 11, opacity: 0.8 }}>{m.hazard}</div><div style={{ fontWeight: 700 }}>{m.top_event}</div></div>
+          <div style={{ background: '#17324d', color: '#fff', borderRadius: 60, padding: '18px 10px' }}><div style={{ fontSize: 12, opacity: 0.8 }}>{m.hazard}</div><div style={{ fontWeight: 700 }}>{m.top_event}</div></div>
           <div style={{ marginTop: 6 }}><StateTag s={m.state} /></div>
         </div>
         <div>{head('Mitigation barriers')}{col('mitigate').map((i) => <Box key={i.id} it={i} />)}</div>
@@ -152,7 +152,7 @@ export const SafetyCritical = () => {
           { title: 'Tag', dataIndex: 'tag', width: 110 },
           { title: 'Element', render: (_, s) => <div><Text strong>{s.name}</Text><div><Text type="secondary" style={{ fontSize: 12 }}>{s.group_text}{s.location ? ` · ${s.location}` : ''}</Text></div></div> },
           { title: 'Performance standard', dataIndex: 'performance_standard', render: (t) => <Text style={{ fontSize: 12 }}>{t}</Text> },
-          { title: 'State', width: 200, render: (_, s) => <div><StateTag s={s.state} /><div style={{ fontSize: 11 }}>{s.state_text}</div></div> },
+          { title: 'State', width: 200, render: (_, s) => <div><StateTag s={s.state} /><div style={{ fontSize: 12 }}>{s.state_text}</div></div> },
           { title: '', width: 170, render: (_, s) => !s.retired && <Space><Button size="small" type="primary" onClick={() => { tf.resetFields(); tf.setFieldsValue({ result: 'pass' }); setTest(s); }}>Record test</Button><Button size="small" onClick={() => showHist(s)}>History</Button></Space> },
         ]} />
       <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 8 }}>{d.rule}</Paragraph>
@@ -318,7 +318,7 @@ export const Methane = () => {
           columns={[
             { title: 'Tag', dataIndex: 'tag', width: 90 }, { title: 'Component', dataIndex: 'component_text' }, { title: 'Found', dataIndex: 'detected_on', width: 100 },
             { title: 'Reading', render: (_, l) => [l.reading_ppm != null && `${l.reading_ppm} ppm`, l.rate_kg_h != null && `${l.rate_kg_h} kg/h`].filter(Boolean).join(' · ') || '-' },
-            { title: 'State', render: (_, l) => <div><Tag color={LS[l.state]}>{l.state}</Tag><div style={{ fontSize: 11 }}>{l.state_text}</div></div> },
+            { title: 'State', render: (_, l) => <div><Tag color={LS[l.state]}>{l.state}</Tag><div style={{ fontSize: 12 }}>{l.state_text}</div></div> },
             { title: 'Est. CH4', dataIndex: 'est_kg_ch4', render: (v) => (v == null ? '-' : `${v} kg`) },
             { title: '', render: (_, l) => l.state !== 'closed' && <Button size="small" onClick={() => { lf.resetFields(); lf.setFieldsValue({ ...l, first_attempt_on: l.first_attempt_on ? dayjs(l.first_attempt_on) : null, repaired_on: l.repaired_on ? dayjs(l.repaired_on) : null, verified_on: l.verified_on ? dayjs(l.verified_on) : null, delay_until: l.delay_until ? dayjs(l.delay_until) : null }); setLeakEdit(l); }}>Update</Button> },
           ]} />

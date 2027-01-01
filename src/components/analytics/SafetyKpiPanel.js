@@ -17,7 +17,7 @@ const Tile = ({ label, value, suffix, sub, help, color, onClick }) => (
       <div style={{ fontSize: 22, fontWeight: 700, color: value === null ? '#bfbfbf' : color || '#1f1f1f' }}>
         {value === null ? '—' : value}{value !== null && suffix ? <small style={{ fontSize: 12, fontWeight: 400, marginLeft: 4 }}>{suffix}</small> : null}
       </div>
-      <div style={{ fontSize: 12, color: '#8c8c8c', minHeight: 18 }}>{sub}</div>
+      <div style={{ fontSize: 12, color: '#616b78', minHeight: 18 }}>{sub}</div>
     </div>
   </Col>
 );

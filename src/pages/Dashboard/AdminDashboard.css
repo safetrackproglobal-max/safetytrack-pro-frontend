@@ -129,7 +129,7 @@
 }
 
 .header-logo .logo-edit-btn .anticon {
-  font-size: 10px;
+  font-size: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -301,7 +301,7 @@
   }
   
   .header-logo .logo-edit-btn .anticon {
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 

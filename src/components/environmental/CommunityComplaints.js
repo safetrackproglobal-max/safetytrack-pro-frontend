@@ -230,7 +230,7 @@ export default function CommunityComplaints() {
               </CircleMarker>))}
           </MapContainer>
         </div>
-        <Space size={14} style={{ fontSize: 11, color: INK, marginTop: 6 }}>
+        <Space size={14} style={{ fontSize: 12, color: INK, marginTop: 6 }}>
           {[[PIN.late, 'Late'], [PIN.open, 'Open'], [PIN.closed, 'Closed']].map(([c, l]) => <span key={l}><span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 5, background: c, marginRight: 4 }} />{l}</span>)}
           <span><span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 5, border: `2px solid ${BLUE}`, marginRight: 4 }} />Monitoring point</span>
         </Space>

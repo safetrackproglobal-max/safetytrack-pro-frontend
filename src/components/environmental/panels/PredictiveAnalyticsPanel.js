@@ -269,7 +269,7 @@ const PredictiveAnalyticsPanel = () => {
         <div style={{ textAlign: 'center', padding: '40px' }}>
           <Spin size="large" />
           <div style={{ marginTop: 16 }}>Loading analytics data...</div>
-          <div style={{ marginTop: 8, fontSize: 12, color: '#999' }}>
+          <div style={{ marginTop: 8, fontSize: 12, color: '#616b78' }}>
             Type: {analyticsType}
           </div>
         </div>
@@ -527,7 +527,7 @@ const PredictiveAnalyticsPanel = () => {
                     title="Confidence"
                     value={analyticsData.confidence || 0}
                     suffix="%"
-                    valueStyle={{ color: '#52c41a' }}
+                    valueStyle={{ color: '#237804' }}
                   />
                   <Progress
                     percent={analyticsData.confidence || 0}
@@ -551,7 +551,7 @@ const PredictiveAnalyticsPanel = () => {
                   <Statistic
                     title="Data Points"
                     value={forecastData.length}
-                    valueStyle={{ color: '#1890ff' }}
+                    valueStyle={{ color: '#1260cc' }}
                   />
                 </Card>
               </Col>

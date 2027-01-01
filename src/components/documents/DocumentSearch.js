@@ -689,10 +689,10 @@ const DocumentSearch = ({
                         style={{ marginBottom: 4 }}
                       />
                       <Space size="middle">
-                        <span style={{ fontSize: 12, color: '#8c8c8c' }}>
+                        <span style={{ fontSize: 12, color: '#616b78' }}>
                           Updated: {formatDate(item.updated_at)}
                         </span>
-                        <span style={{ fontSize: 12, color: '#8c8c8c' }}>
+                        <span style={{ fontSize: 12, color: '#616b78' }}>
                           By: {item.created_by?.name || item.created_by || 'Unknown'}
                         </span>
                         {item.tags && item.tags.length > 0 && (
@@ -735,7 +735,7 @@ const DocumentSearch = ({
                       />
                     </div>
                   </div>
-                  <div style={{ fontSize: 12, color: '#8c8c8c', marginBottom: 8 }}>
+                  <div style={{ fontSize: 12, color: '#616b78', marginBottom: 8 }}>
                     <div 
                       dangerouslySetInnerHTML={{ 
                         __html: item.description ? highlightText(String(item.description).substring(0, 100), query) + '...' : 'No description'
@@ -749,7 +749,7 @@ const DocumentSearch = ({
                       <Tag color="blue">{Math.round(item.score * 100)}%</Tag>
                     )}
                   </div>
-                  <div style={{ fontSize: 11, color: '#bfbfbf', marginTop: 8 }}>
+                  <div style={{ fontSize: 12, color: '#bfbfbf', marginTop: 8 }}>
                     {formatDate(item.updated_at)}
                   </div>
                 </Card>

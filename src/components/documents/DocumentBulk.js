@@ -455,7 +455,7 @@ const DocumentBulk = ({
         render: (title, record) => (
           <div>
             <div style={{ fontWeight: 500 }}>{title}</div>
-            <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+            <div style={{ fontSize: 12, color: '#616b78' }}>
               {record.module || 'General'}
             </div>
           </div>
@@ -930,7 +930,7 @@ const DocumentBulk = ({
               title="Selected" 
               value={selectedRowKeys.length} 
               prefix={<CheckCircleOutlined />}
-              valueStyle={{ color: '#1890ff' }}
+              valueStyle={{ color: '#1260cc' }}
             />
           </Card>
         </Col>

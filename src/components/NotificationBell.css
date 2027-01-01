@@ -39,7 +39,7 @@
   border-radius: 50%;
   width: 18px;
   height: 18px;
-  font-size: 11px;
+  font-size: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -126,7 +126,7 @@
 .notification-list .ant-empty {
   padding: 24px 16px;
   text-align: center;
-  color: #999;
+  color: #616b78;
   font-style: italic;
 }
 
@@ -174,8 +174,8 @@
 
 .notif-item small,
 .notification-item small {
-  color: #999;
-  font-size: 11px;
+  color: #616b78;
+  font-size: 12px;
 }
 
 /* Footer Styles */
@@ -254,7 +254,7 @@
   .notification-badge .ant-badge-count {
     width: 16px;
     height: 16px;
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 

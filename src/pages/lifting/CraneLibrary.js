@@ -82,7 +82,7 @@ function ZoneEditor({ cfg, setCfg, zone, disabled }) {
                   {ai.configuration && <div>Configuration on the page: <b>{ai.configuration}</b></div>}
                   {ai.units_note && <div>Units: {ai.units_note}</div>}
                   {[...ai.warnings, ...ai.problems].map((w) => <div key={w} style={{ color: '#b45309' }}>{w}</div>)}
-                  <pre style={{ maxHeight: 160, overflow: 'auto', fontSize: 11, background: '#f8fafc', padding: 6 }}>{ai.grid}</pre>
+                  <pre style={{ maxHeight: 160, overflow: 'auto', fontSize: 12, background: '#f8fafc', padding: 6 }}>{ai.grid}</pre>
                   <p className="lp-muted">{ai.note}</p>
                   <Button size="small" type="primary" onClick={() => { setText(ai.grid); setAi(null); }}>Put it in the box to check</Button>
                 </div>

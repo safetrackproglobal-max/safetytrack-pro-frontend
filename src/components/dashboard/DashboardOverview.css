@@ -8,7 +8,7 @@
 .dov-banner.dov-critical { background: #fff1f0; border-color: #ffa39e; }
 .dov-banner.dov-warning { background: #fffbe6; border-color: #ffe58f; }
 .dov-banner.dov-info { background: #e6f4ff; border-color: #91caff; }
-.dov-banner.dov-ok { background: #f6ffed; border-color: #b7eb8f; flex-direction: row; align-items: center; gap: 8px; color: #389e0d; }
+.dov-banner.dov-ok { background: #f6ffed; border-color: #b7eb8f; flex-direction: row; align-items: center; gap: 8px; color: #237804; }
 .dov-banner.dov-error { background: #fff2e8; border-color: #ffbb96; flex-direction: row; align-items: center; gap: 8px; }
 .dov-banner-head { display: flex; align-items: center; gap: 8px; }
 .dov-banner-head strong { flex: 1; font-size: 15px; }

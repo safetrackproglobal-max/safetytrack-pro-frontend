@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import Fold from '../components/Fold';
 import Seo from '../components/SEO';
 import YouTubeLite from '../components/YouTubeLite';
 import { SITE_URL, SOLUTIONS, SOLUTIONS_BY_SLUG, INDUSTRIES, COMPLIANCE_PAGES } from '../data/marketingPages';
@@ -294,14 +295,13 @@ export default function HomePage() {
           <h2 className="hm-h2">The whole platform</h2>
           <div className="hm-grid hm-3">
             {MODULE_GROUPS.map(([name, slugs]) => (
-              <div key={name}>
-                <h3 className="hm-group">{name}</h3>
+              <Fold key={name} title={name} headingClass="hm-group" count={slugs.length}>
                 <ul className="hm-modules">
                   {slugs.map((slug) => SOLUTIONS_BY_SLUG[slug]).filter(Boolean).map((m) => (
                     <li key={m.slug}><Link to={`/${m.slug}`}><strong>{m.name}</strong><span>{m.summary}</span></Link></li>
                   ))}
                 </ul>
-              </div>
+              </Fold>
             ))}
           </div>
         </div>
@@ -312,7 +312,7 @@ export default function HomePage() {
           <div className="hm-eyebrow">Industries</div>
           <h2 className="hm-h2">Tools for high-risk work</h2>
           <p className="hm-intro">Each one stops an unsafe step, not just records it.</p>
-          <div className="hm-grid hm-3">
+          <div className="hm-grid hm-3 hm-swipe">
             {INDUSTRY_TOOLS.map((t) => (
               <div className="hm-card hm-photo-card" key={t.slug}>
                 <div className="hm-photo" style={{ backgroundImage: `url(/img/home/${t.slug}.webp)` }} role="img" aria-label={`${t.name} work`}>
@@ -374,10 +374,9 @@ export default function HomePage() {
           <h2 className="hm-h2">Find any page</h2>
           <nav className="hm-dir" aria-label="All pages">
             {directory.map(([name, links]) => (
-              <div key={name}>
-                <h3>{name}</h3>
+              <Fold key={name} title={name} count={links.length}>
                 <ul>{links.map(([label, to]) => <li key={to}><Link to={to}>{label}</Link></li>)}</ul>
-              </div>
+              </Fold>
             ))}
           </nav>
         </div>

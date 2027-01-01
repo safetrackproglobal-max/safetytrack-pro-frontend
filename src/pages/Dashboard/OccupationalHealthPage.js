@@ -206,7 +206,7 @@ function UserDashboard() {
               title="My Documents"
               value={dashboardData.stats.documents}
               prefix={<FileTextOutlined style={{ color: '#1890ff' }} />}
-              valueStyle={{ color: '#1890ff' }}
+              valueStyle={{ color: '#1260cc' }}
             />
           </Card>
         </Col>
@@ -216,7 +216,7 @@ function UserDashboard() {
               title="My Incidents"
               value={dashboardData.stats.incidents}
               prefix={<AlertOutlined style={{ color: '#ff4d4f' }} />}
-              valueStyle={{ color: '#ff4d4f' }}
+              valueStyle={{ color: '#cf1322' }}
             />
           </Card>
         </Col>
@@ -226,7 +226,7 @@ function UserDashboard() {
               title="My Tasks"
               value={dashboardData.stats.tasks}
               prefix={<CheckCircleOutlined style={{ color: '#52c41a' }} />}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
             />
           </Card>
         </Col>
@@ -237,7 +237,7 @@ function UserDashboard() {
               value={dashboardData.stats.compliance}
               suffix="%"
               prefix={<SafetyCertificateOutlined style={{ color: '#52c41a' }} />}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
             />
           </Card>
         </Col>

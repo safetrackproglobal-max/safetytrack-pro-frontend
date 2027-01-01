@@ -55,7 +55,7 @@ function PricingPage(props) {
       id: 'free',
       name: 'Free Forever',
       icon: <UserOutlined />,
-      color: '#8c8c8c',
+      color: '#616b78',
       features: [
         // Mirrors PLANS['free'] in the backend — keep in sync
         'Basic AI document analysis',
@@ -1156,7 +1156,7 @@ function PricingPage(props) {
                     onClick={() => handleGetStarted('custom')}
                     loading={loading}
                     block
-                    style={{ background: '#fa8c16', borderColor: '#fa8c16' }}
+                    style={{ background: '#fa8c16', borderColor: '#fa8c16', color: '#1b1300' }}
                   >
                     Contact Sales
                   </Button>
@@ -1320,7 +1320,7 @@ function PricingPage(props) {
                         <Row gutter={[8, 8]}>
                           {Object.entries(planInfo.limits).slice(0, 4).map(([key, value]) => (
                             <Col span={12} key={key}>
-                              <div style={{ fontSize: '11px', color: '#666', textAlign: 'left' }}>
+                              <div style={{ fontSize: '13px', color: '#555', textAlign: 'left' }}>
                                 {key.replace(/([A-Z])/g, ' $1').toUpperCase()}:{' '}
                                 <strong>{value}</strong>
                               </div>
@@ -1368,7 +1368,7 @@ function PricingPage(props) {
                           size="large"
                           icon={<RocketOutlined />}
                           onClick={() => handleGetStarted('enterprise')}
-                          style={{ background: '#fa8c16', borderColor: '#fa8c16' }}
+                          style={{ background: '#fa8c16', borderColor: '#fa8c16', color: '#1b1300' }}
                         >
                           Get Enterprise
                         </Button>

@@ -115,7 +115,7 @@ export default function EsgStarter({ year }) {
         <Card key={t} size="small" title={<span style={{ color: c }}>{t}</span>} style={{ marginBottom: 10 }}>
           {rows.length ? (
             <Table size="small" pagination={false} rowKey="label" dataSource={rows} showHeader={false} columns={[
-              { dataIndex: 'label', render: (v, x) => <div>{v}{x.note ? <div style={{ fontSize: 11, color: '#888' }}>{x.note}</div> : null}</div> },
+              { dataIndex: 'label', render: (v, x) => <div>{v}{x.note ? <div style={{ fontSize: 12, color: '#888' }}>{x.note}</div> : null}</div> },
               { dataIndex: 'value', align: 'right', width: 160, render: (v, x) => <b>{fmt(v)} {x.unit}</b> },
               { dataIndex: 'source', width: 140, render: (v) => <Tag color={(SRC[v] || [])[1]}>{(SRC[v] || [v])[0]}</Tag> },
             ]} />

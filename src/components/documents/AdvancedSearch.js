@@ -518,12 +518,12 @@ const AdvancedSearch = ({
                     ? 'Describe what you\'re looking for...'
                     : 'Search across all documents... (Ctrl+K)'
               }
-              prefix={<SearchOutlined style={{ color: '#8c8c8c' }} />}
+              prefix={<SearchOutlined style={{ color: '#616b78' }} />}
               suffix={
                 <Space>
                   {(query || booleanQuery) && (
                     <CloseOutlined
-                      style={{ cursor: 'pointer', color: '#8c8c8c' }}
+                      style={{ cursor: 'pointer', color: '#616b78' }}
                       onClick={() => {
                         setQuery('');
                         setBooleanQuery('');
@@ -550,14 +550,14 @@ const AdvancedSearch = ({
         {/* Boolean Help */}
         {searchMode === 'boolean' && (
           <div className="boolean-help">
-            <Text type="secondary" style={{ fontSize: 11 }}>
+            <Text type="secondary" style={{ fontSize: 12 }}>
               Operators:
             </Text>
             <Space wrap size={[4, 4]}>
               {BOOLEAN_OPERATORS.map(op => (
                 <Tooltip key={op.symbol} title={op.description}>
                   <Tag
-                    style={{ cursor: 'pointer', fontSize: 11 }}
+                    style={{ cursor: 'pointer', fontSize: 12 }}
                     onClick={() => {
                       setBooleanQuery(prev => prev + ' ' + op.symbol);
                       inputRef.current?.focus();
@@ -726,24 +726,24 @@ const AdvancedSearch = ({
                 </div>
                 <Space size={[4, 4]} wrap>
                   {item.document_type && (
-                    <Tag color="blue" style={{ fontSize: 10 }}>
+                    <Tag color="blue" style={{ fontSize: 12 }}>
                       {item.document_type}
                     </Tag>
                   )}
                   {item.module && (
-                    <Tag style={{ fontSize: 10 }}>{item.module}</Tag>
+                    <Tag style={{ fontSize: 12 }}>{item.module}</Tag>
                   )}
                   {item.status && (
                     <Tag 
                       color={item.status === 'published' ? 'green' : 'default'}
-                      style={{ fontSize: 10 }}
+                      style={{ fontSize: 12 }}
                     >
                       {item.status}
                     </Tag>
                   )}
                   {item.score !== undefined && (
                     <Tooltip title="Relevance score">
-                      <Tag color="orange" style={{ fontSize: 10 }}>
+                      <Tag color="orange" style={{ fontSize: 12 }}>
                         {Math.round(item.score * 100)}%
                       </Tag>
                     </Tooltip>
@@ -800,7 +800,7 @@ const AdvancedSearch = ({
               </div>
             )}
             
-            <Space split={<Divider type="vertical" />} style={{ fontSize: 11, color: '#8c8c8c' }}>
+            <Space split={<Divider type="vertical" />} style={{ fontSize: 12, color: '#616b78' }}>
               <span><UserOutlined /> {item.created_by_name || 'Unknown'}</span>
               <span><CalendarOutlined /> {formatDate(item.updated_at)}</span>
               <span>{formatFileSize(item.file_size)}</span>
@@ -928,12 +928,12 @@ const AdvancedSearch = ({
                 <div style={{ fontWeight: 500, marginBottom: 4 }}>
                   {highlightText(item.title, query)}
                 </div>
-                <div style={{ fontSize: 11, color: '#8c8c8c', marginBottom: 8 }}>
+                <div style={{ fontSize: 12, color: '#616b78', marginBottom: 8 }}>
                   {item.module} • {formatDate(item.updated_at)}
                 </div>
                 <Space size={[4, 4]} wrap>
                   {item.document_type && (
-                    <Tag color="blue" style={{ fontSize: 10 }}>{item.document_type}</Tag>
+                    <Tag color="blue" style={{ fontSize: 12 }}>{item.document_type}</Tag>
                   )}
                 </Space>
               </Card>
@@ -1379,7 +1379,7 @@ const AdvancedSearch = ({
                           </a>
                         }
                         description={
-                          <Text type="secondary" style={{ fontSize: 11 }}>
+                          <Text type="secondary" style={{ fontSize: 12 }}>
                             {saved.query || 'No query'}
                           </Text>
                         }

@@ -65,7 +65,7 @@ const { TextArea } = Input;
 const DOCUMENT_TYPES = {
   general: { label: 'General Document', icon: <FileTextOutlined />, color: '#1890ff' },
   report: { label: 'Report', icon: <FileTextOutlined />, color: '#1890ff' },
-  policy: { label: 'Policy/Procedure', icon: <SafetyCertificateOutlined />, color: '#faad14' },
+  policy: { label: 'Policy/Procedure', icon: <SafetyCertificateOutlined />, color: '#ad6800' },
   record: { label: 'Record/Log', icon: <HistoryOutlined />, color: '#722ed1' },
   contract: { label: 'Contract/Agreement', icon: <FileTextOutlined />, color: '#1890ff' },
   inspection: { label: 'Inspection Report', icon: <ScanOutlined />, color: '#faad14' },
@@ -325,7 +325,7 @@ const ApprovalChain = ({
             title="Pending Approvals"
             value={pendingApprovals.length}
             prefix={<ClockCircleOutlined />}
-            valueStyle={{ color: '#faad14' }}
+            valueStyle={{ color: '#874d00' }}
           />
         </Card>
       </Col>
@@ -335,7 +335,7 @@ const ApprovalChain = ({
             title="Active Chains"
             value={chains.filter(c => c.is_active).length}
             prefix={<CheckCircleOutlined />}
-            valueStyle={{ color: '#52c41a' }}
+            valueStyle={{ color: '#237804' }}
           />
         </Card>
       </Col>
@@ -345,7 +345,7 @@ const ApprovalChain = ({
             title="Default Chains"
             value={chains.filter(c => c.is_default).length}
             prefix={<StarOutlined />}
-            valueStyle={{ color: '#faad14' }}
+            valueStyle={{ color: '#874d00' }}
           />
         </Card>
       </Col>
@@ -412,7 +412,7 @@ const ApprovalChain = ({
                 description={
                   <div>
                     <div>{chain.description}</div>
-                    <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       {chain.steps_count || 0} steps • 
                       Created: {formatDate(chain.created_at)}
                     </div>
@@ -486,7 +486,7 @@ const ApprovalChain = ({
                 description={
                   <div>
                     <div>Chain: {approval.chain_name}</div>
-                    <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       Progress: {approval.progress || 0}% • 
                       Steps: {(approval.current_step || 0) + 1}/{approval.total_steps || 1}
                     </div>
@@ -783,7 +783,7 @@ const ApprovalChain = ({
                   description={
                     <div>
                       <div>{step.step_name}</div>
-                      <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                      <div style={{ fontSize: 12, color: '#616b78' }}>
                         {getStepStatusTag(step.status)}
                         {step.assigned_to_name && ` • Assigned to: ${step.assigned_to_name}`}
                         {step.completed_at && ` • Completed: ${formatDate(step.completed_at)}`}
@@ -968,7 +968,7 @@ const ApprovalChain = ({
                     <div>
                       <strong>Step {step.step_number || index + 1}: {step.name}</strong>
                       {step.description && (
-                        <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                        <div style={{ fontSize: 12, color: '#616b78' }}>
                           {step.description}
                         </div>
                       )}

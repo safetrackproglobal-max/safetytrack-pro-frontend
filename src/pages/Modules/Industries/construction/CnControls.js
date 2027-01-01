@@ -144,8 +144,8 @@ export const DigPermits = () => {
             { title: 'Where / work', render: (_, p) => <div><Text strong>{p.location}</Text><div><Text type="secondary" style={{ fontSize: 12 }}>{p.work}</Text></div></div> },
             { title: 'Services', render: (_, p) => <Space size={2} wrap>{p.services.map((s, i) => <Tag key={i} color={s.marked ? 'green' : 'red'}>{d.services[s.type]}</Tag>)}</Space> },
             { title: 'Overhead line', render: (_, p) => (p.overhead ? `${p.ohl_kv ?? '?'} kV · keep ${p.ohl_clear_m ?? '?'} m (min ${p.ohl_min_m ?? '-'} m)` : '-') },
-            { title: 'Status', render: (_, p) => <div><Tag color={SC[p.status]}>{p.status}</Tag>{p.valid_to && p.status === 'issued' && <div style={{ fontSize: 11 }}>until {dayjs(p.valid_to).format('D MMM HH:mm')}</div>}
-              {p.problems?.length > 0 && <div style={{ fontSize: 11 }}><Text type="warning">{p.problems.length} to fix</Text></div>}</div> },
+            { title: 'Status', render: (_, p) => <div><Tag color={SC[p.status]}>{p.status}</Tag>{p.valid_to && p.status === 'issued' && <div style={{ fontSize: 12 }}>until {dayjs(p.valid_to).format('D MMM HH:mm')}</div>}
+              {p.problems?.length > 0 && <div style={{ fontSize: 12 }}><Text type="warning">{p.problems.length} to fix</Text></div>}</div> },
             { title: '', render: (_, p) => <Space>
               {p.status === 'draft' && <Button size="small" onClick={() => { f.setFieldsValue({ ...p, scan_on: p.scan_on ? dayjs(p.scan_on) : null }); setEdit(p); }}>Edit</Button>}
               {p.status === 'draft' && <Button size="small" type="primary" onClick={() => act(p, 'issue', { hours: 24 })}>Issue (24 h)</Button>}

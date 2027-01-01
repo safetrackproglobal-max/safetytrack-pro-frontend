@@ -59,7 +59,7 @@ export function EsgDisclosures({ year }) {
               { title: 'Code', dataIndex: 'dr', width: 80 },
               { title: 'Disclosure requirement', dataIndex: 'title', render: (v, r) => <div>{v}{r.where && <div><Text type="secondary" style={{ fontSize: 12 }}>In SafeTrack: {r.link ? <Link to={r.link}>{r.where}</Link> : r.where}</Text></div>}
                 {r.figures.length > 0 && <div><Text type="secondary" style={{ fontSize: 12 }}>Figures: {r.figures.join('; ')}</Text></div>}
-                {r.related?.length > 0 && <div><Space size={2} wrap>{r.related.map((c) => <Tag key={c} style={{ fontSize: 10 }} color={c.startsWith('GRI') ? 'green' : 'blue'}>{c}</Tag>)}<Text type="secondary" style={{ fontSize: 11 }}>related</Text></Space></div>}</div> },
+                {r.related?.length > 0 && <div><Space size={2} wrap>{r.related.map((c) => <Tag key={c} style={{ fontSize: 12 }} color={c.startsWith('GRI') ? 'green' : 'blue'}>{c}</Tag>)}<Text type="secondary" style={{ fontSize: 12 }}>related</Text></Space></div>}</div> },
               { title: 'Evidence', dataIndex: 'evidence', width: 170, render: (v) => <Tag color={EV[v][0]}>{EV[v][1]}</Tag> },
               { title: 'Status', key: 's', width: 200, render: (_, r) => <div><Tag color={ST[r.status][0]}>{ST[r.status][1]}</Tag>{r.owner && <Text type="secondary" style={{ fontSize: 12 }}> {r.owner}</Text>}
                 {r.due_date && <div><Text type={r.overdue ? 'danger' : 'secondary'} style={{ fontSize: 12 }}>Due {r.due_date}{r.overdue ? ' (overdue)' : ''}</Text></div>}
@@ -387,8 +387,8 @@ export function EsgScenarios() {
             { title: 'Prices', key: 'p', render: (_, s) => Object.entries(s.prices).map(([y, p]) => `${y}: ${p}`).join(', ') + ` ${s.currency}/t` },
             { title: 'Charged', dataIndex: 'free_pct', render: (v) => `${100 - (v || 0)}%` },
             { title: 'Cost with your plan (total)', key: 't', render: (_, s) => `${s.currency} ${fmt(s.total_plan, 0)}` },
-            { title: 'Saved by your plan', key: 'sv', render: (_, s) => <div>{s.currency} {fmt(s.saved_by_plan, 0)}{s.saved_note && <div><Text type="secondary" style={{ fontSize: 11 }}>{s.saved_note}</Text></div>}</div> },
-            { title: 'Peak year', key: 'pk', render: (_, s) => (s.peak_year ? <div>{s.peak_year}: {s.currency} {fmt(s.peak_cost, 0)}<div><Text type="secondary" style={{ fontSize: 11 }}>{[s.peak_pct_ebitda != null && `${s.peak_pct_ebitda}% of EBITDA`, s.peak_pct_revenue != null && `${s.peak_pct_revenue}% of revenue`].filter(Boolean).join(' · ') || 'Add revenue / EBITDA (Scope 2 & energy tab) for the share'}</Text></div></div> : '-') },
+            { title: 'Saved by your plan', key: 'sv', render: (_, s) => <div>{s.currency} {fmt(s.saved_by_plan, 0)}{s.saved_note && <div><Text type="secondary" style={{ fontSize: 12 }}>{s.saved_note}</Text></div>}</div> },
+            { title: 'Peak year', key: 'pk', render: (_, s) => (s.peak_year ? <div>{s.peak_year}: {s.currency} {fmt(s.peak_cost, 0)}<div><Text type="secondary" style={{ fontSize: 12 }}>{[s.peak_pct_ebitda != null && `${s.peak_pct_ebitda}% of EBITDA`, s.peak_pct_revenue != null && `${s.peak_pct_revenue}% of revenue`].filter(Boolean).join(' · ') || 'Add revenue / EBITDA (Scope 2 & energy tab) for the share'}</Text></div></div> : '-') },
             { title: '', key: 'x', render: (_, s) => <Button size="small" danger onClick={() => del(s.id)}>Remove</Button> }]} />
         {chart.length > 0 && <div style={{ width: '100%', height: 240 }} role="img" aria-label="Carbon cost per year by scenario, with your decarbonisation plan">
           <ResponsiveContainer><BarChart data={chart} margin={{ top: 6, right: 12, left: 0, bottom: 0 }}>

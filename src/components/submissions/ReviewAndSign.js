@@ -258,7 +258,7 @@ function ReviewAndSign({ submissionId }) {
                     style={{ left: m.x * scale, top: m.y * scale, width: m.w * scale, height: m.h * scale }}
                     title="Drag to move · drag the corner to resize">
                     <span className="rv-mark-label">{kind === 'signature' ? 'Your signature' : 'Your stamp'}</span>
-                    {img ? <img src={img} alt="" /> : <Text type="secondary" style={{ fontSize: 11, padding: 4, display: 'block' }}>{kind === 'signature' ? 'Signature goes here' : 'Stamp goes here'}</Text>}
+                    {img ? <img src={img} alt="" /> : <Text type="secondary" style={{ fontSize: 12, padding: 4, display: 'block' }}>{kind === 'signature' ? 'Signature goes here' : 'Stamp goes here'}</Text>}
                     <span className="rv-mark-handle" onPointerDown={startDrag(kind, 'resize')} />
                   </div>
                 );

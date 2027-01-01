@@ -799,11 +799,11 @@ const MediaUploadSection = ({
                     }
                     description={
                       <Space direction="vertical" size={0}>
-                        <Text type="secondary" style={{ fontSize: '11px' }}>
+                        <Text type="secondary" style={{ fontSize: '12px' }}>
                           {formatFileSize(file.size)}
                         </Text>
                         {file.type && (
-                          <Tag style={{ fontSize: '10px' }}>
+                          <Tag style={{ fontSize: '12px' }}>
                             {file.type.split('/')[0]}
                           </Tag>
                         )}
@@ -996,10 +996,10 @@ const IncidentDetailsModal = ({
                         }
                         description={
                           <Space direction="vertical" size={0}>
-                            <Text type="secondary" style={{ fontSize: '11px' }}>
+                            <Text type="secondary" style={{ fontSize: '12px' }}>
                               {file.size ? `${(file.size / 1024).toFixed(1)} KB` : 'Unknown size'}
                             </Text>
-                            {file.type && <Tag style={{ fontSize: '10px' }}>{file.type.split('/')[0]}</Tag>}
+                            {file.type && <Tag style={{ fontSize: '12px' }}>{file.type.split('/')[0]}</Tag>}
                           </Space>
                         }
                       />
@@ -1160,7 +1160,7 @@ const StatusUpdateModal = ({ visible, incident, onClose, onUpdate, isSuperAdmin,
               <Option key={value} value={value} disabled={isAdminUser && !isValid && false}>
                 <Tag color={config.color}>{config.icon} {config.label}</Tag>
                 {isAdminUser && !isValid && (
-                  <span style={{ color: '#999', fontSize: '11px', marginLeft: '8px' }}>
+                  <span style={{ color: '#616b78', fontSize: '12px', marginLeft: '8px' }}>
                     (normally not allowed)
                   </span>
                 )}
@@ -1697,28 +1697,28 @@ const IncidentDashboard = ({ showIncidentModal, filterKey, setFilterKey }) => {
       <Row gutter={[16, 16]} style={{ marginBottom: '24px' }}>
         <Col xs={24} sm={12} md={6}>
           <Card hoverable onClick={() => applyFilter('all')} style={{ cursor: 'pointer', border: selectedFilter === 'all' ? '3px solid #1890ff' : '1px solid #f0f0f0' }}>
-            <Statistic title={<Space><AlertOutlined /> Total Incidents <Badge count={stats.total} style={{ backgroundColor: '#1890ff' }} /></Space>} value={stats.total} valueStyle={{ color: '#1890ff' }} />
-            <div style={{ marginTop: 8, fontSize: 12, color: '#999' }}>Click to view all</div>
+            <Statistic title={<Space><AlertOutlined /> Total Incidents <Badge count={stats.total} style={{ backgroundColor: '#1890ff' }} /></Space>} value={stats.total} valueStyle={{ color: '#1260cc' }} />
+            <div style={{ marginTop: 8, fontSize: 12, color: '#616b78' }}>Click to view all</div>
           </Card>
         </Col>
         <Col xs={24} sm={12} md={6}>
           <Card hoverable onClick={() => applyFilter('critical')} style={{ cursor: 'pointer', border: selectedFilter === 'critical' ? '3px solid #f5222d' : '1px solid #f0f0f0' }}>
             <Statistic title={<Space><span style={{ color: '#f5222d' }}>🚨</span> Critical/High <Badge count={stats.critical + stats.high} style={{ backgroundColor: '#f5222d' }} /></Space>} value={stats.critical + stats.high} suffix={`/ ${stats.total}`} valueStyle={{ color: '#f5222d' }} />
             <Progress percent={criticalHighPercent} strokeColor="#f5222d" size="small" showInfo={false} />
-            <div style={{ marginTop: 8, fontSize: 12, color: '#999' }}>Click to view critical & high incidents</div>
+            <div style={{ marginTop: 8, fontSize: 12, color: '#616b78' }}>Click to view critical & high incidents</div>
           </Card>
         </Col>
         <Col xs={24} sm={12} md={6}>
           <Card hoverable onClick={() => applyFilter('resolved')} style={{ cursor: 'pointer', border: selectedFilter === 'resolved' ? '3px solid #52c41a' : '1px solid #f0f0f0' }}>
-            <Statistic title={<Space><CheckCircleOutlined /> Resolved <Badge count={stats.resolved} style={{ backgroundColor: '#52c41a' }} /></Space>} value={stats.resolved} suffix={`/ ${stats.total}`} valueStyle={{ color: '#52c41a' }} />
+            <Statistic title={<Space><CheckCircleOutlined /> Resolved <Badge count={stats.resolved} style={{ backgroundColor: '#52c41a' }} /></Space>} value={stats.resolved} suffix={`/ ${stats.total}`} valueStyle={{ color: '#237804' }} />
             <Progress percent={resolvedPercent} strokeColor="#52c41a" size="small" showInfo={false} />
-            <div style={{ marginTop: 8, fontSize: 12, color: '#999' }}>Click to view resolved incidents</div>
+            <div style={{ marginTop: 8, fontSize: 12, color: '#616b78' }}>Click to view resolved incidents</div>
           </Card>
         </Col>
         <Col xs={24} sm={12} md={6}>
           <Card hoverable onClick={() => applyFilter('pending')} style={{ cursor: 'pointer', border: selectedFilter === 'pending' ? '3px solid #faad14' : '1px solid #f0f0f0' }}>
-            <Statistic title={<Space><ClockCircleOutlined /> Pending Review <Badge count={stats.pending} style={{ backgroundColor: '#faad14' }} /></Space>} value={stats.pending} suffix={`/ ${stats.total}`} valueStyle={{ color: '#faad14' }} />
-            <div style={{ marginTop: 8, fontSize: 12, color: '#999' }}>Click to view pending incidents</div>
+            <Statistic title={<Space><ClockCircleOutlined /> Pending Review <Badge count={stats.pending} style={{ backgroundColor: '#faad14' }} /></Space>} value={stats.pending} suffix={`/ ${stats.total}`} valueStyle={{ color: '#874d00' }} />
+            <div style={{ marginTop: 8, fontSize: 12, color: '#616b78' }}>Click to view pending incidents</div>
           </Card>
         </Col>
       </Row>
@@ -1791,7 +1791,7 @@ const IncidentDashboard = ({ showIncidentModal, filterKey, setFilterKey }) => {
                   <div style={{ fontSize: '24px' }}>{config.icon}</div>
                   <Text strong>{config.label}</Text><br />
                   <Badge count={count} style={{ backgroundColor: config.color, marginTop: '4px' }} />
-                  <div style={{ fontSize: '11px', color: '#999', marginTop: '4px' }}>{config.description}</div>
+                  <div style={{ fontSize: '12px', color: '#616b78', marginTop: '4px' }}>{config.description}</div>
                 </Card>
               </Col>
             );

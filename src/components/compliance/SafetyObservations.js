@@ -467,7 +467,7 @@ const SafetyObservations = ({
       render: (text, record) => (
         <Space direction="vertical" size={0}>
           <Text strong>{text}</Text>
-          <Text type="secondary" style={{ fontSize: 11 }}>
+          <Text type="secondary" style={{ fontSize: 12 }}>
             {record.location} • {record.department}
           </Text>
         </Space>
@@ -600,17 +600,17 @@ const SafetyObservations = ({
       <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
         <Col xs={12} sm={8} md={6} lg={4}>
           <Card size="small">
-            <Statistic title="Total" value={statsData.total} prefix={<EyeOutlined />} valueStyle={{ color: '#1890ff' }} />
+            <Statistic title="Total" value={statsData.total} prefix={<EyeOutlined />} valueStyle={{ color: '#1260cc' }} />
           </Card>
         </Col>
         <Col xs={12} sm={8} md={6} lg={4}>
           <Card size="small">
-            <Statistic title="Positive" value={statsData.positive} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#52c41a' }} />
+            <Statistic title="Positive" value={statsData.positive} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#237804' }} />
           </Card>
         </Col>
         <Col xs={12} sm={8} md={6} lg={4}>
           <Card size="small">
-            <Statistic title="At-Risk" value={statsData.negative} prefix={<WarningOutlined />} valueStyle={{ color: '#faad14' }} />
+            <Statistic title="At-Risk" value={statsData.negative} prefix={<WarningOutlined />} valueStyle={{ color: '#874d00' }} />
           </Card>
         </Col>
         <Col xs={12} sm={8} md={6} lg={4}>
@@ -620,7 +620,7 @@ const SafetyObservations = ({
         </Col>
         <Col xs={12} sm={8} md={6} lg={4}>
           <Card size="small">
-            <Statistic title="Closed" value={statsData.closed} prefix={<CheckOutlined />} valueStyle={{ color: '#52c41a' }} />
+            <Statistic title="Closed" value={statsData.closed} prefix={<CheckOutlined />} valueStyle={{ color: '#237804' }} />
           </Card>
         </Col>
         <Col xs={12} sm={8} md={6} lg={4}>
@@ -659,7 +659,7 @@ const SafetyObservations = ({
             />
           </Col>
           <Col span={4}>
-            <Text type="secondary" style={{ fontSize: 11 }}>Higher is better</Text>
+            <Text type="secondary" style={{ fontSize: 12 }}>Higher is better</Text>
           </Col>
         </Row>
       </Card>
@@ -873,7 +873,7 @@ const SafetyObservations = ({
                           <Text type="secondary">{o.title}</Text>
                           <Space>
                             <Tag color="gold">+{o.points_awarded || o.points || 10} points</Tag>
-                            <Text type="secondary" style={{ fontSize: 11 }}>
+                            <Text type="secondary" style={{ fontSize: 12 }}>
                               {dayjs(o.date_observed || o.date).fromNow()}
                             </Text>
                           </Space>

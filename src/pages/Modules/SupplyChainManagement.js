@@ -753,7 +753,7 @@ function SupplyChainManagement() {
               value={analytics.onTimeDelivery}
               suffix="%"
               prefix={<TruckOutlined />}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
             />
           </Card>
         </Col>
@@ -763,7 +763,7 @@ function SupplyChainManagement() {
               title="Inventory Turnover"
               value={analytics.inventoryTurnover}
               prefix={<ShoppingOutlined />}
-              valueStyle={{ color: '#1890ff' }}
+              valueStyle={{ color: '#1260cc' }}
             />
           </Card>
         </Col>
@@ -774,7 +774,7 @@ function SupplyChainManagement() {
               value={analytics.supplierCompliance}
               suffix="%"
               prefix={<SafetyCertificateOutlined />}
-              valueStyle={{ color: '#fa8c16' }}
+              valueStyle={{ color: '#ad4e00' }}
             />
           </Card>
         </Col>

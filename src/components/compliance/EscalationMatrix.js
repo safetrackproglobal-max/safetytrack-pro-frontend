@@ -379,7 +379,7 @@ const EscalationMatrix = ({ incidents = [], onEscalate }) => {
                   value={rules.filter(r => r.enabled).length}
                   suffix={`/ ${rules.length}`}
                   prefix={<SettingOutlined />}
-                  valueStyle={{ color: '#52c41a' }}
+                  valueStyle={{ color: '#237804' }}
                 />
               </Card>
             </Col>
@@ -401,7 +401,7 @@ const EscalationMatrix = ({ incidents = [], onEscalate }) => {
                     dayjs(l.escalated_at || l.escalatedAt).isSame(dayjs(), 'day')
                   ).length}
                   prefix={<ThunderboltOutlined />}
-                  valueStyle={{ color: '#1890ff' }}
+                  valueStyle={{ color: '#1260cc' }}
                 />
               </Card>
             </Col>
@@ -501,7 +501,7 @@ const EscalationMatrix = ({ incidents = [], onEscalate }) => {
                     render: (text, record) => (
                       <Space direction="vertical" size={0}>
                         <Text strong>{text}</Text>
-                        <Text type="secondary" style={{ fontSize: 11 }}>
+                        <Text type="secondary" style={{ fontSize: 12 }}>
                           {record.description}
                         </Text>
                       </Space>
@@ -1029,14 +1029,14 @@ const EscalationMatrix = ({ incidents = [], onEscalate }) => {
                 <Statistic 
                   title="Matching Incidents" 
                   value={testResult.matchCount}
-                  valueStyle={{ color: '#1890ff' }}
+                  valueStyle={{ color: '#1260cc' }}
                 />
               </Col>
               <Col span={12}>
                 <Statistic 
                   title="Actions to Execute" 
                   value={testResult.actionsCount}
-                  valueStyle={{ color: '#52c41a' }}
+                  valueStyle={{ color: '#237804' }}
                 />
               </Col>
             </Row>

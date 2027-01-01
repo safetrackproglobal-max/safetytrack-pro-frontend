@@ -38,7 +38,7 @@
 
 .document-analytics .stat-card .ant-statistic-title {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
   white-space: nowrap;
 }
 
@@ -131,7 +131,7 @@
   }
   
   .document-analytics .stat-card .ant-statistic-title {
-    font-size: 10px;
+    font-size: 12px;
   }
   
   .document-analytics .stat-card .ant-statistic-content {

@@ -604,7 +604,7 @@ const PaymentVerification = () => {
             <Statistic
               title="Pending"
               value={stats.pending}
-              valueStyle={{ color: '#faad14' }}
+              valueStyle={{ color: '#874d00' }}
               prefix={<ClockCircleOutlined />}
             />
           </Card>
@@ -614,7 +614,7 @@ const PaymentVerification = () => {
             <Statistic
               title="Verified"
               value={stats.verified}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
               prefix={<CheckCircleOutlined />}
             />
           </Card>
@@ -624,7 +624,7 @@ const PaymentVerification = () => {
             <Statistic
               title="Total Amount"
               value={stats.totalAmount}
-              valueStyle={{ color: '#1890ff' }}
+              valueStyle={{ color: '#1260cc' }}
               prefix={<DollarOutlined />}
               suffix="USD"
             />

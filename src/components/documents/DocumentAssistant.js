@@ -92,7 +92,7 @@ const SUGGESTED_PROMPTS = [
 const MESSAGE_TYPES = {
   user: { color: '#1890ff', icon: <UserOutlined /> },
   assistant: { color: '#52c41a', icon: <RobotOutlined /> },
-  system: { color: '#8c8c8c', icon: <InfoCircleOutlined /> },
+  system: { color: '#616b78', icon: <InfoCircleOutlined /> },
   error: { color: '#f5222d', icon: <WarningOutlined /> }
 };
 
@@ -520,11 +520,11 @@ const DocumentAssistant = ({
               <Text strong style={{ fontSize: 13 }}>
                 {isUser ? 'You' : isAssistant ? 'Assistant' : 'System'}
               </Text>
-              <Text type="secondary" style={{ fontSize: 11 }}>
+              <Text type="secondary" style={{ fontSize: 12 }}>
                 {formatTime(message.timestamp)}
               </Text>
               {message.streaming && (
-                <Tag color="processing" style={{ fontSize: 10 }}>
+                <Tag color="processing" style={{ fontSize: 12 }}>
                   <SyncOutlined spin /> Generating
                 </Tag>
               )}
@@ -559,7 +559,7 @@ const DocumentAssistant = ({
           {/* Sources */}
           {showSources && message.sources && message.sources.length > 0 && (
             <div className="message-sources">
-              <Text type="secondary" style={{ fontSize: 11 }}>
+              <Text type="secondary" style={{ fontSize: 12 }}>
                 <PaperClipOutlined /> Sources:
               </Text>
               <Space wrap size={[4, 4]} style={{ marginTop: 4 }}>
@@ -570,7 +570,7 @@ const DocumentAssistant = ({
                   >
                     <Tag 
                       color="blue" 
-                      style={{ cursor: 'pointer', fontSize: 11 }}
+                      style={{ cursor: 'pointer', fontSize: 12 }}
                       onClick={() => {
                         if (onDocumentSelect) {
                           onDocumentSelect(source.document_id);
@@ -732,7 +732,7 @@ const DocumentAssistant = ({
     return (
       <div className="attached-documents">
         <Space wrap size={[4, 4]}>
-          <Text type="secondary" style={{ fontSize: 11 }}>
+          <Text type="secondary" style={{ fontSize: 12 }}>
             <PaperClipOutlined /> Context:
           </Text>
           {attachedDocuments.map(doc => (
@@ -741,7 +741,7 @@ const DocumentAssistant = ({
               closable
               onClose={() => handleRemoveAttachment(doc.id)}
               color="blue"
-              style={{ fontSize: 11 }}
+              style={{ fontSize: 12 }}
             >
               {doc.title}
             </Tag>
@@ -751,7 +751,7 @@ const DocumentAssistant = ({
             size="small"
             icon={<PlusOutlined />}
             onClick={() => setDocumentPickerVisible(true)}
-            style={{ padding: 0, fontSize: 11 }}
+            style={{ padding: 0, fontSize: 12 }}
           >
             Add
           </Button>
@@ -812,7 +812,7 @@ const DocumentAssistant = ({
       </div>
       
       <div className="input-footer">
-        <Text type="secondary" style={{ fontSize: 10 }}>
+        <Text type="secondary" style={{ fontSize: 12 }}>
           Press Enter to send, Shift+Enter for new line
         </Text>
       </div>
@@ -842,7 +842,7 @@ const DocumentAssistant = ({
         />
       </div>
       
-      <Text type="secondary" style={{ fontSize: 11, marginBottom: 8, display: 'block' }}>
+      <Text type="secondary" style={{ fontSize: 12, marginBottom: 8, display: 'block' }}>
         Recent Conversations
       </Text>
       
@@ -885,7 +885,7 @@ const DocumentAssistant = ({
                 </span>
               }
               description={
-                <Text type="secondary" style={{ fontSize: 10 }}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
                   {conv.message_count} messages
                 </Text>
               }
@@ -1033,7 +1033,7 @@ const DocumentAssistant = ({
               />
               <div>
                 <Title level={5} style={{ margin: 0 }}>Document Assistant</Title>
-                <Text type="secondary" style={{ fontSize: 11 }}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
                   AI-powered document Q&A and analysis
                 </Text>
               </div>

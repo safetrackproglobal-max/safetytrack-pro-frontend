@@ -46,7 +46,7 @@
 
 .terms-page-subtitle {
   font-size: 16px;
-  color: #64748b;
+  color: #52607a;
   margin: 0 0 24px 0;
 }
 
@@ -284,9 +284,9 @@ a.terms-contact-item:hover {
 }
 
 .terms-contact-item .contact-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  color: #94a3b8;
+  color: #5b6b80;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -347,7 +347,7 @@ a.terms-contact-item:hover {
 
 .privacy-subtitle {
   font-size: 14px;
-  color: #64748b;
+  color: #52607a;
   margin: 0;
 }
 
@@ -407,7 +407,7 @@ a.terms-contact-item:hover {
 
 .privacy-highlight p {
   font-size: 13px;
-  color: #64748b;
+  color: #52607a;
   margin: 0;
   line-height: 1.6;
 }
@@ -445,14 +445,14 @@ a.terms-contact-item:hover {
 
 .terms-footer-note p {
   font-size: 14px;
-  color: #64748b;
+  color: #52607a;
   margin: 0 0 12px 0;
   line-height: 1.6;
 }
 
 .terms-copyright {
   font-size: 12px !important;
-  color: #94a3b8 !important;
+  color: #5b6b80 !important;
   margin: 0 !important;
 }
 

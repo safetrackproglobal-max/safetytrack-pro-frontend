@@ -318,7 +318,7 @@ export default function SatellitePage({ embedded = false }) {
                   <Text strong>Send to ESG data ({site.esg.year})</Text>
                   <div style={{ fontSize: 12 }}>{site.esg.items.length ? site.esg.items.map((i) => <div key={i.metric_key}>{i.label}: <b>{fmt(i.value)} ha</b> ({i.period})</div>)
                     : <Text type="secondary">No satellite figures for {site.esg.year}.</Text>}</div>
-                  <Text type="secondary" style={{ fontSize: 11 }}>{site.esg.note}</Text>
+                  <Text type="secondary" style={{ fontSize: 12 }}>{site.esg.note}</Text>
                   <Space style={{ marginTop: 6 }}>
                     <Select size="small" value={esgYear} onChange={setEsgYear} options={[0, 1, 2].map((k) => new Date().getFullYear() - k).map((y) => ({ value: y, label: y }))} />
                     <Popconfirm title="Add these satellite figures to the ESG data register? Check them on the ground first." onConfirm={toEsg} disabled={!site.esg.items.length}><Button size="small" icon={<SendOutlined />} disabled={!site.esg.items.length}>Send</Button></Popconfirm>

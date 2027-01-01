@@ -412,7 +412,7 @@ const DocumentReview = ({
             title="Current"
             value={reviewStats.current || 0}
             prefix={<CheckCircleFilled />}
-            valueStyle={{ color: '#52c41a' }}
+            valueStyle={{ color: '#237804' }}
           />
         </Card>
       </Col>
@@ -422,7 +422,7 @@ const DocumentReview = ({
             title="Pending Review"
             value={reviewStats.pending || 0}
             prefix={<ClockCircleFilled />}
-            valueStyle={{ color: '#faad14' }}
+            valueStyle={{ color: '#874d00' }}
           />
         </Card>
       </Col>
@@ -442,7 +442,7 @@ const DocumentReview = ({
             title="Never Reviewed"
             value={reviewStats.never_reviewed || 0}
             prefix={<InfoCircleOutlined />}
-            valueStyle={{ color: '#8c8c8c' }}
+            valueStyle={{ color: '#616b78' }}
           />
         </Card>
       </Col>
@@ -538,7 +538,7 @@ const DocumentReview = ({
             <FileTextOutlined style={{ color: '#1890ff', fontSize: 18 }} />
             <div>
               <div style={{ fontWeight: 500 }}>{title}</div>
-              <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+              <div style={{ fontSize: 12, color: '#616b78' }}>
                 {record.module} • {record.document_type}
               </div>
             </div>
@@ -814,7 +814,7 @@ const DocumentReview = ({
                       <Text>{item.comment}</Text>
                     </div>
                   )}
-                  <div style={{ fontSize: 12, color: '#8c8c8c', marginTop: 4 }}>
+                  <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
                     {item.created_at && new Date(item.created_at).toLocaleString()}
                   </div>
                 </div>

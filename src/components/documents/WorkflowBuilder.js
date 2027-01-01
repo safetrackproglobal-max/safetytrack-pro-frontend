@@ -111,7 +111,7 @@ const NODE_TYPES = {
   delay: {
     label: 'Delay',
     icon: <ClockCircleOutlined />,
-    color: '#8c8c8c',
+    color: '#616b78',
     bgColor: '#fafafa',
     borderColor: '#d9d9d9'
   }
@@ -672,18 +672,18 @@ const WorkflowBuilder = ({
         </div>
         <div className="node-body">
           {node.type === 'approval' && (
-            <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+            <div style={{ fontSize: 12, color: '#616b78' }}>
               {node.config?.assignees?.length || 0} assignee(s)
               {node.config?.timeout_days && ` • ${node.config.timeout_days}d timeout`}
             </div>
           )}
           {node.type === 'condition' && (
-            <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+            <div style={{ fontSize: 12, color: '#616b78' }}>
               IF {node.config?.field} {node.config?.operator} {node.config?.value}
             </div>
           )}
           {node.type === 'delay' && (
-            <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+            <div style={{ fontSize: 12, color: '#616b78' }}>
               Wait {node.config?.duration} {node.config?.duration_unit}
             </div>
           )}
@@ -848,7 +848,7 @@ const WorkflowBuilder = ({
               <span style={{ color: config.color, fontSize: 18 }}>
                 {config.icon}
               </span>
-              <span style={{ fontSize: 11 }}>{config.label}</span>
+              <span style={{ fontSize: 12 }}>{config.label}</span>
             </div>
           </Tooltip>
         ))}
@@ -1047,7 +1047,7 @@ const WorkflowBuilder = ({
                     <Radio key={key} value={key} style={{ display: 'block', marginBottom: 8 }}>
                       <div>
                         <div style={{ fontWeight: 500 }}>{val.label}</div>
-                        <div style={{ fontSize: 11, color: '#8c8c8c' }}>{val.description}</div>
+                        <div style={{ fontSize: 12, color: '#616b78' }}>{val.description}</div>
                       </div>
                     </Radio>
                   ))}

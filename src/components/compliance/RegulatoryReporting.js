@@ -527,7 +527,7 @@ const RegulatoryReporting = ({ incidents = [] }) => {
                   ]}
                 >
                   <Paragraph ellipsis={{ rows: 2 }}>{formConfig.description}</Paragraph>
-                  <Text type="secondary" style={{ fontSize: 11 }}>
+                  <Text type="secondary" style={{ fontSize: 12 }}>
                     Threshold: {formConfig.threshold}
                   </Text>
                 </Card>

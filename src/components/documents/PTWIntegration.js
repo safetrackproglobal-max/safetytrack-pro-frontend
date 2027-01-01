@@ -481,7 +481,7 @@ const PTWIntegration = ({
             title="Active"
             value={stats.active || 0}
             prefix={<CheckCircleOutlined />}
-            valueStyle={{ color: '#52c41a' }}
+            valueStyle={{ color: '#237804' }}
           />
         </Card>
       </Col>
@@ -491,7 +491,7 @@ const PTWIntegration = ({
             title="Approved"
             value={stats.approved || 0}
             prefix={<SafetyCertificateOutlined />}
-            valueStyle={{ color: '#1890ff' }}
+            valueStyle={{ color: '#1260cc' }}
           />
         </Card>
       </Col>
@@ -501,7 +501,7 @@ const PTWIntegration = ({
             title="Submitted"
             value={stats.submitted || 0}
             prefix={<ClockCircleOutlined />}
-            valueStyle={{ color: '#faad14' }}
+            valueStyle={{ color: '#874d00' }}
           />
         </Card>
       </Col>
@@ -518,7 +518,7 @@ const PTWIntegration = ({
         render: (title, record) => (
           <div>
             <div style={{ fontWeight: 500 }}>{title}</div>
-            <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+            <div style={{ fontSize: 12, color: '#616b78' }}>
               {record.ptw_number || `PTW-${record.id}`}
             </div>
           </div>

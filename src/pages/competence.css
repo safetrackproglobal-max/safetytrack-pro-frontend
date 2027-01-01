@@ -9,14 +9,14 @@
 .cm-person { display: flex; flex-direction: column; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; }
 .cm-person b { color: #1561c9; }
 .cm-person span { font-size: 12px; color: #64748b; }
-.cm-col { display: inline-block; max-width: 86px; white-space: normal; line-height: 1.2; font-size: 11.5px; }
+.cm-col { display: inline-block; max-width: 86px; white-space: normal; line-height: 1.2; font-size: 12px; }
 .cm-cellbtn { background: none; border: 0; padding: 0; cursor: pointer; }
 .cm-cell { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 24px; padding: 0 4px; border-radius: 6px;
   font-weight: 700; font-size: 12px; }
 .cm-ok { background: #dcfce7; color: #166534; }
 .cm-soon { background: #fef3c7; color: #92400e; }
 .cm-bad { background: #fee2e2; color: #991b1b; }
-.cm-need { background: #fff; color: #b91c1c; border: 2px dashed #dc2626; font-size: 9.5px; }
+.cm-need { background: #fff; color: #b91c1c; border: 2px dashed #dc2626; font-size: 12px; }
 .cm-none { background: #f8fafc; }
 .cm-v { position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: #1561c9; border: 2px solid #fff; }
 .cm-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12.5px; color: #475569; align-items: center; }

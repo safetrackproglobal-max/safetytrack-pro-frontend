@@ -481,7 +481,7 @@ function LoginPage() {
         <Space direction="vertical" size="large" style={{ width: '100%' }}>
           <div style={{ textAlign: 'center' }}>
             <SafetyCertificateOutlined style={{ fontSize: 32, color: '#1890ff', marginBottom: 16 }} />
-            <Title level={2}>{mfaToken ? (mfaMethod === 'email' ? 'Check your e-mail' : 'Two-Step Verification') : 'Welcome Back'}</Title>
+            <Title level={1} style={{ fontSize: 28 }}>{mfaToken ? (mfaMethod === 'email' ? 'Check your e-mail' : 'Two-Step Verification') : 'Welcome Back'}</Title>
             <Text type="secondary">
               {mfaToken
                 ? (mfaMethod === 'email' ? (mfaMsg || 'We sent a 6-digit code to your e-mail. Enter it to continue.') : 'Enter the 6-digit code from your authenticator app.')

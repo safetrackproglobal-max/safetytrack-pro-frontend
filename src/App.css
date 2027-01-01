@@ -331,7 +331,7 @@ h1, h2, h3, h4, h5 {
   
   /* Stats rows */
   .ant-statistic-title {
-    font-size: 11px !important;
+    font-size: 12px !important;
   }
   
   .ant-statistic-content {
@@ -379,7 +379,7 @@ h1, h2, h3, h4, h5 {
   
   /* Breadcrumb */
   .ant-breadcrumb {
-    font-size: 11px !important;
+    font-size: 12px !important;
   }
   
   /* Breadcrumb — hide intermediate items on mobile */
@@ -389,13 +389,13 @@ h1, h2, h3, h4, h5 {
   
   /* Tags smaller */
   .ant-tag {
-    font-size: 11px;
+    font-size: 12px;
     padding: 0 6px;
   }
   
   /* Progress */
   .ant-progress-text {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 
@@ -599,3 +599,20 @@ h1, h2, h3, h4, h5 {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
+
+/* Coloured labels: the same colours, dark enough to read */
+.ant-tag.ant-tag-green { color: #237804; }
+.ant-tag.ant-tag-success { color: #237804; }
+.ant-tag.ant-tag-lime { color: #3f6600; }
+.ant-tag.ant-tag-gold { color: #874d00; }
+.ant-tag.ant-tag-warning { color: #874d00; }
+.ant-tag.ant-tag-orange { color: #ad4e00; }
+.ant-tag.ant-tag-volcano { color: #ad2102; }
+.ant-tag.ant-tag-red { color: #a8071a; }
+.ant-tag.ant-tag-error { color: #a8071a; }
+.ant-tag.ant-tag-magenta { color: #9e1068; }
+.ant-tag.ant-tag-blue { color: #003eb3; }
+.ant-tag.ant-tag-processing { color: #003eb3; }
+.ant-tag.ant-tag-geekblue { color: #10239e; }
+.ant-tag.ant-tag-cyan { color: #006d75; }
+.ant-tag.ant-tag-purple { color: #531dab; }

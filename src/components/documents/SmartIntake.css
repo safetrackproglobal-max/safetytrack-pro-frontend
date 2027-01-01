@@ -25,7 +25,7 @@
 
 .intake-stat-card .ant-statistic-title {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 /* Upload Area */
@@ -54,7 +54,7 @@
 
 .smart-intake .ant-upload-hint {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
   line-height: 1.6;
 }
 
@@ -95,7 +95,7 @@
   gap: 6px;
   padding: 4px 10px;
   border-radius: 12px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
 }
 
@@ -229,7 +229,7 @@
 }
 
 .extracted-data-label {
-  color: #8c8c8c;
+  color: #616b78;
   font-weight: 500;
 }
 
@@ -313,7 +313,7 @@
 }
 
 .smart-intake .ant-slider-mark-text {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* Empty States */
@@ -432,8 +432,8 @@
 }
 
 .processing-step-label {
-  font-size: 10px;
-  color: #8c8c8c;
+  font-size: 12px;
+  color: #616b78;
   text-align: center;
 }
 

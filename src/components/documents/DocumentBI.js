@@ -386,10 +386,10 @@ const DocumentBI = ({
             {change !== 0 && (
               <Space size={2}>
                 {getTrendIcon(change)}
-                <Text style={{ fontSize: 11, color: getTrendColor(change) }}>
+                <Text style={{ fontSize: 12, color: getTrendColor(change) }}>
                   {change > 0 ? '+' : ''}{change.toFixed(1)}%
                 </Text>
-                <Text type="secondary" style={{ fontSize: 10 }}>vs prev period</Text>
+                <Text type="secondary" style={{ fontSize: 12 }}>vs prev period</Text>
               </Space>
             )}
           </div>
@@ -729,7 +729,7 @@ const DocumentBI = ({
               value={costMetrics.cost_per_document || 0}
               prefix="$"
               precision={4}
-              valueStyle={{ color: '#1890ff' }}
+              valueStyle={{ color: '#1260cc' }}
             />
           </Card>
         </Col>

@@ -193,7 +193,7 @@
 }
 
 .category-count {
-  font-size: 10px;
+  font-size: 12px;
   opacity: 0.7;
 }
 
@@ -332,7 +332,7 @@
 }
 
 .input-helper {
-  font-size: 11px;
+  font-size: 12px;
   color: #666;
   text-align: center;
 }
@@ -482,7 +482,7 @@
 }
 
 .generation-mode-description {
-  font-size: 11px;
+  font-size: 12px;
   color: #666;
   line-height: 1.4;
 }
@@ -585,19 +585,19 @@
   align-items: center !important;
   margin: 2px 2px !important;
   white-space: nowrap !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
 }
 
 /* Fix for document description text */
 .ant-select-dropdown .ant-select-item .ant-typography-secondary {
   display: inline !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
 }
 
 /* Fix for risk level text */
 .ant-select-dropdown .ant-select-item .risk-level-text {
   display: inline !important;
-  font-size: 10px !important;
+  font-size: 12px !important;
 }
 
 /* Ensure text doesn't wrap unnecessarily */
@@ -834,7 +834,7 @@
   }
   
   .ant-select-item-option-content .ant-tag {
-    font-size: 10px !important;
+    font-size: 12px !important;
     padding: 0 6px !important;
   }
 }

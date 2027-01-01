@@ -112,7 +112,7 @@ export default function EsgPage() {
             { title: 'Figure', dataIndex: 'label', render: (l, m) => (
               <div><Tooltip title="Show the source records"><Button type="link" size="small" style={{ padding: 0, whiteSpace: 'normal', textAlign: 'left', height: 'auto' }} onClick={() => setTrace(l)}>{l}</Button></Tooltip>
                 {m.frameworks?.length > 0 && <div><Space size={[2, 2]} wrap>{m.frameworks.map((c) => (
-                  <Tooltip key={c.framework + c.code} title={c.note || `${c.framework}: reported in full`}><Tag color={FWC[c.framework]} style={{ fontSize: 10, lineHeight: '16px', marginInlineEnd: 0, borderStyle: c.level === 'full' ? 'solid' : 'dashed' }}>{c.code}</Tag></Tooltip>))}</Space></div>}</div>) },
+                  <Tooltip key={c.framework + c.code} title={c.note || `${c.framework}: reported in full`}><Tag color={FWC[c.framework]} style={{ fontSize: 12, lineHeight: '16px', marginInlineEnd: 0, borderStyle: c.level === 'full' ? 'solid' : 'dashed' }}>{c.code}</Tag></Tooltip>))}</Space></div>}</div>) },
             { title: String(year), render: (_, m) => (m.measured ? <Text strong>{fmt(m.value)} <Text type="secondary">{m.unit}</Text></Text> : <Tag color="gold">not measured</Tag>) },
             { title: String(year - 1), render: (_, m) => { const p = d.previous?.[m.label]; return p === null || p === undefined ? <Text type="secondary">-</Text> : <Text type="secondary">{fmt(p)}</Text>; } },
             { title: String(year - 2), render: (_, m) => { const p = hist?.values?.[m.label]?.[String(year - 2)]; return p === null || p === undefined ? <Text type="secondary">-</Text> : <Text type="secondary">{fmt(p)}</Text>; } },

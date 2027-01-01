@@ -139,7 +139,7 @@
   max-width: 760px;
   margin: 20px 0 0;
   font-size: 13px;
-  color: #718096;
+  color: #556274;
 }
 
 .mk-note a, .mk-prose a { color: var(--mk-blue); }
@@ -398,7 +398,7 @@
 .mk-browser-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; }
 .mk-browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: #fda4af; display: inline-block; }
 .mk-browser-bar i:nth-child(2) { background: #fcd34d; } .mk-browser-bar i:nth-child(3) { background: #86efac; }
-.mk-browser-bar span { margin-left: 8px; font-size: 11px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mk-browser-bar span { margin-left: 8px; font-size: 12px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mk-phones { display: flex; gap: 18px; justify-content: center; }
 .mk-phone { width: 200px; border-radius: 30px; padding: 8px; background: #0f172a; box-shadow: 0 30px 60px -20px rgba(15, 23, 42, .45); }
 @media (min-width: 960px) { .mk-phone { width: 230px; } }
@@ -436,9 +436,13 @@
 .mk-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px;
   padding: 28px 18px 12px; color: #fff; font-size: 13px; line-height: 1.35;
   background: linear-gradient(180deg, rgba(6, 14, 28, 0) 0%, rgba(6, 14, 28, .72) 70%); }
-.mk-photo figcaption a { color: rgba(255, 255, 255, .8); font-size: 11.5px; text-decoration: none; }
+.mk-photo figcaption a { color: rgba(255, 255, 255, .8); font-size: 12px; text-decoration: none; }
 .mk-photo figcaption a:hover { text-decoration: underline; }
 @media (max-width: 640px) {
   .mk-photo { border-radius: 14px; }
   .mk-photo figcaption { position: static; background: #0f1b2d; padding: 8px 12px; }
 }
+/* reading width: lines over about 75 letters are hard to follow */
+:where(.mk-section p:not(.mk-shots-note), .mk-warning) { max-width: 74ch; }
+.mk-hl-title p { margin-inline: auto; }
+.mk-note { max-width: 74ch; font-size: 14px; }

@@ -36,7 +36,7 @@
 
 .offline-stat-card .ant-statistic-title {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 /* Connection Status Card */
@@ -59,7 +59,7 @@
   gap: 6px;
   padding: 2px 10px;
   border-radius: 12px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
 }
 

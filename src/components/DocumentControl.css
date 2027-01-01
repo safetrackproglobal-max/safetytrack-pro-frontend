@@ -125,12 +125,12 @@
 }
 
 .document-header .auto-refresh-toggle .ant-switch .ant-switch-inner {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .document-header .auto-refresh-toggle .label {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -180,7 +180,7 @@
 
 .document-stats .stat-card .ant-statistic-title {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
   white-space: nowrap;
 }
 
@@ -313,7 +313,7 @@
 
 .document-control .ant-upload-drag .ant-upload-hint {
   font-size: 13px;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 .document-control .ant-upload-list-item {
@@ -432,7 +432,7 @@
 
 .document-control .ai-analysis-card .ant-statistic-title {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 .document-control .ai-analysis-card .ant-statistic-content {
@@ -444,7 +444,7 @@
    ============================================================ */
 .document-control .status-draft {
   background: #f5f5f5;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 .document-control .status-review {
@@ -507,7 +507,7 @@
 
 .document-control .module-general {
   background: #f5f5f5;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 /* ============================================================
@@ -621,7 +621,7 @@
   }
 
   .document-stats .stat-card .ant-statistic-title {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .document-stats .stat-card .ant-statistic-content {
@@ -704,7 +704,7 @@
   }
   
   .document-stats .stat-card .ant-statistic-title {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .document-stats .stat-card .ant-statistic-content {
@@ -721,7 +721,7 @@
   }
   
   .document-control .ant-drawer-extra .ant-btn {
-    font-size: 10px;
+    font-size: 12px;
     padding: 0 4px;
   }
   
@@ -752,7 +752,7 @@
   }
   
   .document-header .auto-refresh-toggle .label {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 
@@ -836,7 +836,7 @@
   border: 1px solid #ffd591;
   padding: 2px 10px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 12px;
   color: #d48806;
   display: inline-block;
 }
@@ -846,7 +846,7 @@
   border: 1px solid #ffa39e;
   padding: 2px 10px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 12px;
   color: #cf1322;
   display: inline-block;
 }
@@ -859,7 +859,7 @@
   color: #f5222d;
   padding: 2px 10px;
   border-radius: 12px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
@@ -883,7 +883,7 @@
 }
 
 .document-control .ai-loading .loading-text {
-  color: #8c8c8c;
+  color: #616b78;
   font-size: 14px;
 }
 
@@ -904,7 +904,7 @@
    ============================================================ */
 .document-control .analytics-modal .ant-statistic-title {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 .document-control .analytics-modal .ant-statistic-content {

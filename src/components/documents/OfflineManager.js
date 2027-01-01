@@ -419,7 +419,7 @@ const OfflineManager = ({
             title="Cached Documents"
             value={cachedDocuments.length}
             prefix={<DatabaseOutlined />}
-            valueStyle={{ color: '#1890ff' }}
+            valueStyle={{ color: '#1260cc' }}
           />
         </Card>
       </Col>
@@ -429,7 +429,7 @@ const OfflineManager = ({
             title="Pending Sync"
             value={syncQueue.length}
             prefix={<ClockCircleOutlined />}
-            valueStyle={{ color: '#faad14' }}
+            valueStyle={{ color: '#874d00' }}
           />
         </Card>
       </Col>
@@ -486,7 +486,7 @@ const OfflineManager = ({
           </Col>
           <Col>
             <Space>
-              <Text type="secondary" style={{ fontSize: 11 }}>
+              <Text type="secondary" style={{ fontSize: 12 }}>
                 Last sync: {formatDate(settings.last_sync_at)}
               </Text>
               <Button
@@ -524,7 +524,7 @@ const OfflineManager = ({
                   <Radio key={key} value={key} style={{ padding: 8, width: '100%' }}>
                     <div>
                       <div style={{ fontWeight: 500 }}>{value.label}</div>
-                      <div style={{ fontSize: 11, color: '#8c8c8c' }}>{value.description}</div>
+                      <div style={{ fontSize: 12, color: '#616b78' }}>{value.description}</div>
                     </div>
                   </Radio>
                 ))}
@@ -621,7 +621,7 @@ const OfflineManager = ({
              <FileTextOutlined style={{ color: '#1890ff' }} />}
             <div>
               <div style={{ fontWeight: 500 }}>{title}</div>
-              <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+              <div style={{ fontSize: 12, color: '#616b78' }}>
                 {record.module} • {formatFileSize(record.size)}
               </div>
             </div>
@@ -808,7 +808,7 @@ const OfflineManager = ({
                   description={
                     <div>
                       <div style={{ fontSize: 12 }}>{item.description}</div>
-                      <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                      <div style={{ fontSize: 12, color: '#616b78' }}>
                         Queued: {formatDate(item.created_at)}
                       </div>
                     </div>
@@ -869,7 +869,7 @@ const OfflineManager = ({
                 description={
                   <div>
                     <div>Conflict detected: {conflict.conflict_type}</div>
-                    <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       Local version: {formatDate(conflict.local_modified)} | 
                       Remote version: {formatDate(conflict.remote_modified)}
                     </div>
@@ -967,7 +967,7 @@ const OfflineManager = ({
                 title={<Tag color="blue">Local Version</Tag>}
                 style={{ height: '100%' }}
               >
-                <Text type="secondary" style={{ fontSize: 11 }}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
                   Modified: {formatDate(selectedConflict.local_modified)}
                 </Text>
                 <Divider style={{ margin: '8px 0' }} />
@@ -989,7 +989,7 @@ const OfflineManager = ({
                 title={<Tag color="green">Remote Version</Tag>}
                 style={{ height: '100%' }}
               >
-                <Text type="secondary" style={{ fontSize: 11 }}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
                   Modified: {formatDate(selectedConflict.remote_modified)}
                 </Text>
                 <Divider style={{ margin: '8px 0' }} />

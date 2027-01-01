@@ -92,7 +92,7 @@ export default function ComplianceDashboard({ departmentId, userId }) {
               title="Total Policies"
               value={stats.totalPolicies}
               prefix={<SafetyCertificateOutlined />}
-              valueStyle={{ color: '#1890ff' }}
+              valueStyle={{ color: '#1260cc' }}
             />
           </Card>
         </Col>
@@ -102,7 +102,7 @@ export default function ComplianceDashboard({ departmentId, userId }) {
               title="Active Checklists"
               value={stats.activeChecklists}
               prefix={<CheckCircleOutlined />}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
             />
           </Card>
         </Col>
@@ -112,7 +112,7 @@ export default function ComplianceDashboard({ departmentId, userId }) {
               title="Overdue Tasks"
               value={stats.overdueTasks}
               prefix={<WarningOutlined />}
-              valueStyle={{ color: '#ff4d4f' }}
+              valueStyle={{ color: '#cf1322' }}
             />
           </Card>
         </Col>

@@ -404,7 +404,7 @@ const WeatherPanel = ({ initialLocation = 'auto:ip', onWeatherUpdate }) => {
             format={() => (
               <div>
                 <div style={{ fontSize: 24, fontWeight: 'bold' }}>{aqi}</div>
-                <div style={{ fontSize: 10, color: '#8c8c8c' }}>AQI</div>
+                <div style={{ fontSize: 12, color: '#616b78' }}>AQI</div>
               </div>
             )}
           />
@@ -412,7 +412,7 @@ const WeatherPanel = ({ initialLocation = 'auto:ip', onWeatherUpdate }) => {
             {aqiLabel}
           </div>
           {airQuality && (
-            <div style={{ fontSize: 12, color: '#8c8c8c', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
               PM2.5: {airQuality.pm2_5} μg/m³
             </div>
           )}
@@ -427,30 +427,30 @@ const WeatherPanel = ({ initialLocation = 'auto:ip', onWeatherUpdate }) => {
         <Col span={12}>
           <div style={{ textAlign: 'center', padding: '8px', background: '#f6ffed', borderRadius: 8 }}>
             <div style={{ fontSize: 20, fontWeight: 'bold', color: '#52c41a' }}>2</div>
-            <div style={{ fontSize: 12, color: '#8c8c8c' }}>Low Risk</div>
+            <div style={{ fontSize: 12, color: '#616b78' }}>Low Risk</div>
           </div>
         </Col>
         <Col span={12}>
           <div style={{ textAlign: 'center', padding: '8px', background: '#fffbe6', borderRadius: 8 }}>
             <div style={{ fontSize: 20, fontWeight: 'bold', color: '#faad14' }}>5</div>
-            <div style={{ fontSize: 12, color: '#8c8c8c' }}>Medium Risk</div>
+            <div style={{ fontSize: 12, color: '#616b78' }}>Medium Risk</div>
           </div>
         </Col>
         <Col span={12}>
           <div style={{ textAlign: 'center', padding: '8px', background: '#fff1f0', borderRadius: 8 }}>
             <div style={{ fontSize: 20, fontWeight: 'bold', color: '#f5222d' }}>1</div>
-            <div style={{ fontSize: 12, color: '#8c8c8c' }}>High Risk</div>
+            <div style={{ fontSize: 12, color: '#616b78' }}>High Risk</div>
           </div>
         </Col>
         <Col span={12}>
           <div style={{ textAlign: 'center', padding: '8px', background: '#f0f5ff', borderRadius: 8 }}>
             <div style={{ fontSize: 20, fontWeight: 'bold', color: '#1890ff' }}>8</div>
-            <div style={{ fontSize: 12, color: '#8c8c8c' }}>Total Alerts</div>
+            <div style={{ fontSize: 12, color: '#616b78' }}>Total Alerts</div>
           </div>
         </Col>
       </Row>
       <Divider style={{ margin: '8px 0' }} />
-      <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+      <div style={{ fontSize: 12, color: '#616b78' }}>
         <WarningOutlined /> Active weather alerts: 0
       </div>
     </Card>
@@ -616,7 +616,7 @@ const WeatherPanel = ({ initialLocation = 'auto:ip', onWeatherUpdate }) => {
                 {forecast?.location?.region || ''}
               </h3>
               <p style={{ margin: '4px 0' }}>{locationCountry}</p>
-              <p style={{ margin: '4px 0', fontSize: 12, color: '#999' }}>
+              <p style={{ margin: '4px 0', fontSize: 12, color: '#616b78' }}>
                 Local time: {forecast?.location?.localtime || new Date().toLocaleString()}
               </p>
             </div>
@@ -890,7 +890,7 @@ const WeatherPanel = ({ initialLocation = 'auto:ip', onWeatherUpdate }) => {
                     <div className="hour-icon" style={{ fontSize: 20 }}>
                       {hour.temp > 30 ? <SunOutlined /> : hour.temp > 20 ? <CloudOutlined /> : <CloudFilled />}
                     </div>
-                    <div className="hour-detail" style={{ fontSize: 11, color: '#666' }}>
+                    <div className="hour-detail" style={{ fontSize: 12, color: '#666' }}>
                       <Tooltip title="Chance of rain">
                         <span>🌧️ {hour.chance_rain}%</span>
                       </Tooltip>

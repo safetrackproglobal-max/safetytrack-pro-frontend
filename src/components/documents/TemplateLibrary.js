@@ -403,7 +403,7 @@ const TemplateLibrary = ({ companyId, onSelectTemplate, embedded = false }) => {
         }
         description={
           <div>
-            <div style={{ fontSize: 12, color: '#8c8c8c', marginBottom: 8 }}>
+            <div style={{ fontSize: 12, color: '#616b78', marginBottom: 8 }}>
               {template.description || 'No description'}
             </div>
             <div>
@@ -413,7 +413,7 @@ const TemplateLibrary = ({ companyId, onSelectTemplate, embedded = false }) => {
             </div>
             <div style={{ marginTop: 8, display: 'flex', justifyContent: 'space-between' }}>
               <Rate disabled defaultValue={template.rating || 0} style={{ fontSize: 12 }} />
-              <span style={{ fontSize: 12, color: '#8c8c8c' }}>
+              <span style={{ fontSize: 12, color: '#616b78' }}>
                 Used {template.usage_count || 0} times
               </span>
             </div>

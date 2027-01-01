@@ -193,7 +193,7 @@
 
 .stats-card .ant-statistic-title {
   font-size: 14px;
-  color: #8c8c8c;
+  color: #616b78;
   font-weight: 500;
 }
 
@@ -252,7 +252,7 @@
 }
 
 .activity-card .activity-item .activity-time {
-  color: #8c8c8c;
+  color: #616b78;
   font-size: 12px;
   margin-top: 4px;
 }
@@ -303,7 +303,7 @@
 
 .team-stats-card .team-stat-item .team-stat-label {
   font-size: 13px;
-  color: #8c8c8c;
+  color: #616b78;
   margin-top: 4px;
 }
 
@@ -483,7 +483,7 @@
   }
   
   .team-stats-card .team-stat-item .team-stat-label {
-    font-size: 11px;
+    font-size: 12px;
   }
   
   .quick-actions-card .ant-btn {
@@ -524,7 +524,7 @@
   
   .quick-actions-card .ant-btn {
     height: 36px;
-    font-size: 11px;
+    font-size: 12px;
   }
   
   .quick-actions-card .ant-btn .anticon {

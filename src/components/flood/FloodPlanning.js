@@ -46,7 +46,7 @@ function LevelGrid({ places, onOpen }) {
               <tr key={p.key}>
                 <td style={{ padding: '0 6px', minWidth: 150 }}>
                   <a onClick={() => onOpen && onOpen(p)} style={{ fontWeight: 600 }}>{p.name}</a>{p.is_default && <Tag style={{ marginLeft: 4 }}>default</Tag>}
-                  <div style={{ fontSize: 11, color: '#8c98a4' }}>{p.kind_text}{p.stale ? ' · forecast out of date' : ''}</div>
+                  <div style={{ fontSize: 12, color: '#8c98a4' }}>{p.kind_text}{p.stale ? ' · forecast out of date' : ''}</div>
                 </td>
                 <td style={{ textAlign: 'center' }}><LevelTag level={p.level} /></td>
                 {days.map((d) => {
@@ -54,7 +54,7 @@ function LevelGrid({ places, onOpen }) {
                   return (
                     <td key={d} title={x ? `${FL_TEXT[x.level]} · ${fmt(x.rain_mm, 1)} mm${x.chance_pct != null ? ` · chance ${x.chance_pct}%` : ''}${x.storage_used_pct != null ? ` · storage ${fmt(x.storage_used_pct)}%` : ''}` : 'no forecast'}
                       style={{ background: x ? FL_COL[x.level] : '#eef2f6', color: x ? '#fff' : '#8c98a4', borderRadius: 6, textAlign: 'center', padding: '4px 2px', minWidth: 62 }}>
-                      {x ? <><div style={{ fontSize: 12, fontWeight: 700 }}>{FL_TEXT[x.level]}</div><div style={{ fontSize: 11 }}>{fmt(x.rain_mm, 1)} mm</div></> : '-'}
+                      {x ? <><div style={{ fontSize: 12, fontWeight: 700 }}>{FL_TEXT[x.level]}</div><div style={{ fontSize: 12 }}>{fmt(x.rain_mm, 1)} mm</div></> : '-'}
                     </td>);
                 })}
               </tr>);

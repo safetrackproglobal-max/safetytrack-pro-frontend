@@ -64,7 +64,7 @@ export default function AccountGuard({ onTrace }) {
               {r.real_account && onTrace && <Button size="small" icon={<AimOutlined />} onClick={() => onTrace(r.account)}>Trace</Button>}
             </Space>) },
         ]} />
-      <Text type="secondary" style={{ fontSize: 11 }}>{IP_DATA_CREDIT}{d && d.ip_data_age_days != null ? ` · data ${d.ip_data_age_days} day(s) old` : ''}</Text>
+      <Text type="secondary" style={{ fontSize: 12 }}>{IP_DATA_CREDIT}{d && d.ip_data_age_days != null ? ` · data ${d.ip_data_age_days} day(s) old` : ''}</Text>
     </Card>
   );
 }

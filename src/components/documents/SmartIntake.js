@@ -79,7 +79,7 @@ const DOCUMENT_TYPES = {
   training: { label: 'Training Material', color: '#2f54eb' },
   medical: { label: 'Medical Record', color: '#cf1322' },
   financial: { label: 'Financial Document', color: '#52c41a' },
-  unknown: { label: 'Unknown', color: '#8c8c8c' }
+  unknown: { label: 'Unknown', color: '#616b78' }
 };
 
 // ============================================================
@@ -403,7 +403,7 @@ const SmartIntake = ({
             title="Processed Today"
             value={stats.total_processed || 0}
             prefix={<RobotOutlined />}
-            valueStyle={{ color: '#1890ff' }}
+            valueStyle={{ color: '#1260cc' }}
           />
         </Card>
       </Col>
@@ -413,7 +413,7 @@ const SmartIntake = ({
             title="Auto-Approved"
             value={stats.auto_approved || 0}
             prefix={<CheckCircleOutlined />}
-            valueStyle={{ color: '#52c41a' }}
+            valueStyle={{ color: '#237804' }}
           />
         </Card>
       </Col>
@@ -423,7 +423,7 @@ const SmartIntake = ({
             title="Needs Review"
             value={stats.needs_review || 0}
             prefix={<UserOutlined />}
-            valueStyle={{ color: '#faad14' }}
+            valueStyle={{ color: '#874d00' }}
           />
         </Card>
       </Col>
@@ -503,13 +503,14 @@ const SmartIntake = ({
           <Space direction="vertical" style={{ width: '100%' }}>
             <Space>
               <Switch
+                aria-label="Auto-Classify"
                 checked={autoClassify}
                 onChange={setAutoClassify}
                 size="small"
               />
               <div>
                 <div style={{ fontWeight: 500, fontSize: 13 }}>Auto-Classify</div>
-                <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                <div style={{ fontSize: 12, color: '#616b78' }}>
                   Detect document type using AI
                 </div>
               </div>
@@ -517,13 +518,14 @@ const SmartIntake = ({
             
             <Space>
               <Switch
+                aria-label="Extract Metadata"
                 checked={autoExtract}
                 onChange={setAutoExtract}
                 size="small"
               />
               <div>
                 <div style={{ fontWeight: 500, fontSize: 13 }}>Extract Metadata</div>
-                <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                <div style={{ fontSize: 12, color: '#616b78' }}>
                   Extract dates, amounts, names, tags
                 </div>
               </div>
@@ -531,13 +533,14 @@ const SmartIntake = ({
             
             <Space>
               <Switch
+                aria-label="Duplicate Detection"
                 checked={checkDuplicates}
                 onChange={setCheckDuplicates}
                 size="small"
               />
               <div>
                 <div style={{ fontWeight: 500, fontSize: 13 }}>Duplicate Detection</div>
-                <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                <div style={{ fontSize: 12, color: '#616b78' }}>
                   Find similar existing documents
                 </div>
               </div>
@@ -545,13 +548,14 @@ const SmartIntake = ({
             
             <Space>
               <Switch
+                aria-label="Auto-Link"
                 checked={autoLink}
                 onChange={setAutoLink}
                 size="small"
               />
               <div>
                 <div style={{ fontWeight: 500, fontSize: 13 }}>Auto-Link</div>
-                <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                <div style={{ fontSize: 12, color: '#616b78' }}>
                   Suggest linking to related items
                 </div>
               </div>
@@ -571,7 +575,7 @@ const SmartIntake = ({
                 step={5}
                 marks={{ 50: '50%', 75: '75%', 100: '100%' }}
               />
-              <div style={{ fontSize: 11, color: '#8c8c8c', marginTop: 8 }}>
+              <div style={{ fontSize: 12, color: '#616b78', marginTop: 8 }}>
                 Items with confidence above this threshold are auto-approved
               </div>
             </div>
@@ -642,7 +646,7 @@ const SmartIntake = ({
                       {INTAKE_STAGES[item.stage]?.label || item.stage}
                     </Tag>
                   </Space>
-                  <Text type="secondary" style={{ fontSize: 11 }}>
+                  <Text type="secondary" style={{ fontSize: 12 }}>
                     {formatFileSize(item.file_size)}
                   </Text>
                 </div>
@@ -654,7 +658,7 @@ const SmartIntake = ({
                     '100%': '#87d068',
                   }}
                 />
-                <div style={{ fontSize: 11, color: '#8c8c8c', marginTop: 4 }}>
+                <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
                   {item.message || `Processing: ${INTAKE_STAGES[item.stage]?.label || item.stage}`}
                 </div>
               </div>
@@ -721,7 +725,7 @@ const SmartIntake = ({
                   <FileTextOutlined style={{ color: '#1890ff' }} />
                   <div>
                     <div style={{ fontWeight: 500 }}>{name}</div>
-                    <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       {formatFileSize(record.file_size)}
                     </div>
                   </div>
@@ -738,7 +742,7 @@ const SmartIntake = ({
                 return (
                   <Space direction="vertical" size={2}>
                     <Tag color={typeConfig.color}>{typeConfig.label}</Tag>
-                    <Tag color={confidence.color} style={{ fontSize: 10 }}>
+                    <Tag color={confidence.color} style={{ fontSize: 12 }}>
                       {Math.round((record.confidence || 0) * 100)}% confidence
                     </Tag>
                   </Space>
@@ -839,7 +843,7 @@ const SmartIntake = ({
                   <CheckCircleOutlined style={{ color: '#52c41a' }} />
                   <div>
                     <div style={{ fontWeight: 500 }}>{name}</div>
-                    <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       {formatDate(record.processed_at)}
                     </div>
                   </div>
@@ -861,7 +865,7 @@ const SmartIntake = ({
               key: 'extracted_fields_count',
               render: (count) => (
                 <Badge count={count || 0} style={{ backgroundColor: '#1890ff' }}>
-                  <span style={{ fontSize: 11 }}>fields</span>
+                  <span style={{ fontSize: 12 }}>fields</span>
                 </Badge>
               )
             },

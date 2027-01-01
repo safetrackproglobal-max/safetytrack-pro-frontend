@@ -697,7 +697,7 @@ const onGetViolationHistory = async () => {
               )}
             </Space>
           ) : (
-            <div style={{ textAlign: 'center', color: '#999', padding: '40px' }}>
+            <div style={{ textAlign: 'center', color: '#616b78', padding: '40px' }}>
               <DashboardOutlined style={{ fontSize: '48px', marginBottom: '16px', color: '#d9d9d9' }} />
               <h3>No Analysis Results</h3>
               <p>Submit environmental data for analysis</p>
@@ -972,7 +972,7 @@ const CameraMonitoringBox = () => {
               )}
             </Space>
           ) : (
-            <div style={{ textAlign: 'center', color: '#999', padding: '40px' }}>
+            <div style={{ textAlign: 'center', color: '#616b78', padding: '40px' }}>
               <LineChartOutlined style={{ fontSize: '48px', marginBottom: '16px', color: '#d9d9d9' }} />
               <h3>No Predictions Available</h3>
               <p>Generate air quality predictions to see results</p>
@@ -1154,7 +1154,7 @@ const CameraMonitoringBox = () => {
               )}
             </Space>
           ) : (
-            <div style={{ textAlign: 'center', color: '#999', padding: '40px' }}>
+            <div style={{ textAlign: 'center', color: '#616b78', padding: '40px' }}>
               <SafetyCertificateOutlined style={{ fontSize: '48px', marginBottom: '16px', color: '#d9d9d9' }} />
               <h3>No Risk Assessment</h3>
               <p>Conduct risk assessment to see results</p>
@@ -1326,7 +1326,7 @@ const CameraMonitoringBox = () => {
               )}
             </Space>
           ) : (
-            <div style={{ textAlign: 'center', color: '#999', padding: '40px' }}>
+            <div style={{ textAlign: 'center', color: '#616b78', padding: '40px' }}>
               <AlertOutlined style={{ fontSize: '48px', marginBottom: '16px', color: '#d9d9d9' }} />
               <h3>No Anomalies Detected</h3>
               <p>Run anomaly detection to identify issues</p>
@@ -1460,7 +1460,7 @@ const CameraMonitoringBox = () => {
                           title="Renewable Energy"
                           value={advancedAnalysis.sustainability_metrics.renewable_energy_usage}
                           suffix="%"
-                          valueStyle={{ color: '#52c41a' }}
+                          valueStyle={{ color: '#237804' }}
                         />
                       </Col>
                       <Col span={12}>
@@ -1468,7 +1468,7 @@ const CameraMonitoringBox = () => {
                           title="Water Recycling"
                           value={advancedAnalysis.sustainability_metrics.water_recycling_rate}
                           suffix="%"
-                          valueStyle={{ color: '#1890ff' }}
+                          valueStyle={{ color: '#1260cc' }}
                         />
                       </Col>
                     </Row>
@@ -1501,7 +1501,7 @@ const CameraMonitoringBox = () => {
               )}
             </Space>
           ) : (
-            <div style={{ textAlign: 'center', color: '#999', padding: '40px' }}>
+            <div style={{ textAlign: 'center', color: '#616b78', padding: '40px' }}>
               <BarChartOutlined style={{ fontSize: '48px', marginBottom: '16px', color: '#d9d9d9' }} />
               <h3>No Advanced Analysis</h3>
               <p>Run advanced analysis to see detailed insights</p>
@@ -1670,7 +1670,7 @@ const CameraMonitoringBox = () => {
               )}
             </Space>
           ) : (
-            <div style={{ textAlign: 'center', color: '#999', padding: '40px' }}>
+            <div style={{ textAlign: 'center', color: '#616b78', padding: '40px' }}>
               <TrophyOutlined style={{ fontSize: '48px', marginBottom: '16px', color: '#d9d9d9' }} />
               <h3>No ESG Score</h3>
               <p>Calculate ESG performance to see results</p>
@@ -1768,7 +1768,7 @@ const CameraMonitoringBox = () => {
                       title="Energy Savings"
                       value={resourceOptimization.predicted_savings.energy_savings_kwh}
                       suffix="kWh"
-                      valueStyle={{ color: '#52c41a' }}
+                      valueStyle={{ color: '#237804' }}
                     />
                   </Col>
                   <Col span={12}>
@@ -1776,7 +1776,7 @@ const CameraMonitoringBox = () => {
                       title="Cost Savings"
                       value={resourceOptimization.predicted_savings.cost_savings}
                       prefix="$"
-                      valueStyle={{ color: '#52c41a' }}
+                      valueStyle={{ color: '#237804' }}
                     />
                   </Col>
                 </Row>
@@ -1857,7 +1857,7 @@ const CameraMonitoringBox = () => {
               )}
             </Space>
           ) : (
-            <div style={{ textAlign: 'center', color: '#999', padding: '40px' }}>
+            <div style={{ textAlign: 'center', color: '#616b78', padding: '40px' }}>
               <BulbOutlined style={{ fontSize: '48px', marginBottom: '16px', color: '#d9d9d9' }} />
               <h3>No Optimization Plan</h3>
               <p>Generate resource optimization plan to see results</p>
@@ -1971,7 +1971,7 @@ const CameraMonitoringBox = () => {
                   <Statistic
                     title="Objects Detected"
                     value={cameraAnalytics.objects_detected || 0}
-                    valueStyle={{ color: '#1890ff' }}
+                    valueStyle={{ color: '#1260cc' }}
                   />
                 </Col>
                 <Col span={12}>
@@ -2023,7 +2023,7 @@ const CameraMonitoringBox = () => {
               )}
             </Space>
           ) : (
-            <div style={{ textAlign: 'center', color: '#999', padding: '40px' }}>
+            <div style={{ textAlign: 'center', color: '#616b78', padding: '40px' }}>
               <CameraOutlined style={{ fontSize: '48px', marginBottom: '16px', color: '#d9d9d9' }} />
               <h3>No Camera Data</h3>
               <p>Start camera monitoring to see analytics</p>
@@ -2063,7 +2063,7 @@ const CameraMonitoringBox = () => {
                     description={
                       <Space direction="vertical" size={0}>
                         <div>{violation.description}</div>
-                        <small style={{ color: '#999' }}>
+                        <small style={{ color: '#616b78' }}>
                           {new Date(violation.timestamp).toLocaleString()} • {violation.location}
                         </small>
                       </Space>
@@ -2073,7 +2073,7 @@ const CameraMonitoringBox = () => {
               )}
             />
           ) : (
-            <div style={{ textAlign: 'center', color: '#999', padding: '20px' }}>
+            <div style={{ textAlign: 'center', color: '#616b78', padding: '20px' }}>
               <CheckCircleOutlined style={{ color: '#52c41a' }} />
               <div>No recent violations</div>
             </div>
@@ -2227,7 +2227,7 @@ const CameraMonitoringBox = () => {
             <Progress type="circle" percent={75} status="active" />
             <div style={{ marginTop: 16 }}>
               <div>Generating compliant documents...</div>
-              <small style={{ color: '#999' }}>Creating ISO/OSHA compliant reports</small>
+              <small style={{ color: '#616b78' }}>Creating ISO/OSHA compliant reports</small>
             </div>
           </div>
         </Modal>

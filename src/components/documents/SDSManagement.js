@@ -290,7 +290,7 @@ const SDSManagement = ({
             title="Approved"
             value={stats.approved || 0}
             prefix={<CheckCircleOutlined />}
-            valueStyle={{ color: '#52c41a' }}
+            valueStyle={{ color: '#237804' }}
           />
         </Card>
       </Col>
@@ -300,7 +300,7 @@ const SDSManagement = ({
             title="In Review"
             value={stats.review || 0}
             prefix={<ClockCircleOutlined />}
-            valueStyle={{ color: '#1890ff' }}
+            valueStyle={{ color: '#1260cc' }}
           />
         </Card>
       </Col>
@@ -327,7 +327,7 @@ const SDSManagement = ({
         render: (name, record) => (
           <div>
             <div style={{ fontWeight: 500 }}>{name}</div>
-            <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+            <div style={{ fontSize: 12, color: '#616b78' }}>
               CAS: {record.cas_number || 'N/A'}
             </div>
           </div>

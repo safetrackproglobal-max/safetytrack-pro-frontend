@@ -57,7 +57,7 @@ export function PubchemFill({ form }) {
               <Select size="small" style={{ minWidth: 280 }} placeholder="Choose the UN number on the sheet" onChange={(v) => { const o = got.un_options.find((x) => x.un === v); form.setFieldsValue({ un_number: `UN${v}`, shipping_name: o?.shipping_name || undefined }); }}
                 options={got.un_options.map((o) => ({ value: o.un, label: `UN${o.un}${o.shipping_name ? `: ${o.shipping_name.slice(0, 70)}` : ''}` }))} />
             </Space>)}
-          <div style={{ marginTop: 4 }}><Text type="secondary" style={{ fontSize: 11 }}>{got.note}</Text></div>
+          <div style={{ marginTop: 4 }}><Text type="secondary" style={{ fontSize: 12 }}>{got.note}</Text></div>
         </div>)}
     </Card>
   );

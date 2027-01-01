@@ -257,7 +257,7 @@ const CorrectiveActionTracker = ({
               {PRIORITY_LEVELS[record.priority]?.label}
             </Tag>
             {record.action_number && (
-              <Text type="secondary" style={{ fontSize: 11 }}>
+              <Text type="secondary" style={{ fontSize: 12 }}>
                 {record.action_number}
               </Text>
             )}
@@ -473,7 +473,7 @@ const CorrectiveActionTracker = ({
                   title="Completed" 
                   value={stats.completed}
                   prefix={<CheckCircleOutlined />}
-                  valueStyle={{ color: '#52c41a' }}
+                  valueStyle={{ color: '#237804' }}
                 />
               </Card>
             </Col>
@@ -483,7 +483,7 @@ const CorrectiveActionTracker = ({
                   title="In Progress" 
                   value={stats.inProgress}
                   prefix={<SyncOutlined />}
-                  valueStyle={{ color: '#1890ff' }}
+                  valueStyle={{ color: '#1260cc' }}
                 />
               </Card>
             </Col>

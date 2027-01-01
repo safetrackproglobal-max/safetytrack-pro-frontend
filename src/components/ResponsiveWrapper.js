@@ -103,6 +103,14 @@ export const ResponsiveProvider = ({ children }) => {
       <ConfigProvider
         theme={{
           token: {
+            // text and buttons dark enough to read outdoors and for weak eyes (WCAG AA, 4.5 to 1)
+            colorPrimary: '#1668dc',
+            colorInfo: '#1668dc',
+            colorLink: '#1260cc',
+            colorError: '#d9363e',
+            colorTextDescription: 'rgba(0, 0, 0, 0.64)',
+            colorTextTertiary: 'rgba(0, 0, 0, 0.64)',
+            colorTextPlaceholder: 'rgba(0, 0, 0, 0.56)',
             fontSize: screenSize.isMobile ? 14 : 16,
             fontSizeSM: screenSize.isMobile ? 12 : 14,
             fontSizeLG: screenSize.isMobile ? 16 : 18,

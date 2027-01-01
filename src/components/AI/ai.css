@@ -206,7 +206,7 @@
 
 .btn-secondary {
   background: #fff;
-  color: #667eea;
+  color: #4c51bf;
   padding: 16px 32px;
   border: 2px solid #667eea;
   border-radius: 12px;
@@ -425,7 +425,7 @@
 
 .action-category h5 {
   margin: 0 0 12px 0;
-  color: #667eea;
+  color: #4c51bf;
   font-size: 1.1rem;
   font-weight: 600;
 }
@@ -447,7 +447,7 @@
   content: '•';
   position: absolute;
   left: 0;
-  color: #667eea;
+  color: #4c51bf;
   font-weight: bold;
 }
 

@@ -321,15 +321,15 @@ const AIServicesPage = () => {
                 {service.description}
               </p>
               <div style={{ marginTop: 8 }}>
-                <div style={{ fontSize: 10, color: '#999', marginBottom: 2 }}>
+                <div style={{ fontSize: 12, color: '#616b78', marginBottom: 2 }}>
                   Model: {service.model}
                 </div>
                 {service.requiredPlan && (
-                  <div style={{ fontSize: 10, color: hasAccess ? '#52c41a' : '#ff4d4f', marginBottom: 4 }}>
+                  <div style={{ fontSize: 12, color: hasAccess ? '#52c41a' : '#ff4d4f', marginBottom: 4 }}>
                     Plan: {service.requiredPlan.toUpperCase()}
                   </div>
                 )}
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, marginBottom: 4 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, marginBottom: 4 }}>
                   <span>Usage</span>
                   <span>{service.usage}%</span>
                 </div>
@@ -393,7 +393,7 @@ const AIServicesPage = () => {
                 title="Active Models" 
                 value={aiServices.filter(s => s.status === 'active').length} 
                 suffix={`/ ${aiServices.length}`}
-                valueStyle={{ color: '#52c41a' }}
+                valueStyle={{ color: '#237804' }}
               />
               <Statistic 
                 title="Today's Analyses" 
@@ -538,7 +538,7 @@ const AIServicesPage = () => {
                     description={
                       <div>
                         <div style={{ fontSize: 12 }}>{item.input}</div>
-                        <div style={{ fontSize: 11, color: '#666' }}>
+                        <div style={{ fontSize: 12, color: '#666' }}>
                           {item.result} • {item.timestamp}
                         </div>
                       </div>
@@ -557,7 +557,7 @@ const AIServicesPage = () => {
                   title="Medical NER"
                   value={92}
                   suffix="%"
-                  valueStyle={{ color: '#1890ff', fontSize: 18 }}
+                  valueStyle={{ color: '#1260cc', fontSize: 18 }}
                 />
               </Col>
               <Col span={12}>
@@ -573,7 +573,7 @@ const AIServicesPage = () => {
                   title="Summarization"
                   value={82}
                   suffix="%"
-                  valueStyle={{ color: '#13c2c2', fontSize: 18 }}
+                  valueStyle={{ color: '#006d75', fontSize: 18 }}
                 />
               </Col>
               <Col span={12}>

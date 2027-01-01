@@ -632,7 +632,7 @@ const IndexView = () => (
 
                   <Tag
                     color={statusMeta.color}
-                    style={{ width: 'fit-content', marginBottom: 12, fontSize: 11, fontWeight: 600 }}
+                    style={{ width: 'fit-content', marginBottom: 12, fontSize: 12, fontWeight: 600 }}
                   >
                     {statusMeta.label}
                   </Tag>

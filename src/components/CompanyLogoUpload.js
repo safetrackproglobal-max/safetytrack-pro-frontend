@@ -159,7 +159,7 @@ const CompanyLogoUpload = ({
               }}
             />
           ) : (
-            <div style={{ textAlign: 'center', color: '#999' }}>
+            <div style={{ textAlign: 'center', color: '#616b78' }}>
               <CameraOutlined style={{ fontSize: 32, display: 'block', marginBottom: 8 }} />
               <Text type="secondary" style={{ fontSize: 12 }}>No Logo</Text>
             </div>

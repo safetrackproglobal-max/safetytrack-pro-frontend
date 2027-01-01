@@ -338,7 +338,7 @@ const PredictiveAnalytics = ({
             value={Math.round((modelAccuracy.overall || 0) * 100)}
             suffix="%"
             prefix={<AimOutlined />}
-            valueStyle={{ color: '#52c41a' }}
+            valueStyle={{ color: '#237804' }}
           />
         </Card>
       </Col>
@@ -358,7 +358,7 @@ const PredictiveAnalytics = ({
             title="Recommendations"
             value={recommendations.length}
             prefix={<BulbOutlined />}
-            valueStyle={{ color: '#faad14' }}
+            valueStyle={{ color: '#874d00' }}
           />
         </Card>
       </Col>
@@ -368,7 +368,7 @@ const PredictiveAnalytics = ({
             title="Active Models"
             value={models.filter(m => m.status === 'active').length}
             prefix={<ExperimentOutlined />}
-            valueStyle={{ color: '#1890ff' }}
+            valueStyle={{ color: '#1260cc' }}
           />
         </Card>
       </Col>
@@ -562,7 +562,7 @@ const PredictiveAnalytics = ({
                   />
                   <div>
                     <div style={{ fontWeight: 500 }}>{title}</div>
-                    <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       {record.description}
                     </div>
                   </div>
@@ -579,7 +579,7 @@ const PredictiveAnalytics = ({
                     {formatNumber(v)} {record.unit}
                   </Text>
                   {record.confidence && (
-                    <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       ±{(record.confidence * 100).toFixed(0)}% confidence
                     </div>
                   )}
@@ -674,7 +674,7 @@ const PredictiveAnalytics = ({
                       }
                       title={item.category}
                       description={
-                        <Text type="secondary" style={{ fontSize: 11 }}>
+                        <Text type="secondary" style={{ fontSize: 12 }}>
                           {item.description}
                         </Text>
                       }
@@ -729,7 +729,7 @@ const PredictiveAnalytics = ({
                   description={
                     <div>
                       <div>{rec.description}</div>
-                      <div style={{ fontSize: 11, color: '#8c8c8c', marginTop: 4 }}>
+                      <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
                         Expected improvement: <strong>{rec.expected_improvement}</strong>
                       </div>
                     </div>
@@ -794,7 +794,7 @@ const PredictiveAnalytics = ({
                 />
                 <div>
                   <div style={{ fontWeight: 500 }}>{name}</div>
-                  <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                  <div style={{ fontSize: 12, color: '#616b78' }}>
                     {MODEL_TYPES[record.type]?.label}
                   </div>
                 </div>
@@ -945,7 +945,7 @@ const PredictiveAnalytics = ({
               0.99: '99%'
             }}
           />
-          <Text type="secondary" style={{ fontSize: 11 }}>
+          <Text type="secondary" style={{ fontSize: 12 }}>
             Higher confidence = wider prediction intervals
           </Text>
         </Form.Item>
@@ -956,7 +956,7 @@ const PredictiveAnalytics = ({
               <Option key={key} value={key}>
                 <div>
                   <div style={{ fontWeight: 500 }}>{value.label}</div>
-                  <div style={{ fontSize: 11, color: '#8c8c8c' }}>{value.description}</div>
+                  <div style={{ fontSize: 12, color: '#616b78' }}>{value.description}</div>
                 </div>
               </Option>
             ))}
@@ -984,7 +984,7 @@ const PredictiveAnalytics = ({
             max={100}
             marks={{ 50: 'Low', 75: 'Medium', 100: 'High' }}
           />
-          <Text type="secondary" style={{ fontSize: 11 }}>
+          <Text type="secondary" style={{ fontSize: 12 }}>
             Alert when risk score exceeds this threshold
           </Text>
         </Form.Item>

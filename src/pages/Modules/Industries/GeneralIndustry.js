@@ -611,7 +611,7 @@ const GeneralIndustry = () => {
                           <div style={{ fontSize: '12px', color: '#666' }}>
                             by {activity.user}
                           </div>
-                          <div style={{ fontSize: '12px', color: '#999' }}>
+                          <div style={{ fontSize: '12px', color: '#616b78' }}>
                             {activity.time}
                           </div>
                         </Space>
@@ -882,7 +882,7 @@ const GeneralIndustry = () => {
                               <Tag key={tag} color="blue">{tag}</Tag>
                             ))}
                           </Space>
-                          <div style={{ fontSize: '12px', color: '#999' }}>
+                          <div style={{ fontSize: '12px', color: '#616b78' }}>
                             <HistoryOutlined /> Last modified: {doc.lastModified} • By: {doc.createdBy}
                           </div>
                         </Space>

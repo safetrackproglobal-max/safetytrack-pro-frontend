@@ -1,0 +1,7 @@
+.fold-body[hidden] { display: none !important; }
+.fold-btn { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: start; cursor: pointer; }
+.fold-btn small { font-weight: 500; opacity: 0.8; }
+.fold-btn i { flex: none; width: 10px; height: 10px; margin-inline-end: 4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 0.2s ease; }
+.fold-btn[aria-expanded='true'] i { transform: rotate(-135deg); }
+.fold-btn:focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .fold-btn i { transition: none; } }

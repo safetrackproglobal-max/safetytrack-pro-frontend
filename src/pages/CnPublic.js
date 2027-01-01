@@ -344,7 +344,7 @@ const MetricList = ({ metrics, onPick }) => ['E', 'S', 'G'].map((p) => {
     <Card key={p} size="small" title={ESG_PILLAR[p]} style={{ marginTop: 12 }}>
       {rows.map((m) => (
         <div key={m.label} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '6px 0', borderBottom: '1px solid #f0f0f0' }}>
-          <span>{onPick ? <a onClick={() => onPick(m.label)} role="button" tabIndex={0}>{m.label}</a> : m.label}<br /><Text type="secondary" style={{ fontSize: 11 }}>{m.code}</Text></span>
+          <span>{onPick ? <a onClick={() => onPick(m.label)} role="button" tabIndex={0}>{m.label}</a> : m.label}<br /><Text type="secondary" style={{ fontSize: 12 }}>{m.code}</Text></span>
           <span style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{m.measured ? <b>{fmtN(m.value)} <Text type="secondary">{m.unit}</Text></b> : <Text type="secondary">not measured</Text>}</span>
         </div>))}
     </Card>);

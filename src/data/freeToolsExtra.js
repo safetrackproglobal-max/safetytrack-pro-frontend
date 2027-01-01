@@ -5,7 +5,7 @@
 
 export const HUB_EXTRA = {
   intro: [
-    'These tools answer the questions that come up on site every week: is this task high risk, how loud is too loud, is the air in this tank safe to enter, how heavy is too heavy to lift by hand, what is our injury rate, can these two chemicals sit on the same shelf, does our site fall under major-hazard law, and how much stock do I need for this dilution.',
+    'These tools answer the questions that come up on site every week. Is this task high risk? How loud is too loud? Is the air in this tank safe to enter? How heavy is too heavy to lift by hand? What is our injury rate? Can these two chemicals sit on the same shelf? Does our site fall under major-hazard law? How much stock do I need for this dilution?',
     'Each tool works in your browser with no account. You see the formula, the limits it uses and the source document, so a competent person can check the answer. Nothing you type is kept.',
   ],
   freeVsAccount: [
@@ -19,7 +19,7 @@ export const TOOL_EXTRA = {
     intro: 'A risk matrix turns two simple questions, how likely is it and how bad could it be, into one score that everyone on the team reads the same way. Use it when you write a risk assessment, a job safety analysis (JSA) or a method statement, and when you decide which hazards to fix first.',
     when: ['Before a new task, or a task done in a new way', 'When a near miss shows a hazard you had not scored', 'To rank a list of hazards so the worst gets fixed first', 'To agree a score in a toolbox talk or permit meeting'],
     read: ['Low (1-4): keep the controls you have and check they stay in place.', 'Medium (5-9): reduce the risk as far as reasonably practicable.', 'High (10-14): reduce the risk before work starts; a senior person approves.', 'Critical (15-25): stop. Do not start until the risk is reduced.'],
-    example: 'Working at height on a fragile roof without edge protection: a fall is likely (4) and could be fatal or cause permanent injury (5). 4 x 5 = 20, critical, so the work must not start. With edge protection and crawling boards, a fall becomes unlikely (2) while the severity stays the same: 2 x 5 = 10, high, so it still needs senior approval and close supervision.',
+    example: 'Working at height on a fragile roof without edge protection: a fall is likely (4) and could be fatal or cause permanent injury (5). 4 x 5 = 20, critical, so the work must not start. With edge protection and crawling boards, a fall becomes unlikely (2) while the severity stays the same. That gives 2 x 5 = 10, which is high, so it still needs senior approval and close supervision.',
     mistakes: ['Lowering the severity because of controls: controls mostly change the likelihood, the harm from a fall stays the same.', 'Scoring alone: scores are more honest when the people who do the job are in the room.', 'Treating the score as the goal: the controls, and checking they are really in place, reduce the risk.'],
     faqs: [
       { q: 'Should I use a 5x5 or a 4x4 matrix?', a: 'Either works if everyone uses the same one. A 5x5 matrix gives more room between levels. If your company has its own matrix, use that one.' },
@@ -41,13 +41,13 @@ export const TOOL_EXTRA = {
   },
 
   'noise-dose-calculator': {
-    intro: 'Noise damage builds up slowly and is permanent. A noise dose tells you how much of the allowed daily noise a person has had, adding up every task, so that a few loud hours plus a long quieter shift are counted together. Use it with levels measured by a sound level meter or a personal dosimeter.',
+    intro: 'Noise damage builds up slowly and is permanent. A noise dose tells you how much of the allowed daily noise a person has had. It adds up every task, so a few loud hours and a long quieter shift are counted together. Use it with levels measured by a sound level meter or a personal dosimeter.',
     when: ['After a noise survey, to turn task levels into a daily exposure', 'When a job changes: new machine, longer shift, more hours on a loud task', 'To decide who goes into the hearing conservation programme', 'To check that a quieter machine or shorter time really brings the dose down'],
     read: ['OSHA dose under 50 %: below the action level.', 'OSHA dose 50 % to 100 %: at or above the action level (85 dBA TWA): hearing tests, training and protectors are needed.', 'OSHA dose over 100 %: above the permissible limit (90 dBA TWA): reduce the noise at the source or the time exposed.', 'NIOSH dose over 100 %: above the stricter NIOSH recommended limit.'],
     example: 'A fitter spends 4 hours at 92 dBA and 4 hours at 85 dBA. OSHA dose = 4 / 6.06 + 4 / 16 = 91 %, an 8-hour TWA of 89.3 dBA: above the action level, just under the OSHA limit. The NIOSH dose is 302 %, three times its recommended limit. Hearing protection and a hearing test programme are needed, and the 92 dBA task is the first one to make quieter.',
     mistakes: ['Using the machine label instead of a measurement at the worker\'s ear position.', 'Forgetting overtime: 10 hours at the same level is a 25 % higher dose than 8 hours.', 'Adding decibels like normal numbers: 85 + 85 dB is about 88 dB, not 170. The dose method handles this for you.'],
     faqs: [
-      { q: 'Do hearing protectors change the dose?', a: 'The dose here is the noise around the person. Protectors reduce what reaches the ear, but real-world protection is often much lower than the label, so they are the last line of defence, not a reason to skip noise control.' },
+      { q: 'Do hearing protectors change the dose?', a: 'The dose here is the noise around the person. Protectors reduce what reaches the ear, but real-world protection is often much lower than the label. They are the last line of defence, not a reason to skip noise control.' },
       { q: 'How often should noise be measured?', a: 'When work starts, whenever machines, layout or shift patterns change, and at regular intervals set by your programme or local law.' },
     ],
     advanced: {
@@ -91,10 +91,10 @@ export const TOOL_EXTRA = {
   },
 
   'niosh-lifting-calculator': {
-    intro: 'Back injuries from lifting are among the most common work injuries. The revised NIOSH lifting equation works out a recommended weight limit for one specific lift, based on where the hands are, how high, how far the load travels, twisting, how often and how good the grip is. Compare the real load with that limit to get the lifting index.',
+    intro: 'Back injuries from lifting are among the most common work injuries. The revised NIOSH lifting equation works out a recommended weight limit for one specific lift. It looks at where the hands are, how high, how far the load travels, twisting, how often, and how good the grip is. Compare the real load with that limit to get the lifting index.',
     when: ['To check a lifting task workers or supervisors are worried about', 'Before setting up a new workstation, packing line or store', 'After a back or shoulder injury, to see what part of the task drove the risk', 'To show whether a change (a lift table, a turntable) really reduced the risk'],
     read: ['Lifting index 1.0 or less: acceptable for nearly all healthy workers.', 'Between 1.0 and 3.0: increased risk; redesign the task.', 'Above 3.0: high risk for most workers; change the task now.', 'The lowest multiplier shows which part of the lift to change first.'],
-    example: 'An 18 kg box lifted from 30 cm off the floor, hands 40 cm out, 80 cm up, with a 45° twist, twice a minute for a full shift. The recommended weight limit is 5.8 kg and the lifting index is 3.1: high risk. Lifting from knuckle height (75 cm), with the load 30 cm out, 40 cm of travel and no twist, raises the limit to 11.6 kg and brings the index down to 1.5. That is much better, but it still needs a lighter box or fewer lifts.',
+    example: 'An 18 kg box lifted from 30 cm off the floor, hands 40 cm out, 80 cm up, with a 45° twist, twice a minute for a full shift. The recommended weight limit is 5.8 kg and the lifting index is 3.1: high risk. Lift from knuckle height (75 cm), with the load 30 cm out, 40 cm of travel and no twist. The limit rises to 11.6 kg and the index comes down to 1.5. That is much better, but it still needs a lighter box or fewer lifts.',
     mistakes: ['Measuring H from the body instead of from the point between the ankles.', 'Using the average lift: assess the start and the end of the lift and use the worse one.', 'Using it for one-handed, seated or very fast lifts, or for pushing and pulling, which it does not cover.'],
     faqs: [
       { q: 'Why is the load constant 23 kg?', a: 'It is the weight that nearly all healthy workers can lift under ideal conditions. Every multiplier is 1 or less, so a real lift always has a lower limit.' },
@@ -141,7 +141,7 @@ export const TOOL_EXTRA = {
   },
 
   'chemical-compatibility-checker': {
-    intro: 'Some chemicals react when they meet: an acid and a caustic give off heat, bleach and an acid give off toxic chlorine gas, an oxidiser can make a fuel burn fiercely. In a store a leaking container can start that reaction on the shelf. This checker places each chemical in its EPA reactivity group and checks every pair against the EPA compatibility chart.',
+    intro: 'Some chemicals react when they meet. An acid and a caustic give off heat. Bleach and an acid give off toxic chlorine gas. An oxidiser can make a fuel burn fiercely. In a store a leaking container can start that reaction on the shelf. This checker places each chemical in its EPA reactivity group and checks every pair against the EPA compatibility chart.',
     when: ['Before putting a new chemical in a store or cabinet', 'When planning a store layout or moving shelves', 'Before mixing two wastes in one drum', 'When writing a spill plan for a chemical area'],
     read: ['A pair with a reaction listed (heat, fire, toxic gas, flammable gas, explosion): keep them apart, in separate cabinets or with secondary containment.', 'A pair with nothing listed: the chart shows no reaction between those groups, but it does not cover every chemical. Read section 10 of each safety data sheet.', 'Check the suggested group for each chemical: you can change it by hand.'],
     example: 'Hydrochloric acid and sodium hypochlorite (bleach) are often found in the same cleaning store. The acid falls in the non-oxidising mineral acid group, the bleach in the strong oxidising agent group, and the chart lists heat and toxic gas for that pair. In real life that is chlorine gas. They should not share a shelf or a spill tray.',
@@ -166,10 +166,10 @@ export const TOOL_EXTRA = {
   },
 
   'seveso-psm-threshold-checker': {
-    intro: 'Sites that hold large amounts of dangerous substances fall under major-accident law: Seveso III in the European Union (COMAH in Great Britain) and Process Safety Management (PSM) in the United States. Whether you are in or out depends on how much of each substance you hold, and for Seveso, on adding up many small amounts. This checker does that sum for a first screening.',
+    intro: 'Sites that hold large amounts of dangerous substances fall under major-accident law. In the European Union it is Seveso III (COMAH in Great Britain). In the United States it is Process Safety Management (PSM). Whether you are in or out depends on how much of each substance you hold, and for Seveso, on adding up many small amounts. This checker does that sum for a first screening.',
     when: ['When a new site, tank farm or store is planned', 'Before increasing stock of a hazardous substance', 'When a new substance is brought on site', 'For a yearly check that you are still in the tier you think you are'],
     read: ['Below the Seveso thresholds: no single substance and no sum reaches 1.', 'Lower tier: you reach a lower-tier quantity or a lower-tier sum. Duties include a major-accident prevention policy and notification.', 'Upper tier: further duties, such as a safety report and emergency plans.', 'OSHA PSM: any covered chemical at or above its threshold quantity in one process brings the process under PSM.'],
-    example: 'A site stores 60 tonnes of LPG. LPG is a named substance in Seveso III Part 2 (liquefied flammable gases) with thresholds of 50 tonnes (lower tier) and 200 tonnes (upper tier), so the site is lower tier from that substance alone. In the United States, 60 tonnes is far above the 10,000 lb (about 4.5 tonnes) flammable gas threshold, so the process falls under OSHA PSM unless an exemption applies.',
+    example: 'A site stores 60 tonnes of LPG. LPG is a named substance in Seveso III Part 2 (liquefied flammable gases). Its thresholds are 50 tonnes (lower tier) and 200 tonnes (upper tier). So the site is lower tier from that substance alone. In the United States, 60 tonnes is far above the 10,000 lb (about 4.5 tonnes) flammable gas threshold, so the process falls under OSHA PSM unless an exemption applies.',
     mistakes: ['Counting only the biggest tank: Seveso counts the maximum quantity that could be present on the whole site.', 'Forgetting the aggregation rule: many small amounts can add up to a tier.', 'Treating screening as the legal answer: the competent authority decides.'],
     faqs: [
       { q: 'What is COMAH?', a: 'The Control of Major Accident Hazards Regulations, which apply the Seveso rules in Great Britain. The thresholds follow the same structure.' },

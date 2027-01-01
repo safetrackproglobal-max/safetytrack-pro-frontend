@@ -1128,7 +1128,7 @@ const FishboneDiagram = ({
                 <Statistic
                   title="High Likelihood"
                   value={highLikelihoodCount}
-                  valueStyle={{ color: '#fa8c16' }}
+                  valueStyle={{ color: '#ad4e00' }}
                 />
               </Card>
             </Col>

@@ -1226,7 +1226,7 @@ export default function CustomReportBuilder() {
               onClick={() => loadReportTemplate(template)}
             >
               <SaveOutlined /> {template.name}
-              <span style={{ fontSize: '10px', color: '#999', marginLeft: '4px' }}>
+              <span style={{ fontSize: '12px', color: '#616b78', marginLeft: '4px' }}>
                 ({template.created})
               </span>
             </Tag>
@@ -1307,7 +1307,7 @@ export default function CustomReportBuilder() {
                 <Statistic 
                   title="Total" 
                   value={reportData.summary.total || 0} 
-                  valueStyle={{ color: '#1890ff', fontSize: '20px' }}
+                  valueStyle={{ color: '#1260cc', fontSize: '20px' }}
                   prefix={<FileTextOutlined />}
                 />
               </Card>
@@ -1336,7 +1336,7 @@ export default function CustomReportBuilder() {
                 <Statistic 
                   title="Medium" 
                   value={reportData.summary.medium || 0} 
-                  valueStyle={{ color: '#faad14', fontSize: '20px' }}
+                  valueStyle={{ color: '#874d00', fontSize: '20px' }}
                 />
               </Card>
             </Col>
@@ -1345,7 +1345,7 @@ export default function CustomReportBuilder() {
                 <Statistic 
                   title="Low" 
                   value={reportData.summary.low || 0} 
-                  valueStyle={{ color: '#52c41a', fontSize: '20px' }}
+                  valueStyle={{ color: '#237804', fontSize: '20px' }}
                 />
               </Card>
             </Col>
@@ -1354,7 +1354,7 @@ export default function CustomReportBuilder() {
                 <Statistic 
                   title="Resolved" 
                   value={reportData.summary.resolved || 0} 
-                  valueStyle={{ color: '#52c41a', fontSize: '20px' }}
+                  valueStyle={{ color: '#237804', fontSize: '20px' }}
                   prefix={<CheckCircleOutlined />}
                 />
               </Card>

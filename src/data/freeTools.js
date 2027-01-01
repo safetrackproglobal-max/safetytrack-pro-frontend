@@ -32,7 +32,7 @@ export const FREE_TOOLS = [
     name: 'Noise dose calculator',
     short: 'Daily noise dose and 8-hour TWA from measured levels, with OSHA and NIOSH criteria.',
     title: 'Free Noise Dose & TWA Calculator (OSHA and NIOSH) | SafeTrack Pro',
-    description: 'Free noise dose calculator: enter measured dBA levels and hours, get the OSHA dose (90 dBA, 5 dB exchange), the 8-hour TWA, the action level check and the NIOSH dose (85 dBA, 3 dB).',
+    description: 'Free noise dose calculator: enter measured dBA levels and hours. Get the OSHA dose (90 dBA, 5 dB exchange), the 8-hour TWA, the action level check and the NIOSH dose (85 dBA, 3 dB).',
     h1: 'Noise dose and TWA calculator',
     keywords: ['noise dose calculator', 'noise TWA calculator', 'OSHA noise exposure', 'NIOSH noise REL', '8 hour TWA dBA', 'hearing conservation action level', 'occupational noise calculator'],
     how: 'Dose = sum of hours at each level / allowed hours at that level, where allowed hours = 8 / 2^((level - criterion) / exchange rate). OSHA: criterion 90 dBA, exchange 5 dB, action level 50 % dose (85 dBA TWA). NIOSH: 85 dBA, 3 dB.',
@@ -51,7 +51,7 @@ export const FREE_TOOLS = [
     description: 'Free confined space gas test check: enter oxygen, % LEL, H2S and CO readings and see if they are within entry limits (OSHA 1910.146 defaults, editable to your permit).',
     h1: 'Confined space gas test check',
     keywords: ['confined space gas test', 'gas test limits', 'oxygen 19.5 23.5', '10% LEL', 'H2S limit', 'CO limit', 'confined space entry atmosphere', '4 gas monitor readings'],
-    how: 'Defaults: oxygen 19.5 to 23.5 % and flammable gas below 10 % of the LEL (OSHA 1910.146 hazardous atmosphere definition); H2S 5 ppm (ACGIH short-term value) and CO 25 ppm (ACGIH 8-hour value). Change them to the limits on your permit.',
+    how: 'Defaults: oxygen 19.5 to 23.5 % and flammable gas below 10 % of the LEL (OSHA 1910.146 hazardous atmosphere definition). H2S is 5 ppm (ACGIH short-term value) and CO is 25 ppm (ACGIH 8-hour value). Change them to the limits on your permit.',
     sources: [['OSHA 29 CFR 1910.146 Permit-required confined spaces', 'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146']],
     faqs: [
       { q: 'What oxygen level is safe for confined space entry?', a: 'OSHA 1910.146 treats an atmosphere below 19.5 % or above 23.5 % oxygen as hazardous. Normal air is about 20.9 %.' },
@@ -96,7 +96,7 @@ export const FREE_TOOLS = [
     description: 'Free chemical storage compatibility checker: look up chemicals by name or CAS, get their reactivity groups and see which pairs react (heat, fire, toxic gas) using the EPA compatibility chart.',
     h1: 'Chemical compatibility checker',
     keywords: ['chemical compatibility checker', 'chemical compatibility chart', 'chemical storage compatibility', 'incompatible chemicals', 'EPA compatibility chart', 'chemical segregation', 'can these chemicals be stored together'],
-    how: 'Each chemical is placed in one or more EPA reactivity groups; every pair of groups is checked against the EPA chart for heat, fire, toxic or flammable gas, explosion and more. A blank does not prove a mixture is safe.',
+    how: 'Each chemical is placed in one or more EPA reactivity groups. Every pair of groups is checked against the EPA chart for heat, fire, toxic or flammable gas, explosion and more. A blank does not prove a mixture is safe.',
     privacy: 'Chemical names you look up are sent to PubChem (US National Library of Medicine) to find them; nothing else is sent or kept.',
     sources: [['EPA-600/2-80-076 A Method for Determining the Compatibility of Hazardous Wastes', 'https://nepis.epa.gov/'], ['PubChem (chemical lookup)', 'https://pubchem.ncbi.nlm.nih.gov/']],
     faqs: [
@@ -109,10 +109,10 @@ export const FREE_TOOLS = [
     name: 'Seveso III & OSHA PSM threshold checker',
     short: 'Is your site a Seveso lower or upper tier establishment, or over an OSHA PSM threshold?',
     title: 'Free Seveso III & OSHA PSM Threshold Calculator | SafeTrack Pro',
-    description: 'Free major-hazard threshold checker: add substances with their Seveso III categories or named substances and tonnes, get the lower / upper tier result with the note 4 aggregation, and check OSHA PSM threshold quantities.',
+    description: 'Free major-hazard threshold checker: add Seveso III categories or named substances with their tonnes. Get the lower / upper tier result with the note 4 aggregation, and check OSHA PSM threshold quantities.',
     h1: 'Seveso III and OSHA PSM threshold checker',
     keywords: ['Seveso III threshold calculator', 'Seveso lower tier upper tier', 'COMAH threshold', 'aggregation rule note 4', 'OSHA PSM threshold quantity', 'process safety management applicability', 'major accident hazard'],
-    how: 'Seveso III Annex I: a site is lower or upper tier if any single named substance or category reaches its quantity, or if the sum of quantity / threshold for health, physical or environmental hazards reaches 1 (note 4). OSHA PSM: Appendix A threshold quantities, and 10,000 lb of flammable liquid or gas in one location.',
+    how: 'Seveso III Annex I: a site is lower or upper tier if any single named substance or category reaches its quantity. It also counts if the sum of quantity / threshold for health, physical or environmental hazards reaches 1 (note 4). OSHA PSM: Appendix A threshold quantities, and 10,000 lb of flammable liquid or gas in one location.',
     sources: [['Seveso III Directive 2012/18/EU, Annex I', 'https://eur-lex.europa.eu/eli/dir/2012/18/oj'], ['OSHA 29 CFR 1910.119 Appendix A', 'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119AppA']],
     faqs: [
       { q: 'What is the Seveso aggregation rule?', a: 'Note 4 of Annex I: add, for each hazard group, quantity present / threshold for every substance. If the total reaches 1, the site is in that tier even if no single substance does.' },
@@ -124,7 +124,7 @@ export const FREE_TOOLS = [
     "name": "Chemical dilution calculator (C1V1 = C2V2)",
     "short": "How much stock do you need? Leave one value empty and it is worked out, with the safe way to mix.",
     "title": "Free Chemical Dilution Calculator (C1V1 = C2V2) | SafeTrack Pro",
-    "description": "Free chemical dilution calculator: enter three of stock concentration, stock volume, final concentration and final volume to get the fourth (C1V1 = C2V2), with the mixing steps and the acid-to-water rule.",
+    "description": "Free chemical dilution calculator (C1V1 = C2V2). Enter three of stock concentration, stock volume, final concentration and final volume to get the fourth, with the mixing steps and the acid-to-water rule.",
     "h1": "Chemical dilution calculator (C1V1 = C2V2)",
     "keywords": [
       "dilution calculator",

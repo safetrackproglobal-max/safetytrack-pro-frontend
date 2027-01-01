@@ -237,7 +237,7 @@
 
 .site-card .detection-tags .ant-tag {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* ============================================
@@ -351,7 +351,7 @@
 
 .esg-scorecard .esg-card .ant-statistic-title {
   font-size: 13px;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 .esg-scorecard .esg-card .ant-statistic-content {
@@ -404,7 +404,7 @@
   gap: 8px;
   margin-top: 4px;
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 .detection-list .ant-list-item .detection-actions {
@@ -556,7 +556,7 @@
   padding: 2px 6px;
   background: rgba(0, 0, 0, 0.7);
   color: white;
-  font-size: 10px;
+  font-size: 12px;
   pointer-events: none;
 }
 
@@ -680,7 +680,7 @@
 
 .monitoring-loading .loading-text p {
   margin: 4px 0 0;
-  color: #8c8c8c;
+  color: #616b78;
   font-size: 14px;
 }
 

@@ -73,7 +73,7 @@
   padding: 4px 12px;
   border-radius: 16px;
   font-weight: 600;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .severity-major {
@@ -83,7 +83,7 @@
   padding: 4px 12px;
   border-radius: 16px;
   font-weight: 600;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .severity-minor {
@@ -93,7 +93,7 @@
   padding: 4px 12px;
   border-radius: 16px;
   font-weight: 600;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .severity-observation {
@@ -103,7 +103,7 @@
   padding: 4px 12px;
   border-radius: 16px;
   font-weight: 600;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* Action Items */
@@ -231,7 +231,7 @@
   }
   
   .qms-workflow-steps .ant-steps-item-title {
-    font-size: 10px;
+    font-size: 12px;
   }
   
   .quality-management .ant-table {
@@ -293,6 +293,6 @@
   }
   
   .quality-management .ant-table {
-    font-size: 10px;
+    font-size: 12px;
   }
 }

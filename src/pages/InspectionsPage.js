@@ -644,7 +644,7 @@ const Insights = ({ refreshKey }) => {
                 {s.per_week.map((w) => (
                   <div key={w.week} title={`Week of ${w.week}: ${w.count}`} style={{ textAlign: 'center', minWidth: 28 }}>
                     <div style={{ height: Math.round((110 * w.count) / maxWeek), background: '#1677ff', borderRadius: 4 }} />
-                    <div style={{ fontSize: 10, color: '#888' }}>{w.week.slice(5)}</div>
+                    <div style={{ fontSize: 12, color: '#888' }}>{w.week.slice(5)}</div>
                   </div>
                 ))}
               </div>

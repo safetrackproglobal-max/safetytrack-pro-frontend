@@ -267,9 +267,9 @@ const ChemicalSafety = () => {
   const RiskManagementPanel = () => (
     <Card title="Process Risk Assessment Matrix" extra={<Button type="primary" icon={<PlusOutlined />} onClick={() => setRiskAssessmentModalVisible(true)}>New Assessment</Button>}>
       <Row gutter={[16, 16]}>
-        <Col span={8}><Card size="small" title="High Risk" style={{ borderLeft: '4px solid #cf1322' }}><div style={{ textAlign: 'center', color: '#999' }}>No high risks currently</div></Card></Col>
-        <Col span={8}><Card size="small" title="Medium Risk" style={{ borderLeft: '4px solid #faad14' }}><div style={{ textAlign: 'center', color: '#999' }}>No medium risks currently</div></Card></Col>
-        <Col span={8}><Card size="small" title="Low Risk" style={{ borderLeft: '4px solid #52c41a' }}><div style={{ textAlign: 'center', color: '#999' }}>No low risks currently</div></Card></Col>
+        <Col span={8}><Card size="small" title="High Risk" style={{ borderLeft: '4px solid #cf1322' }}><div style={{ textAlign: 'center', color: '#616b78' }}>No high risks currently</div></Card></Col>
+        <Col span={8}><Card size="small" title="Medium Risk" style={{ borderLeft: '4px solid #faad14' }}><div style={{ textAlign: 'center', color: '#616b78' }}>No medium risks currently</div></Card></Col>
+        <Col span={8}><Card size="small" title="Low Risk" style={{ borderLeft: '4px solid #52c41a' }}><div style={{ textAlign: 'center', color: '#616b78' }}>No low risks currently</div></Card></Col>
       </Row>
     </Card>
   );
@@ -343,32 +343,32 @@ const ChemicalSafety = () => {
 
           <TabPane tab={<span><AlertFilled /> Incidents</span>} key="incidents">
              <Card title="Incident Management" extra={<Button type="primary" icon={<PlusOutlined />} onClick={() => setIncidentModalVisible(true)}>Report Incident</Button>}>
-               <div style={{ textAlign: 'center', padding: '40px', color: '#999' }}>No incidents reported yet.</div>
+               <div style={{ textAlign: 'center', padding: '40px', color: '#616b78' }}>No incidents reported yet.</div>
              </Card>
           </TabPane>
 
           <TabPane tab={<span><TeamOutlined /> Training</span>} key="training">
-             <Card title="Training & Competence"><div style={{ textAlign: 'center', padding: '40px', color: '#999' }}>Training module integrated soon.</div></Card>
+             <Card title="Training & Competence"><div style={{ textAlign: 'center', padding: '40px', color: '#616b78' }}>Training module integrated soon.</div></Card>
           </TabPane>
 
           <TabPane tab={<span><EnvironmentOutlined /> Environmental</span>} key="environmental">
-             <Card title="Environmental Compliance"><div style={{ textAlign: 'center', padding: '40px', color: '#999' }}>Environmental metrics loading...</div></Card>
+             <Card title="Environmental Compliance"><div style={{ textAlign: 'center', padding: '40px', color: '#616b78' }}>Environmental metrics loading...</div></Card>
           </TabPane>
 
           <TabPane tab={<span><NotificationOutlined /> Communication</span>} key="communication">
-             <Card title="Safety Communication"><div style={{ textAlign: 'center', padding: '40px', color: '#999' }}>Bulletin board coming soon.</div></Card>
+             <Card title="Safety Communication"><div style={{ textAlign: 'center', padding: '40px', color: '#616b78' }}>Bulletin board coming soon.</div></Card>
           </TabPane>
 
           <TabPane tab={<span><FileTextOutlined /> Reporting</span>} key="reporting">
-             <Card title="Regulatory Reporting"><div style={{ textAlign: 'center', padding: '40px', color: '#999' }}>Generate OSHA/EPA reports here.</div></Card>
+             <Card title="Regulatory Reporting"><div style={{ textAlign: 'center', padding: '40px', color: '#616b78' }}>Generate OSHA/EPA reports here.</div></Card>
           </TabPane>
 
           <TabPane tab={<span><BarChartOutlined /> Analytics</span>} key="analytics">
-             <Card title="Safety Analytics"><div style={{ textAlign: 'center', padding: '40px', color: '#999' }}>Analytics dashboard loading...</div></Card>
+             <Card title="Safety Analytics"><div style={{ textAlign: 'center', padding: '40px', color: '#616b78' }}>Analytics dashboard loading...</div></Card>
           </TabPane>
 
           <TabPane tab={<span><SettingOutlined /> Admin</span>} key="admin">
-             <Card title="System Administration"><div style={{ textAlign: 'center', padding: '40px', color: '#999' }}>Admin settings.</div></Card>
+             <Card title="System Administration"><div style={{ textAlign: 'center', padding: '40px', color: '#616b78' }}>Admin settings.</div></Card>
           </TabPane>
           
         </Tabs>

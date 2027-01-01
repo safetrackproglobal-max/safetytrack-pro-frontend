@@ -485,7 +485,7 @@ const HealthcareSafety = () => {
                   title="Infection Rate" 
                   value={2.3} 
                   suffix="%" 
-                  valueStyle={{ color: '#52c41a' }}
+                  valueStyle={{ color: '#237804' }}
                   prefix={<BugOutlined />}
                 />
               </Col>
@@ -892,7 +892,7 @@ const HealthcareSafety = () => {
                     <div style={{ fontSize: '12px', color: '#666' }}>
                       by {activity.user}
                     </div>
-                    <div style={{ fontSize: '12px', color: '#999' }}>
+                    <div style={{ fontSize: '12px', color: '#616b78' }}>
                       {activity.time}
                     </div>
                   </Space>

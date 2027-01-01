@@ -151,7 +151,7 @@ const StatCard = ({ title, value, icon, color, trend, trendValue, subtitle, load
           {trend === 'up' ? <ArrowUpOutlined /> : trend === 'down' ? <ArrowDownOutlined /> : <MinusOutlined />}
           {trendValue || '0%'}
         </Tag>
-        {subtitle && <span style={{ marginLeft: 8, color: '#8c8c8c', fontSize: 12 }}>{subtitle}</span>}
+        {subtitle && <span style={{ marginLeft: 8, color: '#616b78', fontSize: 12 }}>{subtitle}</span>}
       </div>
     )}
   </Card>
@@ -992,7 +992,7 @@ const AnalyticsDashboard = ({
                           <div style={{ fontSize: 28, fontWeight: 600, color: '#52c41a' }}>
                             {analyticsData.ai.total}
                           </div>
-                          <div style={{ color: '#8c8c8c' }}>Total AI Services</div>
+                          <div style={{ color: '#616b78' }}>Total AI Services</div>
                         </div>
                       </Col>
                       <Col xs={24} sm={8}>
@@ -1000,7 +1000,7 @@ const AnalyticsDashboard = ({
                           <div style={{ fontSize: 28, fontWeight: 600, color: '#1890ff' }}>
                             {analyticsData.ai.active}
                           </div>
-                          <div style={{ color: '#8c8c8c' }}>Active Services</div>
+                          <div style={{ color: '#616b78' }}>Active Services</div>
                         </div>
                       </Col>
                       <Col xs={24} sm={8}>
@@ -1008,7 +1008,7 @@ const AnalyticsDashboard = ({
                           <div style={{ fontSize: 28, fontWeight: 600, color: '#722ed1' }}>
                             {analyticsData.ai.total > 0 ? Math.round((analyticsData.ai.active / analyticsData.ai.total) * 100) : 0}%
                           </div>
-                          <div style={{ color: '#8c8c8c' }}>Adoption Rate</div>
+                          <div style={{ color: '#616b78' }}>Adoption Rate</div>
                         </div>
                       </Col>
                     </Row>
@@ -1047,9 +1047,9 @@ const AnalyticsDashboard = ({
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                           <div>
                             <strong>{activity.title}</strong>
-                            <div style={{ color: '#8c8c8c', fontSize: 13 }}>{activity.description}</div>
+                            <div style={{ color: '#616b78', fontSize: 13 }}>{activity.description}</div>
                           </div>
-                          <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                          <div style={{ fontSize: 12, color: '#616b78' }}>
                             {activity.timestamp ? moment(activity.timestamp).fromNow() : 'Just now'}
                             {activity.user && <span> • by {activity.user}</span>}
                           </div>
@@ -1094,7 +1094,7 @@ const AnalyticsDashboard = ({
             >
               <FilePdfOutlined style={{ fontSize: 36, color: '#f5222d' }} />
               <div style={{ marginTop: 8 }}>PDF</div>
-              <Text type="secondary" style={{ fontSize: 11 }}>Print ready</Text>
+              <Text type="secondary" style={{ fontSize: 12 }}>Print ready</Text>
             </Card>
           </Col>
           <Col span={8}>
@@ -1105,7 +1105,7 @@ const AnalyticsDashboard = ({
             >
               <FileTextOutlined style={{ fontSize: 36, color: '#52c41a' }} />
               <div style={{ marginTop: 8 }}>Excel</div>
-              <Text type="secondary" style={{ fontSize: 11 }}>Spreadsheet</Text>
+              <Text type="secondary" style={{ fontSize: 12 }}>Spreadsheet</Text>
             </Card>
           </Col>
           <Col span={8}>
@@ -1116,7 +1116,7 @@ const AnalyticsDashboard = ({
             >
               <FileTextOutlined style={{ fontSize: 36, color: '#1890ff' }} />
               <div style={{ marginTop: 8 }}>CSV</div>
-              <Text type="secondary" style={{ fontSize: 11 }}>Data only</Text>
+              <Text type="secondary" style={{ fontSize: 12 }}>Data only</Text>
             </Card>
           </Col>
         </Row>
@@ -1159,20 +1159,20 @@ const AnalyticsDashboard = ({
           <Divider />
           <div style={{ display: 'flex', justifyContent: 'space-around', padding: '16px 0' }}>
             <div style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: 12, color: '#8c8c8c' }}>Status</div>
+              <div style={{ fontSize: 12, color: '#616b78' }}>Status</div>
               <Tag color={selectedMetric.value > (selectedMetric.target * 0.8) ? 'green' : 'orange'}>
                 {selectedMetric.value > (selectedMetric.target * 0.8) ? 'On Track' : 'Needs Attention'}
               </Tag>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: 12, color: '#8c8c8c' }}>Gap</div>
+              <div style={{ fontSize: 12, color: '#616b78' }}>Gap</div>
               <div style={{ fontSize: 18, fontWeight: 600 }}>
                 {selectedMetric.target > 0 ? (selectedMetric.target - selectedMetric.value).toFixed(1) : 'N/A'}
                 {selectedMetric.unit || ''}
               </div>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: 12, color: '#8c8c8c' }}>Efficiency</div>
+              <div style={{ fontSize: 12, color: '#616b78' }}>Efficiency</div>
               <div style={{ fontSize: 18, fontWeight: 600, color: selectedMetric.value > (selectedMetric.target * 0.7) ? '#52c41a' : '#ff4d4f' }}>
                 {selectedMetric.target > 0 ? Math.round((selectedMetric.value / selectedMetric.target) * 100) : 0}%
               </div>

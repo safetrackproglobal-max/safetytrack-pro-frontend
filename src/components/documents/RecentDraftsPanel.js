@@ -240,7 +240,7 @@ const RecentDraftsPanel = ({
                         <Text
                           type="secondary"
                           ellipsis
-                          style={{ fontSize: 11 }}
+                          style={{ fontSize: 12 }}
                         >
                           {doc.description}
                         </Text>

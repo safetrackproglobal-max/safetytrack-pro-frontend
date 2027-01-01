@@ -310,7 +310,7 @@ const CustomLineChart = ({ data, title, height = 200 }) => {
         
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8 }}>
           {data.map((item, index) => (
-            <div key={index} style={{ fontSize: 11, color: '#8c8c8c', textAlign: 'center' }}>
+            <div key={index} style={{ fontSize: 12, color: '#616b78', textAlign: 'center' }}>
               {item.label}
             </div>
           ))}
@@ -492,10 +492,10 @@ const IncidentManagement = ({ incidents, loading, fetchData }) => {
   return (
     <div>
       <Row gutter={[16, 16]}>
-        <Col span={6}><Card><Statistic title="Total Incidents" value={stats.total} prefix={<WarningOutlined />} valueStyle={{ color: '#1890ff' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="Critical" value={stats.critical} prefix={<FireOutlined />} valueStyle={{ color: '#ff4d4f' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="Under Investigation" value={stats.underInvestigation} prefix={<ClockCircleOutlined />} valueStyle={{ color: '#faad14' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="Resolved" value={stats.resolved} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#52c41a' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Total Incidents" value={stats.total} prefix={<WarningOutlined />} valueStyle={{ color: '#1260cc' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Critical" value={stats.critical} prefix={<FireOutlined />} valueStyle={{ color: '#cf1322' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Under Investigation" value={stats.underInvestigation} prefix={<ClockCircleOutlined />} valueStyle={{ color: '#874d00' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Resolved" value={stats.resolved} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#237804' }} /></Card></Col>
       </Row>
 
       <Card style={{ marginTop: 16 }} extra={
@@ -613,10 +613,10 @@ const InspectionManagement = ({ inspections, loading, fetchData }) => {
   return (
     <div>
       <Row gutter={[16, 16]}>
-        <Col span={6}><Card><Statistic title="Total Inspections" value={stats.total} prefix={<SafetyOutlined />} valueStyle={{ color: '#1890ff' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="Scheduled" value={stats.scheduled} prefix={<ClockCircleOutlined />} valueStyle={{ color: '#faad14' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Total Inspections" value={stats.total} prefix={<SafetyOutlined />} valueStyle={{ color: '#1260cc' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Scheduled" value={stats.scheduled} prefix={<ClockCircleOutlined />} valueStyle={{ color: '#874d00' }} /></Card></Col>
         <Col span={6}><Card><Statistic title="In Progress" value={stats.inProgress} prefix={<ClockCircleOutlined />} valueStyle={{ color: '#722ed1' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="Completed" value={stats.completed} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#52c41a' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Completed" value={stats.completed} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#237804' }} /></Card></Col>
       </Row>
 
       <Card style={{ marginTop: 16 }} extra={
@@ -714,10 +714,10 @@ const EquipmentManagement = ({ equipment, loading, fetchData }) => {
   return (
     <div>
       <Row gutter={[16, 16]}>
-        <Col span={6}><Card><Statistic title="Total Equipment" value={stats.total} prefix={<ToolOutlined />} valueStyle={{ color: '#1890ff' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="Good Condition" value={stats.good} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#52c41a' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="Needs Maintenance" value={stats.needsMaintenance} prefix={<WarningOutlined />} valueStyle={{ color: '#faad14' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="Expiring Soon" value={stats.expiringSoon} prefix={<ClockCircleOutlined />} valueStyle={{ color: '#ff4d4f' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Total Equipment" value={stats.total} prefix={<ToolOutlined />} valueStyle={{ color: '#1260cc' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Good Condition" value={stats.good} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#237804' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Needs Maintenance" value={stats.needsMaintenance} prefix={<WarningOutlined />} valueStyle={{ color: '#874d00' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Expiring Soon" value={stats.expiringSoon} prefix={<ClockCircleOutlined />} valueStyle={{ color: '#cf1322' }} /></Card></Col>
       </Row>
 
       <Card style={{ marginTop: 16 }} extra={
@@ -817,9 +817,9 @@ const TrainingManagement = ({ trainings, loading, fetchData }) => {
   return (
     <div>
       <Row gutter={[16, 16]}>
-        <Col span={6}><Card><Statistic title="Total Trainings" value={stats.total} prefix={<BookOutlined />} valueStyle={{ color: '#1890ff' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="Scheduled" value={stats.scheduled} prefix={<ClockCircleOutlined />} valueStyle={{ color: '#faad14' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="Completed" value={stats.completed} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#52c41a' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Total Trainings" value={stats.total} prefix={<BookOutlined />} valueStyle={{ color: '#1260cc' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Scheduled" value={stats.scheduled} prefix={<ClockCircleOutlined />} valueStyle={{ color: '#874d00' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Completed" value={stats.completed} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#237804' }} /></Card></Col>
         <Col span={6}><Card><Statistic title="Total Attendees" value={stats.totalAttendees} prefix={<TeamOutlined />} valueStyle={{ color: '#722ed1' }} /></Card></Col>
       </Row>
 
@@ -922,10 +922,10 @@ const LabSafetyManagement = ({ labSafety, loading, fetchData }) => {
       <Alert message="Lab Safety Management" description="Track laboratory safety compliance, inspections, and chemical safety" type="info" showIcon style={{ marginBottom: 16 }} />
 
       <Row gutter={[16, 16]}>
-        <Col span={6}><Card><Statistic title="Total Labs" value={stats.total} prefix={<ExperimentOutlined />} valueStyle={{ color: '#1890ff' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="Compliant" value={stats.compliant} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#52c41a' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="Needs Review" value={stats.needsReview} prefix={<WarningOutlined />} valueStyle={{ color: '#faad14' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="Non-Compliant" value={stats.nonCompliant} prefix={<FireOutlined />} valueStyle={{ color: '#ff4d4f' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Total Labs" value={stats.total} prefix={<ExperimentOutlined />} valueStyle={{ color: '#1260cc' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Compliant" value={stats.compliant} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#237804' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Needs Review" value={stats.needsReview} prefix={<WarningOutlined />} valueStyle={{ color: '#874d00' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Non-Compliant" value={stats.nonCompliant} prefix={<FireOutlined />} valueStyle={{ color: '#cf1322' }} /></Card></Col>
       </Row>
 
       <Card style={{ marginTop: 16 }} extra={
@@ -969,10 +969,10 @@ const ComplianceDashboard = () => {
       <Alert message="Safety Compliance Dashboard" description="Real-time compliance status against international safety standards" type="info" showIcon style={{ marginBottom: 16 }} />
 
       <Row gutter={[16, 16]}>
-        <Col span={6}><Card><Statistic title="Overall Compliance" value={84} suffix="%" prefix={<SafetyCertificateOutlined />} valueStyle={{ color: '#faad14' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="Fully Compliant" value={2} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#52c41a' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="In Progress" value={2} prefix={<ClockCircleOutlined />} valueStyle={{ color: '#1890ff' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="Needs Improvement" value={1} prefix={<WarningOutlined />} valueStyle={{ color: '#faad14' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Overall Compliance" value={84} suffix="%" prefix={<SafetyCertificateOutlined />} valueStyle={{ color: '#874d00' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Fully Compliant" value={2} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#237804' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="In Progress" value={2} prefix={<ClockCircleOutlined />} valueStyle={{ color: '#1260cc' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Needs Improvement" value={1} prefix={<WarningOutlined />} valueStyle={{ color: '#874d00' }} /></Card></Col>
       </Row>
 
       <Row gutter={[16, 16]} style={{ marginTop: 16 }}>
@@ -1177,12 +1177,12 @@ const SafetyDepartment = () => {
           <Row gutter={[16, 16]} style={{ marginTop: 16 }}>
             <Col span={8}>
               <Card>
-                <Statistic title="Equipment" value={stats.totalEquipment} prefix={<ToolOutlined />} valueStyle={{ color: '#1890ff' }} />
+                <Statistic title="Equipment" value={stats.totalEquipment} prefix={<ToolOutlined />} valueStyle={{ color: '#1260cc' }} />
               </Card>
             </Col>
             <Col span={8}>
               <Card>
-                <Statistic title="Trainings" value={stats.totalTrainings} prefix={<BookOutlined />} valueStyle={{ color: '#52c41a' }} />
+                <Statistic title="Trainings" value={stats.totalTrainings} prefix={<BookOutlined />} valueStyle={{ color: '#237804' }} />
               </Card>
             </Col>
             <Col span={8}>

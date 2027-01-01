@@ -69,7 +69,7 @@ function FileUpload() {
             }}>
               {getFileIcon(file.name)}
               <span style={{ marginLeft: 8, flex: 1 }}>{file.name}</span>
-              <span style={{ color: '#999' }}>{file.size ? (file.size / 1024).toFixed(1) + ' KB' : ''}</span>
+              <span style={{ color: '#616b78' }}>{file.size ? (file.size / 1024).toFixed(1) + ' KB' : ''}</span>
             </div>
           ))}
         </div>

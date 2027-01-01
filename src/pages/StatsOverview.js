@@ -191,7 +191,7 @@ const StatsOverview = ({ refreshTrigger }) => {
               title="Total Pending"
               value={formatNumber(stats.total?.pending)}
               prefix={<ClockCircleOutlined />}
-              valueStyle={{ color: '#fa8c16' }}
+              valueStyle={{ color: '#ad4e00' }}
             />
             <Progress
               percent={calculatePercentage(stats.total?.pending, stats.total?.all)}
@@ -210,12 +210,12 @@ const StatsOverview = ({ refreshTrigger }) => {
               title="Approved Today"
               value={formatNumber(stats.today?.approved)}
               prefix={<CheckCircleOutlined />}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
             />
             <div style={{ fontSize: 12, color: '#666', marginTop: 8 }}>
               {formatNumber(stats.today?.conversion_rate?.toFixed(1))}% conversion
             </div>
-            <div style={{ fontSize: 12, color: '#999' }}>
+            <div style={{ fontSize: 12, color: '#616b78' }}>
               {formatNumber(stats.today?.total)} total today
             </div>
           </Card>
@@ -227,7 +227,7 @@ const StatsOverview = ({ refreshTrigger }) => {
               title="Total Approved"
               value={formatNumber(stats.total?.approved)}
               prefix={<CheckCircleOutlined />}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
             />
             <div style={{ fontSize: 12, color: '#666', marginTop: 8 }}>
               {calculatePercentage(stats.total?.approved, stats.total?.all)}% of total
@@ -256,7 +256,7 @@ const StatsOverview = ({ refreshTrigger }) => {
               value={formatTime(stats.avg_approval_time_hours)}
               suffix="hours"
               prefix={<ClockCircleOutlined />}
-              valueStyle={{ color: '#1890ff' }}
+              valueStyle={{ color: '#1260cc' }}
             />
             <div style={{ fontSize: 12, color: '#666', marginTop: 8 }}>
               Median: {formatTime(stats.median_approval_time_hours)} hours
@@ -277,7 +277,7 @@ const StatsOverview = ({ refreshTrigger }) => {
                 {formatNumber(stats.total?.approved || 0)} total approved
               </span>
             </div>
-            <div style={{ fontSize: 12, color: '#999' }}>
+            <div style={{ fontSize: 12, color: '#616b78' }}>
               {formatNumber(stats.total?.pending || 0)} pending approval
             </div>
           </Card>
@@ -307,7 +307,7 @@ const StatsOverview = ({ refreshTrigger }) => {
                           showInfo={false}
                           strokeColor={getPlanColor(plan)}
                         />
-                        <div style={{ fontSize: 11, color: '#666', marginTop: 4, textAlign: 'center' }}>
+                        <div style={{ fontSize: 12, color: '#666', marginTop: 4, textAlign: 'center' }}>
                           {formatNumber(data.approved || 0)} approved
                           {data.rejected > 0 && ` • ${data.rejected} rejected`}
                         </div>
@@ -316,7 +316,7 @@ const StatsOverview = ({ refreshTrigger }) => {
                   ))}
               </Row>
               {Object.entries(stats.by_plan).filter(([plan, data]) => data.total > 0).length === 0 && (
-                <div style={{ textAlign: 'center', padding: '20px', color: '#999' }}>
+                <div style={{ textAlign: 'center', padding: '20px', color: '#616b78' }}>
                   No plan data available
                 </div>
               )}

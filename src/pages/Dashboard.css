@@ -257,7 +257,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   padding: 4px 8px;
   border-radius: 12px;
@@ -271,7 +271,7 @@
 }
 
 .metric-badge {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 12px;
@@ -419,7 +419,7 @@
   position: absolute;
   top: 12px;
   right: 12px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 10px;
@@ -441,7 +441,7 @@
 }
 
 .feature-tag {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
   padding: 2px 6px;
   border-radius: 8px;
@@ -514,7 +514,7 @@
 .activity-content { flex: 1; }
 .activity-title { font-size: 14px; font-weight: 700; color: #0f172a; margin: 0 0 4px 0; }
 .activity-desc { font-size: 12px; color: #64748b; margin: 0 0 6px 0; }
-.activity-time { font-size: 11px; color: #94a3b8; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+.activity-time { font-size: 12px; color: #94a3b8; font-weight: 600; display: flex; align-items: center; gap: 4px; }
 
 /* Status Items */
 .status-item {
@@ -546,7 +546,7 @@
 .role-badge {
   padding: 8px 16px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.8px;

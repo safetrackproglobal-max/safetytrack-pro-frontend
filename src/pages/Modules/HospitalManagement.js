@@ -352,9 +352,9 @@ const EnterpriseOverviewDashboard = ({ hospitals, staff, departments, aiServices
               title="Total Hospitals" 
               value={hospitals.length} 
               prefix={<BankOutlined />} 
-              valueStyle={{ color: '#1890ff' }} 
+              valueStyle={{ color: '#1260cc' }} 
             />
-            <div style={{ fontSize: 12, color: '#999', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
               <Tag color="green">{activeHospitals} active</Tag>
               <Tag color="orange">{hospitals.length - activeHospitals} inactive</Tag>
             </div>
@@ -366,9 +366,9 @@ const EnterpriseOverviewDashboard = ({ hospitals, staff, departments, aiServices
               title="Total Staff" 
               value={totalStaff} 
               prefix={<TeamOutlined />} 
-              valueStyle={{ color: '#52c41a' }} 
+              valueStyle={{ color: '#237804' }} 
             />
-            <div style={{ fontSize: 12, color: '#999', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
               Avg {avgStaffPerHospital} staff per hospital
             </div>
           </Card>
@@ -381,7 +381,7 @@ const EnterpriseOverviewDashboard = ({ hospitals, staff, departments, aiServices
               prefix={<MedicineBoxOutlined />} 
               valueStyle={{ color: '#722ed1' }} 
             />
-            <div style={{ fontSize: 12, color: '#999', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
               Avg {avgBedsPerHospital} beds per hospital
             </div>
           </Card>
@@ -395,7 +395,7 @@ const EnterpriseOverviewDashboard = ({ hospitals, staff, departments, aiServices
               valueStyle={{ color: '#eb2f96' }} 
               suffix="tools"
             />
-            <div style={{ fontSize: 12, color: '#999', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
               {aiServicesCount > 0 ? `${aiServicesCount} services available` : 'No AI services'}
             </div>
           </Card>
@@ -409,9 +409,9 @@ const EnterpriseOverviewDashboard = ({ hospitals, staff, departments, aiServices
               title="Total Departments" 
               value={totalDepartments} 
               prefix={<ApartmentOutlined />} 
-              valueStyle={{ color: '#13c2c2' }} 
+              valueStyle={{ color: '#006d75' }} 
             />
-            <div style={{ fontSize: 12, color: '#999', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
               {Object.keys(departmentDistribution).length} types
             </div>
           </Card>
@@ -425,7 +425,7 @@ const EnterpriseOverviewDashboard = ({ hospitals, staff, departments, aiServices
               suffix="%" 
               valueStyle={{ color: occupancyRate > 80 ? '#52c41a' : occupancyRate > 60 ? '#faad14' : '#ff4d4f' }} 
             />
-            <div style={{ fontSize: 12, color: '#999', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
               {totalBeds > 0 ? `${totalBeds} total beds` : 'No beds'}
             </div>
           </Card>
@@ -436,9 +436,9 @@ const EnterpriseOverviewDashboard = ({ hospitals, staff, departments, aiServices
               title="Hospitals by Status" 
               value={activeHospitals} 
               prefix={<HeartOutlined />} 
-              valueStyle={{ color: '#faad14' }} 
+              valueStyle={{ color: '#874d00' }} 
             />
-            <div style={{ fontSize: 12, color: '#999', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
               <Progress 
                 percent={(activeHospitals / (hospitals.length || 1)) * 100} 
                 size="small" 
@@ -454,9 +454,9 @@ const EnterpriseOverviewDashboard = ({ hospitals, staff, departments, aiServices
               title="Staff-to-Bed Ratio" 
               value={totalBeds > 0 ? (totalStaff / totalBeds).toFixed(2) : 0} 
               prefix={<UserOutlined />} 
-              valueStyle={{ color: '#ff4d4f' }} 
+              valueStyle={{ color: '#cf1322' }} 
             />
-            <div style={{ fontSize: 12, color: '#999', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
               {totalStaff} staff for {totalBeds} beds
             </div>
           </Card>
@@ -544,7 +544,7 @@ const EnterpriseOverviewDashboard = ({ hospitals, staff, departments, aiServices
                   ))}
                 </div>
                 <Divider />
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#999' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#616b78' }}>
                   <span>All services are operational</span>
                   <span>Enterprise plan</span>
                 </div>
@@ -577,7 +577,7 @@ const EnterpriseOverviewDashboard = ({ hospitals, staff, departments, aiServices
               >
                 <strong>{activity.title}</strong>
                 <div>{activity.description}</div>
-                <div style={{ fontSize: 12, color: '#999' }}>
+                <div style={{ fontSize: 12, color: '#616b78' }}>
                   {activity.timestamp ? moment(activity.timestamp).fromNow() : 'Just now'}
                   {activity.user && <span> • by {activity.user}</span>}
                 </div>
@@ -2130,7 +2130,7 @@ const FinancialDashboard = () => {
               value={financialData.totalRevenue}
               prefix="$"
               precision={0}
-              valueStyle={{ color: '#1890ff' }}
+              valueStyle={{ color: '#1260cc' }}
             />
           </Card>
         </Col>
@@ -2141,7 +2141,7 @@ const FinancialDashboard = () => {
               value={financialData.outstandingReceivables}
               prefix="$"
               precision={0}
-              valueStyle={{ color: '#faad14' }}
+              valueStyle={{ color: '#874d00' }}
             />
           </Card>
         </Col>
@@ -2341,7 +2341,7 @@ const FinancialDashboard = () => {
                     {p?.replace(/_/g, ' ').toUpperCase() || '—'}
                   </Tag>
                   {r.payer_name && (
-                    <div style={{ fontSize: 11, color: '#888', marginTop: 2 }}>
+                    <div style={{ fontSize: 12, color: '#888', marginTop: 2 }}>
                       {r.payer_name}
                     </div>
                   )}
@@ -2645,10 +2645,10 @@ const SystemHealthDashboard = () => {
     <div>
       <Alert message="System Health & Integrations" type="info" showIcon style={{ marginBottom: 16 }} />
       <Row gutter={[16, 16]}>
-        <Col span={6}><Card><Statistic title="System Uptime" value={systemData.uptime} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#52c41a' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="Response Time" value={systemData.responseTime} prefix={<ClockCircleOutlined />} valueStyle={{ color: '#1890ff' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="System Uptime" value={systemData.uptime} prefix={<CheckCircleOutlined />} valueStyle={{ color: '#237804' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Response Time" value={systemData.responseTime} prefix={<ClockCircleOutlined />} valueStyle={{ color: '#1260cc' }} /></Card></Col>
         <Col span={6}><Card><Statistic title="Active Users" value={systemData.activeUsers} prefix={<UserOutlined />} valueStyle={{ color: '#722ed1' }} /></Card></Col>
-        <Col span={6}><Card><Statistic title="Pending Jobs" value={systemData.pendingJobs} prefix={<HourglassOutlined />} valueStyle={{ color: '#faad14' }} /></Card></Col>
+        <Col span={6}><Card><Statistic title="Pending Jobs" value={systemData.pendingJobs} prefix={<HourglassOutlined />} valueStyle={{ color: '#874d00' }} /></Card></Col>
       </Row>
 
       <Row gutter={[16, 16]} style={{ marginTop: 16 }}>
@@ -2677,7 +2677,7 @@ const SystemHealthDashboard = () => {
                     <span>{integration.name}</span>
                     <Space>
                       <Badge status={getStatusBadge(integration.status)} text={integration.statusText || integration.status} />
-                      {integration.lastSync && <span style={{ fontSize: 12, color: '#999' }}>{integration.lastSync}</span>}
+                      {integration.lastSync && <span style={{ fontSize: 12, color: '#616b78' }}>{integration.lastSync}</span>}
                     </Space>
                   </div>
                 </div>
@@ -3083,7 +3083,7 @@ const hasHospital = () => {
         </p>
 
         <p style={{
-          color: '#999',
+          color: '#616b78',
           fontSize: '14px',
           maxWidth: '500px',
           marginBottom: '32px',
@@ -3187,7 +3187,7 @@ const hasHospital = () => {
           </Button>
         </Space>
 
-        <div style={{ marginTop: '32px', fontSize: '13px', color: '#999' }}>
+        <div style={{ marginTop: '32px', fontSize: '13px', color: '#616b78' }}>
           <p>
             Need help? Contact support at{' '}
             <a href="mailto:info@safetrackproglobal.com" style={{ color: '#C9A84C', fontWeight: 600 }}>
@@ -3230,17 +3230,17 @@ const hasHospital = () => {
         <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
           <Col xs={24} sm={12} md={4}>
             <Card className="stat-card fade-in-up">
-              <Statistic title="Total Hospitals" value={hospitals.length} prefix={<BankOutlined />} valueStyle={{ color: '#1890ff' }} />
+              <Statistic title="Total Hospitals" value={hospitals.length} prefix={<BankOutlined />} valueStyle={{ color: '#1260cc' }} />
             </Card>
           </Col>
           <Col xs={24} sm={12} md={4}>
             <Card className="stat-card fade-in-up" style={{ animationDelay: '0.1s' }}>
-              <Statistic title="Active" value={hospitals.filter(h => h.status === 'active').length} prefix={<HeartOutlined />} valueStyle={{ color: '#52c41a' }} />
+              <Statistic title="Active" value={hospitals.filter(h => h.status === 'active').length} prefix={<HeartOutlined />} valueStyle={{ color: '#237804' }} />
             </Card>
           </Col>
           <Col xs={24} sm={12} md={4}>
             <Card className="stat-card fade-in-up" style={{ animationDelay: '0.2s' }}>
-              <Statistic title="Total Staff" value={hospitals.reduce((sum, h) => sum + (h.staffCount || 0), 0)} prefix={<TeamOutlined />} valueStyle={{ color: '#faad14' }} />
+              <Statistic title="Total Staff" value={hospitals.reduce((sum, h) => sum + (h.staffCount || 0), 0)} prefix={<TeamOutlined />} valueStyle={{ color: '#874d00' }} />
             </Card>
           </Col>
           <Col xs={24} sm={12} md={4}>

@@ -102,7 +102,7 @@
 /* Filter Tags */
 .report-builder-header .ant-tag {
   font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
-  font-size: 11px;
+  font-size: 12px;
   padding: 2px 8px;
 }
 
@@ -130,10 +130,10 @@
 }
 
 .kpi-preview-card .ant-statistic-title {
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 .kpi-preview-card .ant-statistic-content {
@@ -243,7 +243,7 @@
 }
 
 .aggregation-selector .ant-select-selector {
-  font-size: 11px;
+  font-size: 12px;
   padding: 0 8px;
 }
 

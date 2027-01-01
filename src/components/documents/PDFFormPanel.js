@@ -85,7 +85,7 @@ const PDFFormPanel = ({
           size="small"
           value={values[fp.name] || ''}
           onChange={(e) => setValues({ ...values, [fp.name]: e.target.value })}
-          style={{ width: '100%', height: '100%', fontSize: 11 }}
+          style={{ width: '100%', height: '100%', fontSize: 12 }}
           variant="borderless"
         />
       </div>
@@ -110,7 +110,7 @@ const PDFFormPanel = ({
           <div className="pdf-form-fields">
             {fields.map((f) => (
               <div key={f.name} style={{ marginBottom: 10 }}>
-                <label style={{ fontSize: 11, color: '#595959', display: 'block' }}>
+                <label style={{ fontSize: 12, color: '#595959', display: 'block' }}>
                   {f.name}
                 </label>
                 {f.type === '/Btn' ? (

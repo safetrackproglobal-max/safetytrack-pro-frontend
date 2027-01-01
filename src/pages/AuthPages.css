@@ -155,7 +155,7 @@
   color: #666;
   display: flex;
   align-items: center;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .card-content li:before {
@@ -163,7 +163,7 @@
   color: #52c41a;
   margin-right: 6px;
   font-weight: bold;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* Plan Options Styling */
@@ -220,7 +220,7 @@
 }
 
 .plan-price .ant-typography-secondary {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .plan-features {
@@ -237,12 +237,12 @@
   padding: 3px 8px;
   border-radius: 4px;
   border: 1px solid #b7eb8f;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .plan-feature .anticon {
   color: #52c41a;
-  font-size: 10px;
+  font-size: 12px;
   margin-right: 4px;
 }
 
@@ -389,7 +389,7 @@
   }
 
   .plan-feature {
-    font-size: 10px;
+    font-size: 12px;
     padding: 2px 6px;
   }
 
@@ -422,7 +422,7 @@
 
 /* Tag styling for recommended badge */
 .plan-title .ant-tag {
-  font-size: 10px;
+  font-size: 12px;
   padding: 0 6px;
   height: 18px;
   line-height: 16px;

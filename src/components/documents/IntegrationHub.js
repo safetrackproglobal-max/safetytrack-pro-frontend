@@ -53,7 +53,7 @@ const INTEGRATION_CATEGORIES = {
   erp: { label: 'ERP & Finance', icon: <BankOutlined />, color: '#13c2c2' },
   identity: { label: 'Identity & SSO', icon: <KeyOutlined />, color: '#eb2f96' },
   esignature: { label: 'E-Signature', icon: <FileProtectOutlined />, color: '#fa541c' },
-  custom: { label: 'Custom & API', icon: <CodeOutlined />, color: '#8c8c8c' }
+  custom: { label: 'Custom & API', icon: <CodeOutlined />, color: '#616b78' }
 };
 
 // Connectors that work today: they post events to an address the customer pastes (no OAuth app needed).
@@ -263,7 +263,7 @@ const AVAILABLE_INTEGRATIONS = {
     category: 'custom',
     description: 'Custom HTTP webhooks',
     icon: <ApiOutlined />,
-    color: '#8c8c8c',
+    color: '#616b78',
     popularity: 65
   },
   rest_api: {
@@ -272,7 +272,7 @@ const AVAILABLE_INTEGRATIONS = {
     category: 'custom',
     description: 'REST API integration',
     icon: <ApiIcon />,
-    color: '#8c8c8c',
+    color: '#616b78',
     popularity: 88
   }
 };
@@ -604,7 +604,7 @@ const IntegrationHub = ({
             title="Connected"
             value={integrations.filter(i => i.status === 'connected').length}
             prefix={<LinkOutlined />}
-            valueStyle={{ color: '#52c41a' }}
+            valueStyle={{ color: '#237804' }}
           />
         </Card>
       </Col>
@@ -614,7 +614,7 @@ const IntegrationHub = ({
             title="Available"
             value={Object.keys(AVAILABLE_INTEGRATIONS).length}
             prefix={<AppstoreOutlined />}
-            valueStyle={{ color: '#1890ff' }}
+            valueStyle={{ color: '#1260cc' }}
           />
         </Card>
       </Col>
@@ -634,7 +634,7 @@ const IntegrationHub = ({
             title="API Calls Today"
             value={stats.api_calls_today || 0}
             prefix={<ThunderboltOutlined />}
-            valueStyle={{ color: '#faad14' }}
+            valueStyle={{ color: '#874d00' }}
           />
         </Card>
       </Col>
@@ -710,7 +710,7 @@ const IntegrationHub = ({
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontWeight: 500, fontSize: 14 }}>{integration.name}</div>
-                    <Text type="secondary" style={{ fontSize: 11 }}>
+                    <Text type="secondary" style={{ fontSize: 12 }}>
                       {INTEGRATION_CATEGORIES[integration.category]?.label}
                     </Text>
                   </div>
@@ -832,13 +832,13 @@ const IntegrationHub = ({
                 }
                 description={
                   <div>
-                    <Text code style={{ fontSize: 11 }}>
+                    <Text code style={{ fontSize: 12 }}>
                       {webhook.url}
                     </Text>
-                    <div style={{ fontSize: 11, color: '#8c8c8c', marginTop: 4 }}>
+                    <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
                       Events: {(webhook.events || []).join(', ')}
                     </div>
-                    <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       Last triggered: {formatDate(webhook.last_triggered_at)}
                     </div>
                   </div>
@@ -950,7 +950,7 @@ const IntegrationHub = ({
                   <KeyOutlined />
                   <div>
                     <div style={{ fontWeight: 500 }}>{name}</div>
-                    <Text type="secondary" style={{ fontSize: 11 }}>
+                    <Text type="secondary" style={{ fontSize: 12 }}>
                       {record.prefix}...
                     </Text>
                   </div>
@@ -964,7 +964,7 @@ const IntegrationHub = ({
               render: (scopes) => (
                 <Space size={[4, 4]} wrap>
                   {(scopes || []).slice(0, 3).map(scope => (
-                    <Tag key={scope} style={{ fontSize: 10 }}>{scope}</Tag>
+                    <Tag key={scope} style={{ fontSize: 12 }}>{scope}</Tag>
                   ))}
                   {(scopes || []).length > 3 && (
                     <Tag>+{scopes.length - 3}</Tag>
@@ -1043,7 +1043,7 @@ const IntegrationHub = ({
                 <div style={{ fontSize: 12, color: '#595959', marginTop: 4 }}>
                   {item.description}
                 </div>
-                <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                <div style={{ fontSize: 12, color: '#616b78' }}>
                   {formatDate(item.created_at)}
                   {item.duration && ` • ${item.duration}ms`}
                 </div>
@@ -1187,7 +1187,7 @@ type="info"
               ].map(event => (
                 <Col xs={12} key={event}>
                   <Checkbox value={event}>
-                    <Text code style={{ fontSize: 11 }}>{event}</Text>
+                    <Text code style={{ fontSize: 12 }}>{event}</Text>
                   </Checkbox>
                 </Col>
               ))}
@@ -1398,7 +1398,7 @@ type="info"
                   children: (
                     <div>
                       <div>{item.description}</div>
-                      <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                      <div style={{ fontSize: 12, color: '#616b78' }}>
                         {formatDate(item.created_at)}
                       </div>
                     </div>

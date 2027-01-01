@@ -232,7 +232,7 @@ const Tracker = ({ refreshKey, onOpen, onRaise, canManage }) => {
       <Space wrap style={{ marginBottom: 8 }}>
         <Select value={mod} onChange={setMod} style={{ minWidth: 200 }} options={[{ value: 'all', label: 'All modules' }, ...Object.keys(s.by_module || {}).map((m) => ({ value: m, label: `${m} (${s.by_module[m]})` }))]} />
         <Select value={st} onChange={setSt} style={{ minWidth: 170 }} options={[{ value: 'all', label: 'Any state' }, ...Object.entries(STATE).slice(0, 4).map(([value, [, label]]) => ({ value, label }))]} />
-        <Space><Switch checked={mine} onChange={setMine} /> <Text>Only mine</Text></Space>
+        <Space><Switch aria-label="Show only my actions" checked={mine} onChange={setMine} /> <Text>Only mine</Text></Space>
       </Space>
       <Table size="small" rowKey="key" dataSource={rows} pagination={{ pageSize: 25 }} scroll={{ x: 760 }}
         locale={{ emptyText: <Empty description="No open actions. Nice." /> }}

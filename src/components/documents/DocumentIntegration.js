@@ -405,7 +405,7 @@ const DocumentIntegration = ({
             title="Risks"
             value={linkStats.risk || 0}
             prefix={<SafetyOutlined />}
-            valueStyle={{ color: '#faad14' }}
+            valueStyle={{ color: '#874d00' }}
           />
         </Card>
       </Col>
@@ -513,7 +513,7 @@ const DocumentIntegration = ({
             {getLinkTypeIcon(record.link_type)}
             <div>
               <div style={{ fontWeight: 500 }}>{title || record.target_title}</div>
-              <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+              <div style={{ fontSize: 12, color: '#616b78' }}>
                 {getLinkTypeTag(record.link_type)}
               </div>
             </div>

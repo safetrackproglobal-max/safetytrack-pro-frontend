@@ -325,7 +325,7 @@ export const Monitoring = () => {
                 <Spark series={p.series} color={a.level === 'red' ? '#cf1322' : a.level === 'amber' ? '#d46b08' : '#1677ff'} />
                 {a.predicted_failure && <Alert type="error" showIcon style={{ margin: '6px 0' }} message={`Inverse-velocity estimate: ${dt(a.predicted_failure)}`} />}
                 {a.reasons.map((r) => <div key={r} style={{ fontSize: 12 }}>{r}</div>)}
-                <Text type="secondary" style={{ fontSize: 11 }}>Triggers: {p.amber_rate != null ? `amber ${p.amber_rate}, red ${p.red_rate} ${p.unit}/day` : p.kind === 'gas_o2' ? `amber below ${p.amber_level}, red below ${p.red_level} ${p.unit}` : `amber ${p.amber_level}, red ${p.red_level} ${p.unit}`}{p.device_ref ? ` · sensor ${p.device_ref}` : ''}</Text>
+                <Text type="secondary" style={{ fontSize: 12 }}>Triggers: {p.amber_rate != null ? `amber ${p.amber_rate}, red ${p.red_rate} ${p.unit}/day` : p.kind === 'gas_o2' ? `amber below ${p.amber_level}, red below ${p.red_level} ${p.unit}` : `amber ${p.amber_level}, red ${p.red_level} ${p.unit}`}{p.device_ref ? ` · sensor ${p.device_ref}` : ''}</Text>
               </Card>
             </Col>
           );

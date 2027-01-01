@@ -565,7 +565,7 @@ const PredictiveAnalyticsDashboard = ({ incidents = [] }) => {
                   suffix={`in ${forecastPeriod}mo`}
                   valueStyle={{ color: '#722ed1', fontSize: 24 }}
                 />
-                <Text type="secondary" style={{ fontSize: 11 }}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
                   {predictions.averageMonthly}/month avg
                 </Text>
               </Card>
@@ -598,7 +598,7 @@ const PredictiveAnalyticsDashboard = ({ incidents = [] }) => {
                     fontSize: 20
                   }}
                 />
-                <Text type="secondary" style={{ fontSize: 11 }}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
                   {predictions.trendPercentage > 0 ? '+' : ''}{predictions.trendPercentage}% /mo
                 </Text>
               </Card>
@@ -609,9 +609,9 @@ const PredictiveAnalyticsDashboard = ({ incidents = [] }) => {
                   title={<Space><SafetyCertificateOutlined />Accuracy</Space>}
                   value={predictions.modelAccuracy != null ? Math.round(predictions.modelAccuracy) : '—'}
                   suffix={predictions.modelAccuracy != null ? '%' : ''}
-                  valueStyle={{ color: '#52c41a', fontSize: 24 }}
+                  valueStyle={{ color: '#237804', fontSize: 24 }}
                 />
-                <Text type="secondary" style={{ fontSize: 11 }}>{predictions.modelUsed}</Text>
+                <Text type="secondary" style={{ fontSize: 12 }}>{predictions.modelUsed}</Text>
               </Card>
             </Col>
           </Row>

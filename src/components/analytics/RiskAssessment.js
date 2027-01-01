@@ -373,7 +373,7 @@ export default function RiskAssessment({ data, onExport, onFilterChange, autoRef
           }} />
           <div>
             <div style={{ fontWeight: 500 }}>{text}</div>
-            <Text type="secondary" style={{ fontSize: 11 }}>{record.category}</Text>
+            <Text type="secondary" style={{ fontSize: 12 }}>{record.category}</Text>
           </div>
         </Space>
       )
@@ -466,7 +466,7 @@ export default function RiskAssessment({ data, onExport, onFilterChange, autoRef
       render: (_, record) => (
         <Space>
           {getTrendIcon(record.trend)}
-          <Text type="secondary" style={{ fontSize: 11 }}>
+          <Text type="secondary" style={{ fontSize: 12 }}>
             {record.change}
           </Text>
         </Space>
@@ -906,7 +906,7 @@ export default function RiskAssessment({ data, onExport, onFilterChange, autoRef
               title="High Risk"
               value={stats.highRisk || 0}
               suffix={`/ ${stats.total}`}
-              valueStyle={{ color: '#ff4d4f' }}
+              valueStyle={{ color: '#cf1322' }}
               prefix={<AlertOutlined />}
             />
           </Card>
@@ -916,7 +916,7 @@ export default function RiskAssessment({ data, onExport, onFilterChange, autoRef
             <Statistic
               title="Total Incidents"
               value={stats.totalIncidents || 0}
-              valueStyle={{ color: '#fa8c16' }}
+              valueStyle={{ color: '#ad4e00' }}
               prefix={<WarningOutlined />}
             />
           </Card>
@@ -927,7 +927,7 @@ export default function RiskAssessment({ data, onExport, onFilterChange, autoRef
               title="Avg Compliance"
               value={stats.avgCompliance || 0}
               suffix="%"
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
               prefix={<SafetyCertificateOutlined />}
             />
           </Card>
@@ -938,7 +938,7 @@ export default function RiskAssessment({ data, onExport, onFilterChange, autoRef
               title="Trending Up"
               value={stats.trendingUp || 0}
               suffix={`/ ${stats.total}`}
-              valueStyle={{ color: '#ff4d4f' }}
+              valueStyle={{ color: '#cf1322' }}
               prefix={<ArrowUpOutlined />}
             />
           </Card>
@@ -949,7 +949,7 @@ export default function RiskAssessment({ data, onExport, onFilterChange, autoRef
               title="Trending Down"
               value={stats.trendingDown || 0}
               suffix={`/ ${stats.total}`}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
               prefix={<ArrowDownOutlined />}
             />
           </Card>

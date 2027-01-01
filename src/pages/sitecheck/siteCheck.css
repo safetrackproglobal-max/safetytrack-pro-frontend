@@ -43,7 +43,7 @@
 .sc .sc-score .num { font-size: 52px; font-weight: 700; line-height: 1; }
 .sc .sc-score .num small { font-size: 18px; font-weight: 400; opacity: .85; }
 .sc .sc-score .word { font-size: 18px; font-weight: 600; margin-top: 4px; }
-.sc .sc-score .rule { font-size: 11px; opacity: .9; margin-top: 8px; }
+.sc .sc-score .rule { font-size: 12px; opacity: .9; margin-top: 8px; }
 .sc .sc-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
 .sc .sc-tile { background: #fff; border: 1px solid #e3e8ef; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
 .sc .sc-tile b { font-size: 24px; color: #10233f; }

@@ -120,7 +120,7 @@ const DiaryEditor = ({ id, causes, canSign, onClose, onChanged }) => {
       </Form>
       <Card size="small" style={{ marginTop: 12, borderRadius: 10 }} title={<span><CameraOutlined /> Photos ({d.photos.length})</span>}
         extra={<Upload accept="image/jpeg,image/png" showUploadList={false} beforeUpload={upload}><Button size="small">Add photo</Button></Upload>}>
-        <Space wrap>{d.photos.map((p) => <div key={p.id}><Photo id={p.id} />{p.after_sign && <div><Tag color="orange" style={{ fontSize: 10 }}>after signing</Tag></div>}</div>)}</Space>
+        <Space wrap>{d.photos.map((p) => <div key={p.id}><Photo id={p.id} />{p.after_sign && <div><Tag color="orange" style={{ fontSize: 12 }}>after signing</Tag></div>}</div>)}</Space>
       </Card>
       {signed && (
         <Card size="small" style={{ marginTop: 12, borderRadius: 10 }} title="Addenda (corrections after signing)">

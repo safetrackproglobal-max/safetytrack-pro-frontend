@@ -37,7 +37,7 @@
   display: flex;
   justify-content: space-between;
   margin-bottom: 6px;
-  font-size: 10px;
+  font-size: 12px;
   color: #666;
 }
 
@@ -94,7 +94,7 @@
   }
   
   .scale-markers {
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 

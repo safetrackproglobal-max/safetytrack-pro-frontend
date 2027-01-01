@@ -577,7 +577,7 @@ const Watermarking = ({
               bottom: 8,
               right: 8,
               fontSize: 8,
-              color: '#8c8c8c',
+              color: '#616b78',
               opacity: 0.6
             }}
           >
@@ -655,7 +655,7 @@ const Watermarking = ({
                       {Object.entries(VARIABLES).map(([key, desc]) => (
                         <Tooltip key={key} title={desc}>
                           <Tag
-                            style={{ cursor: 'pointer', fontSize: 11 }}
+                            style={{ cursor: 'pointer', fontSize: 12 }}
                             onClick={() => setText(text + ' ' + key)}
                           >
                             {key}
@@ -828,7 +828,7 @@ const Watermarking = ({
                   onChange={setDynamicUserTracking}
                   size="small"
                 />
-                <div style={{ fontSize: 11, color: '#8c8c8c', marginTop: 4 }}>
+                <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
                   Include user info in watermark
                 </div>
               </Form.Item>
@@ -897,7 +897,7 @@ const Watermarking = ({
           <div style={{ marginTop: 16 }}>
             <Space style={{ width: '100%', justifyContent: 'space-between' }}>
               <div>
-                <Text type="secondary" style={{ fontSize: 11 }}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
                   Resolved text: 
                 </Text>
                 <div style={{ 
@@ -1060,11 +1060,11 @@ const Watermarking = ({
                 description={
                   <div>
                     <div>Applied to: {log.target || 'Document'}</div>
-                    <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>
                       By: {log.user_name || 'System'} • {formatDate(log.created_at)}
                     </div>
                     {log.ip_address && (
-                      <div style={{ fontSize: 11, color: '#bfbfbf' }}>
+                      <div style={{ fontSize: 12, color: '#bfbfbf' }}>
                         IP: {log.ip_address}
                       </div>
                     )}
@@ -1088,7 +1088,7 @@ const Watermarking = ({
     return (
       <div className="watermarking" style={{ padding: embedded ? 0 : 24 }}>
         <Result
-          icon={<FileProtectOutlined style={{ color: '#8c8c8c' }} />}
+          icon={<FileProtectOutlined style={{ color: '#616b78' }} />}
           title="Select a Document"
           subTitle="Choose a document to configure watermarking"
         />

@@ -158,7 +158,7 @@ export default function IncidentForm({ hospitalId, departmentId, onSuccess, visi
           <Upload {...uploadProps}>
             <Button icon={<UploadOutlined />}>Select Files</Button>
           </Upload>
-          <div style={{ fontSize: '12px', color: '#999', marginTop: '8px' }}>
+          <div style={{ fontSize: '12px', color: '#616b78', marginTop: '8px' }}>
             Upload photos, documents, or other evidence (max 5 files, 10MB each)
           </div>
         </Form.Item>

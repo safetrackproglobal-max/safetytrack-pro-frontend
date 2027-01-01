@@ -189,7 +189,7 @@ const MultiDomainRiskDashboard = ({ analysis }) => {
           ))}
         </Row>
       ) : (
-        <div style={{ textAlign: 'center', color: '#999', padding: '20px' }}>
+        <div style={{ textAlign: 'center', color: '#616b78', padding: '20px' }}>
           No detailed domain analysis available
         </div>
       )}
@@ -1288,7 +1288,7 @@ const EnvironmentalCameraMonitoringPage = () => {
                     ) : (
                       <VideoCameraOutlined style={{ fontSize: '64px', color: '#666', marginBottom: '16px' }} />
                     )}
-                    <p style={{ color: '#999', fontSize: '16px' }}>
+                    <p style={{ color: '#616b78', fontSize: '16px' }}>
                       {!selectedCamera
                         ? `Please select a ${activeTab === 'device' ? 'device camera' : 'CCTV feed'} to start monitoring`
                         : 'Camera feed will appear here when monitoring starts'
@@ -1443,7 +1443,7 @@ const EnvironmentalCameraMonitoringPage = () => {
                   </Row>
                 </Space>
               ) : (
-                <div style={{ textAlign: 'center', color: '#999', padding: '20px' }}>
+                <div style={{ textAlign: 'center', color: '#616b78', padding: '20px' }}>
                   <SafetyCertificateOutlined style={{ fontSize: '32px', marginBottom: '8px' }} />
                   <p>Waiting for analysis data...</p>
                 </div>
@@ -1486,7 +1486,7 @@ const EnvironmentalCameraMonitoringPage = () => {
                   )}
                 />
               ) : (
-                <div style={{ textAlign: 'center', color: '#999', padding: '10px' }}>
+                <div style={{ textAlign: 'center', color: '#616b78', padding: '10px' }}>
                   No active sessions
                 </div>
               )}
@@ -1532,7 +1532,7 @@ const EnvironmentalCameraMonitoringPage = () => {
                   )}
                 />
               ) : (
-                <div style={{ textAlign: 'center', color: '#999', padding: '20px' }}>
+                <div style={{ textAlign: 'center', color: '#616b78', padding: '20px' }}>
                   No violations detected
                 </div>
               )}

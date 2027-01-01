@@ -136,7 +136,7 @@
 }
 
 .filters-panel .ant-slider-mark-text {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* Search Mode Segmented */
@@ -190,8 +190,8 @@
 
 /* Statistic in Detail Drawer */
 .advanced-search .ant-statistic-title {
-  font-size: 11px;
-  color: #8c8c8c;
+  font-size: 12px;
+  color: #616b78;
 }
 
 /* Filter Badge */
@@ -225,7 +225,7 @@
   }
   
   .boolean-help {
-    font-size: 11px;
+    font-size: 12px;
   }
   
   .search-results {

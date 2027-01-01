@@ -265,8 +265,8 @@ export const StorePlanner = ({ register }) => {
                     {c.items.map((i) => (
                       <div key={i.id} style={{ border: '1px solid #e8e8e8', borderRadius: 6, padding: '4px 6px', background: '#fafafa' }}>
                         <Text style={{ fontSize: 12 }} strong>{i.name}</Text>
-                        <div><Text type="secondary" style={{ fontSize: 11 }}>{i.quantity != null ? `${fmt(i.quantity)} ${i.unit || ''}` : ''}{mode === 'new' && i.location ? ` · now: ${i.location}` : ''}</Text></div>
-                        <div>{i.families.slice(0, 2).map((f) => <Tag key={f} style={{ fontSize: 10, marginInlineEnd: 2, padding: '0 4px', lineHeight: '16px' }}>{f}</Tag>)}</div>
+                        <div><Text type="secondary" style={{ fontSize: 12 }}>{i.quantity != null ? `${fmt(i.quantity)} ${i.unit || ''}` : ''}{mode === 'new' && i.location ? ` · now: ${i.location}` : ''}</Text></div>
+                        <div>{i.families.slice(0, 2).map((f) => <Tag key={f} style={{ fontSize: 12, marginInlineEnd: 2, padding: '0 4px', lineHeight: '16px' }}>{f}</Tag>)}</div>
                       </div>
                     ))}
                   </div>

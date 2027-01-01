@@ -165,7 +165,7 @@ const SustainabilityTracker = () => {
         <div>
           <strong>{text}</strong>
           <br />
-          <Tag color="blue" style={{ fontSize: 11, marginTop: 4 }}>{record.category}</Tag>
+          <Tag color="blue" style={{ fontSize: 12, marginTop: 4 }}>{record.category}</Tag>
         </div>
       ),
     },
@@ -205,7 +205,7 @@ const SustainabilityTracker = () => {
           <div>
             <div>{deadlineDate.toLocaleDateString()}</div>
             {daysLeft > 0 && daysLeft < 30 && (
-              <Tag color="orange" style={{ fontSize: 10 }}>{daysLeft} days left</Tag>
+              <Tag color="orange" style={{ fontSize: 12 }}>{daysLeft} days left</Tag>
             )}
           </div>
         );
@@ -288,7 +288,7 @@ const SustainabilityTracker = () => {
                 <Statistic
                   title="Total Goals"
                   value={goals.length}
-                  valueStyle={{ color: '#1890ff' }}
+                  valueStyle={{ color: '#1260cc' }}
                   prefix={<EnvironmentOutlined />}
                 />
               </Card>
@@ -298,7 +298,7 @@ const SustainabilityTracker = () => {
                 <Statistic
                   title="In Progress"
                   value={getActiveCount()}
-                  valueStyle={{ color: '#faad14' }}
+                  valueStyle={{ color: '#874d00' }}
                   prefix={<ClockCircleOutlined />}
                 />
               </Card>
@@ -308,7 +308,7 @@ const SustainabilityTracker = () => {
                 <Statistic
                   title="Completed"
                   value={getCompletedCount()}
-                  valueStyle={{ color: '#52c41a' }}
+                  valueStyle={{ color: '#237804' }}
                   prefix={<CheckCircleOutlined />}
                 />
               </Card>

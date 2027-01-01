@@ -105,7 +105,7 @@ const SensorDetailsModal = ({ visible, sensor, onClose }) => {
                       {reading.temperature}°C
                     </Tag>
                     {reading.humidity && <Tag>Humidity: {reading.humidity}%</Tag>}
-                    <span style={{ color: '#999' }}>
+                    <span style={{ color: '#616b78' }}>
                       {new Date(reading.reading_time).toLocaleString()}
                     </span>
                   </Space>

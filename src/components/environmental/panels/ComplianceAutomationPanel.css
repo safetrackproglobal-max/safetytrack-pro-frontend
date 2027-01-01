@@ -90,7 +90,7 @@
 
 .stat-card .ant-statistic-title {
   font-size: 13px;
-  color: #8c8c8c;
+  color: #616b78;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -255,7 +255,7 @@
 }
 
 .recharts-tooltip-item-name {
-  color: #8c8c8c !important;
+  color: #616b78 !important;
 }
 
 .recharts-tooltip-item-value {
@@ -324,14 +324,14 @@
 }
 
 .task-list .ant-list-item-meta-description {
-  color: #8c8c8c;
+  color: #616b78;
   font-size: 12px;
 }
 
 .task-status-tag {
   border-radius: 12px;
   padding: 2px 10px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
 }
 
@@ -355,7 +355,7 @@
 
 .task-status-tag.completed {
   background: #f0f0f0;
-  color: #8c8c8c;
+  color: #616b78;
   border: 1px solid #d9d9d9;
 }
 
@@ -400,7 +400,7 @@
 
 .timeline-item-meta {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 .timeline-item-tags {
@@ -496,7 +496,7 @@
   }
   
   .stat-card .ant-statistic-title {
-    font-size: 11px;
+    font-size: 12px;
   }
   
   .chart-container {
@@ -540,7 +540,7 @@
   }
   
   .stat-card .ant-statistic-title {
-    font-size: 10px;
+    font-size: 12px;
   }
   
   .chart-container {

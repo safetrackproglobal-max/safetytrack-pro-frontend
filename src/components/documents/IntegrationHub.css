@@ -62,7 +62,7 @@
 
 /* Webhook URL */
 .integration-hub .ant-typography code {
-  font-size: 11px;
+  font-size: 12px;
   word-break: break-all;
   display: inline-block;
   max-width: 100%;
@@ -92,7 +92,7 @@
 
 /* Connection Status Colors */
 .status-connected { color: #52c41a; }
-.status-disconnected { color: #8c8c8c; }
+.status-disconnected { color: #616b78; }
 .status-error { color: #f5222d; }
 .status-connecting { color: #1890ff; }
 .status-expired { color: #faad14; }
@@ -148,7 +148,7 @@
   color: white;
   padding: 2px 8px;
   border-radius: 10px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -221,7 +221,7 @@
   gap: 4px;
   padding: 2px 8px;
   border-radius: 10px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
 }
 
@@ -262,7 +262,7 @@
 
 .category-custom {
   background: #f5f5f5;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 /* Print Styles */

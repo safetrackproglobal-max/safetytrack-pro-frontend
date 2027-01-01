@@ -55,7 +55,7 @@ const BUNDLE_TYPES = {
   legal: { label: 'Legal Case File', icon: <FileProtectOutlined />, color: '#cf1322', description: 'Legal matter documentation' },
   training: { label: 'Training Package', icon: <BookOutlined />, color: '#13c2c2', description: 'Training materials bundle' },
   handover: { label: 'Handover Package', icon: <SwapOutlined />, color: '#fa541c', description: 'Document handover' },
-  custom: { label: 'Custom Bundle', icon: <FolderOpenOutlined />, color: '#8c8c8c', description: 'Custom document set' }
+  custom: { label: 'Custom Bundle', icon: <FolderOpenOutlined />, color: '#616b78', description: 'Custom document set' }
 };
 
 const BUNDLE_STATUS = {
@@ -468,7 +468,7 @@ const DocumentBundles = ({
             title="Total Bundles"
             value={stats.total}
             prefix={<FolderOpenOutlined />}
-            valueStyle={{ color: '#1890ff' }}
+            valueStyle={{ color: '#1260cc' }}
           />
         </Card>
       </Col>
@@ -478,7 +478,7 @@ const DocumentBundles = ({
             title="Ready to Share"
             value={stats.ready}
             prefix={<CheckCircleOutlined />}
-            valueStyle={{ color: '#52c41a' }}
+            valueStyle={{ color: '#237804' }}
           />
         </Card>
       </Col>
@@ -498,7 +498,7 @@ const DocumentBundles = ({
             title="Total Storage"
             value={stats.total_size ? formatFileSize(stats.total_size) : "0 B"}
             prefix={<CloudUploadOutlined />}
-            valueStyle={{ color: '#13c2c2', fontSize: 16 }}
+            valueStyle={{ color: '#006d75', fontSize: 16 }}
           />
         </Card>
       </Col>
@@ -572,7 +572,7 @@ const DocumentBundles = ({
                     />
                     <div>
                       <div style={{ fontWeight: 500, fontSize: 14 }}>{bundle.name}</div>
-                      <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                      <div style={{ fontSize: 12, color: '#616b78' }}>
                         {typeConfig.label}
                       </div>
                     </div>
@@ -605,7 +605,7 @@ const DocumentBundles = ({
                 display: 'flex', 
                 justifyContent: 'space-between', 
                 fontSize: 11, 
-                color: '#8c8c8c',
+                color: '#616b78',
                 paddingTop: 8,
                 borderTop: '1px solid #f0f0f0'
               }}>
@@ -622,7 +622,7 @@ const DocumentBundles = ({
               {bundle.tags?.length > 0 && (
                 <div style={{ marginTop: 8 }}>
                   {bundle.tags.slice(0, 3).map(tag => (
-                    <Tag key={tag} style={{ fontSize: 10, marginBottom: 4 }}>{tag}</Tag>
+                    <Tag key={tag} style={{ fontSize: 12, marginBottom: 4 }}>{tag}</Tag>
                   ))}
                 </div>
               )}
@@ -685,7 +685,7 @@ const DocumentBundles = ({
                 <Tooltip title={value.description}>
                   <Space size={4}>
                     <span style={{ color: value.color }}>{value.icon}</span>
-                    <span style={{ fontSize: 11 }}>{value.label}</span>
+                    <span style={{ fontSize: 12 }}>{value.label}</span>
                   </Space>
                 </Tooltip>
               ),
@@ -824,7 +824,7 @@ const DocumentBundles = ({
             {getFileIcon(item.file_name)}
             <div>
               <div style={{ fontSize: 12 }}>{item.title}</div>
-              <div style={{ fontSize: 10, color: '#8c8c8c' }}>{item.description}</div>
+              <div style={{ fontSize: 12, color: '#616b78' }}>{item.description}</div>
             </div>
           </Space>
         )}
@@ -944,7 +944,7 @@ const DocumentBundles = ({
               placeholder="Enter email addresses"
               style={{ width: '100%' }}
             />
-            <div style={{ fontSize: 11, color: '#8c8c8c', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
               Recipients will receive an email with the share link
             </div>
           </Form.Item>
@@ -1182,9 +1182,9 @@ const DocumentBundles = ({
                             }
                             description={
                               <Space split={<Divider type="vertical" />}>
-                                <span style={{ fontSize: 11 }}>{doc.module || 'General'}</span>
-                                <span style={{ fontSize: 11 }}>{formatFileSize(doc.file_size)}</span>
-                                <span style={{ fontSize: 11 }}>
+                                <span style={{ fontSize: 12 }}>{doc.module || 'General'}</span>
+                                <span style={{ fontSize: 12 }}>{formatFileSize(doc.file_size)}</span>
+                                <span style={{ fontSize: 12 }}>
                                   Added {formatDate(doc.added_at)}
                                 </span>
                               </Space>
@@ -1295,14 +1295,14 @@ const DocumentBundles = ({
                       <div>
                         <Space>
                           <Text strong>{item.action?.toUpperCase()}</Text>
-                          <Text type="secondary" style={{ fontSize: 11 }}>
+                          <Text type="secondary" style={{ fontSize: 12 }}>
                             {item.user_name}
                           </Text>
                         </Space>
                         <div style={{ fontSize: 12, color: '#595959' }}>
                           {item.description}
                         </div>
-                        <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                        <div style={{ fontSize: 12, color: '#616b78' }}>
                           {formatDate(item.created_at)}
                         </div>
                       </div>

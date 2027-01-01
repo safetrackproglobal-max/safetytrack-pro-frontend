@@ -194,7 +194,7 @@ export const EsgFactorDrift = ({ year }) => {
       <Paragraph type="secondary" style={{ fontSize: 12 }}>{d.note}</Paragraph>
       <Table size="small" rowKey="source_key" pagination={false} dataSource={d.sources}
         columns={[{ title: 'Source', dataIndex: 'source' }, { title: 'Entries', dataIndex: 'entries' }, { title: 'Factor used', render: (_, r) => r.used_factors.join(', ') },
-          { title: 'Current factor', render: (_, r) => <span>{r.current_factor}<div><Text type="secondary" style={{ fontSize: 11 }}>{r.current_source}</Text></div></span> },
+          { title: 'Current factor', render: (_, r) => <span>{r.current_factor}<div><Text type="secondary" style={{ fontSize: 12 }}>{r.current_source}</Text></div></span> },
           { title: 't CO2e now', dataIndex: 't_now', render: (v) => fmt(v, 1) }, { title: 'With current factor', dataIndex: 't_with_current', render: (v) => fmt(v, 1) },
           { title: 'Change', dataIndex: 'change_t', render: (v) => `${v > 0 ? '+' : ''}${fmt(v, 1)} t` }]} />
     </Card>
@@ -305,7 +305,7 @@ export const EsgBoardPage = () => {
         const rows = d.metrics.filter((m) => m.pillar === p);
         return rows.length ? <Card key={p} size="small" style={{ marginTop: 12 }} title={{ E: 'Environment', S: 'Social', G: 'Governance' }[p]}>
           {rows.map((m) => <div key={m.label} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '5px 0', borderBottom: '1px solid #f0f0f0' }}>
-            <span>{m.label}<br /><Text type="secondary" style={{ fontSize: 11 }}>{m.code}</Text></span>
+            <span>{m.label}<br /><Text type="secondary" style={{ fontSize: 12 }}>{m.code}</Text></span>
             <span style={{ whiteSpace: 'nowrap' }}>{m.measured ? <b>{fmt(m.value)} <Text type="secondary">{m.unit}</Text></b> : <Text type="secondary">not measured</Text>}</span></div>)}</Card> : null;
       })}
       <Paragraph type="secondary" style={{ fontSize: 12, marginTop: 12 }}>{d.note}</Paragraph>

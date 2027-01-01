@@ -60,7 +60,7 @@ function Chat({ onClose }) {
         <Input value={q} onChange={(e) => setQ(e.target.value)} onPressEnter={() => ask(q)} placeholder="Ask a question" maxLength={300} aria-label="Ask the help assistant" />
         <Button type="primary" icon={<SendOutlined />} onClick={() => ask(q)} aria-label="Send" />
       </div>
-      <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 6 }}>Answers come from our help articles. Nothing you type here is sent anywhere.{' '}
+      <div style={{ fontSize: 12.5, color: '#556274', marginTop: 6 }}>Answers come from our help articles. Nothing you type here is sent anywhere.{' '}
         <Link to="/help-center">Help centre</Link> · <Link to="/status">System status</Link></div>
     </Card>
   );

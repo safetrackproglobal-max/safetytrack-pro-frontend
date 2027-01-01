@@ -310,7 +310,7 @@ const CSVUserUpload = () => {
             <Statistic
               title="Created"
               value={importResult.summary.created}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
               prefix={<CheckCircleOutlined />}
             />
             <Statistic
@@ -328,7 +328,7 @@ const CSVUserUpload = () => {
               <Statistic
                 title="Success Rate"
                 value={importResult.summary.success_rate}
-                valueStyle={{ color: '#1890ff' }}
+                valueStyle={{ color: '#1260cc' }}
               />
             </Card>
           </Col>
@@ -531,7 +531,7 @@ const CSVUserUpload = () => {
                   <Statistic
                     title="Valid Rows"
                     value={validationResult.summary.valid_rows}
-                    valueStyle={{ color: '#52c41a' }}
+                    valueStyle={{ color: '#237804' }}
                   />
                 </Col>
                 <Col span={6}>
@@ -545,7 +545,7 @@ const CSVUserUpload = () => {
                   <Statistic
                     title="Success Rate"
                     value={validationResult.summary.success_rate}
-                    valueStyle={{ color: '#1890ff' }}
+                    valueStyle={{ color: '#1260cc' }}
                   />
                 </Col>
               </Row>

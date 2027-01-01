@@ -117,7 +117,7 @@ export default function EmissionsPage() {
                     <div style={{ height: 150, display: 'flex', flexDirection: 'column-reverse' }}>
                       {[1, 2, 3].map((k) => <div key={k} style={{ height: `${(100 * m[`s${k}`]) / maxMonth}%`, background: SCOPE_COLOR[k] }} />)}
                     </div>
-                    <Text style={{ fontSize: 11 }}>{MONTHS[m.month - 1]}</Text>
+                    <Text style={{ fontSize: 12 }}>{MONTHS[m.month - 1]}</Text>
                   </div>
                 );
               })}

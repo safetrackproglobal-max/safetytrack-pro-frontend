@@ -168,7 +168,7 @@ export const ProjectBanner = ({ project, onEdit, onChanged, onDelete }) => {
               <Text type="secondary" style={{ fontSize: 12 }}>{project.project_number}</Text>
               {can ? (
                 <Dropdown trigger={['click']} menu={{ items: Object.entries(PROJECT_STATUS).map(([k, s]) => ({ key: k, label: s.label })), onClick: ({ key }) => setStatus(key), selectedKeys: [project.status] }}>
-                  <span className="pbi-clickable"><StatusTag status={project.status} /><DownOutlined style={{ fontSize: 10 }} /></span>
+                  <span className="pbi-clickable"><StatusTag status={project.status} /><DownOutlined style={{ fontSize: 12 }} /></span>
                 </Dropdown>
               ) : <StatusTag status={project.status} />}
               {project.priority && <Tag color={PRIORITY_COLOR[project.priority]}>{project.priority} priority</Tag>}
@@ -191,14 +191,14 @@ export const ProjectBanner = ({ project, onEdit, onChanged, onDelete }) => {
 
       <Row gutter={[16, 12]} className="pbi-project-stats">
         <Col xs={24} md={9}>
-          <Text type="secondary" style={{ fontSize: 12 }}>Progress <Tooltip title={`Based on ${project.progress_basis}`}><Text type="secondary" style={{ fontSize: 11 }}>({project.progress_basis})</Text></Tooltip></Text>
+          <Text type="secondary" style={{ fontSize: 12 }}>Progress <Tooltip title={`Based on ${project.progress_basis}`}><Text type="secondary" style={{ fontSize: 12 }}>({project.progress_basis})</Text></Tooltip></Text>
           <Progress percent={project.progress} strokeColor={progressColor} size="small" />
           {project.tasks?.total > 0 && <Text type="secondary" style={{ fontSize: 12 }}>{project.tasks.done}/{project.tasks.total} tasks done{project.tasks.overdue ? `, ${project.tasks.overdue} overdue` : ''}</Text>}
         </Col>
         <Col xs={12} md={5}>
           <Statistic title={<span><CalendarOutlined /> Schedule</span>} valueStyle={{ fontSize: 16, color: late ? '#f5222d' : undefined }}
                      value={project.days_remaining === null || project.days_remaining === undefined ? 'No end date' : project.days_remaining >= 0 ? `${project.days_remaining} days left` : `${-project.days_remaining} days late`} />
-          <Text type="secondary" style={{ fontSize: 11 }}>{project.start_date || '?'} → {project.end_date || '?'}</Text>
+          <Text type="secondary" style={{ fontSize: 12 }}>{project.start_date || '?'} → {project.end_date || '?'}</Text>
         </Col>
         <Col xs={12} md={5}>
           <Statistic title={<span><DollarOutlined /> Budget</span>} valueStyle={{ fontSize: 16 }} value={money(project.budget)} />
@@ -206,12 +206,12 @@ export const ProjectBanner = ({ project, onEdit, onChanged, onDelete }) => {
             <Progress percent={Math.min(100, project.budget_used_pct)} size="small" showInfo={false}
                       strokeColor={project.budget_used_pct > 100 ? '#f5222d' : project.budget_used_pct > 85 ? '#faad14' : '#52c41a'} />
           )}
-          {project.budget_used_pct !== undefined && <Text type="secondary" style={{ fontSize: 11 }}>{money(project.actual_cost)} spent ({project.budget_used_pct}%)</Text>}
+          {project.budget_used_pct !== undefined && <Text type="secondary" style={{ fontSize: 12 }}>{money(project.actual_cost)} spent ({project.budget_used_pct}%)</Text>}
         </Col>
         <Col xs={24} md={5}>
           <Statistic title={<span><FlagOutlined /> Milestones</span>} valueStyle={{ fontSize: 16 }}
                      value={`${ms.filter((m) => m.status === 'achieved').length} / ${ms.length}`} />
-          {ms.some((m) => m.overdue) && <Text type="danger" style={{ fontSize: 11 }}>{ms.filter((m) => m.overdue).length} overdue</Text>}
+          {ms.some((m) => m.overdue) && <Text type="danger" style={{ fontSize: 12 }}>{ms.filter((m) => m.overdue).length} overdue</Text>}
         </Col>
       </Row>
 

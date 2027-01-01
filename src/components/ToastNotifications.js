@@ -67,7 +67,7 @@ export default function NotificationBell() {
                   <div>
                     <Text type="secondary" style={{ fontSize: 12 }}>{item.message}</Text>
                     <br />
-                    <Text type="secondary" style={{ fontSize: 11 }}>
+                    <Text type="secondary" style={{ fontSize: 12 }}>
                       {new Date(item.date).toLocaleDateString()}
                     </Text>
                   </div>

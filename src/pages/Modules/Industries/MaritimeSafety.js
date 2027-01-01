@@ -914,7 +914,7 @@ const MaritimeSafety = () => {
                     <div style={{ fontSize: '12px', color: '#666' }}>
                       by {activity.user}
                     </div>
-                    <div style={{ fontSize: '12px', color: '#999' }}>
+                    <div style={{ fontSize: '12px', color: '#616b78' }}>
                       {activity.time}
                     </div>
                   </Space>

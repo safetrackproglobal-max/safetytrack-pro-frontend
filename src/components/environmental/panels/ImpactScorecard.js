@@ -466,7 +466,7 @@ const ImpactScorecard = ({ data: initialData, onRefresh, loading: parentLoading 
             <Statistic
               title="Improving Metrics"
               value={improvingCount}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
               prefix={<ArrowUpOutlined />}
             />
           </Card>
@@ -476,7 +476,7 @@ const ImpactScorecard = ({ data: initialData, onRefresh, loading: parentLoading 
             <Statistic
               title="Total Categories"
               value={data.length}
-              valueStyle={{ color: '#1890ff' }}
+              valueStyle={{ color: '#1260cc' }}
             />
           </Card>
         </Col>
@@ -582,7 +582,7 @@ const ImpactScorecard = ({ data: initialData, onRefresh, loading: parentLoading 
                           format={(p) => (
                             <div>
                               <div style={{ fontSize: 14, fontWeight: 600 }}>{p}</div>
-                              <div style={{ fontSize: 8, color: '#8c8c8c' }}>score</div>
+                              <div style={{ fontSize: 8, color: '#616b78' }}>score</div>
                             </div>
                           )}
                         />
@@ -598,7 +598,7 @@ const ImpactScorecard = ({ data: initialData, onRefresh, loading: parentLoading 
                       description={
                         <div className="impact-description">
                           <div>{description}</div>
-                          <div style={{ fontSize: 12, color: '#8c8c8c', marginTop: 4 }}>
+                          <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
                             Click for details
                           </div>
                         </div>
@@ -709,19 +709,19 @@ const ImpactScorecard = ({ data: initialData, onRefresh, loading: parentLoading 
           <Row gutter={[16, 8]}>
             <Col span={8}>
               <Tag color="red">High Impact</Tag>
-              <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+              <div style={{ fontSize: 12, color: '#616b78' }}>
                 Critical areas needing immediate attention
               </div>
             </Col>
             <Col span={8}>
               <Tag color="orange">Medium Impact</Tag>
-              <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+              <div style={{ fontSize: 12, color: '#616b78' }}>
                 Important improvement areas
               </div>
             </Col>
             <Col span={8}>
               <Tag color="green">Low Impact</Tag>
-              <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+              <div style={{ fontSize: 12, color: '#616b78' }}>
                 Well-managed areas
               </div>
             </Col>

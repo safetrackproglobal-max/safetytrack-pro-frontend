@@ -105,9 +105,7 @@ const ContactBrandInfo = ({ headingLevel = 2 }) => {
         <div className="contact-page-header">
           <Title level={headingLevel}>Contact Us</Title>
           <Text className="contact-page-description">
-            Have questions or need assistance? Send us a message, chat on WhatsApp,
-            or reach out through any of the channels below — we'll get back to you
-            as soon as possible.
+            Write, call or use WhatsApp. We answer as soon as we can.
           </Text>
         </div>
 
@@ -194,7 +192,7 @@ const ContactBrandInfo = ({ headingLevel = 2 }) => {
         <Card className="contact-form-card">
           <div className="form-header">
             <MessageOutlined className="form-icon" />
-            <Title level={3}>Send us a Message</Title>
+            <Title level={3}>Send us a message</Title>
           </div>
 
           <Form

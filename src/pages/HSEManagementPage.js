@@ -425,7 +425,7 @@ function HSEManagementPage() {
               title="Active Incidents"
               value={incidents.filter(i => i.status !== 'resolved').length}
               prefix={<WarningOutlined />}
-              valueStyle={{ color: '#ff4d4f' }}
+              valueStyle={{ color: '#cf1322' }}
             />
           </Card>
         </Col>
@@ -435,7 +435,7 @@ function HSEManagementPage() {
               title="Safety Protocols"
               value={safetyProtocols.length}
               prefix={<SafetyCertificateOutlined />}
-              valueStyle={{ color: '#1890ff' }}
+              valueStyle={{ color: '#1260cc' }}
             />
           </Card>
         </Col>
@@ -446,7 +446,7 @@ function HSEManagementPage() {
               value={92}
               suffix="%"
               prefix={<FileTextOutlined />}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
             />
           </Card>
         </Col>
@@ -456,7 +456,7 @@ function HSEManagementPage() {
               title="Days Since Last Incident"
               value={15}
               prefix={<CalendarOutlined />}
-              valueStyle={{ color: '#faad14' }}
+              valueStyle={{ color: '#874d00' }}
             />
           </Card>
         </Col>
@@ -479,7 +479,7 @@ function HSEManagementPage() {
                     strokeColor={getMetricStatusColor(metric.status)}
                     format={percent => `${Math.round(percent)}%`}
                   />
-                  <div style={{ fontSize: 12, color: '#999', marginTop: 4 }}>
+                  <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
                     Target: {metric.target} {metric.unit}
                   </div>
                 </div>

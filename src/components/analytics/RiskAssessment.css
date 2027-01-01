@@ -286,7 +286,7 @@
   border: none;
   padding: 2px 10px;
   border-radius: 12px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 @media (min-width: 768px) {
@@ -536,7 +536,7 @@
 }
 
 .ant-progress-text {
-  font-size: 11px;
+  font-size: 12px;
   color: #595959;
 }
 

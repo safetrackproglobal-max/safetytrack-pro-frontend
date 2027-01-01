@@ -378,7 +378,7 @@ const ProfilePage = () => {
   const enhancedPlans = {
     free: {
       name: t('profile.plans.free.name'),
-      color: '#8c8c8c',
+      color: '#616b78',
       icon: <UserOutlined />,
       features: {
         [t('profile.plans.free.features.basic')]: [

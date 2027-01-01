@@ -141,9 +141,9 @@ function DashboardHeader({ onMenuToggle, sidebarCollapsed, isMobile, mobileOpen 
             </div>
             {/* Brand text - now visible on all devices */}
             <div className="brand-text">
-              <h1 className="brand-name">
+              <div className="brand-name">
                 SafeTrack<span className="brand-pro">ProGlobal</span>
-              </h1>
+              </div>
             </div>
           </div>
         </div>

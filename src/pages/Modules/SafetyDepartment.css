@@ -57,7 +57,7 @@
 
 .safety-status-card .status-label {
   font-size: 14px;
-  color: #8c8c8c;
+  color: #616b78;
   margin-top: 4px;
 }
 
@@ -105,7 +105,7 @@
   justify-content: space-between;
   margin-top: 8px;
   font-size: 12px;
-  color: #999;
+  color: #616b78;
 }
 
 /* Chart Containers */
@@ -137,7 +137,7 @@
 
 .compliance-ring .label {
   font-size: 16px;
-  color: #8c8c8c;
+  color: #616b78;
   margin-top: 4px;
 }
 

@@ -60,7 +60,7 @@
 
 .stat-card .ant-statistic-title {
   font-size: 14px;
-  color: #8c8c8c;
+  color: #616b78;
   margin-bottom: 8px;
 }
 
@@ -183,7 +183,7 @@
 
 .accreditation-card .label {
   font-size: 14px;
-  color: #8c8c8c;
+  color: #616b78;
   margin-top: 4px;
 }
 
@@ -220,7 +220,7 @@
 
 .ai-service-card .ai-accuracy {
   font-size: 14px;
-  color: #8c8c8c;
+  color: #616b78;
   margin-top: 4px;
 }
 
@@ -391,7 +391,7 @@
 
 .patient-status-card .status-label {
   font-size: 14px;
-  color: #8c8c8c;
+  color: #616b78;
   margin-top: 4px;
 }
 
@@ -438,7 +438,7 @@
 
 .patient-timeline .event-time {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 /* ============================================
@@ -490,7 +490,7 @@
 
 .safety-status-card .status-label {
   font-size: 14px;
-  color: #8c8c8c;
+  color: #616b78;
   margin-top: 4px;
 }
 
@@ -552,7 +552,7 @@
 
 .doctor-auth-container .auth-card .auth-subtitle {
   font-size: 16px;
-  color: #8c8c8c;
+  color: #616b78;
   margin-bottom: 24px;
 }
 
@@ -574,7 +574,7 @@
 
 .doctor-status-modal .patient-info-card .label {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 .doctor-status-modal .patient-info-card .value {

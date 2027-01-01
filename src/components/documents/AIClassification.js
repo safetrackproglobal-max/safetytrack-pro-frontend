@@ -224,7 +224,7 @@ const AIClassification = ({
                 <div style={{ fontWeight: 500, fontSize: 16 }}>
                   Suggested Type: {classification?.suggested_label || 'Unknown'}
                 </div>
-                <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                <div style={{ fontSize: 12, color: '#616b78' }}>
                   {classification?.suggested_type || 'General Document'}
                 </div>
               </div>
@@ -260,7 +260,7 @@ const AIClassification = ({
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                     <div>
                       <div style={{ fontWeight: 500 }}>{alt.label}</div>
-                      <div style={{ fontSize: 12, color: '#8c8c8c' }}>{alt.type}</div>
+                      <div style={{ fontSize: 12, color: '#616b78' }}>{alt.type}</div>
                     </div>
                     <Tag color={alt.confidence > 50 ? 'green' : 'orange'}>
                       {alt.confidence}%
@@ -376,7 +376,7 @@ const AIClassification = ({
       <div style={{ textAlign: 'center', padding: '40px' }}>
         <Spin size="large" />
         <div style={{ marginTop: 16 }}>Analyzing document with AI...</div>
-        <div style={{ fontSize: 12, color: '#8c8c8c', marginTop: 8 }}>
+        <div style={{ fontSize: 12, color: '#616b78', marginTop: 8 }}>
           This may take a few seconds
         </div>
       </div>

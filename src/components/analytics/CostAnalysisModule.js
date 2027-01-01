@@ -453,7 +453,7 @@ const CostAnalysisModule = ({ incidents = [] }) => {
       render: (text, record) => (
         <Space direction="vertical" size={0}>
           <Text strong>{text}</Text>
-          <Text type="secondary" style={{ fontSize: 11 }}>
+          <Text type="secondary" style={{ fontSize: 12 }}>
             {record.incident_number || `#${record.id}`}
           </Text>
         </Space>
@@ -621,7 +621,7 @@ const CostAnalysisModule = ({ incidents = [] }) => {
                   value={metrics.averageCostPerIncident}
                   precision={0}
                   prefix="$"
-                  valueStyle={{ color: '#1890ff', fontSize: 24 }}
+                  valueStyle={{ color: '#1260cc', fontSize: 24 }}
                 />
               </Card>
             </Col>
@@ -631,9 +631,9 @@ const CostAnalysisModule = ({ incidents = [] }) => {
                   title={<Space><SafetyCertificateOutlined />Safety ROI</Space>}
                   value={metrics.roi}
                   suffix="x"
-                  valueStyle={{ color: '#52c41a', fontSize: 24 }}
+                  valueStyle={{ color: '#237804', fontSize: 24 }}
                 />
-                <Text type="secondary" style={{ fontSize: 11 }}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
                   Return on preventive investment
                 </Text>
               </Card>

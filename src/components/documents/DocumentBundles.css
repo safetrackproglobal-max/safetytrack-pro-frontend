@@ -25,7 +25,7 @@
 
 .bundle-stat-card .ant-statistic-title {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 /* Bundle Cards */
@@ -151,7 +151,7 @@
 
 /* Bundle Type Selector */
 .bundle-type-selector .ant-segmented-item-label {
-  font-size: 11px;
+  font-size: 12px;
   padding: 8px 4px;
 }
 

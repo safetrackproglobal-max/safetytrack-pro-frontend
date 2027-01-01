@@ -58,7 +58,7 @@ function UserDashboard() {
                   <List.Item>
                     <div>
                       <div>{item.name}</div>
-                      <div style={{ fontSize: 12, color: '#999' }}>{item.date}</div>
+                      <div style={{ fontSize: 12, color: '#616b78' }}>{item.date}</div>
                     </div>
                   </List.Item>
                 )}

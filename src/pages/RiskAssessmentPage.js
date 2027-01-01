@@ -1262,7 +1262,7 @@ function RiskAssessmentPage() {
             {record.priority === 'high' && <WarningOutlined style={{ color: '#fa8c16', marginRight: 8 }} />}
             <span>{text}</span>
           </div>
-          <div style={{ fontSize: 12, color: '#999' }}>
+          <div style={{ fontSize: 12, color: '#616b78' }}>
             <Text type="secondary">{record.assessment_number}</Text>
             {record.template_type && (
               <Tag size="small" style={{ marginLeft: 8 }} color={INDUSTRY_TEMPLATES[record.template_type]?.color}>
@@ -1321,7 +1321,7 @@ function RiskAssessmentPage() {
             strokeColor={getRiskLevelColor(record.risk_level)}
             style={{ marginBottom: 4 }}
           />
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
             <span>Prob: {record.probability || 0}/5</span>
             <span>Impact: {record.impact || 0}/5</span>
           </div>
@@ -1515,7 +1515,7 @@ function RiskAssessmentPage() {
           <Statistic
             title="High/Critical Risk"
             value={stats.highRisk}
-            valueStyle={{ color: '#ff4d4f' }}
+            valueStyle={{ color: '#cf1322' }}
             prefix={<ExclamationCircleOutlined />}
           />
         </Card>
@@ -1534,7 +1534,7 @@ function RiskAssessmentPage() {
           <Statistic
             title="Overdue"
             value={stats.overdue}
-            valueStyle={{ color: '#fa8c16' }}
+            valueStyle={{ color: '#ad4e00' }}
             prefix={<WarningOutlined />}
           />
         </Card>
@@ -2195,7 +2195,7 @@ function RiskAssessmentPage() {
                           <Tag color={template.color}>{template.sections.length} Sections</Tag>
                           <Tag>Comprehensive</Tag>
                         </div>
-                        <div style={{ fontSize: 11, color: '#999', marginTop: 8 }}>
+                        <div style={{ fontSize: 12, color: '#616b78', marginTop: 8 }}>
                           {template.sections.reduce((acc, s) => acc + s.fields.length, 0)} fields
                         </div>
                       </div>

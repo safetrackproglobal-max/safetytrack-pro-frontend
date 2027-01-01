@@ -83,7 +83,7 @@ function Composer({ people, canInternal, placeholder, defaultType = 'comment', c
         prefix="@"
         onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) submit(); }}
         options={people.map((p) => ({ value: p.name, key: String(p.id), label: (
-          <span>{p.name} <Text type="secondary" style={{ fontSize: 11 }}>{p.role}{p.is_assignee ? ' · investigator' : p.is_reporter ? ' · reporter' : ''}</Text></span>
+          <span>{p.name} <Text type="secondary" style={{ fontSize: 12 }}>{p.role}{p.is_assignee ? ' · investigator' : p.is_reporter ? ' · reporter' : ''}</Text></span>
         ) }))}
       />
       <Space wrap style={{ marginTop: 8, width: '100%', justifyContent: 'space-between' }}>
@@ -211,7 +211,7 @@ const IncidentComments = ({ incident, currentUser: propUser, onAddComment, readO
             <Tooltip title={dayjs(c.created_at).format('DD MMM YYYY HH:mm')}>
               <Text type="secondary" style={{ fontSize: 12 }}><ClockCircleOutlined /> {dayjs(c.created_at).fromNow()}</Text>
             </Tooltip>
-            {c.is_edited && <Text type="secondary" style={{ fontSize: 11 }}>(edited)</Text>}
+            {c.is_edited && <Text type="secondary" style={{ fontSize: 12 }}>(edited)</Text>}
           </Space>
           <Paragraph style={{ margin: '4px 0', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{highlight(c.content, c.mentions)}</Paragraph>
           {(c.mentions || []).length > 0 && (

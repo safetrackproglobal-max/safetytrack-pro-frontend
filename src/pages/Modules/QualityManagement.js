@@ -683,7 +683,7 @@ function QualityManagement() {
               value={94}
               suffix="%"
               prefix={<CheckCircleOutlined />}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
             />
           </Card>
         </Col>
@@ -693,7 +693,7 @@ function QualityManagement() {
               title="Active NCs"
               value={nonConformances.filter(nc => nc.status !== 'resolved').length}
               prefix={<WarningOutlined />}
-              valueStyle={{ color: '#ff4d4f' }}
+              valueStyle={{ color: '#cf1322' }}
             />
           </Card>
         </Col>
@@ -704,7 +704,7 @@ function QualityManagement() {
               value={96}
               suffix="%"
               prefix={<AuditOutlined />}
-              valueStyle={{ color: '#1890ff' }}
+              valueStyle={{ color: '#1260cc' }}
             />
           </Card>
         </Col>

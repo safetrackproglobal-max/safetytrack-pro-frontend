@@ -112,7 +112,7 @@
   }
 }
 
-.footer-section h4 {
+.footer-section h3 {
   color: #1890ff;
   font-size: 16px;
   font-weight: 600;
@@ -187,7 +187,7 @@
   }
 }
 
-.link-group h4 {
+.link-group h3 {
   color: #1890ff;
   font-size: 15px;
   font-weight: 600;
@@ -198,7 +198,7 @@
 }
 
 @media (min-width: 768px) {
-  .link-group h4 {
+  .link-group h3 {
     display: block;
     font-size: 16px;
     margin-bottom: 14px;
@@ -424,8 +424,8 @@
    ============================================ */
 @media (prefers-contrast: high) {
   .footer-section h3,
-  .footer-section h4,
-  .link-group h4 {
+  .footer-section h3,
+  .link-group h3 {
     border-bottom-width: 3px;
   }
   
@@ -467,8 +467,8 @@
   }
   
   .footer-section h3,
-  .footer-section h4,
-  .link-group h4 {
+  .footer-section h3,
+  .link-group h3 {
     color: #000000 !important;
     border-bottom-color: #000000 !important;
   }
@@ -644,10 +644,10 @@
 }
 
 .footer-logo-sub {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 2px;
-  color: #64748b;
+  color: #a3b1c6;
   margin-top: 2px;
 }
 
@@ -784,9 +784,9 @@
 }
 
 .contact-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  color: #64748b;
+  color: #a3b1c6;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -827,7 +827,7 @@
   }
 }
 
-.link-group h4 {
+.link-group h3 {
   font-size: 13px;
   font-weight: 700;
   color: #ffffff;
@@ -946,3 +946,21 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Message form: opened by a button, so the footer stays short */
+.footer-write { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin: 24px 0; padding: 18px 20px; border: 1px solid #334155; border-radius: 12px; }
+.footer-write p { margin: 0; color: #e2e8f0; font-size: 16px; }
+.footer-write > button { min-height: 44px; padding: 10px 22px; border: 0; border-radius: 8px; background: #1668dc; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+.footer-write > button:hover { background: #1260cc; }
+.footer-write > button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.footer-write .contact-brand-page { flex: 1 1 100%; min-height: 0; border-radius: 8px; }
+/* links sit under each other, lists are folded on a phone */
+.link-group .fold-body { display: flex; flex-direction: column; align-items: flex-start; }
+@media (max-width: 767px) {
+  .footer .footer-links { display: block; }
+  .footer .link-group { display: block; text-align: start; border-bottom: 1px solid #334155; }
+  .footer .link-group h3 { display: block; margin: 0; padding: 0; border: 0; }
+  .footer .footer-bottom-links { flex-direction: row; gap: 4px 14px; justify-content: center; }
+  .footer .footer-bottom-links .footer-separator { display: none; }
+}
+.footer .footer-bottom-links a { display: inline-flex; align-items: center; min-height: 32px; }

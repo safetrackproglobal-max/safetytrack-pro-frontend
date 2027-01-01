@@ -66,7 +66,7 @@ export const SOLUTIONS = [
     faqs: [
       {
         q: 'What is HSE project management software?',
-        a: 'HSE project management software brings your health, safety, and environment activities into one platform: workforce, training, incidents, observations, KPIs, and compliance deadlines, so teams manage them together instead of in separate spreadsheets and chat groups.'
+        a: 'HSE project management software brings your health, safety and environment work into one platform. Teams manage workforce, training, incidents, observations, KPIs and compliance deadlines together, not in separate spreadsheets and chat groups.'
       },
       {
         q: 'Can SafeTrack Pro replace our spreadsheets?',
@@ -81,7 +81,7 @@ export const SOLUTIONS = [
     "title": "AI Camera PPE Monitoring Software | SafeTrack Pro Global",
     "description": "AI camera monitoring that detects missing PPE, unsafe behavior, and hazards in real time, with instant alerts on your existing IP cameras.",
     "h1": "AI Camera Monitoring for PPE and Hazard Detection",
-    "lead": "Our AI checks camera feeds and site photos for missing PPE, people at height without a harness and other hazards, and sends alerts for a trained person to check and act on.",
+    "lead": "Our AI checks camera feeds and site photos for missing PPE, people at height without a harness and other hazards. It sends an alert, and a trained person checks it and acts.",
     "benefits": [
       {
         "title": "More eyes between inspections",
@@ -151,7 +151,7 @@ export const SOLUTIONS = [
     "title": "EHS Software for Safety, Health & Environment | SafeTrack Pro",
     "description": "EHS software that connects incidents, permits, inspections, risk assessments, documents, CAPA, environment and ESG, with AI help and a phone app for site teams.",
     "h1": "EHS and HSE management software for the whole site",
-    "lead": "SafeTrack Pro brings environment, health and safety work into one system: report and investigate incidents, control permits and isolations, inspect from a phone, assess risk, keep documents under control, prove every corrective action worked, and report environmental and ESG data, with AI help that a competent person checks.",
+    "lead": "SafeTrack Pro brings environment, health and safety work into one system. Report and investigate incidents, control permits and isolations, and inspect from a phone. Assess risk, keep documents under control and prove every corrective action worked. Report environmental and ESG data, with AI help that a competent person checks.",
     "benefits": [
       {
         "title": "One system, not ten spreadsheets",
@@ -295,7 +295,7 @@ export const SOLUTIONS = [
     "faqs": [
       {
         "q": "What is incident reporting software?",
-        "a": "Software that lets workers report incidents and near misses quickly and lets the safety team investigate, find the root cause and track corrective actions to closure, with a record ready for audits."
+        "a": "Software that lets workers report incidents and near misses quickly. The safety team investigates, finds the root cause and tracks corrective actions to closure, with a record ready for audits."
       },
       {
         "q": "Can workers report incidents from a phone?",
@@ -307,7 +307,7 @@ export const SOLUTIONS = [
       },
       {
         "q": "Does it produce the OSHA 300 log?",
-        "a": "Yes. Injury and illness cases build the OSHA 300 and 300A log from the case records, and reporting clocks remind you of the OSHA 8 and 24 hour and the RIDDOR deadlines."
+        "a": "Yes. Injury and illness cases build the OSHA 300 and 300A log for you. Clocks remind you of the OSHA 8 and 24 hour deadlines and the RIDDOR deadlines."
       },
       {
         "q": "Does the AI decide the root cause?",
@@ -355,7 +355,7 @@ export const SOLUTIONS = [
       "SIMOPS: a stop on one job blocks conflicting permits at the same location",
       "Bypasses with compensating measures and a planned end; management of change with a pre-start safety review",
       "Life-saving rules shown on the permit",
-      "Rain and flood check for every permit: the Low / Medium / High level for its own days, the rain controls for its type, and a supervisor's reason needed to start excavation, confined space, height, scaffold, lifting or diving work on a High day",
+      "Rain and flood check for every permit: a Low, Medium or High level for its own days, and the rain controls for its type. On a High day, excavation, confined space, height, scaffold, lifting and diving work need a reason from a supervisor to start.",
       "Integrated risk assessment, approval workflow with ordered signers and a complete audit trail",
       "Expiry tracking so permits do not lapse unnoticed"
     ],
@@ -739,7 +739,7 @@ export const SOLUTIONS = [
     "title": "Document Control Software for HSE & ISO | SafeTrack Pro",
     "description": "Document control software for HSE and ISO: version control, ordered e-signatures, read and acknowledge, controlled copies, QR point-of-use and audit trail.",
     "h1": "Document control software for safety and ISO documents",
-    "lead": "Keep every procedure, permit, risk assessment and plan under control: one current version, ordered approvals and e-signatures, read and acknowledge for the people who must follow it, and a QR code at the point of use that always opens the current copy.",
+    "lead": "Keep every procedure, permit, risk assessment and plan under control, with one current version. Use ordered approvals and e-signatures, and have people confirm they read it. A QR code at the point of use always opens the current copy.",
     "benefits": [
       {
         "title": "One current version",
@@ -845,7 +845,7 @@ export const SOLUTIONS = [
     "title": "Environmental Monitoring & ESG Software | SafeTrack Pro",
     "description": "Track air quality, water quality, emissions, biodiversity and carbon with monitoring plans, dust and noise limits, complaints, AI analysis and ESG reporting.",
     "h1": "Environmental Monitoring Software with ESG Reporting",
-    "lead": "Track air quality, water quality, emissions, biodiversity and carbon footprint in real time: connected sensors push readings every few seconds, each reading is checked against your permit limits and an exceedance alerts supervisors at once.",
+    "lead": "Track air quality, water quality, emissions, biodiversity and carbon footprint in real time. Connected sensors push readings every few seconds. Each reading is checked against your permit limits, and supervisors are alerted at once when one is over.",
     "benefits": [
       {
         "title": "Live environmental data",
@@ -891,7 +891,7 @@ export const SOLUTIONS = [
       },
       {
         "q": "Is it real-time?",
-        "a": "Yes for connected sensors: each sensor gets its own device key and pushes readings directly, the live view refreshes every 15 seconds and a reading over your permit limit (or the WHO guideline value until you set one) alerts supervisors at once."
+        "a": "Yes for connected sensors. Each sensor has its own device key and pushes readings directly, and the live view refreshes every 15 seconds. A reading over your permit limit alerts supervisors at once. Until you set a limit, the WHO guideline value is used."
       },
       {
         "q": "Does it support ESG reporting?",
@@ -1332,7 +1332,7 @@ export const SOLUTIONS = [
     "name": "Inspections & Equipment Tags",
     "summary": "Phone checklists with photos, automatic actions for failed items, schedules and QR safety tags for equipment.",
     "title": "Safety Inspection Software & QR Equipment Tags | SafeTrack Pro Global",
-    "description": "Safety inspection software: run checklists on a phone with photos and signature, turn failed items into actions, schedule inspections and tag equipment with QR codes that show if it is safe to use.",
+    "description": "Safety inspection software: run checklists on a phone with photos and signature, and turn failed items into actions. Schedule inspections, and tag equipment with QR codes that show if it is safe to use.",
     "h1": "Inspections that turn findings into fixes",
     "lead": "Use a ready checklist or build your own, inspect on a phone, photograph what is wrong and sign. Failed items become actions with an owner and a due date. Every ladder, harness, extinguisher, scaffold or gas detector gets a QR tag that tells people whether it is safe to use.",
     "benefits": [
@@ -1388,7 +1388,7 @@ export const SOLUTIONS = [
     "title": "Chemical Safety Management Software | SafeTrack Pro Global",
     "description": "Chemical safety software: register with SDS data, store layout planner, container QR scanning, exposure monitoring, Seveso and PSM thresholds, responder pack.",
     "h1": "Chemical safety that checks before it goes wrong",
-    "lead": "Keep every chemical, where it is stored and its safety data in one register. Before a new chemical is bought, the system checks what it will be stored next to, whether a safer alternative is needed and whether the site moves closer to a legal threshold.",
+    "lead": "Keep every chemical, where it is stored and its safety data in one register. Before a new chemical is bought, the system checks what it will be stored next to and whether a safer alternative is needed. It also checks whether the site moves closer to a legal threshold.",
     "benefits": [
       {
         "title": "Storage you can trust",
@@ -1457,7 +1457,7 @@ export const SOLUTIONS = [
     "name": "Laboratory Safety",
     "summary": "Sharps injury log with the post-exposure clock, biological agent register and lab equipment readiness.",
     "title": "Laboratory & Hospital Lab Safety Software | SafeTrack Pro Global",
-    "description": "Lab safety software for hospitals and laboratories: sharps injury log with the OSHA fields, post-exposure (PEP) 72-hour clock and follow-ups, biological agent register by risk group, biosafety cabinet, fume hood, autoclave and eyewash checks.",
+    "description": "Lab safety software for hospitals and laboratories: sharps injury log with OSHA fields, a 72-hour PEP clock and follow-ups. Biological agents by risk group, and checks of cabinets, fume hoods, autoclaves and eyewash.",
     "h1": "Laboratory safety that never misses the PEP window",
     "lead": "Record needlesticks and splashes in minutes, alert occupational health at once and track the post-exposure decision against the 72-hour window. Check that every lab has in-date biosafety cabinets, working eyewash stations and the right containment for its agents.",
     "benefits": [
@@ -1521,7 +1521,7 @@ export const SOLUTIONS = [
     "name": "Lockout / Tagout & Isolation",
     "summary": "Machine lockout procedures, process isolations verified by a second person and release rules that follow OSHA 1910.147.",
     "title": "Lockout Tagout (LOTO) & Isolation Software | SafeTrack Pro Global",
-    "description": "Lockout tagout and isolation software: approved machine-specific procedures, every energy point locked, zero energy verified by a second person, release only by the person who applied it or a supervisor, isolations linked to permits.",
+    "description": "Lockout tagout and isolation software with approved procedures for each machine. Every energy point is locked and a second person verifies zero energy. Only the person who applied the lock or a supervisor releases it. Isolations are linked to permits.",
     "h1": "Lockout and isolation with no shortcuts",
     "lead": "Write machine-specific lockout procedures, get them approved, then lock every energy point, prove zero energy and release safely. On process plants, isolations sit on the permit and must be verified by a different person.",
     "benefits": [
@@ -1569,7 +1569,7 @@ export const SOLUTIONS = [
     "name": "Enclosed & Confined Space Entry",
     "summary": "Entry refused unless the atmosphere, attendant, rescue gear and ventilation are right; rescue drills tracked.",
     "title": "Enclosed & Confined Space Entry Software | SafeTrack Pro Global",
-    "description": "Enclosed and confined space entry software: register of spaces, entry log that refuses entry unless the gas test meets your limits and an attendant, rescue equipment and ventilation are in place, people in and out, and rescue drill tracking.",
+    "description": "Enclosed and confined space entry software with a register of spaces. Entry is refused unless the gas test meets your limits and an attendant, rescue equipment and ventilation are in place. See people in and out, and track rescue drills.",
     "h1": "Enclosed space entry that stops unsafe entries",
     "lead": "Enclosed spaces kill rescuers as well as entrants. Log every entry against your own atmosphere limits, name the attendant, confirm rescue gear and ventilation, and see who is inside right now. Track entry and rescue drills for every vessel or site.",
     "benefits": [
@@ -1949,7 +1949,7 @@ export const SOLUTIONS = [
     "name": "Ground TARP",
     "summary": "Trigger action response plans for ground and slope hazards: readings move the level to amber or red and tell people what to do.",
     "title": "Ground TARP Software (Trigger Action Response Plans) | SafeTrack Pro",
-    "description": "Ground TARP software for mines: set green, amber and red triggers and the actions for each level; every reading updates the level, and a move to amber or red alerts the right people with the actions to take. Slope and tailings monitoring with failure-time estimates.",
+    "description": "Ground TARP software for mines: set green, amber and red triggers and the actions for each level. Every reading updates the level. A move to amber or red alerts the right people with the actions to take. Slope and tailings monitoring with failure-time estimates.",
     "h1": "Ground TARP: from a reading to the right action",
     "lead": "A TARP only works if people know, the moment a reading changes, which level they are in and what to do. Ground TARP turns each reading into a level and puts the actions in front of the people who must act.",
     "benefits": [
@@ -2015,7 +2015,7 @@ export const SOLUTIONS = [
     "benefits": [
       {
         "title": "A clear sleep rule",
-        "text": "At least 5 hours of sleep in the last 24 hours and 12 in the last 48, and not awake longer than the sleep allows by the end of the shift."
+        "text": "At least 5 hours of sleep in the last 24 hours and 12 in the last 48. By the end of the shift, you must not have been awake longer than that sleep allows."
       },
       {
         "title": "Safety-critical work protected",
@@ -2076,7 +2076,7 @@ export const SOLUTIONS = [
       'Find safety problems from site photos, video and cameras before an inspector does: missing PPE, uncontrolled hazards, fire risks, then fix and prove it.',
     h1: 'Find and fix site safety problems before the inspector does',
     lead:
-      'Take a photo, upload a video or connect a camera. SafeTrack AI marks only what is wrong or missing, gives what to do and the standard, sends each problem to the person who fixes it and closes it only when an after photo shows it is gone.',
+      'Take a photo, upload a video or connect a camera. SafeTrack AI marks only what is wrong or missing, and says what to do and which standard applies. It sends each problem to the person who fixes it. The problem closes only when an after photo shows it is gone.',
     benefits: [
       { title: 'Only problems, never noise', text: 'Boxes go on a worker without a hard hat, a spill with no cone, hot work with no extinguisher. People and hazards that are properly controlled get no box.' },
       { title: 'Fixed, and proven', text: 'Each problem gets an owner and a due date from its risk. The fix is closed with an after photo the detector checks again, and repeats become a root-cause CAPA.' },
@@ -2200,7 +2200,7 @@ export const SOLUTIONS = [
       },
       {
         "q": "Which standards does it refer to?",
-        "a": "Each check names its basis, for example EN 13414-1 sling factors, EN 13000 wind on loads, OSHA 1926.1408 power line distances and the ASME B30 and BS 7121 parts for each machine. Your local law and the maker's manual come first."
+        "a": "Each check names its basis. Examples are EN 13414-1 sling factors, EN 13000 wind on loads and OSHA 1926.1408 power line distances. The ASME B30 and BS 7121 parts are named for each machine. Your local law and the maker's manual come first."
       }
     ],
     "keywords": [
@@ -2435,7 +2435,7 @@ export const SOLUTIONS = [
     title: 'Scope 3 Emissions & Carbon Accounting Software | SafeTrack Pro',
     description: 'Carbon accounting for Scopes 1, 2 and 3: the 15 GHG Protocol Scope 3 categories, supplier emissions by link, location- and market-based Scope 2 and AI bill reading.',
     h1: 'Carbon accounting that reaches your suppliers',
-    lead: 'Keep Scope 1, 2 and 3 in one inventory with the factor and source of every line. Screen the 15 Scope 3 categories, ask suppliers for their figures through a link, report Scope 2 both ways and read utility bills in seconds, with a person confirming every number.',
+    lead: 'Keep Scope 1, 2 and 3 in one inventory with the factor and source of every line. Screen the 15 Scope 3 categories and ask suppliers for their figures through a link. Report Scope 2 both ways and read utility bills in seconds. A person confirms every number.',
     benefits: [
       { title: 'All 15 categories screened', text: 'Mark each GHG Protocol Scope 3 category relevant or not, with the reason for every exclusion, the method used and a data quality score.' },
       { title: 'Supplier data, not just averages', text: 'Suppliers answer a short form by link: their Scope 1 and 2, the share allocated to you, renewable electricity and targets. You accept or reject each answer.' },
@@ -2501,15 +2501,15 @@ export const SOLUTIONS = [
     summary: 'Satellite checks of your sites: land change year by year, flood-risk forecasts, ground movement rates by InSAR, protected areas nearby, methane and oil slick screening, flares.',
     title: 'Satellite Site Monitoring, InSAR, Flood Risk & Methane | SafeTrack Pro',
     description:
-      'Monitor sites from space: land change since 2020, rain and flood-risk forecasts for pits and tailings, InSAR ground movement in mm/year at tanks and quay walls, protected areas nearby, methane and oil slick screening, flare records.',
+      'Monitor sites from space: land change since 2020, rain and flood-risk forecasts for pits and tailings, and InSAR ground movement in mm/year at tanks and quay walls. Also protected areas nearby, methane and oil slick screening, and flare records.',
     h1: 'Satellite monitoring for sites, tailings and ground movement',
     lead:
-      'Draw your site boundary once. Satellites then check it for land disturbance outside the permitted area, flooding, active fires nearby, tailings pond growth and ground movement, and anything worth acting on becomes an alert you can turn into a corrective action.',
+      'Draw your site boundary once. Satellites then check it for land disturbance outside the permitted area, flooding, active fires nearby, tailings pond growth and ground movement. Anything worth acting on becomes an alert, which you can turn into a corrective action.',
     benefits: [
       { title: 'See beyond the fence', text: 'Land disturbance outside your boundary, flooding seen by radar through clouds and fires detected nearby are reported with the date and the image.' },
       { title: 'Tailings in view', text: 'A tailings register with consequence class, engineer of record and dam safety review dates, plus pond area from radar compared with previous checks.' },
       { title: 'Ground movement with its noise shown', text: 'InSAR from Sentinel-1 shows movement in millimetres with the noise level, and alerts only above both a fixed limit and twice the noise.' },
-      { title: 'Rain turned into a flood-risk level', text: 'The rain forecast for the next 3 days becomes the water reaching your pit or pond, compared with the spare storage your engineer enters, with the actions for a tailings dam, a pit or a construction site.' },
+      { title: 'Rain turned into a flood-risk level', text: 'The rain forecast for the next 3 days becomes the water reaching your pit or pond. It is compared with the spare storage your engineer enters. You see the actions for a tailings dam, a pit or a construction site.' },
       { title: 'Movement rates at the structures that matter', text: 'Place points on tanks, quay walls or embankment sections and get a rate in mm/year with its uncertainty, worked out from the radar already processed.' },
       { title: 'Nature and emissions next to the site', text: 'Protected areas within 10 km with distance, overlap and new disturbance nearby; methane and oil slick screening marked "possible: verify"; flares logged as flaring, not fires.' }
     ],
@@ -2519,16 +2519,16 @@ export const SOLUTIONS = [
       'Active fires from NASA FIRMS, closest fires flagged red within 1 km',
       'Tailings register: consequence class, raise method, engineer of record, dam safety review dates; pond area alerts',
       'InSAR ground movement through ASF HyP3 processing of Sentinel-1 pairs, with ramp removal and a noise estimate',
-      'Rain and flood-risk forecast every 2.5 hours: rain for 24 h, 48 h, 3 and 7 days, water reaching the pit or pond against the storage you enter, the nearest modelled river against its last 3 years, and the tailings pond size',
-      'Ground movement rate in mm/year with its standard error from a chain of Sentinel-1 burst pairs (about 20 m), back-filled 6 months; measurement points for tanks, quay walls, embankments and foundations',
-      'Protected areas within 10 km from OpenStreetMap (national parks, forest and nature reserves, Ramsar sites) plus areas you upload; overlap and newly disturbed land nearby; evidence for GRI 304-1 and ESRS E4',
+      'Rain and flood-risk forecast every 2.5 hours, with rain for 24 h, 48 h, 3 and 7 days. See the water reaching the pit or pond against the storage you enter, the nearest modelled river against its last 3 years, and the tailings pond size',
+      'Ground movement rate in mm/year with its standard error, from a chain of Sentinel-1 burst pairs (about 20 m), back-filled 6 months. Set measurement points for tanks, quay walls, embankments and foundations',
+      'Protected areas within 10 km from OpenStreetMap (national parks, forest and nature reserves, Ramsar sites), plus areas you upload. See overlap and newly disturbed land nearby, as evidence for GRI 304-1 and ESRS E4',
       'Methane super-emitter screening with Sentinel-2 shortwave infrared, with quality checks against haze and surface change',
       'Possible oil slicks from Sentinel-1 radar on the water around ports and terminals, with the wind at the time of the pass',
       'Flare records from NASA FIRMS at the flares you confirm, with alerts for emergency flares and unusual intensity',
       'The same season every year since 2020: picture, land classes, year-on-year change and any two years compared',
       'Commercial scene search for higher-resolution images when you need a closer look',
       'Alerts to the Today board and to CAPA',
-      'Analysis views: portfolio risk points, change by site, land-cover mix, month-to-month and year-on-year differences, inside versus outside the boundary, water against last year, flood-risk days, alerts by site and response time, movement rates with uncertainty',
+      'Analysis views: risk points for all sites, change by site, land-cover mix, and month-to-month and year-on-year differences. Compare inside with outside the boundary and water with last year. See flood-risk days, alerts by site and response time, and movement rates with uncertainty',
       'Opens inside Environmental and from the Mining, Oil & Gas, Construction and General Industry workspaces'
     ],
     industries: ['mining', 'oil-and-gas', 'construction', 'chemical'],
@@ -2540,7 +2540,7 @@ export const SOLUTIONS = [
       { q: 'How accurate is the ground movement?', a: 'Each result shows how much of the area gave a reliable signal and the noise in millimetres. Movement is shown only above 5 mm or twice the noise, and alerts only above 15 mm or twice the noise, whichever is larger.' },
       { q: 'Does it replace tailings monitoring instruments?', a: 'No. It adds a wide-area view between inspections. Piezometers, survey prisms, inspections and the engineer of record remain the main controls.' },
       { q: 'Can it find methane leaks?', a: 'It screens for very large plumes only: Sentinel-2 sees sources of the order of a tonne of methane an hour or more. Results are marked "possible plume: verify" and point a leak survey to the spot. It is not an emissions inventory.' },
-      { q: 'How is the flood risk worked out?', a: 'Forecast rain times the catchment area and a runoff coefficient, minus pumping, compared with the spare storage you enter; plus heavy-rain levels, the tailings pond size and the nearest modelled river. It is a screening estimate, not a dam-safety or dewatering design.' }
+      { q: 'How is the flood risk worked out?', a: 'Forecast rain times the catchment area and a runoff coefficient, minus pumping, compared with the spare storage you enter. It also uses heavy-rain levels, the tailings pond size and the nearest modelled river. It is a screening estimate, not a dam-safety or dewatering design.' }
     ],
     keywords: ['satellite flood risk forecast', 'tailings rainfall forecast', 'InSAR mm per year', 'tank settlement monitoring', 'quay wall monitoring', 'protected area proximity', 'methane satellite screening', 'oil slick detection radar', 'flare monitoring satellite', 'satellite site monitoring', 'satellite monitoring analytics', 'InSAR monitoring', 'tailings dam monitoring', 'Sentinel-2 land change', 'flood detection satellite', 'FIRMS fire alerts', 'mine site satellite monitoring', 'ground deformation monitoring', 'GISTM tailings register', 'satellite monitoring mine site', 'InSAR ground movement', 'tailings dam monitoring satellite']
   },
@@ -2553,7 +2553,7 @@ export const SOLUTIONS = [
       'Check water quality (chlorophyll, turbidity) and air quality (PM2.5 against WHO, NO2, dust forecast, fires) at your location from satellites and ground stations. Field tests, watched points, CAPA and ESG impact.',
     h1: 'Water and air quality wherever you stand',
     lead:
-      'Press "Use my location" on site, pick a satellite site or click the map. The check reads Sentinel-2 for the water around you and Sentinel-5P, nearby ground stations and the air forecast for the air, then tells you what stands out, where to take a sample and what it means for outdoor work and your ESG report.',
+      'Press "Use my location" on site, pick a satellite site or click the map. For the water around you, the check reads Sentinel-2. For the air, it reads Sentinel-5P, nearby ground stations and the air forecast. It tells you what stands out, where to take a sample, and what it means for outdoor work and your ESG report.',
     benefits: [
       { title: 'Air now, with work advice', text: 'The worse of measured PM2.5 and today\'s model forecast, the days above the WHO 24-hour guideline at the nearest stations, desert dust and fires upwind, with advice for outdoor workers.' },
       { title: 'Water you can act on', text: 'Chlorophyll (algae) and turbidity (sediment) maps, the last 12 months, rain that explains runoff, and the exact points to sample: hotspots and a clear reference.' },
@@ -2621,10 +2621,10 @@ export const SOLUTIONS = [
     summary: 'How many first aiders you need, who is on site now, kits and AED checks, a help button and a private treatment log.',
     title: 'First Aid Management Software & Treatment Log | SafeTrack Pro',
     description:
-      'First aid needs assessment, first aiders on site now, kit and AED checks, a help request that alerts first aiders, a private treatment log with recordable checks, and first aid guides.',
+      'First aid needs assessment, first aiders on site now, and kit and AED checks. A help request alerts first aiders. Includes a private treatment log with recordable checks, and first aid guides.',
     h1: 'First aid that knows who is on site and where the kit is',
     lead:
-      'Work out how many first aiders each site needs, see which trained first aiders are signed in right now, keep kits and defibrillators checked, call for help from a phone and record every treatment privately, with a prompt when a case may need to become an incident.',
+      'Work out how many first aiders each site needs, and see which trained first aiders are signed in right now. Keep kits and defibrillators checked, and call for help from a phone. Record every treatment privately, with a prompt when a case may need to become an incident.',
     benefits: [
       { title: 'Cover you can see', text: 'First aiders come from the competence matrix, with in-date certificates, and site sign-in shows who is on site now.' },
       { title: 'Help in seconds', text: 'A help request alerts first aiders and supervisors at once with the location.' },
@@ -3152,7 +3152,7 @@ export const SOLUTIONS = [
     "title": "Heat Stress Management Software: WBGT Work/Rest Plan | SafeTrack Pro",
     "description": "Heat stress software: WBGT from the forecast or a meter, hourly work/rest and water plan, Gulf midday ban hours, acclimatisation and welfare checks.",
     "h1": "A heat stress plan for every hour of the shift",
-    "lead": "See the WBGT for each hour of the day, from the forecast or from a meter reading on site, and the work and rest cycle it means for light, moderate and heavy work. Midday bans, new-worker acclimatisation and water and shade checks are built in.",
+    "lead": "See the WBGT for each hour of the day, from the forecast or from a meter reading on site. See the work and rest cycle it means for light, moderate and heavy work. Midday bans, new-worker acclimatisation and water and shade checks are built in.",
     "benefits": [
       {
         "title": "Hour by hour",
@@ -3217,7 +3217,7 @@ export const SOLUTIONS = [
     "title": "Workplace Mental Health & Psychosocial Risk Software | SafeTrack Pro",
     "description": "Workplace mental health tools: anonymous check-ins, results only for groups of five or more, peer supporters, requests to talk and psychosocial risk.",
     "h1": "Look after minds on site, not just bodies",
-    "lead": "Workers check in anonymously in a few taps. Results are shown only for groups of five or more, people can ask to be contacted, named peer supporters are listed for each site and the psychosocial risk assessment covers 14 common hazards.",
+    "lead": "Workers check in anonymously in a few taps. Results are shown only for groups of five or more, and people can ask to be contacted. Named peer supporters are listed for each site. The psychosocial risk assessment covers 14 common hazards.",
     "benefits": [
       {
         "title": "Anonymous by design",
@@ -3394,7 +3394,7 @@ export const SOLUTIONS = [
     "title": "Scaffold Inspection App & Scaffold Tag System | SafeTrack Pro",
     "description": "Scaffold inspection app: each scaffold with its tag status, checks before every shift or by days, failed checks marked do not use, pins on the site plan.",
     "h1": "Scaffold tags that know when the last inspection was",
-    "lead": "Every scaffold is in the equipment register with a red, amber or green tag. The tag turns amber when the shift inspection is due and red when a check fails or the inspection is overdue, so nobody climbs a scaffold that has not been checked.",
+    "lead": "Every scaffold is in the equipment register with a red, amber or green tag. The tag turns amber when the shift inspection is due. It turns red when a check fails or the inspection is overdue. So nobody climbs a scaffold that has not been checked.",
     "benefits": [
       {
         "title": "Before each shift",
@@ -3506,7 +3506,7 @@ export const SOLUTIONS = [
     "title": "Temporary Works Register & Permit to Load Software | SafeTrack Pro",
     "description": "Temporary works software: BS 5975 categories, independent design checks, permit to load, and permit to strike only when strength and age are reached.",
     "h1": "Temporary works checked, loaded and struck in the right order",
-    "lead": "Register each temporary work, check the design by its category, issue the permit to load and strike only when the concrete has reached its strength and age, or the designer has approved it in writing.",
+    "lead": "Register each temporary work, check the design by its category and issue the permit to load. Strike only when the concrete has reached its strength and age, or the designer has approved it in writing.",
     "benefits": [
       {
         "title": "Independent checks",
@@ -3560,7 +3560,7 @@ export const SOLUTIONS = [
     "title": "Asbestos Register & Demolition Safety Software | SafeTrack Pro",
     "description": "Demolition and asbestos register: engineering survey, asbestos items through to clearance, services isolated and an exclusion zone before work starts.",
     "h1": "Demolition that cannot start until it is safe to start",
-    "lead": "Each demolition or refurbishment job has a start gate. It lists everything still open, such as the engineering survey, asbestos not yet cleared, a gas supply still live or a missing exclusion zone, and the job cannot be started until the list is empty.",
+    "lead": "Each demolition or refurbishment job has a start gate. It lists everything still open, such as the engineering survey, asbestos not yet cleared, a live gas supply or a missing exclusion zone. The job cannot start until the list is empty.",
     "benefits": [
       {
         "title": "Asbestos tracked to clearance",
@@ -4337,7 +4337,7 @@ export const SOLUTIONS = [
     "title": "Flood Risk Planning for Sites & Projects | SafeTrack Pro",
     "description": "Flood risk planning: forecast flood level for each site, high-risk days that hold permits for excavations and low areas, and rain checks before work.",
     "h1": "Know which sites flood before the rain comes",
-    "lead": "Add your sites and places at risk. The rain forecast gives each place a flood level for the coming days, permits for work in low areas or excavations are held on high days, and pre-task checks ask the rain questions.",
+    "lead": "Add your sites and places at risk. The rain forecast gives each place a flood level for the coming days. Permits for work in low areas or excavations are held on high days, and pre-task checks ask the rain questions.",
     "benefits": [
       {
         "title": "Level per place",
@@ -4449,7 +4449,7 @@ export const SOLUTIONS = [
     "title": "Environmental Management System (EMS) Software | SafeTrack Pro",
     "description": "Environmental management system software for ISO 14001: sampling schedules, missed samples, dust, complaints, incidents, GHG, legal register and reports.",
     "h1": "Environmental management system software for ISO 14001",
-    "lead": "Run your environmental management system in one place. Plan every sample and reading your permits ask for and see which were missed, track dust deposition and community complaints, record environmental incidents, keep the legal register and greenhouse gas inventory, and build ISO 14001 reports from the same data.",
+    "lead": "Run your environmental management system in one place. Plan every sample and reading your permits ask for, and see which were missed. Track dust deposition and community complaints, and record environmental incidents. Keep the legal register and greenhouse gas inventory, and build ISO 14001 reports from the same data.",
     "benefits": [
       {
         "title": "No missed samples",
@@ -4500,7 +4500,7 @@ export const SOLUTIONS = [
       },
       {
         "q": "Does it support ISO 14001?",
-        "a": "Yes. It holds the records an ISO 14001 system is built on: context and interested parties, scope and policy, aspects and impacts with significance, the legal register and compliance evaluations, objectives, monitoring, internal audits, management review and corrective actions. A readiness view shows each clause and its evidence. Certification itself is done by an accredited certification body."
+        "a": "Yes. It holds the records an ISO 14001 system is built on. These are context and interested parties, scope and policy, aspects and impacts with significance, and the legal register with compliance evaluations. Objectives, monitoring, internal audits, management review and corrective actions are there too. A readiness view shows each clause and its evidence. Certification itself is done by an accredited certification body."
       },
       {
         "q": "Can I use my own permit limits?",
@@ -4962,11 +4962,11 @@ export const INDUSTRIES = [
     "faqs": [
       {
         "q": "What does it cover for hospitals and clinics?",
-        "a": "Staff and patient safety: incident reporting, inspections, corrective actions, document control and SDS records, plus a laboratory module with a sharps injury log, exposures, a biological agent register and checks of cabinets, fume hoods, autoclaves and eyewash stations."
+        "a": "Staff and patient safety: incident reporting, inspections, corrective actions, document control and SDS records. The laboratory module adds a sharps injury log, exposures and a biological agent register. It also has checks of cabinets, fume hoods, autoclaves and eyewash stations."
       },
       {
         "q": "How are needlestick and blood exposures handled?",
-        "a": "Each exposure is logged with the OSHA sharps log fields, and the post-exposure decision is tracked against a 72-hour window, so a missed decision shows up while there is still time to act."
+        "a": "Each exposure is logged with the OSHA sharps log fields. The post-exposure decision is tracked against a 72-hour window, so a missed decision shows up while there is still time to act."
       },
       {
         "q": "Can it track biological agents and lab equipment?",
@@ -4993,7 +4993,7 @@ export const INDUSTRIES = [
     "name": "Oil & Gas",
     "title": "Oil & Gas HSE Software | SafeTrack Pro Global",
     "description": "Oil and gas safety software: permits with isolations and gas tests, gas detector bump test gate, shift handover, barrier health, SIMOPS, MOC with PSSR, bypass register and dropped objects (DROPS).",
-    "lead": "Process safety tools that stop unsafe work: no gas test with an unchecked detector, no permit closure with isolations in place, no handover without acknowledgement, and a live picture of which barriers are degraded.",
+    "lead": "Process safety tools that stop unsafe work. No gas test with an unchecked detector, no permit closure with isolations in place, and no handover without acknowledgement. You see live which barriers are degraded.",
     "tags": [
       "Process Safety",
       "Permit to Work",
@@ -5030,7 +5030,7 @@ export const INDUSTRIES = [
     "faqs": [
       {
         "q": "How does it stop unsafe work rather than just record it?",
-        "a": "Rules are built into the steps: a gas test is refused if the detector has not passed a bump test in the last 24 hours, a permit cannot close while its isolations are still in place, and a shift handover needs acknowledgement."
+        "a": "Rules are built into the steps. A gas test is refused if the detector has not passed a bump test in the last 24 hours. A permit cannot close while its isolations are still in place. A shift handover needs acknowledgement."
       },
       {
         "q": "Can it manage isolations and permits together?",
@@ -5064,7 +5064,7 @@ export const INDUSTRIES = [
     "name": "Construction",
     "title": "Construction HSE Software | SafeTrack Pro Global",
     "description": "Construction safety software: scaffold tags checked before each shift, excavation entry rules from OSHA Subpart P, permits, contractors, inspections, toolbox talks and AI cameras.",
-    "lead": "Site tools that decide who may go where: scaffolds tagged green, amber or red from their inspections, excavations closed to entry until protection, a way out and a daily competent-person check are in place.",
+    "lead": "Site tools that decide who may go where. Scaffolds are tagged green, amber or red from their inspections. Excavations stay closed until protection, a way out and a daily competent-person check are in place.",
     "tags": [
       "Scaffolds",
       "Excavations",
@@ -5105,7 +5105,7 @@ export const INDUSTRIES = [
     "faqs": [
       {
         "q": "What does it do on a construction site?",
-        "a": "Permits, inspections, toolbox talks, incident reporting and corrective actions, plus site tools that decide who may go where: scaffold tags, excavation entry checks, site induction and sign-in, and contractor approval at the gate."
+        "a": "Permits, inspections, toolbox talks, incident reporting and corrective actions. Site tools decide who may go where: scaffold tags, excavation entry checks, site induction and sign-in, and contractor approval at the gate."
       },
       {
         "q": "How do scaffold tags work?",
@@ -5121,7 +5121,7 @@ export const INDUSTRIES = [
       },
       {
         "q": "Is it a construction safety management system?",
-        "a": "Yes. It runs the safety side of site management: permits, inspections, scaffold and excavation checks, inductions and sign-in, contractor approval, toolbox talks, incidents and corrective actions, with records an auditor can follow. It does not do scheduling or estimating."
+        "a": "Yes. It runs the safety side of site management: permits, inspections, scaffold and excavation checks, inductions and sign-in. It also covers contractor approval, toolbox talks, incidents and corrective actions, with records an auditor can follow. It does not do scheduling or estimating."
       }
     ],
     "keywords": [
@@ -5201,7 +5201,7 @@ export const INDUSTRIES = [
       },
       {
         "q": "Does it handle noise and combustible dust?",
-        "a": "Yes. Noise assessments give the daily exposure on the EU and OSHA methods with a hearing protector check, audiograms flag hearing shifts, and combustible dust areas get housekeeping checks against the 0.8 mm layer rule."
+        "a": "Yes. Noise assessments give the daily exposure on the EU and OSHA methods, with a hearing protector check. Audiograms flag hearing shifts. Combustible dust areas get housekeeping checks against the 0.8 mm layer rule."
       }
     ],
     "keywords": [
@@ -5330,7 +5330,7 @@ export const INDUSTRIES = [
     "name": "Mining",
     "title": "Mining HSE Software | SafeTrack Pro Global",
     "description": "Mining safety software: critical control verification, fit for shift, ground TARP, blast clearance, underground tag board and emergency roll call, dust and silica exposure, fleet pre-start and slope monitoring.",
-    "lead": "Tools for the fatal risks in mining: critical controls checked in the field, people tracked underground with their self-rescuers, blasts cleared before firing, dust exposure compared with the limits and slopes watched for acceleration.",
+    "lead": "Tools for the fatal risks in mining. Critical controls are checked in the field, and people are tracked underground with their self-rescuers. Blasts are cleared before firing, dust exposure is compared with the limits, and slopes are watched for acceleration.",
     "tags": [
       "Critical Controls",
       "Underground",
@@ -5396,7 +5396,7 @@ export const INDUSTRIES = [
     "name": "Chemical",
     "title": "Chemical Industry HSE Software | SafeTrack Pro Global",
     "description": "Chemical plant and laboratory safety software: chemical register, storage compatibility, new-chemical approval, exposure monitoring, Seveso III and OSHA PSM thresholds, spill response and hazardous waste.",
-    "lead": "From the store room to the reactor: know what you hold, where, next to what, how much people are exposed to, and how close the site is to a major-hazard threshold.",
+    "lead": "From the store room to the reactor: know what you hold, where, and next to what. Know how much people are exposed to, and how close the site is to a major-hazard threshold.",
     "tags": [
       "Chemical Register",
       "Compatibility",
@@ -5493,7 +5493,7 @@ export const COMPLIANCE_PAGES = [
       'OSHA compliance software: injury recordkeeping with OSHA 300 log generation, OSHA-aligned SOPs and JHAs, training tracking, and expiry alerts.',
     h1: 'OSHA Compliance Software',
     about:
-      'The Occupational Safety and Health Administration (OSHA) is the US federal agency that sets and enforces workplace safety and health standards. Employers in covered industries must meet requirements for hazard communication, injury and illness recordkeeping, training, and industry-specific rules such as 29 CFR 1910 for general industry and 29 CFR 1926 for construction.',
+      'The Occupational Safety and Health Administration (OSHA) is the US federal agency that sets and enforces workplace safety and health standards. Employers in covered industries must meet requirements for hazard communication, injury and illness recordkeeping, and training. Industry rules apply too, such as 29 CFR 1910 for general industry and 29 CFR 1926 for construction.',
     keyAreas: [
       'Injury and illness recordkeeping, including the OSHA 300 log',
       'Hazard communication and chemical safety',
@@ -5663,13 +5663,13 @@ export const COMPLIANCE_PAGES = [
 const SOLUTION_EXTRAS = {
   'ehs-software': {
     faqs: [
-      { q: 'Is SafeTrack Pro an EHS management system?', a: 'Yes. It is an environmental health and safety (EHS) management system in software: incidents, risk, permits, inspections, CAPA, documents, training, contractors and environmental records share the same people, sites and audit trail, and follow ISO 45001 and ISO 14001 processes.' },
+      { q: 'Is SafeTrack Pro an EHS management system?', a: 'Yes. It is an environmental health and safety (EHS) management system in software. Incidents, risk, permits, inspections, CAPA, documents, training, contractors and environmental records share the same people, sites and audit trail. The work follows ISO 45001 and ISO 14001 processes.' },
     ],
     keywords: ['EHS management system', 'EHS management systems', 'environmental health and safety software', 'environmental health and safety management system', 'EHS platform'],
   },
   'ai-risk-assessment-software': {
     faqs: [
-      { q: 'What risk management tools are included?', a: 'A risk assessment register on a 5 x 5 matrix, job safety analyses, point-of-work checks before each task, risk inside every permit, bow-tie and HAZOP studies, and a per-site risk forecast from your own records.' },
+      { q: 'What risk management tools are included?', a: 'A risk assessment register on a 5 x 5 matrix, job safety analyses and point-of-work checks before each task. Risk is inside every permit. You also get bow-tie and HAZOP studies, and a risk forecast for each site from your own records.' },
     ],
     keywords: ['software risk assessment', 'risk management tools', 'risk assessment app', 'online risk assessment tool', 'safety risk assessment software'],
   },
@@ -5688,12 +5688,12 @@ const SOLUTION_EXTRAS = {
     faqs: [
       { q: 'Can I track where each chemical is stored?', a: 'Yes. Each record holds its location and quantity, and storage compatibility checks warn when incompatible groups share a store.' },
       { q: 'Can staff read the SDS on a phone?', a: 'Yes. Each chemical gets a QR code that opens its safety data sheet, with translations and read-aloud for workers who need them.' },
-      { q: 'How does the store planner decide what goes together?', a: 'It gives each chemical a cabinet type from the hazards in its SDS (flammable, oxidiser, corrosive, toxic, water-reactive and others), then splits a cabinet when two chemicals in it react according to the EPA compatibility chart. It is a planning guide: your country rules and the supplier SDS come first.' },
+      { q: 'How does the store planner decide what goes together?', a: 'It gives each chemical a cabinet type from the hazards in its SDS: flammable, oxidiser, corrosive, toxic, water-reactive and others. It then splits a cabinet when two chemicals in it react according to the EPA compatibility chart. It is a planning guide: your country rules and the supplier SDS come first.' },
       { q: 'What happens when someone scans a container label?', a: 'After signing in they see the chemical, its pictograms and hazards and the stock left, and can record what they used, received, opened or counted. Moving it next to a chemical it can react with is stopped and the reason shown. A container that failed its peroxide test shows Do not use.' },
-      { q: 'What is in the responder pack?', a: 'A PDF for the fire service or emergency team: the chemicals in each store with UN numbers and amounts, special dangers such as water-reactive or peroxide-forming chemicals, and whether each store has an in-date spill kit and eyewash.' },
+      { q: 'What is in the responder pack?', a: 'A PDF for the fire service or emergency team. It lists the chemicals in each store with UN numbers and amounts, and special dangers such as water-reactive or peroxide-forming chemicals. It also shows whether each store has an in-date spill kit and eyewash.' },
       { q: 'Does it know the legal storage limits for my country?', a: 'No. You enter the limits that apply to you, from your licence, fire certificate, insurer or local rules, for each store and hazard type. SafeTrack Pro adds up the register against them and warns before a move, delivery or purchase would go over.' },
-      { q: 'How is a chemical stocktake done?', a: 'A supervisor starts a count for a store. Staff scan each container label with a phone and enter the amount. When the count is closed, the register amounts are updated, containers found in the wrong store are moved and containers not found are listed until they turn up or are written off.' },
-      { q: 'How often should air monitoring be repeated?', a: 'You set the interval for each exposure group. SafeTrack Pro suggests one from the latest result, following the approach in the informative annex of EN 689:2018, and brings the next sample forward to three months when a result is over the limit.' },
+      { q: 'How is a chemical stocktake done?', a: 'A supervisor starts a count for a store. Staff scan each container label with a phone and enter the amount. When the count is closed, the register amounts are updated and containers found in the wrong store are moved. Containers not found stay on a list until they turn up or are written off.' },
+      { q: 'How often should air monitoring be repeated?', a: 'You set the interval for each exposure group. SafeTrack Pro suggests one from the latest result, following the informative annex of EN 689:2018. When a result is over the limit, it brings the next sample forward to three months.' },
     ],
     keywords: ['chemical stocktake', 'chemical inventory audit', 'chemical storage quantity limits', 'chemical substitution', 'air monitoring schedule', 'SDS update request', 'chemical reorder', 'chemical container tracking', 'chemical barcode inventory', 'chemical QR code inventory', 'chemical storage segregation', 'chemical storage plan', 'chemical cabinet segregation'],
   },

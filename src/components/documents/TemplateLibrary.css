@@ -28,7 +28,7 @@
 
 .template-stat-card .ant-statistic-title {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 /* Template Card */
@@ -88,7 +88,7 @@
   color: white;
   padding: 2px 8px;
   border-radius: 10px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   z-index: 2;
 }
@@ -117,7 +117,7 @@
 /* Variable Tags */
 .template-variable {
   font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
-  font-size: 11px;
+  font-size: 12px;
   background: #f0f5ff;
   color: #2f54eb;
   padding: 2px 8px;

@@ -197,7 +197,7 @@
 }
 
 .nav-badge {
-  font-size: 10px;
+  font-size: 12px;
   padding: 0 4px;
   height: 16px;
   line-height: 16px;
@@ -240,7 +240,7 @@
   background: rgba(0, 0, 0, 0.06);
   padding: 2px 6px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-family: monospace;
   margin-left: 4px;
 }
@@ -258,7 +258,7 @@
 }
 
 .notification-badge .ant-badge-count {
-  font-size: 10px;
+  font-size: 12px;
   height: 16px;
   min-width: 16px;
   line-height: 16px;
@@ -393,11 +393,11 @@
 
 .dropdown-user-header .dropdown-user-email {
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 .dropdown-user-header .dropdown-user-role {
-  font-size: 10px;
+  font-size: 12px;
   padding: 2px 10px;
   background: #f0f0f0;
   border-radius: 12px;
@@ -658,7 +658,7 @@
   .user-avatar {
     width: 22px;
     height: 22px;
-    font-size: 10px;
+    font-size: 12px;
   }
   
   .header-right {
@@ -669,11 +669,11 @@
 /* Extra Extra Small (under 360px) */
 @media (max-width: 360px) {
   .brand-name {
-    font-size: 10px;
+    font-size: 12px;
   }
   
   .brand-pro {
-    font-size: 10px;
+    font-size: 12px;
   }
   
   .logo-wrapper {
@@ -689,7 +689,7 @@
   .menu-toggle {
     width: 24px;
     height: 24px;
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 
@@ -759,7 +759,7 @@
   .user-avatar {
     width: 22px;
     height: 22px;
-    font-size: 10px;
+    font-size: 12px;
   }
   
   .header-right {

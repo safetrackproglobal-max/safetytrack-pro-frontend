@@ -31,7 +31,7 @@ const Pictogram = ({ code }) => {
       <div style={{ width: 40, height: 40, transform: 'rotate(45deg)', border: '3px solid #cf1322', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <span style={{ transform: 'rotate(-45deg)', fontSize: 18 }} aria-hidden>{icon}</span>
       </div>
-      <Text style={{ fontSize: 10, marginTop: 8, textAlign: 'center' }}>{code}<br />{label}</Text>
+      <Text style={{ fontSize: 12, marginTop: 8, textAlign: 'center' }}>{code}<br />{label}</Text>
     </div>
   );
 };

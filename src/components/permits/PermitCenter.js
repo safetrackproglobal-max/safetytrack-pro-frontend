@@ -141,7 +141,7 @@ function PermitCenter() {
           <b>{p.permit_number}</b>
           <span>{p.title}</span>
           <Text type="secondary" className="pm-small">{(catalog?.types || []).find((t) => t.key === p.permit_type)?.name || 'Custom permit'}</Text>
-          {(p.hazards || []).length > 0 && <div>{p.hazards.map((h) => <Tag key={h} style={{ fontSize: 11, marginTop: 2 }}>{HAZ_LABEL[h] || h}</Tag>)}</div>}
+          {(p.hazards || []).length > 0 && <div>{p.hazards.map((h) => <Tag key={h} style={{ fontSize: 12, marginTop: 2 }}>{HAZ_LABEL[h] || h}</Tag>)}</div>}
         </div>
       ),
     },

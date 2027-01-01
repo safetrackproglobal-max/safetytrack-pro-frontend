@@ -219,7 +219,7 @@ const DocumentAnalytics = ({
               value={overview.total_documents || 0}
               prefix={<FileTextOutlined />}
             />
-            <div style={{ fontSize: 12, color: '#8c8c8c', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
               +{overview.new_documents || 0} new in {timeframe}
             </div>
           </Card>
@@ -230,7 +230,7 @@ const DocumentAnalytics = ({
               title="Published"
               value={overview.documents_by_status?.find(s => s.status === 'published')?.count || 0}
               prefix={<SafetyCertificateOutlined />}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
             />
           </Card>
         </Col>
@@ -240,7 +240,7 @@ const DocumentAnalytics = ({
               title="In Review"
               value={overview.documents_by_status?.find(s => s.status === 'review')?.count || 0}
               prefix={<ClockCircleOutlined />}
-              valueStyle={{ color: '#1890ff' }}
+              valueStyle={{ color: '#1260cc' }}
             />
           </Card>
         </Col>
@@ -420,7 +420,7 @@ const DocumentAnalytics = ({
                 format={(percent) => (
                   <div>
                     <div style={{ fontSize: 28, fontWeight: 'bold' }}>{percent}%</div>
-                    <div style={{ fontSize: 12, color: '#8c8c8c' }}>Compliance Rate</div>
+                    <div style={{ fontSize: 12, color: '#616b78' }}>Compliance Rate</div>
                   </div>
                 )}
               />
@@ -442,7 +442,7 @@ const DocumentAnalytics = ({
               title="Expiring Soon"
               value={compliance.expiring_soon || 0}
               prefix={<WarningOutlined />}
-              valueStyle={{ color: '#faad14' }}
+              valueStyle={{ color: '#874d00' }}
             />
           </Col>
           <Col span={12}>
@@ -534,7 +534,7 @@ const DocumentAnalytics = ({
           title="Average Time to Publish"
           value={lifecycle.avg_publish_time_days || 0}
           suffix="days"
-          valueStyle={{ color: '#1890ff' }}
+          valueStyle={{ color: '#1260cc' }}
           style={{ marginBottom: 16 }}
         />
         

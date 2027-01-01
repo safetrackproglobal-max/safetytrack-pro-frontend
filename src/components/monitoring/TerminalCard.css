@@ -57,7 +57,7 @@
 }
 
 .terminal-location {
-  color: #8c8c8c;
+  color: #616b78;
   font-size: 12px;
   margin-bottom: 8px;
 }
@@ -131,8 +131,8 @@
 .terminal-footer {
   display: flex;
   justify-content: space-between;
-  color: #8c8c8c;
-  font-size: 11px;
+  color: #616b78;
+  font-size: 12px;
   margin-top: auto;
   padding-top: 8px;
   border-top: 1px solid #f0f0f0;

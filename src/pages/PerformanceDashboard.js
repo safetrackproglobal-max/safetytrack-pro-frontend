@@ -275,7 +275,7 @@ const PerformanceDashboard = () => {
                 title="Total Users"
                 value={overviewData.overview.total_users}
                 prefix={<TeamOutlined />}
-                valueStyle={{ color: '#1890ff' }}
+                valueStyle={{ color: '#1260cc' }}
               />
               <div className="stat-trend">
                 <span style={{ color: '#52c41a' }}>
@@ -290,7 +290,7 @@ const PerformanceDashboard = () => {
                 title="Active Users"
                 value={overviewData.overview.active_users}
                 prefix={<FireOutlined />}
-                valueStyle={{ color: '#52c41a' }}
+                valueStyle={{ color: '#237804' }}
               />
               <Progress
                 percent={overviewData.overview.active_rate.toFixed(1)}
@@ -305,7 +305,7 @@ const PerformanceDashboard = () => {
                 title="Avg. Logins/User"
                 value={overviewData.overview.avg_logins_per_user}
                 prefix={<DashboardOutlined />}
-                valueStyle={{ color: '#fa8c16' }}
+                valueStyle={{ color: '#ad4e00' }}
               />
               <div className="stat-trend">
                 <span>Last {timeRange} days</span>

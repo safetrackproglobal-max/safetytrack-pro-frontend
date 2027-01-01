@@ -63,7 +63,7 @@ export default function HelpCenterPage({ embedded = false }) {
 
   return (
     <div style={{ maxWidth: 1100, margin: '0 auto', padding: embedded ? '8px 4px 40px' : '32px 16px 60px' }} data-testid="help-center">
-      <Title level={2} style={{ marginBottom: 4 }}><QuestionCircleOutlined /> {HELP_META.h1}</Title>
+      <Title level={1} style={{ marginBottom: 4, fontSize: 30 }}><QuestionCircleOutlined /> {HELP_META.h1}</Title>
       <Paragraph type="secondary" style={{ fontSize: 15 }}>{HELP_META.lead}</Paragraph>
       <Row gutter={[16, 16]}>
         <Col xs={24} lg={15}>
@@ -74,7 +74,7 @@ export default function HelpCenterPage({ embedded = false }) {
               : <Card><Text>No article matches. Try other words, ask the help assistant, or email <a href="mailto:info@safetrackproglobal.com">info@safetrackproglobal.com</a>.</Text></Card>
           ) : HELP_CATEGORIES.map(([cat, name]) => (
             <div key={cat} style={{ marginBottom: 18 }}>
-              <Title level={4} style={{ marginBottom: 8 }}>{name}</Title>
+              <Title level={2} style={{ marginBottom: 8, fontSize: 20 }}>{name}</Title>
               <Collapse activeKey={open} onChange={(k) => setOpen(Array.isArray(k) ? k : [k])} items={HELP_ARTICLES.filter((a) => a.cat === cat).map(panel)} />
             </div>
           ))}

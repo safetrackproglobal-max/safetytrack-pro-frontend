@@ -1096,7 +1096,7 @@ const DoctorDashboard = ({ onDataUpdate }) => {
               title="My Patients" 
               value={stats.total} 
               prefix={<UserOutlined />}
-              valueStyle={{ color: '#1890ff' }}
+              valueStyle={{ color: '#1260cc' }}
             />
           </Card>
         </Col>
@@ -1106,7 +1106,7 @@ const DoctorDashboard = ({ onDataUpdate }) => {
               title="Critical" 
               value={stats.critical} 
               prefix={<FireOutlined />}
-              valueStyle={{ color: '#ff4d4f' }}
+              valueStyle={{ color: '#cf1322' }}
             />
           </Card>
         </Col>
@@ -1116,7 +1116,7 @@ const DoctorDashboard = ({ onDataUpdate }) => {
               title="Stable/Improving" 
               value={stats.stable} 
               prefix={<CheckCircleOutlined />}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
             />
           </Card>
         </Col>
@@ -1126,7 +1126,7 @@ const DoctorDashboard = ({ onDataUpdate }) => {
               title="Under Observation" 
               value={stats.observation} 
               prefix={<ClockCircleOutlined />}
-              valueStyle={{ color: '#faad14' }}
+              valueStyle={{ color: '#874d00' }}
             />
           </Card>
         </Col>
@@ -1136,7 +1136,7 @@ const DoctorDashboard = ({ onDataUpdate }) => {
               title="Ready for Discharge" 
               value={stats.readyForDischarge} 
               prefix={<LogoutOutlined />}
-              valueStyle={{ color: '#13c2c2' }}
+              valueStyle={{ color: '#006d75' }}
             />
           </Card>
         </Col>

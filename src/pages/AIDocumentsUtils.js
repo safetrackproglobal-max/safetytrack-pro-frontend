@@ -117,7 +117,7 @@ export const industries = [
     value: 'mining', 
     label: 'Mining', 
     icon: '⛏️',
-    color: '#8c8c8c',
+    color: '#616b78',
     risk_level: '🔴 HIGH RISK',
     standards: [
       { value: 'msha_regulations', label: 'MSHA Regulations 30 CFR', level: 'high' },
@@ -436,7 +436,7 @@ export const documentTypes = {
     { value: 'ergonomic_assessment', label: 'Ergonomic Assessment', icon: '🪑', complexity: 'medium', category: 'assessments', color: '#13c2c2', description: 'Workplace ergonomic risk assessment', estimated_time: '20-30 min', plan_required: 'basic', industries: ['manufacturing', 'healthcare', 'office'] },
     { value: 'lifting_equipment_certificate', label: 'Lifting Equipment Certificate', icon: '🏗️', complexity: 'high', category: 'certificates', color: '#722ed1', description: 'Certificate of inspection for lifting equipment', estimated_time: '15-20 min', plan_required: 'pro', industries: ['construction', 'manufacturing', 'oil_gas', 'mining'] },
     { value: 'electrical_work_permit', label: 'Electrical Work Permit', icon: '⚡', complexity: 'high', category: 'permits', color: '#faad14', description: 'Permit for electrical work', estimated_time: '15-20 min', plan_required: 'pro', industries: ['all'] },
-    { value: 'excavation_permit', label: 'Excavation Permit', icon: '⛏️', complexity: 'high', category: 'permits', color: '#8c8c8c', description: 'Permit for excavation and trenching', estimated_time: '15-20 min', plan_required: 'pro', industries: ['construction', 'oil_gas'] },
+    { value: 'excavation_permit', label: 'Excavation Permit', icon: '⛏️', complexity: 'high', category: 'permits', color: '#616b78', description: 'Permit for excavation and trenching', estimated_time: '15-20 min', plan_required: 'pro', industries: ['construction', 'oil_gas'] },
     { value: 'height_work_permit', label: 'Height Work Permit', icon: '🏗️', complexity: 'high', category: 'permits', color: '#d4380d', description: 'Permit for work at height', estimated_time: '15-20 min', plan_required: 'pro', industries: ['construction', 'maintenance'] },
     { value: 'lifting_permit', label: 'Lifting Operations Permit', icon: '🏋️', complexity: 'high', category: 'permits', color: '#1890ff', description: 'Permit for crane and lifting operations', estimated_time: '15-20 min', plan_required: 'pro', industries: ['construction', 'manufacturing', 'oil_gas'] }
   ],
@@ -454,7 +454,7 @@ export const documentTypes = {
     monitoring: { label: 'Monitoring', icon: '📏', color: '#13c2c2' },
     health: { label: 'Health & Hygiene', icon: '🏥', color: '#52c41a' },
     certificates: { label: 'Certificates', icon: '🏆', color: '#722ed1' },
-    records: { label: 'Records', icon: '📚', color: '#8c8c8c' },
+    records: { label: 'Records', icon: '📚', color: '#616b78' },
     agreements: { label: 'Agreements', icon: '📜', color: '#13c2c2' },
     studies: { label: 'Studies', icon: '🔬', color: '#722ed1' },
     policy: { label: 'Policy', icon: '📜', color: '#1890ff' },
@@ -1065,7 +1065,7 @@ Would you like me to generate a specific document or provide more guidance?`,
 export const getCredentialLevel = (score) => {
   if (score >= 90) return { level: 'Platinum', color: '#722ed1' };
   if (score >= 85) return { level: 'Gold', color: '#fa8c16' };
-  if (score >= 80) return { level: 'Silver', color: '#8c8c8c' };
+  if (score >= 80) return { level: 'Silver', color: '#616b78' };
   if (score >= 75) return { level: 'Bronze', color: '#d48806' };
   if (score >= 70) return { level: 'Pass', color: '#389e0d' };
   return { level: 'Not passed', color: '#1890ff' };

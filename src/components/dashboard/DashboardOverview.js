@@ -34,7 +34,7 @@ const MODULE_META = {
   projects: { icon: <ProjectOutlined />, color: '#597ef7' },
   regulatory: { icon: <BankOutlined />, color: '#a0d911' },
   plan: { icon: <CrownOutlined />, color: '#faad14' },
-  storage: { icon: <DatabaseOutlined />, color: '#8c8c8c' },
+  storage: { icon: <DatabaseOutlined />, color: '#616b78' },
   security: { icon: <LockOutlined />, color: '#cf1322' },
 };
 const LEVEL = {

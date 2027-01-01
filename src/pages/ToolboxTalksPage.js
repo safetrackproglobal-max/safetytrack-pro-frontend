@@ -513,7 +513,7 @@ const ToolboxTalksPage = () => {
       <Input style={{ marginTop: 8 }} maxLength={100} value={audience} onChange={(e) => setAudience(e.target.value)}
         placeholder="Crew / audience (optional), e.g. scaffolders, night shift" prefix={<TeamOutlined />} />
       <div style={{ marginTop: 8, display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-        <Switch size="small" checked={useGps} onChange={setUseGps} />
+        <Switch size="small" aria-label="Use my location" checked={useGps} onChange={setUseGps} />
         <Text style={{ fontSize: 12 }}>Use my location for weather</Text>
         {!useGps && (
           <Input size="small" style={{ flex: 1, minWidth: 140 }} maxLength={80} value={city} onChange={(e) => setCity(e.target.value)}

@@ -421,8 +421,8 @@
 .plan-price .ant-typography + .ant-typography,
 .plan-price small,
 .plan-price .price-subtitle {
-  font-size: 11px !important;
-  color: #8c8c8c !important;
+  font-size: 12px !important;
+  color: #616b78 !important;
   font-weight: 400 !important;
   display: block;
   margin-top: 2px;
@@ -492,8 +492,8 @@
 .custom-pricing-note {
   text-align: center;
   margin-top: 10px;
-  font-size: 11px;
-  color: #999;
+  font-size: 12px;
+  color: #616b78;
 }
 
 @media (min-width: 768px) {

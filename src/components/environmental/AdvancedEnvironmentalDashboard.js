@@ -760,7 +760,7 @@ const AdvancedEnvironmentalDashboard = ({ section }) => {
                   title="Thermal Sensors"
                   value={thermalStats.activeSensors}
                   suffix={`/ ${thermalStats.totalSensors}`}
-                  valueStyle={{ color: '#1890ff' }}
+                  valueStyle={{ color: '#1260cc' }}
                 />
               </Card>
             </Col>
@@ -947,7 +947,7 @@ const AdvancedEnvironmentalDashboard = ({ section }) => {
                         <Tag color={getRiskColor(record.risk_level)}>
                           {record.risk_level || 'Unknown'} RISK
                         </Tag>
-                        <span style={{ color: '#8c8c8c', fontSize: 12 }}>
+                        <span style={{ color: '#616b78', fontSize: 12 }}>
                           {record.measurement_date ? new Date(record.measurement_date).toLocaleDateString() : 'N/A'}
                         </span>
                       </div>

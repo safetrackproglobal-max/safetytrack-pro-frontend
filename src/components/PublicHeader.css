@@ -52,7 +52,7 @@
 }
 
 .logo-pro {
-  color: #1890ff;
+  color: #1668dc;
 }
 
 /* ================================
@@ -79,11 +79,11 @@
 }
 
 .nav-link:hover {
-  color: #1890ff;
+  color: #1668dc;
 }
 
 .nav-link.active {
-  color: #1890ff;
+  color: #1668dc;
 }
 
 .nav-link.active::after {
@@ -93,7 +93,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: #1890ff;
+  background: #1668dc;
   border-radius: 3px 3px 0 0;
 }
 
@@ -122,13 +122,13 @@
 }
 
 .login-btn:hover {
-  color: #1890ff;
+  color: #1668dc;
   background: rgba(24, 144, 255, 0.06);
 }
 
 /* Sign Up Button */
 .signup-btn {
-  background: #1890ff;
+  background: #1668dc;
   border: none;
   font-weight: 600;
   height: 40px;
@@ -139,7 +139,7 @@
 }
 
 .signup-btn:hover {
-  background: #40a9ff !important;
+  background: #1260cc !important;
   transform: translateY(-1px);
   box-shadow: 0 6px 16px rgba(24, 144, 255, 0.4);
 }
@@ -276,12 +276,12 @@
 
 .mobile-nav-link:hover {
   background: #f3f4f6;
-  color: #1890ff;
+  color: #1668dc;
 }
 
 .mobile-nav-link.active {
   background: #eff6ff;
-  color: #1890ff;
+  color: #1668dc;
   font-weight: 600;
 }
 

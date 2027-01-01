@@ -342,7 +342,7 @@ const DocumentAudit = ({
             title="Views"
             value={stats.views || 0}
             prefix={<EyeOutlined />}
-            valueStyle={{ color: '#1890ff' }}
+            valueStyle={{ color: '#1260cc' }}
           />
         </Card>
       </Col>
@@ -352,7 +352,7 @@ const DocumentAudit = ({
             title="Edits"
             value={stats.edits || 0}
             prefix={<EditOutlined />}
-            valueStyle={{ color: '#faad14' }}
+            valueStyle={{ color: '#874d00' }}
           />
         </Card>
       </Col>
@@ -362,7 +362,7 @@ const DocumentAudit = ({
             title="Approvals"
             value={stats.approvals || 0}
             prefix={<CheckCircleOutlined />}
-            valueStyle={{ color: '#52c41a' }}
+            valueStyle={{ color: '#237804' }}
           />
         </Card>
       </Col>
@@ -382,7 +382,7 @@ const DocumentAudit = ({
             title="Shares"
             value={stats.shares || 0}
             prefix={<TeamOutlined />}
-            valueStyle={{ color: '#13c2c2' }}
+            valueStyle={{ color: '#006d75' }}
           />
         </Card>
       </Col>
@@ -496,7 +496,7 @@ const DocumentAudit = ({
         render: (title, record) => (
           <div>
             <div>{title || record.document_title || 'N/A'}</div>
-            <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+            <div style={{ fontSize: 12, color: '#616b78' }}>
               {record.module || 'No module'}
             </div>
           </div>

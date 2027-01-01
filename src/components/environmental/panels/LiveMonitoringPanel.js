@@ -1321,7 +1321,7 @@ const LiveMonitoringPanel = () => {
                   const aqiValue = selectedSite.aqi || selectedSite.air_quality;
                   const aqiData = normalizeAQI(aqiValue);
                   return aqiData.label === 'N/A' ? (
-                    <span style={{ color: '#8c8c8c' }}>N/A</span>
+                    <span style={{ color: '#616b78' }}>N/A</span>
                   ) : (
                     <Tag color={aqiData.color}>
                       {aqiData.value}% - {aqiData.label}
@@ -1563,7 +1563,7 @@ const LiveMonitoringPanel = () => {
                         description={
                           <Space direction="vertical" size="small">
                             <div>
-                              <span style={{ color: '#8c8c8c' }}>Timeframe:</span>{' '}
+                              <span style={{ color: '#616b78' }}>Timeframe:</span>{' '}
                               <Tag color="cyan">{item.timeframe || 'N/A'}</Tag>
                             </div>
                             {item.weatherContext && (
@@ -1601,7 +1601,7 @@ const LiveMonitoringPanel = () => {
                                           <Tag color={getStatusColor(event.severity)} size="small">
                                             {event.severity || 'Unknown'}
                                           </Tag>
-                                          <span style={{ color: '#8c8c8c' }}>
+                                          <span style={{ color: '#616b78' }}>
                                             {event.date ? new Date(event.date).toLocaleDateString() : 'N/A'}
                                           </span>
                                           <div>{event.description || 'No description'}</div>
@@ -1953,7 +1953,7 @@ const LiveMonitoringPanel = () => {
                       <h4 style={{ margin: 0, fontSize: '14px' }}>
                         <EnvironmentOutlined /> {site.name}
                       </h4>
-                      <Tag color={markerColor} style={{ fontSize: '10px' }}>
+                      <Tag color={markerColor} style={{ fontSize: '12px' }}>
                         {getStatusText(site.status)}
                       </Tag>
                     </div>
@@ -2010,8 +2010,8 @@ const LiveMonitoringPanel = () => {
               <Popup>
                 <div style={{ maxWidth: 240 }}>
                   <strong>{currentLocation.name}</strong>
-                  <div style={{ fontSize: 11, color: '#888' }}>{coordLabel(currentLocation.lat, currentLocation.lng)}</div>
-                  <div style={{ fontSize: 11, marginTop: 4 }}>Drag the pin to adjust the location.</div>
+                  <div style={{ fontSize: 12, color: '#888' }}>{coordLabel(currentLocation.lat, currentLocation.lng)}</div>
+                  <div style={{ fontSize: 12, marginTop: 4 }}>Drag the pin to adjust the location.</div>
                 </div>
               </Popup>
             </Marker>
@@ -2085,7 +2085,7 @@ const LiveMonitoringPanel = () => {
           boxShadow: '0 2px 8px rgba(0,0,0,0.15)', fontSize: '13px', textAlign: 'center'
         }}>
           <div><strong>{filteredSites.length}</strong> / {sites.length} sites</div>
-          <div style={{ fontSize: '11px', color: '#8c8c8c' }}>
+          <div style={{ fontSize: '12px', color: '#616b78' }}>
             {stats.activeDetections} detections • {stats.activeAlerts} alerts
           </div>
         </div>
@@ -2103,7 +2103,7 @@ const LiveMonitoringPanel = () => {
                   {currentLocation.name}
                 </span>
               </div>
-              <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.7)', marginTop: '2px', display: 'flex', alignItems: 'center', gap: 6 }}>
+              <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.7)', marginTop: '2px', display: 'flex', alignItems: 'center', gap: 6 }}>
                 {coordLabel(currentLocation.lat, currentLocation.lng)} • {SOURCE_LABELS[currentLocation.source] || currentLocation.source}
                 <Tooltip title="Copy coordinates">
                   <CopyOutlined style={{ cursor: 'pointer' }} onClick={copyCoordinates} />
@@ -2242,7 +2242,7 @@ const LiveMonitoringPanel = () => {
                                 currentLocation.source === 'saved' ? 'Saved Preference' :
                                 currentLocation.source === 'search' ? 'Searched' :
                                 currentLocation.source === 'click' ? 'Map Selection' : 'Default'}</Tag>
-            <span style={{ color: '#8c8c8c', fontSize: '12px' }}>
+            <span style={{ color: '#616b78', fontSize: '12px' }}>
               ({currentLocation.lat.toFixed(4)}, {currentLocation.lng.toFixed(4)})
             </span>
             {currentLocation.source === 'neutral' && (

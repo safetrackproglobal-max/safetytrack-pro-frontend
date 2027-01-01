@@ -310,7 +310,7 @@ const WaterQualityManagement = () => {
                 title="Total Samples"
                 value={samples.length}
                 prefix={<ExperimentOutlined />}
-                valueStyle={{ color: '#1890ff' }}
+                valueStyle={{ color: '#1260cc' }}
               />
             </Card>
           </Col>

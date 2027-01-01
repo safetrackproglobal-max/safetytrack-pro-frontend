@@ -251,9 +251,9 @@
 }
 
 .quick-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  color: #94a3b8;
+  color: #5b6b80;
   text-transform: uppercase;
   letter-spacing: 0.8px;
 }
@@ -269,7 +269,7 @@
 
 .quick-hint {
   font-size: 12px;
-  color: #94a3b8;
+  color: #5b6b80;
   margin-top: 2px;
 }
 
@@ -319,7 +319,7 @@
 .contact-divider .divider-text {
   font-size: 12px;
   font-weight: 600;
-  color: #94a3b8;
+  color: #5b6b80;
   text-transform: uppercase;
   letter-spacing: 1px;
   padding: 0 16px;
@@ -379,7 +379,7 @@
 
 .form-icon {
   font-size: 28px;
-  color: #1890ff;
+  color: #1668dc;
   background: rgba(24, 144, 255, 0.1);
   padding: 12px;
   border-radius: 12px;
@@ -477,7 +477,7 @@
 .contact-form .ant-input:focus,
 .contact-form .ant-input-affix-wrapper-focused,
 .contact-form .ant-input-textarea textarea:focus {
-  border-color: #1890ff;
+  border-color: #1668dc;
   box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.12);
   outline: none;
 }
@@ -536,7 +536,7 @@
 }
 
 .contact-info-minimal a {
-  color: #1890ff;
+  color: #1668dc;
   text-decoration: none;
   font-size: 13px;
   font-weight: 500;
@@ -558,7 +558,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #25d366 !important;
+  color: #0b7a3b !important;
   font-weight: 600;
 }
 
@@ -620,7 +620,7 @@
 .submit-button:focus-visible,
 .contact-form .ant-input:focus-visible,
 .quick-contact-card:focus-visible {
-  outline: 2px solid #1890ff;
+  outline: 2px solid #1668dc;
   outline-offset: 2px;
   border-radius: 8px;
 }

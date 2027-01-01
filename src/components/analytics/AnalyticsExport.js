@@ -667,7 +667,7 @@ const AnalyticsExport = ({ widgets = [] }) => {
                 title="Ready to Download"
                 value={exports.filter(e => e.status === 'completed').length}
                 prefix={<CloudDownloadOutlined />}
-                valueStyle={{ color: '#52c41a' }}
+                valueStyle={{ color: '#237804' }}
               />
             </Card>
           </Col>
@@ -677,7 +677,7 @@ const AnalyticsExport = ({ widgets = [] }) => {
                 title="In Progress"
                 value={exports.filter(e => e.status === 'processing' || e.status === 'pending').length}
                 prefix={<ReloadOutlined />}
-                valueStyle={{ color: '#1890ff' }}
+                valueStyle={{ color: '#1260cc' }}
               />
             </Card>
           </Col>

@@ -65,7 +65,7 @@ export const GasCalc = () => {
   const [lim, setLim] = useState(GAS_DEFAULT);
   const bad = gasProblems(v, lim);
   const num = (k, label, unit, obj, setter) => (
-    <Col xs={12}><Text>{label}</Text><InputNumber style={{ width: '100%' }} min={0} max={k.startsWith('o2') ? 100 : 100000} step={0.1} value={obj[k]} onChange={(x) => setter((o) => ({ ...o, [k]: x ?? 0 }))} addonAfter={unit} /></Col>
+    <Col xs={12}><Text>{label}</Text><InputNumber aria-label={label} style={{ width: '100%' }} min={0} max={k.startsWith('o2') ? 100 : 100000} step={0.1} value={obj[k]} onChange={(x) => setter((o) => ({ ...o, [k]: x ?? 0 }))} addonAfter={unit} /></Col>
   );
   return (
     <div>
@@ -88,7 +88,7 @@ export const LiftingCalc = () => {
   const set = (k) => (x) => setV((cur) => ({ ...cur, [k]: x ?? 0 }));
   const worst = Object.entries({ HM: r.HM, VM: r.VM, DM: r.DM, AM: r.AM, FM: r.FM, CM: r.CM }).sort((a, b) => a[1] - b[1]).slice(0, 2).filter(([, m]) => m < 0.95);
   const level = r.LI <= 1 ? ['success', 'Acceptable for nearly all workers'] : r.LI <= 3 ? ['warning', 'Increased risk of back injury: redesign the task'] : ['error', 'High risk: redesign the task now'];
-  const N = (k, label, unit, max, step = 1) => <Col xs={12} md={6} key={k}><div style={{ fontSize: 12, color: '#666' }}>{label}</div><InputNumber value={v[k]} onChange={set(k)} min={0} max={max} step={step} addonAfter={unit} style={{ width: '100%' }} /></Col>;
+  const N = (k, label, unit, max, step = 1) => <Col xs={12} md={6} key={k}><div style={{ fontSize: 12, color: '#666' }}>{label}</div><InputNumber aria-label={label} value={v[k]} onChange={set(k)} min={0} max={max} step={step} addonAfter={unit} style={{ width: '100%' }} /></Col>;
   return (
     <div>
       <Row gutter={[12, 12]}>
@@ -115,7 +115,7 @@ export const RatesCalc = () => {
   const [v, setV] = useState({ hours: 400000, recordable: 7, dart: 3, lti: 2, daysLost: 45 });
   const r = injuryRates(v);
   const set = (k) => (x) => setV((c) => ({ ...c, [k]: x ?? 0 }));
-  const N = (k, label, max = 1e9) => <Col xs={12} md={8} key={k}><div style={{ fontSize: 12, color: '#666' }}>{label}</div><InputNumber min={0} max={max} value={v[k]} onChange={set(k)} style={{ width: '100%' }} /></Col>;
+  const N = (k, label, max = 1e9) => <Col xs={12} md={8} key={k}><div style={{ fontSize: 12, color: '#666' }}>{label}</div><InputNumber aria-label={label} min={0} max={max} value={v[k]} onChange={set(k)} style={{ width: '100%' }} /></Col>;
   return (
     <div>
       <Row gutter={[12, 12]}>
@@ -230,7 +230,7 @@ export const ThresholdTool = () => {
         <Card key={l.key} size="small" style={{ borderRadius: 10, marginBottom: 8 }}>
           <Row gutter={[8, 8]}>
             <Col xs={24} md={8}><Input placeholder="Substance" value={l.name} onChange={(e) => set(i, 'name', e.target.value)} maxLength={80} /></Col>
-            <Col xs={12} md={5}><InputNumber placeholder="Tonnes" min={0} value={l.tonnes} onChange={(v) => set(i, 'tonnes', v)} style={{ width: '100%' }} addonAfter="t" /></Col>
+            <Col xs={12} md={5}><InputNumber aria-label="Tonnes" placeholder="Tonnes" min={0} value={l.tonnes} onChange={(v) => set(i, 'tonnes', v)} style={{ width: '100%' }} addonAfter="t" /></Col>
             <Col xs={12} md={11}><Input placeholder="Location (for OSHA flammables)" value={l.location} onChange={(e) => set(i, 'location', e.target.value)} maxLength={80} /></Col>
             <Col xs={24} md={10}><Select mode="multiple" allowClear placeholder="Seveso Part 1 categories" value={l.cats} onChange={(v) => set(i, 'cats', v)} style={{ width: '100%' }}
               options={lists.seveso_p1.map((c) => ({ value: c.id, label: `${c.id} ${c.name} (${c.lower} / ${c.upper} t)` }))} optionFilterProp="label" maxTagCount={2} /></Col>

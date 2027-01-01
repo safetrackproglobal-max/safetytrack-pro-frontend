@@ -389,7 +389,7 @@ const IncidentLinking = ({
             title="Active"
             value={stats.active || 0}
             prefix={<CheckCircleOutlined />}
-            valueStyle={{ color: '#52c41a' }}
+            valueStyle={{ color: '#237804' }}
           />
         </Card>
       </Col>
@@ -399,7 +399,7 @@ const IncidentLinking = ({
             title="Pending"
             value={stats.pending || 0}
             prefix={<ClockCircleOutlined />}
-            valueStyle={{ color: '#faad14' }}
+            valueStyle={{ color: '#874d00' }}
           />
         </Card>
       </Col>
@@ -409,7 +409,7 @@ const IncidentLinking = ({
             title="Resolved"
             value={stats.resolved || 0}
             prefix={<CheckCircleOutlined />}
-            valueStyle={{ color: '#1890ff' }}
+            valueStyle={{ color: '#1260cc' }}
           />
         </Card>
       </Col>
@@ -545,7 +545,7 @@ const IncidentLinking = ({
             render={item => (
               <div>
                 <div style={{ fontWeight: 500 }}>{item.incident_number}</div>
-                <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                <div style={{ fontSize: 12, color: '#616b78' }}>
                   {item.title} • {getIncidentTypeTag(item.incident_type)}
                 </div>
               </div>

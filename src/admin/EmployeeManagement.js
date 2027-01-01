@@ -414,7 +414,7 @@ const EmployeeManagement = () => {
             <div style={{ fontWeight: 500, fontSize: '13px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {text || 'Unknown'}
             </div>
-            <div style={{ fontSize: '11px', color: '#666' }}>
+            <div style={{ fontSize: '12px', color: '#666' }}>
               {record.employeeId || 'No ID'}
             </div>
           </div>
@@ -576,7 +576,7 @@ const EmployeeManagement = () => {
               title="Total Employees"
               value={stats.total}
               prefix={<TeamOutlined />}
-              valueStyle={{ color: '#1890ff', fontSize: '20px' }}
+              valueStyle={{ color: '#1260cc', fontSize: '20px' }}
             />
           </Card>
         </Col>
@@ -586,7 +586,7 @@ const EmployeeManagement = () => {
               title="Active Employees"
               value={stats.active}
               prefix={<SafetyCertificateOutlined />}
-              valueStyle={{ color: '#52c41a', fontSize: '20px' }}
+              valueStyle={{ color: '#237804', fontSize: '20px' }}
             />
           </Card>
         </Col>
@@ -596,7 +596,7 @@ const EmployeeManagement = () => {
               title="New This Month"
               value={stats.newThisMonth}
               prefix={<UserOutlined />}
-              valueStyle={{ color: '#faad14', fontSize: '20px' }}
+              valueStyle={{ color: '#874d00', fontSize: '20px' }}
             />
           </Card>
         </Col>

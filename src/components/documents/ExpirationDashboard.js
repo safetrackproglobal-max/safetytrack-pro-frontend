@@ -205,7 +205,7 @@ const ExpirationDashboard = ({ companyId = null, embedded = false }) => {
             title="Active"
             value={stats.active || 0}
             prefix={<CheckCircleOutlined />}
-            valueStyle={{ color: '#52c41a' }}
+            valueStyle={{ color: '#237804' }}
           />
         </Card>
       </Col>
@@ -215,7 +215,7 @@ const ExpirationDashboard = ({ companyId = null, embedded = false }) => {
             title="Expiring Soon"
             value={stats.expiring_soon || 0}
             prefix={<WarningOutlined />}
-            valueStyle={{ color: '#faad14' }}
+            valueStyle={{ color: '#874d00' }}
           />
         </Card>
       </Col>
@@ -235,7 +235,7 @@ const ExpirationDashboard = ({ companyId = null, embedded = false }) => {
             title="Completed"
             value={stats.completed || 0}
             prefix={<CheckCircleOutlined />}
-            valueStyle={{ color: '#1890ff' }}
+            valueStyle={{ color: '#1260cc' }}
           />
         </Card>
       </Col>
@@ -327,7 +327,7 @@ const ExpirationDashboard = ({ companyId = null, embedded = false }) => {
                   description={
                     <div>
                       <div>Expires: {formatDate(item.expires_at)}</div>
-                      <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                      <div style={{ fontSize: 12, color: '#616b78' }}>
                         Assigned to: {item.assignee_name || 'Unassigned'}
                       </div>
                     </div>
@@ -414,7 +414,7 @@ const ExpirationDashboard = ({ companyId = null, embedded = false }) => {
                   description={
                     <div>
                       <div>Expired: {formatDate(item.expires_at)}</div>
-                      <div style={{ fontSize: 12, color: '#8c8c8c' }}>
+                      <div style={{ fontSize: 12, color: '#616b78' }}>
                         Assigned to: {item.assignee_name || 'Unassigned'}
                       </div>
                     </div>

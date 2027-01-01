@@ -105,7 +105,7 @@ export default function SecurityTrace({ onChange }) {
           )}
         </Col>
       </Row>
-      <Text type="secondary" style={{ fontSize: 11 }}>{IP_DATA_CREDIT}</Text>
+      <Text type="secondary" style={{ fontSize: 12 }}>{IP_DATA_CREDIT}</Text>
     </Card>
     <AccountGuard onTrace={(e) => trace(e)} />
     </>

@@ -96,7 +96,7 @@ function DailyChart({ d, label }) {
           </Bar>
         </BarChart>
       </ResponsiveContainer>
-      <Space size={14} style={{ fontSize: 11, color: INK }}>
+      <Space size={14} style={{ fontSize: 12, color: INK }}>
         <span><span style={{ display: 'inline-block', width: 10, height: 10, background: BLUE, marginRight: 4, borderRadius: 2 }} />Within the guideline</span>
         <span><span style={{ display: 'inline-block', width: 10, height: 10, background: OVER, marginRight: 4, borderRadius: 2 }} />Above the guideline</span>
         <span><span style={{ display: 'inline-block', width: 16, borderTop: `2px dashed ${INK}`, marginRight: 4, verticalAlign: 3 }} />WHO 24-hour guideline ({d.who} {d.units})</span>
@@ -165,7 +165,7 @@ function AirResult({ r }) {
                 <div style={{ fontWeight: 600 }}>{d.label || '-'}</div>
                 <div style={{ fontSize: 12 }}>US AQI up to {fmt(d.us_aqi_max, 0)} · PM2.5 {fmt(d.pm25, 1)} · PM10 {fmt(d.pm10, 1)}</div>
                 {d.dust_max >= 100 && <Tag color="orange" style={{ marginTop: 4 }}>Dust {fmt(d.dust_max, 0)} µg/m³</Tag>}
-                {d.advice && <Tip title={d.advice}><div style={{ fontSize: 11, color: INK, marginTop: 4, cursor: 'help' }}>Work advice ⓘ</div></Tip>}
+                {d.advice && <Tip title={d.advice}><div style={{ fontSize: 12, color: INK, marginTop: 4, cursor: 'help' }}>Work advice ⓘ</div></Tip>}
               </div>
             </Col>))}
         </Row>
@@ -196,7 +196,7 @@ function AirResult({ r }) {
       </Row>}
       {r.stations && (r.stations.length ? (
         <Table size="small" rowKey="id" pagination={false} scroll={{ x: 640 }} dataSource={r.stations} columns={[
-          { title: 'Ground station (within 25 km)', key: 'n', render: (_, s) => <span><b>{s.name}</b><div style={{ fontSize: 12, color: '#8c8c8c' }}>{((s.distance_m || 0) / 1000).toFixed(1)} km · {s.provider || s.owner || ''}</div></span> },
+          { title: 'Ground station (within 25 km)', key: 'n', render: (_, s) => <span><b>{s.name}</b><div style={{ fontSize: 12, color: '#616b78' }}>{((s.distance_m || 0) / 1000).toFixed(1)} km · {s.provider || s.owner || ''}</div></span> },
           { title: 'Latest readings', key: 'v', render: (_, s) => <Space size={[4, 4]} wrap>{s.values.map((v) => (
             <Tag key={v.parameter} color={v.over_who ? 'red' : 'default'}>{v.label} {v.value} {v.units}{v.who ? ` (WHO ${v.who.averaging} ${v.who.value})` : ''}</Tag>))}</Space> },
           { title: 'Days above WHO (period)', key: 'd', render: (_, s) => <Space size={[4, 4]} wrap>{Object.entries(s.daily || {}).map(([p, x]) => (
@@ -242,7 +242,7 @@ function FieldTestModal({ kind, check, point, fields, onClose, onSaved }) {
           {list.map((f) => (
             <Col xs={12} md={8} key={f.param}>
               <Form.Item name={`r_${f.param}`} label={<Tip title={f.note || undefined}><span>{f.label}{f.unit ? ` (${f.unit})` : ''}</span></Tip>}
-                extra={f.max != null || f.min != null ? <span style={{ fontSize: 11 }}>{f.min != null ? `min ${f.min} ` : ''}{f.max != null ? `max ${f.max}` : ''}</span> : <span style={{ fontSize: 11 }}>record only</span>}>
+                extra={f.max != null || f.min != null ? <span style={{ fontSize: 12 }}>{f.min != null ? `min ${f.min} ` : ''}{f.max != null ? `max ${f.max}` : ''}</span> : <span style={{ fontSize: 12 }}>record only</span>}>
                 <InputNumber style={{ width: '100%' }} step={0.01} />
               </Form.Item>
             </Col>))}
@@ -354,7 +354,7 @@ function Analysis({ onOpen }) {
   ];
   const ag = d.agreement;
   const card = (title, child, extra) => <Card size="small" title={<span style={{ fontSize: 13 }}>{title}</span>} extra={extra} style={{ borderRadius: 10, height: '100%' }}>{child}</Card>;
-  const legend = (items) => <Space size={14} style={{ fontSize: 11, color: INK }}>{items.map(([c, l]) => <span key={l}><span style={{ display: 'inline-block', width: 10, height: 10, background: c, marginRight: 4, borderRadius: 2 }} />{l}</span>)}</Space>;
+  const legend = (items) => <Space size={14} style={{ fontSize: 12, color: INK }}>{items.map(([c, l]) => <span key={l}><span style={{ display: 'inline-block', width: 10, height: 10, background: c, marginRight: 4, borderRadius: 2 }} />{l}</span>)}</Space>;
   return (
     <div data-testid="envq-analysis">
       <Space wrap style={{ marginBottom: 10 }}>
@@ -601,7 +601,7 @@ export default function LocationCheck() {
               options={(kind === 'water' ? [30, 45, 60, 90] : [14, 30, 60, 90]).map((d) => ({ value: d, label: `Last ${d} days` }))} />
             <Input placeholder="Name (e.g. River downstream of the plant)" value={label} onChange={(e) => setLabel(e.target.value)} maxLength={160} style={{ marginBottom: 12 }} />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <span>Include the last 12 months<div style={{ fontSize: 11, color: INK }}>{kind === 'water' ? 'Adds a few processing units and about 20 seconds.' : 'Adds about 20 seconds.'}</div></span>
+              <span>Include the last 12 months<div style={{ fontSize: 12, color: INK }}>{kind === 'water' ? 'Adds a few processing units and about 20 seconds.' : 'Adds about 20 seconds.'}</div></span>
               <Switch checked={trend} onChange={setTrend} />
             </div>
             <Button type="primary" block size="large" loading={busy} disabled={!canRun || (kind === 'water' && !src.water)} onClick={run} data-testid="run-check">

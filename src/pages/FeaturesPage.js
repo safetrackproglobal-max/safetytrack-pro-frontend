@@ -593,7 +593,7 @@ function FeaturesPage() {
 
           <Row gutter={[24, 24]} justify="center">
             {integrations.map((integration, index) => (
-              <Col xs={12} sm={8} md={6} lg={4} key={index}>
+              <Col xs={24} sm={12} lg={8} key={index}>
                 <Card className="integration-card" hoverable>
                   <div className="integration-icon">
                     {integration.icon}

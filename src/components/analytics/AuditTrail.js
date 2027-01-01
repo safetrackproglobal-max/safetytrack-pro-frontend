@@ -461,7 +461,7 @@ export default function AuditTrail() {
           </Avatar>
           <div>
             <div style={{ fontWeight: 500 }}>{name}</div>
-            <Text type="secondary" style={{ fontSize: 11 }}>{record.user_role}</Text>
+            <Text type="secondary" style={{ fontSize: 12 }}>{record.user_role}</Text>
           </div>
         </Space>
       )
@@ -474,7 +474,7 @@ export default function AuditTrail() {
       render: (type, record) => (
         <div>
           <div>{type}</div>
-          <Text type="secondary" style={{ fontSize: 11 }}>
+          <Text type="secondary" style={{ fontSize: 12 }}>
             {record.resource_name}
           </Text>
         </div>
@@ -490,7 +490,7 @@ export default function AuditTrail() {
           <Space size={4}>
             <ClockCircleOutlined style={{ fontSize: 12 }} />
             <span>{timestamp ? analyticsService.formatDate(timestamp, 'short') : '-'}</span>
-            <span style={{ color: '#8c8c8c' }}>
+            <span style={{ color: '#616b78' }}>
               {timestamp ? new Date(timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''}
             </span>
           </Space>
@@ -847,7 +847,7 @@ export default function AuditTrail() {
                 title="Today"
                 value={stats.today || 0}
                 prefix={<CalendarOutlined />}
-                valueStyle={{ color: '#1890ff' }}
+                valueStyle={{ color: '#1260cc' }}
               />
             </Card>
           </Col>
@@ -857,7 +857,7 @@ export default function AuditTrail() {
                 title="Unique Users"
                 value={stats.users || 0}
                 prefix={<UserOutlined />}
-                valueStyle={{ color: '#52c41a' }}
+                valueStyle={{ color: '#237804' }}
               />
             </Card>
           </Col>
@@ -867,7 +867,7 @@ export default function AuditTrail() {
                 title="High Severity"
                 value={stats.highSeverity || 0}
                 prefix={<WarningOutlined />}
-                valueStyle={{ color: '#ff4d4f' }}
+                valueStyle={{ color: '#cf1322' }}
               />
             </Card>
           </Col>
@@ -877,7 +877,7 @@ export default function AuditTrail() {
                 title="Failed Actions"
                 value={stats.failedActions || 0}
                 prefix={<CloseCircleOutlined />}
-                valueStyle={{ color: '#fa8c16' }}
+                valueStyle={{ color: '#ad4e00' }}
               />
             </Card>
           </Col>

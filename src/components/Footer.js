@@ -1,6 +1,6 @@
 // src/components/Footer/Footer.js
-import React from "react";
-import { Link } from 'react-router-dom';
+import React, { useState } from "react";
+import { Link, useLocation } from 'react-router-dom';
 import {
   MailOutlined,
   PhoneOutlined,
@@ -10,6 +10,7 @@ import {
   FacebookOutlined
 } from '@ant-design/icons';
 import ContactBrandInfo from "./ContactBrandInfo";
+import Fold from "./Fold";
 import "./Footer.css";
 
 // ✅ Import the real logo
@@ -17,6 +18,9 @@ import logoImage from '../assets/images/safetrack-logo.jpeg';
 
 function Footer() {
   const currentYear = new Date().getFullYear();
+  const { pathname } = useLocation();
+  const [write, setWrite] = useState(false); // the message form opens when asked for
+  const onContact = pathname === '/contact'; // that page has the form already
 
   return (
     <footer role="contentinfo" className="footer main-footer">
@@ -43,9 +47,9 @@ function Footer() {
             </Link>
 
             <p className="footer-brand-description">
-              AI-powered HSE, environmental, and compliance platform for
-              construction, oil &amp; gas, manufacturing, mining, maritime, aviation,
-              chemical, healthcare, and education — one platform.
+              AI-powered HSE, environmental and compliance platform. Made for construction,
+              oil &amp; gas, manufacturing, mining, maritime, aviation, chemical, healthcare
+              and education, all in one place.
             </p>
 
             {/* ✅ LaunchIgniter Badge */}
@@ -110,7 +114,7 @@ function Footer() {
 
           {/* Contact Column */}
           <div className="footer-contact-column">
-            <h4 className="footer-heading">Contact</h4>
+            <h3 className="footer-heading">Contact</h3>
             <ul className="footer-contact-list">
               <li>
                 <a href="mailto:info@safetrackproglobal.com" className="footer-contact-item">
@@ -153,8 +157,7 @@ function Footer() {
 
           {/* Links Columns */}
           <div className="footer-links">
-            <div className="link-group">
-              <h4>Product</h4>
+            <Fold className="link-group" title={<>Product</>}>
               <Link to="/features">Features</Link>
               <Link to="/pricing">Pricing</Link>
               <Link to="/ai-hse-document-generator">AI Document Generator</Link>
@@ -165,10 +168,9 @@ function Footer() {
               <Link to="/csp-practice-exam/free-test">Free Practice Test</Link>
               <Link to="/free-safety-documents">Free Safety Documents</Link>
               <Link to="/demo">Request a Demo</Link>
-            </div>
+            </Fold>
 
-            <div className="link-group">
-              <h4>Solutions</h4>
+            <Fold className="link-group" title={<>Solutions</>}>
               <Link to="/hse-project-management-software">HSE Project Management</Link>
               <Link to="/incident-reporting-software">Incident Reporting</Link>
               <Link to="/permit-to-work-software">Permit to Work</Link>
@@ -177,10 +179,9 @@ function Footer() {
               <Link to="/environmental-monitoring-software">Environmental Monitoring</Link>
               <Link to="/ai-risk-assessment-software">AI Risk Assessment</Link>
               <Link to="/hse-analytics-software">HSE Analytics</Link>
-            </div>
+            </Fold>
 
-            <div className="link-group">
-              <h4>Industries</h4>
+            <Fold className="link-group" title={<>Industries</>}>
               <Link to="/industries/construction">Construction</Link>
               <Link to="/industries/oil-and-gas">Oil &amp; Gas</Link>
               <Link to="/industries/manufacturing">Manufacturing</Link>
@@ -190,10 +191,9 @@ function Footer() {
               <Link to="/industries/chemical">Chemical</Link>
               <Link to="/industries/healthcare">Healthcare</Link>
               <Link to="/industries/education">Education</Link>
-            </div>
+            </Fold>
 
-            <div className="link-group">
-              <h4>How It Works</h4>
+            <Fold className="link-group" title={<>How It Works</>}>
               <Link to="/csp-practice-exam/exam-guide">Exam &amp; Certificate Guide</Link>
               <Link to="/ai-camera-monitoring/how-it-works">AI Camera Guide</Link>
               <Link to="/environmental-monitoring-software/how-it-works">Environmental Guide</Link>
@@ -201,20 +201,18 @@ function Footer() {
               <Link to="/voice">Report a Concern</Link>
               <Link to="/info/support">Support</Link>
               <Link to="/status">System Status</Link>
-            </div>
+            </Fold>
 
-            <div className="link-group">
-              <h4>Company</h4>
+            <Fold className="link-group" title={<>Company</>}>
               <Link to="/about">About Us</Link>
               <Link to="/contact">Contact</Link>
               <Link to="/info/careers">Careers</Link>
               <Link to="/facts">Company Facts</Link>
               <Link to="/trust">Trust Centre</Link>
               <Link to="/info/partners">Partners</Link>
-            </div>
+            </Fold>
 
-            <div className="link-group">
-              <h4>Trust &amp; Legal</h4>
+            <Fold className="link-group" title={<>Trust &amp; Legal</>}>
               <Link to="/data-use">How We Use Your Data</Link>
               <Link to="/ai-transparency">AI Transparency</Link>
               <Link to="/terms">Terms of Service</Link>
@@ -223,11 +221,15 @@ function Footer() {
               <Link to="/compliance/iso-45001">ISO 45001</Link>
               <Link to="/compliance/iso-14001">ISO 14001</Link>
               <Link to="/compliance/hipaa">HIPAA</Link>
-            </div>
+            </Fold>
           </div>
         </div>
 
-        <ContactBrandInfo />
+        {!onContact && (
+          <div className="footer-write">
+            {write ? <ContactBrandInfo /> : <><p>A question? Write to us here, without leaving the page.</p><button type="button" onClick={() => setWrite(true)}>Send us a message</button></>}
+          </div>
+        )}
 
         {/* BOTTOM SECTION */}
         <div className="footer-divider" />

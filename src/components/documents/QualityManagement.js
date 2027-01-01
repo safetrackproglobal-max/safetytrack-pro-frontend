@@ -414,7 +414,7 @@ const QualityManagement = ({
   const getTypeConfig = (type) => RECORD_TYPES[type] || {
     label: type,
     icon: <FileProtectOutlined />,
-    color: '#8c8c8c'
+    color: '#616b78'
   };
   
   const getStatusConfig = (status) => STATUS_FLOW[status] || STATUS_FLOW.draft;
@@ -450,7 +450,7 @@ const QualityManagement = ({
             title="Open Records"
             value={dashboard.open_count || 0}
             prefix={<ClockCircleOutlined />}
-            valueStyle={{ color: '#1890ff' }}
+            valueStyle={{ color: '#1260cc' }}
           />
         </Card>
       </Col>
@@ -480,7 +480,7 @@ const QualityManagement = ({
             title="Closed This Month"
             value={dashboard.closed_this_month || 0}
             prefix={<CheckCircleOutlined />}
-            valueStyle={{ color: '#52c41a' }}
+            valueStyle={{ color: '#237804' }}
           />
         </Card>
       </Col>
@@ -506,7 +506,7 @@ const QualityManagement = ({
             value={Math.round((metrics.closure_rate || 0) * 100)}
             suffix="%"
             prefix={<TrophyOutlined />}
-            valueStyle={{ color: '#52c41a' }}
+            valueStyle={{ color: '#237804' }}
           />
         </Card>
       </Col>
@@ -687,7 +687,7 @@ const QualityManagement = ({
             />
             <div>
               <div style={{ fontWeight: 500 }}>{num || 'Pending'}</div>
-              <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+              <div style={{ fontSize: 12, color: '#616b78' }}>
                 {getTypeConfig(record.type).label}
               </div>
             </div>
@@ -701,7 +701,7 @@ const QualityManagement = ({
         render: (title, record) => (
           <div>
             <div style={{ fontWeight: 500 }}>{title}</div>
-            <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+            <div style={{ fontSize: 12, color: '#616b78' }}>
               {record.department}
             </div>
           </div>
@@ -754,7 +754,7 @@ const QualityManagement = ({
             <div>
               <div>{formatDate(date)}</div>
               {overdue > 0 && (
-                <Tag color="red" style={{ fontSize: 10 }}>
+                <Tag color="red" style={{ fontSize: 12 }}>
                   {overdue}d overdue
                 </Tag>
               )}
@@ -978,7 +978,7 @@ const QualityManagement = ({
                   format={(p) => (
                     <div>
                       <div style={{ fontSize: 20, fontWeight: 'bold' }}>{p}%</div>
-                      <div style={{ fontSize: 10, color: '#8c8c8c' }}>
+                      <div style={{ fontSize: 12, color: '#616b78' }}>
                         Target: {Math.round(kpi.target * 100)}%
                       </div>
                     </div>
@@ -1082,7 +1082,7 @@ const QualityManagement = ({
                   <Option key={key} value={key}>
                     <Space>
                       <Tag color={value.color}>{value.label}</Tag>
-                      <Text type="secondary" style={{ fontSize: 11 }}>
+                      <Text type="secondary" style={{ fontSize: 12 }}>
                         (Respond within {value.responseDays}d)
                       </Text>
                     </Space>
@@ -1420,7 +1420,7 @@ const QualityManagement = ({
                                 <div style={{ fontSize: 12 }}>
                                   Assigned: {action.assigned_to_name || 'Unassigned'}
                                 </div>
-                                <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                                <div style={{ fontSize: 12, color: '#616b78' }}>
                                   Due: {formatDate(action.due_date)}
                                 </div>
                               </div>
@@ -1453,7 +1453,7 @@ const QualityManagement = ({
                       <div>
                         <Space>
                           <Text strong>{item.action}</Text>
-                          <Text type="secondary" style={{ fontSize: 11 }}>
+                          <Text type="secondary" style={{ fontSize: 12 }}>
                             {formatDate(item.created_at)}
                           </Text>
                         </Space>
@@ -1461,7 +1461,7 @@ const QualityManagement = ({
                           {item.description}
                         </div>
                         {item.user_name && (
-                          <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                          <div style={{ fontSize: 12, color: '#616b78' }}>
                             by {item.user_name}
                           </div>
                         )}
@@ -1496,7 +1496,7 @@ const QualityManagement = ({
               <Option key={key} value={key}>
                 <div>
                   <div style={{ fontWeight: 500 }}>{value.label}</div>
-                  <div style={{ fontSize: 11, color: '#8c8c8c' }}>
+                  <div style={{ fontSize: 12, color: '#616b78' }}>
                     {value.description}
                   </div>
                 </div>

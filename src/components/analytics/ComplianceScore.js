@@ -731,7 +731,7 @@ const ComplianceScore = () => {
               title="Top Performers"
               value={topPerformers.length}
               prefix={<CheckCircleOutlined />}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
             />
           </Card>
         </Col>
@@ -741,7 +741,7 @@ const ComplianceScore = () => {
               title="Need Attention"
               value={needAttention.length}
               prefix={<WarningOutlined />}
-              valueStyle={{ color: '#ff4d4f' }}
+              valueStyle={{ color: '#cf1322' }}
             />
           </Card>
         </Col>

@@ -602,9 +602,9 @@ function EmployeeDashboard() {
               title="Active Incidents"
               value={incidentStats.activeIncidents}
               prefix={<WarningOutlined style={{ color: '#faad14' }} />}
-              valueStyle={{ color: '#faad14' }}
+              valueStyle={{ color: '#874d00' }}
             />
-            <div style={{ fontSize: 12, color: '#999', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
               Currently open incidents
             </div>
           </Card>
@@ -615,9 +615,9 @@ function EmployeeDashboard() {
               title="Team Incidents"
               value={incidentStats.teamIncidents}
               prefix={<TeamOutlined style={{ color: '#1890ff' }} />}
-              valueStyle={{ color: '#1890ff' }}
+              valueStyle={{ color: '#1260cc' }}
             />
-            <div style={{ fontSize: 12, color: '#999', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
               Total company incidents
             </div>
           </Card>
@@ -628,9 +628,9 @@ function EmployeeDashboard() {
               title="Resolved Incidents"
               value={incidentStats.resolvedIncidents}
               prefix={<CheckCircleOutlined style={{ color: '#52c41a' }} />}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
             />
-            <div style={{ fontSize: 12, color: '#999', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
               Successfully resolved
             </div>
           </Card>
@@ -643,7 +643,7 @@ function EmployeeDashboard() {
               prefix={<UserOutlined style={{ color: '#722ed1' }} />}
               valueStyle={{ color: '#722ed1' }}
             />
-            <div style={{ fontSize: 12, color: '#999', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: '#616b78', marginTop: 4 }}>
               Incidents you reported
             </div>
           </Card>

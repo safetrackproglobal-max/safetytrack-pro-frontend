@@ -247,7 +247,7 @@
 
 .document-editor-content .ProseMirror s {
   text-decoration: line-through;
-  color: #8c8c8c;
+  color: #616b78;
 }
 
 .document-editor-content .ProseMirror sub {
@@ -346,7 +346,7 @@
 }
 
 .document-editor-content .ProseMirror ul[data-type='taskList'] li[data-checked='true'] > div {
-  color: #8c8c8c;
+  color: #616b78;
   text-decoration: line-through;
 }
 
@@ -834,7 +834,7 @@
 
 .editor-status-bar .ant-tag {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 18px;
   padding: 0 6px;
 }
@@ -849,7 +849,7 @@
   align-items: center;
   padding: 8px 4px;
   font-size: 12px;
-  color: #8c8c8c;
+  color: #616b78;
   gap: 12px;
   flex-wrap: wrap;
 }
@@ -935,17 +935,17 @@
   }
 
   .editor-status-bar {
-    font-size: 11px;
+    font-size: 12px;
     padding: 6px 8px;
     gap: 6px;
   }
 
   .editor-status-bar .ant-select-selection-item {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .editor-footer {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 

@@ -1650,7 +1650,7 @@ export const documentTypes = {
     monitoring: { label: 'Monitoring', icon: '📏', color: '#13c2c2' },
     health: { label: 'Health & Hygiene', icon: '🏥', color: '#52c41a' },
     certificates: { label: 'Certificates', icon: '🏆', color: '#722ed1' },
-    records: { label: 'Records', icon: '📚', color: '#8c8c8c' },
+    records: { label: 'Records', icon: '📚', color: '#616b78' },
     studies: { label: 'Studies', icon: '🔬', color: '#722ed1' },
     policy: { label: 'Policy', icon: '📜', color: '#1890ff' },
     audits: { label: 'Audits', icon: '🔍', color: '#722ed1' },
@@ -2548,7 +2548,7 @@ How can I assist you today?`,
 
       if (aiTailored) {
         Modal.info({ title: 'Tailored by AI to your context', width: 560,
-          content: <div><ul style={{ paddingLeft: 18 }}>{(aiTailored.changes || []).map((c, i) => <li key={i}>{c}</li>)}</ul><p style={{ color: '#8c8c8c' }}>{aiTailored.notice}</p></div> });
+          content: <div><ul style={{ paddingLeft: 18 }}>{(aiTailored.changes || []).map((c, i) => <li key={i}>{c}</li>)}</ul><p style={{ color: '#616b78' }}>{aiTailored.notice}</p></div> });
       } else if (userPlan === 'super_admin') {
         message.success(`👑 Super Admin: ${documentType?.label} generated successfully from knowledge base (Template: ${templateId})`);
       } else {
@@ -2604,7 +2604,7 @@ How can I assist you today?`,
           .then(() => message.info('Also saved to Document Management')).catch(() => {});
       }
       Modal.info({ title: `${label} - written by AI`, width: 560,
-        content: <div><ul style={{ paddingLeft: 18 }}>{(t.changes || []).map((c, i) => <li key={i}>{c}</li>)}</ul><p style={{ color: '#8c8c8c' }}>{t.notice}</p></div> });
+        content: <div><ul style={{ paddingLeft: 18 }}>{(t.changes || []).map((c, i) => <li key={i}>{c}</li>)}</ul><p style={{ color: '#616b78' }}>{t.notice}</p></div> });
     } catch (e) {
       message.error(aiErr(e, 'The AI could not write this document. Try again in a minute.'), 6);
     } finally { hide(); setAiWriting(false); }
@@ -3427,7 +3427,7 @@ const deleteChatSession = async (sessionId) => {
               <span style={{ fontSize: '20px', color: industry.color }}>{industry.icon}</span>
               <div style={{ flex: 1 }}>
                 <Text strong style={{ color: industry.color }}>{industry.label}</Text>
-                <div style={{ fontSize: '11px', color: '#666' }}>
+                <div style={{ fontSize: '12px', color: '#666' }}>
                   <Tag
                     color={
                       String(industry.risk_level).includes('HIGH') ? 'red' :
@@ -3524,7 +3524,7 @@ const deleteChatSession = async (sessionId) => {
                   )}
                 </div>
 
-                <div style={{ fontSize: '11px', color: '#666', width: '100%' }}>
+                <div style={{ fontSize: '12px', color: '#666', width: '100%' }}>
                   {doc.description}
                 </div>
               </div>
@@ -3859,7 +3859,7 @@ const deleteChatSession = async (sessionId) => {
             <Checkbox checked={useAiTailor} onChange={(e) => setUseAiTailor(e.target.checked)} style={{ marginTop: 8 }} data-testid="ai-tailor-toggle">
               <RobotOutlined /> Use AI (DeepSeek) to tailor the template to this context
             </Checkbox>
-            <div style={{ fontSize: 12, color: '#8c8c8c', marginTop: 2 }}>
+            <div style={{ fontSize: 12, color: '#616b78', marginTop: 2 }}>
               {prompt.trim().length >= 5 && useAiTailor
                 ? 'Your text is sent to our AI provider. Uses 1 AI request. A competent person must check the result.'
                 : 'Write your job, site, equipment and special conditions above, and the AI fits the template to them.'}
@@ -3916,14 +3916,14 @@ const deleteChatSession = async (sessionId) => {
               title="Documents Generated"
               value={usageStats.documentsGenerated}
               prefix={<FilePdfOutlined />}
-              valueStyle={{ color: '#1890ff' }}
+              valueStyle={{ color: '#1260cc' }}
             />
             <Divider style={{ margin: '12px 0' }} />
             <Statistic
               title="Questions Asked"
               value={usageStats.questionsAsked}
               prefix={<MessageOutlined />}
-              valueStyle={{ color: '#52c41a' }}
+              valueStyle={{ color: '#237804' }}
             />
           </Card>
         </Col>
@@ -4403,7 +4403,7 @@ const renderHistoryTab = () => (
                     title={template.name}
                     description={<Space direction="vertical" size={2}>
                       <Text type="secondary">{template.description}</Text>
-                      <Text type="secondary" style={{ fontSize: '11px' }}>Created: {new Date(template.createdAt).toLocaleDateString()}</Text>
+                      <Text type="secondary" style={{ fontSize: '12px' }}>Created: {new Date(template.createdAt).toLocaleDateString()}</Text>
                     </Space>}
                   />
                 </List.Item>
@@ -4494,7 +4494,7 @@ const renderHistoryTab = () => (
                 <div style={{ textAlign: 'center' }}>
                   <div style={{ fontSize: '24px', color: template.color }}>{template.icon}</div>
                   <Text strong>{template.label}</Text>
-                  <div style={{ fontSize: '11px', color: '#666', marginTop: '4px' }}>{template.description}</div>
+                  <div style={{ fontSize: '12px', color: '#666', marginTop: '4px' }}>{template.description}</div>
                   <div style={{ marginTop: '8px' }}>
                     <Tag color="blue">{template.estimated_time}</Tag>
                     {template.plan_required !== 'free' && <Tag color={template.plan_required === 'pro' ? 'gold' : 'cyan'}>{template.plan_required.toUpperCase()}</Tag>}

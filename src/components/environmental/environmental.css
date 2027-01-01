@@ -160,7 +160,7 @@
 
 .tab-badge {
   margin-left: 4px;
-  font-size: 10px;
+  font-size: 12px;
   padding: 0 6px;
   height: 16px;
   line-height: 16px;
@@ -272,7 +272,7 @@
 }
 
 .no-data-state h4 {
-  color: #8c8c8c;
+  color: #616b78;
   margin: 0 0 8px 0;
 }
 
@@ -407,7 +407,7 @@
 }
 
 .detail-label {
-  color: #8c8c8c;
+  color: #616b78;
   margin-right: 8px;
   font-size: 13px;
 }
@@ -432,7 +432,7 @@
 }
 
 .uhi-date {
-  color: #8c8c8c;
+  color: #616b78;
   font-size: 12px;
 }
 
@@ -475,7 +475,7 @@
 }
 
 .status-label {
-  color: #8c8c8c;
+  color: #616b78;
   font-size: 12px;
   margin-bottom: 4px;
 }
