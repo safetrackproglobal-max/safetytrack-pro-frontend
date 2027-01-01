@@ -1097,6 +1097,7 @@ async generateUniversalDocument(options = {}, userPlan = 'free') {
           professional_analysis: response.data.professional_analysis || {},
           credential: response.data.credential || {},
           certificate_eligible: response.data.certificate_eligible || false,
+          certificate_paid: response.data.certificate_paid ?? null,
           super_admin_access: isSuperAdmin
         };
       } else {
@@ -1127,18 +1128,7 @@ async generateUniversalDocument(options = {}, userPlan = 'free') {
         };
       }
       
-      // Super admins bypass certificate generation checks
-      if (!isSuperAdmin && userPlan !== 'super_admin') {
-        if (!this.isFeatureAvailable('certificate_generation', userPlan)) {
-          return {
-            success: false,
-            error: 'Certificate generation requires Pro plan or higher',
-            upgradeRequired: true,
-            requiredPlan: 'pro'
-          };
-        }
-      }
-      
+      // The server decides: any paid plan, not the trial
       const response = await this.api.post('/ai/exam/flow/certificate', {
         session_id: sessionId,
         user_plan: userPlan,

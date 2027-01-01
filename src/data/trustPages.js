@@ -56,7 +56,7 @@ export const DATA_BY_FEATURE = [
   ['Tender helper', 'The questionnaire, its questions, your answers and who confirmed them, and company facts you write', 'To answer the HSE questionnaire of a client from your own records', 'Your company workspace (administrators, HSE staff and supervisors); the uploaded file is deleted after reading, the rest when you delete the tender or the fact', 'Yes, as text to the DeepSeek model, with your company details, safety figures, record counts, titles of approved documents and earlier confirmed answers. No names from your records, no health details'],
   ['HSE project planner', 'Project details, scope files, the plan, documents, questions, activities, the daily log with photos, reviews, a record of every change, and links to your other records', 'To write your HSE plan, project documents, daily talks and reports, and to show progress', 'Your company workspace (staff can open it) or your own account; deleted when you delete the project. A client sees only the parts you choose, through a link you can withdraw', 'Yes, except photos of the daily log: they are sent to Anthropic (Claude), or as text to the DeepSeek model when Claude is not available'],
   ['Health and hospital tools', 'Health text or results you choose to enter', 'To help qualified staff organise information', 'Database', 'Yes for AI tools: the text is sent. Remove names and patient numbers first'],
-  ['Practice exam and certificate', 'Name, email, answers, score', 'To grade the practice exam and issue a certificate', 'Database. A certificate can be checked by anyone who has its ID', 'Questions are AI-assisted; grading is done by our server'],
+  ['Practice exam and certificate', 'Name, email, answers, score', 'To grade the practice exam and issue a certificate', 'Database. The exam with your answers is deleted after 180 days. A certificate can be checked by anyone who has its ID', 'Questions are AI-assisted; grading is done by our server'],
   ['Free documents and free test', 'The text, company name and logo you add', 'To make your PDF', 'Your draft stays in your browser. It is sent to our server only to build the PDF', 'No'],
   ['Contact and demo forms', 'Name, email, message', 'To answer you', 'Email and database', 'No'],
   ['Company single sign-on and provisioning (Enterprise)', 'Name, e-mail, department and group names or IDs sent by your company identity provider or directory', 'To sign you in, keep your account up to date and give you the role your company chose', 'Database, linked to your account', 'No'],
@@ -146,8 +146,8 @@ export const TRUST_PAGES = [
         ['Time', 'No limit', '4 hours, then it is submitted automatically'],
         ['How often', 'Any time', 'Free account: one full exam every 24 hours. Paid plans: more, within fair-use limits'],
         ['Result', 'Score and topics to study', 'Score, result band and explanations'],
-        ['Certificate', 'No', 'Certificate of completion after passing: in your 14 free Professional days or with a paid plan'],
-        ['Transcript', 'No', 'PDF with your score for every topic, passed or not: in your 14 free Professional days or with a paid plan']
+        ['Certificate', 'No', 'Certificate of completion after passing, with a paid plan (not in the 14-day trial)'],
+        ['Transcript', 'No', 'PDF with your score for every topic, passed or not, with a paid plan (not in the 14-day trial)']
       ] } },
       { h: 'How the full exam runs', steps: ['Log in and open AI Documents, then Exams & Verification.', 'Enter the name you want on the result and choose the exam.', 'Answer 100 questions. The timer keeps running; you can move between questions.', 'Submit, or let the timer submit for you.', 'Our server grades the answers. The correct answers are not sent to your browser before you submit.', 'Read the explanations and study the weak topics.'] },
       { h: 'Scoring and result bands', list: ['Pass: 70% or more', 'Bronze: 75% or more', 'Silver: 80% or more', 'Gold: 85% or more', 'Platinum: 90% or more'], p: ['The bands are our own labels for practice results. They are not an industry grade, and they do not predict your score on the real CSP exam.'] },
@@ -158,7 +158,7 @@ export const TRUST_PAGES = [
     ],
     faqs: [
       { q: 'Is this the official CSP exam?', a: 'No. It is an independent practice exam. The official CSP exam is run only by BCSP.' },
-      { q: 'Is the full exam free?', a: 'Yes. A free account can take one full 100-question exam every 24 hours. The certificate of completion is included in the 14 free Professional days of a new personal account. After that it needs a paid plan.' },
+      { q: 'Is the full exam free?', a: 'Yes. A free account can take one full 100-question exam every 24 hours. The certificate of completion and the transcript need a paid plan. The 14-day free trial does not include them. Your result is saved for 180 days, so you can choose a plan after you pass.' },
       { q: 'Does the certificate give CEUs?', a: 'No. It is a certificate of completion for a practice exam and carries no CEUs or accreditation.' }
     ],
     links: [['Take the free 10 questions', '/csp-practice-exam/free-test'], ['About the practice exam', '/csp-practice-exam'], ['How AI uses your data', '/ai-transparency']]

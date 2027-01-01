@@ -49,6 +49,7 @@ import {
 import AIService from '../services/GeneralAIService';
 import { useAuth } from '../context/AuthContext';
 import api, { apiPost } from '../services/api';
+import ExamResults from '../components/exam/ExamResults';
 import { getCredentialLevel, checkDocumentPermission } from './AIDocumentsUtils';
 
 // Shown wherever the exam or its certificate appears. Keep it in sync with the backend (_EXAM_PRACTICE_DISCLAIMER).
@@ -100,6 +101,7 @@ const AIExamCertificate = forwardRef(function AIExamCertificate(
   const [examModalVisible, setExamModalVisible] = useState(false);
   const [activeExam, setActiveExam] = useState(null);
   const [generatedCertificate, setGeneratedCertificate] = useState(null);
+  const [certPaid, setCertPaid] = useState(null);      // null: the server has not said yet
   const [userAnswers, setUserAnswers] = useState({});
   const [examScore, setExamScore] = useState(null);
   const [selectedExamTopic, setSelectedExamTopic] = useState('safety_basics');
@@ -986,6 +988,7 @@ const AIExamCertificate = forwardRef(function AIExamCertificate(
           professional_analysis: submitResult.professional_analysis || {}
         });
 
+        setCertPaid(submitResult.certificate_paid ?? null);
         setExamFlowStep('results');
         message.success({
           content: `✅ Exam submitted! Score: ${submitResult.grading_result?.percentage || 0}%`,
@@ -1065,7 +1068,7 @@ const AIExamCertificate = forwardRef(function AIExamCertificate(
     } catch (error) {
       console.error('Certificate generation error:', error);
       // No local fallback: a certificate that is not in our records could never be verified.
-      message.error({ content: /plan|upgrade/i.test(error?.message || '') ? 'Your exam result is free. Choose any paid plan to download the certificate of completion.' : 'Could not create your certificate right now. Please try again in a moment.', key: 'cert_gen', duration: 8 });
+      message.error({ content: /plan|upgrade/i.test(error?.message || '') ? 'The certificate comes with a paid plan. The 14-day trial does not include it. Your result is saved for 180 days.' : 'Could not create your certificate right now. Please try again in a moment.', key: 'cert_gen', duration: 8 });
     }
   };
 
@@ -1245,6 +1248,8 @@ const AIExamCertificate = forwardRef(function AIExamCertificate(
         >
           Start Practice Exam
         </Button>
+
+        <ExamResults version={examFlowStep} />
 
         <div style={{ fontSize: '12px', color: '#666', textAlign: 'center' }}>
           Independent practice tool. CSP® is a registered mark of the Board of Certified Safety Professionals (BCSP).
@@ -1607,6 +1612,7 @@ const AIExamCertificate = forwardRef(function AIExamCertificate(
         ]}
       >
         <div className="exam-results-container">
+          {certPaid === false && <Alert type="info" showIcon style={{ marginBottom: 16 }} message="The certificate and transcript come with a paid plan" description={<>The 14-day trial does not include them. Your result is saved for 180 days, so you can choose a plan now or later. <a href="/pricing">See the plans</a></>} />}
           <div style={{ textAlign: 'center', marginBottom: 24 }}>
             <div style={{ fontSize: '60px', color: credential.color, marginBottom: 8 }}>{examScore.passed ? '🏆' : '📝'}</div>
             <Title level={3} style={{ color: credential.color }}>{examScore.passed ? 'Practice exam passed!' : 'Practice exam results'}</Title>

@@ -11,7 +11,7 @@ import './library.css';
 const PATH = '/csp-practice-exam/free-test';
 export const TEST_FAQS = [
   { q: 'Is this the official CSP exam?', a: 'No. It is an independent practice test. CSP® is a registered mark of BCSP. SafeTrack Pro Global is not affiliated with or endorsed by BCSP, and no credential or CEUs are awarded.' },
-  { q: 'Do I need an account?', a: 'Not for these 10 questions. The full 100-question practice exam is free with an account (one per day). You also need an account to get the certificate.' },
+  { q: 'Do I need an account?', a: 'Not for these 10 questions. The full 100-question practice exam is free with an account (one per day). The certificate needs an account and a paid plan.' },
   CERT_FAQ,
 ];
 
@@ -63,7 +63,7 @@ export default function PracticeTestPage() {
               <SampleCertificate />
               <div>
                 <h3>Want the certificate?</h3>
-                <p>Create a free account and pass the full 100-question exam with 70% or more. This short test gives no certificate.</p>
+                <p>Create a free account and pass the full 100-question exam with 70% or more. The certificate comes with a paid plan. This short test gives no certificate.</p>
                 <Link className="lib-btn" to="/signup">Create free account</Link>
               </div>
             </div>
