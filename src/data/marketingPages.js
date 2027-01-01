@@ -1253,6 +1253,7 @@ export const SOLUTIONS = [
       'Instant scoring with an explanation for every answer',
       'Practice result bands: Platinum (90%+), Gold (85%+), Silver (80%+), Bronze (75%+), Pass (70%+)',
       'Certificate of completion with online verification',
+      'Transcript (PDF) with your score for every topic',
       'Not the official exam: no CSP credential and no CEUs'
     ],
     industries: [],
@@ -1264,7 +1265,7 @@ export const SOLUTIONS = [
       { q: 'Is this the official CSP exam?', a: 'No. It is an independent practice exam. To earn the CSP credential you must meet BCSP’s requirements and pass the official exam through BCSP.' },
       { q: 'Does it award CEUs or a certification?', a: 'No. It gives a certificate of completion for the practice exam only. It does not award CEUs, recertification points or any professional credential.' },
       { q: 'How long is the practice exam?', a: '100 scenario-based questions with a 4-hour time limit.' },
-      { q: 'How do I get the certificate?', a: 'Create an account, take the full 100-question practice exam and score 70% or more. Then download the certificate as a PDF. Every new personal account starts with 14 free days of the Professional plan, and the certificate is included. After those 14 days the certificate needs a paid plan. The exam itself stays free, one a day.' }
+      { q: 'How do I get the certificate?', a: 'Create an account, take the full 100-question practice exam and score 70% or more. Then download the certificate and the transcript as PDFs. Every new personal account starts with 14 free days of the Professional plan, and the certificate and transcript are included. After those 14 days they need a paid plan. The exam itself stays free, one a day.' }
     ],
     keywords: ["CSP practice exam", "CSP practice test", "Certified Safety Professional practice questions", "CSP exam questions", "safety professional exam prep", "free CSP questions", "CSP exam preparation"]
   },

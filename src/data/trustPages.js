@@ -145,7 +145,8 @@ export const TRUST_PAGES = [
         ['Time', 'No limit', '4 hours, then it is submitted automatically'],
         ['How often', 'Any time', 'Free account: one full exam every 24 hours. Paid plans: more, within fair-use limits'],
         ['Result', 'Score and topics to study', 'Score, result band and explanations'],
-        ['Certificate', 'No', 'Certificate of completion after passing: in your 14 free Professional days or with a paid plan']
+        ['Certificate', 'No', 'Certificate of completion after passing: in your 14 free Professional days or with a paid plan'],
+        ['Transcript', 'No', 'PDF with your score for every topic, passed or not: in your 14 free Professional days or with a paid plan']
       ] } },
       { h: 'How the full exam runs', steps: ['Log in and open AI Documents, then Exams & Verification.', 'Enter the name you want on the result and choose the exam.', 'Answer 100 questions. The timer keeps running; you can move between questions.', 'Submit, or let the timer submit for you.', 'Our server grades the answers. The correct answers are not sent to your browser before you submit.', 'Read the explanations and study the weak topics.'] },
       { h: 'Scoring and result bands', list: ['Pass: 70% or more', 'Bronze: 75% or more', 'Silver: 80% or more', 'Gold: 85% or more', 'Platinum: 90% or more'], p: ['The bands are our own labels for practice results. They are not an industry grade, and they do not predict your score on the real CSP exam.'] },

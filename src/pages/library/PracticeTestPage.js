@@ -36,7 +36,7 @@ export default function PracticeTestPage() {
           <div>
             <b>This page:</b> 10 sample questions with answers, no sign-up.
             <br /><b>With a free account:</b> the full 100-question practice exam (4-hour timer, one attempt per day) with your score for every domain.
-            <br /><b>Pass the full exam:</b> get a certificate of completion with a QR code anyone can check. <a href="#certificate">See the certificate</a>
+            <br /><b>Pass the full exam:</b> get a certificate with a QR code anyone can check, and a transcript of your score. <a href="#certificate">See the certificate</a>
           </div>
           <div className="lib-reg-cta">
             <Link className="lib-btn" to="/signup">Create free account</Link>

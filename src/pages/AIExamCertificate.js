@@ -394,7 +394,7 @@ const AIExamCertificate = forwardRef(function AIExamCertificate(
               exam_type: 'CSP_FULL_EXAM_DEEPSEEK',
               domain: selectedExamTopic || 'safety_management',
               total_questions: questionsList.length,
-              passing_score: 75,
+              passing_score: 70,
               time_limit_minutes: 240,
               generated_at: new Date().toISOString(),
               questions: questionsList,
@@ -418,7 +418,7 @@ const AIExamCertificate = forwardRef(function AIExamCertificate(
               exam_type: 'CSP_FULL_EXAM_DEEPSEEK',
               domain: selectedExamTopic || 'safety_management',
               total_questions: questionsList.length,
-              passing_score: 75,
+              passing_score: 70,
               time_limit_minutes: 240,
               generated_at: new Date().toISOString(),
               questions: questionsList,
@@ -440,7 +440,7 @@ const AIExamCertificate = forwardRef(function AIExamCertificate(
               exam_type: 'CSP_FULL_EXAM_DEEPSEEK',
               domain: selectedExamTopic || 'safety_management',
               total_questions: questionsList.length,
-              passing_score: 75,
+              passing_score: 70,
               time_limit_minutes: 240,
               generated_at: new Date().toISOString(),
               questions: questionsList,
@@ -697,7 +697,7 @@ const AIExamCertificate = forwardRef(function AIExamCertificate(
         exam_type: 'CSP_AI_EXAM',
         domain: selectedExamTopic || 'csp_exam',
         total_questions: questionsList.length,
-        passing_score: 75,
+        passing_score: 70,
         time_limit_minutes: 240,
         generated_at: new Date().toISOString(),
         source: result.source,
@@ -738,8 +738,8 @@ const AIExamCertificate = forwardRef(function AIExamCertificate(
       source: isDeepSeek ? 'deepseek' : 'backend',
       plan_used: userPlan,
       questions: questionsList.map((q, index) => formatQuestion(q, index, isDeepSeek)),
-      instructions: `Complete all ${questionsList.length} questions within 4 hours. Passing score is 75%.`,
-      passing_score: 75,
+      instructions: `Complete all ${questionsList.length} questions within 4 hours. Passing score is 70%.`,
+      passing_score: 70,
       time_limit_minutes: 240,
       total_questions: questionsList.length,
       total_points: questionsList.reduce((sum, q) => sum + (q.points || 2), 0),
@@ -964,7 +964,8 @@ const AIExamCertificate = forwardRef(function AIExamCertificate(
         const detailedResults = submitResult.grading_result?.detailed_results || [];
 
         // 🔴 FIXED: Backend may send `domain` OR `domain_name` — map both
-        const mappedResults = detailedResults.map(result => ({
+        // (AIService already gives them as `results`, with `correct` and `total`)
+        const mappedResults = submitResult.grading_result?.results || detailedResults.map(result => ({
           question: result.question_text || `Question ${result.question_number}`,
           userAnswer: result.user_answer || 'Not answered',
           correctAnswer: result.correct_answer || 'Not available',
@@ -977,8 +978,8 @@ const AIExamCertificate = forwardRef(function AIExamCertificate(
 
         setExamScore({
           score: submitResult.grading_result?.percentage || 0,
-          correct: submitResult.grading_result?.correct_answers || 0,
-          total: submitResult.grading_result?.total_questions || activeExam.questions.length,
+          correct: submitResult.grading_result?.correct ?? submitResult.grading_result?.correct_answers ?? 0,
+          total: submitResult.grading_result?.total || submitResult.grading_result?.total_questions || activeExam.questions.length,
           percentage: submitResult.grading_result?.percentage || 0,
           passed: submitResult.grading_result?.passed || false,
           results: mappedResults,
@@ -1100,79 +1101,29 @@ const AIExamCertificate = forwardRef(function AIExamCertificate(
     }
   };
 
+  // The PDF is made on the server from the answers graded there (score for every topic and every question)
   const handleDownloadTranscript = async () => {
-    if (!examScore) return;
-
+    message.loading({ content: 'Making your transcript...', key: 'transcript', duration: 0 });
     try {
-      message.loading({ content: 'Preparing transcript download...', key: 'transcript', duration: 0 });
-
-      const transcriptData = {
-        recipient_name: userName,
-        course_title: selectedCourseForExam,
-        exam_results: examScore,
-        exam_details: activeExam,
-        exam_date: new Date().toISOString().split('T')[0],
-        company_info: companyInfo.useCompanyInfo ? companyInfo : {}
-      };
-
-      const response = await AIService.downloadTranscriptAsPdf?.(transcriptData, userPlan);
-
-      if (response?.success && response.download_url) {
-        const link = document.createElement('a');
-        link.href = response.download_url;
-        link.download = `Transcript_${userName}_${selectedCourseForExam}_${Date.now()}.pdf`;
-        link.click();
-        message.success({ content: 'Transcript downloaded successfully!', key: 'transcript' });
-      } else {
-        generateFallbackTranscriptPdf();
+      const q = new URLSearchParams({ session_id: examSessionId || '', certificate_id: generatedCertificate?.certificate_id || '' });
+      const res = await fetch(`${backendOrigin()}/api/ai/exam/flow/transcript?${q}`, { headers: { Authorization: `Bearer ${token}` } });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        message.error({ content: body.error || 'The transcript could not be made. Please try again.', key: 'transcript', duration: 8 });
+        return;
       }
+      const url = URL.createObjectURL(await res.blob());
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Practice_exam_transcript_${new Date().toISOString().slice(0, 10)}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      message.success({ content: 'Transcript downloaded', key: 'transcript' });
     } catch (error) {
-      console.error('Transcript download error:', error);
-      generateFallbackTranscriptPdf();
+      message.error({ content: 'The transcript could not be downloaded. Check your connection and try again.', key: 'transcript' });
     }
-  };
-
-  const generateFallbackTranscriptPdf = () => {
-    const credential = getCredentialLevel(examScore?.score || 0);
-
-    const transcriptContent = `
-╔══════════════════════════════════════════════════════════════════════════════╗
-║                 SAFETY PROFESSIONAL PRACTICE EXAM (CSP-STYLE)               ║
-║                            PRACTICE TRANSCRIPT                              ║
-╠══════════════════════════════════════════════════════════════════════════════╣
-║                                                                              ║
-║  CANDIDATE INFORMATION:                                                      ║
-║  ────────────────────────────────────────────────────────────────────────── ║
-║  Name:           ${userName}                                                 ║
-║  Course:         ${selectedCourseForExam}                                    ║
-║  Exam Date:      ${new Date().toLocaleDateString()}                          ║
-║                                                                              ║
-╠══════════════════════════════════════════════════════════════════════════════╣
-║                                                                              ║
-║  EXAM RESULTS SUMMARY:                                                       ║
-║  ────────────────────────────────────────────────────────────────────────── ║
-║                                                                              ║
-║  Overall Score:          ${examScore?.score}%                                ║
-║  Correct Answers:        ${examScore?.correct} / ${examScore?.total}        ║
-║  Result:                 ${examScore?.passed ? 'PASSED ✓' : 'FAILED ✗'}     ║
-║  Result Band:            ${credential.level}                                ║
-║                                                                              ║
-╚══════════════════════════════════════════════════════════════════════════════╝
-
-${PRACTICE_DISCLAIMER}
-
-Generated by SafeTrack Pro Global | ${new Date().toLocaleString()}
-    `;
-
-    const blob = new Blob([transcriptContent], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `Transcript_${userName}_${selectedCourseForExam}_${Date.now()}.txt`;
-    link.click();
-    URL.revokeObjectURL(url);
-
-    message.success({ content: 'Transcript downloaded successfully!', key: 'transcript' });
   };
 
   // ============= CERTIFICATE VERIFICATION FUNCTIONS =============
@@ -1645,6 +1596,7 @@ Generated by SafeTrack Pro Global | ${new Date().toLocaleString()}
             localStorage.removeItem('exam_session_id');
           }}>Close</Button>,
           <Button key="review" onClick={() => { setExamFlowStep('taking_exam'); setActivePdfSection(0); }} icon={<EyeOutlined />}>Review Answers</Button>,
+          <Button key="transcript" icon={<FilePdfOutlined />} onClick={handleDownloadTranscript}>Download Transcript (PDF)</Button>,
           examScore.passed ? (
             <Button key="certificate" type="primary" onClick={handleGenerateCertificateFromExam} style={{ background: 'linear-gradient(135deg, #fa8c16, #f5222d)', border: 'none' }} icon={<SafetyCertificateOutlined />}>
               Get Certificate of Completion
@@ -1743,7 +1695,7 @@ Generated by SafeTrack Pro Global | ${new Date().toLocaleString()}
           <Button key="close" onClick={() => { setExamModalVisible(false); setExamFlowStep('setup'); localStorage.removeItem('exam_session_id'); }}>Close</Button>,
           <Button key="share" icon={<ShareAltOutlined />} onClick={handleShareCertificate}>Share Certificate</Button>,
           <Button key="download-cert" type="primary" icon={<DownloadOutlined />} onClick={handleDownloadExamCertificate} style={{ background: 'linear-gradient(135deg, #fa8c16, #f5222d)', border: 'none' }}>Download Certificate of Completion (PDF)</Button>,
-          <Button key="download-transcript" icon={<FilePdfOutlined />} onClick={handleDownloadTranscript} style={{ borderColor: credential.color, color: credential.color }}>Download Detailed Transcript</Button>
+          <Button key="download-transcript" icon={<FilePdfOutlined />} onClick={handleDownloadTranscript} style={{ borderColor: credential.color, color: credential.color }}>Download Transcript (PDF)</Button>
         ]}
       >
         <div className="certificate-container">
@@ -1752,7 +1704,6 @@ Generated by SafeTrack Pro Global | ${new Date().toLocaleString()}
 
             <div style={{ marginBottom: '30px', position: 'relative', zIndex: 1 }}>
               <div style={{ fontSize: '12px', color: '#666', marginBottom: '4px', letterSpacing: '2px' }}>SAFETRACK PRO GLOBAL</div>
-              <div style={{ fontSize: '12px', color: '#616b78', marginBottom: '12px' }}>PRACTICE EXAM - NOT AN ACCREDITED CERTIFICATION</div>
               <Title level={1} style={{ margin: 0, color: credential.color, fontSize: '28px', fontWeight: 'bold', textTransform: 'uppercase' }}>
                 <SafetyCertificateOutlined /> CERTIFICATE OF COMPLETION <SafetyCertificateOutlined />
               </Title>

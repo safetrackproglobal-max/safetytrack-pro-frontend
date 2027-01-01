@@ -611,12 +611,4 @@
 .mk-page .mk-cert-go { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; }
 .mk-page .mk-cert-go > a:last-child { color: #1558d6; font-weight: 600; padding: 10px 0; }
 .mk-page .mk-cert-note { font-size: 14px; color: #41526a; margin: 14px 0 0; line-height: 1.6; }
-.mk-cert { background: #0c2340; padding: 10px; border-radius: 10px; width: 100%; box-sizing: border-box; }
-.mk-cert-in { position: relative; overflow: hidden; background: #fff; border: 2px solid #ffb43d; border-radius: 6px; padding: 26px 16px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 9px; color: #0c2340; }
-.mk-cert-in small { font-size: 13px; color: #41526a; }
-.mk-cert-mark { position: absolute; top: 20px; right: -34px; transform: rotate(45deg); background: #ffb43d; color: #0c2340; font-size: 13px; font-weight: 700; padding: 4px 40px; }
-.mk-cert-h { font-size: 22px; line-height: 1.2; padding: 0 34px; }
-.mk-cert-name { font-size: 27px; font-weight: 700; color: #1558d6; border-bottom: 2px solid #dfe7f0; padding: 2px 18px 8px; }
-.mk-cert-band { background: #ffe3b0; color: #0c2340; font-weight: 700; font-size: 14px; border-radius: 6px; padding: 6px 16px; }
-.mk-cert-row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: center; margin-top: 8px; font-size: 13.5px; text-align: left; }
-.mk-cert-row b { display: block; font-size: 13px; color: #41526a; font-weight: 600; }
+.mk-cert { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; border-radius: 10px; box-shadow: 0 14px 34px rgba(12, 35, 64, 0.16); }

@@ -514,6 +514,7 @@ Time | No limit | 4 hours, then it is submitted automatically
 How often | Any time | Free account: one full exam every 24 hours. Paid plans: more, within fair-use limits
 Result | Score and topics to study | Score, result band and explanations
 Certificate | No | Certificate of completion after passing: in your 14 free Professional days or with a paid plan
+Transcript | No | PDF with your score for every topic, passed or not: in your 14 free Professional days or with a paid plan
 
 ## How the full exam runs
 1. Log in and open AI Documents, then Exams & Verification.
