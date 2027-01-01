@@ -2,7 +2,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Alert, Button, Checkbox, Collapse, Empty, Input, InputNumber, Modal, Popconfirm, Segmented, Select, Skeleton, Space, Switch, Tag, message } from 'antd';
-import { DeleteOutlined, FileTextOutlined, PlusOutlined, ReloadOutlined, SettingOutlined } from '@ant-design/icons';
+import { BarChartOutlined, DeleteOutlined, FileTextOutlined, PlusOutlined, ReloadOutlined, SettingOutlined } from '@ant-design/icons';
 import { plannerService } from '../../services/plannerService';
 import { errorText } from '../../services/siteSafetyService';
 import { COLOUR, DrawMap, SitesMap, pointsOf, toGeometry } from './SiteMap';
@@ -23,7 +23,7 @@ function SiteDialog({ open, site, data, project, onClose, onDone }) {
   useEffect(() => {
     if (!open) return;
     const s = site || data.suggest; setErr('');
-    setV({ name: site?.name || '', kind: site?.kind || 'station', shape: site?.shape || 'point', hours_from: s.hours_from, hours_to: s.hours_to, days: s.days, always: !!site?.always, brief: site ? site.brief !== false : true, works: site?.works || [], people: site ? site.people : s.people, words: site?.words || '',
+    setV({ name: site?.name || '', kind: site?.kind || 'station', shape: site?.shape || 'point', hours_from: s.hours_from, hours_to: s.hours_to, days: s.days, always: !!site?.always, brief: site ? site.brief !== false : true, weekly: site ? site.weekly !== false : true, works: site?.works || [], people: site ? site.people : s.people, words: site?.words || '',
       own: Object.fromEntries(s.limits.filter((l) => l.own !== null).map((l) => [l.key, l.own])) });
     setPts(site ? pointsOf(site.geometry) : []);
   }, [open]); // eslint-disable-line
@@ -35,7 +35,7 @@ function SiteDialog({ open, site, data, project, onClose, onDone }) {
     if (!geometry) { setErr({ point: 'Mark the site on the map.', area: 'Mark at least 3 corners on the map.', route: 'Mark at least 2 points of the route on the map.' }[v.shape]); return; }
     if (!v.always && !v.days) { setErr('Choose at least one working day.'); return; }
     setBusy(true); setErr('');
-    const body = { name: v.name.trim(), kind: v.kind, geometry, hours_from: v.hours_from, hours_to: v.hours_to, days: v.days || '0123456', always: v.always, brief: v.brief, works: v.works, people: v.people, words: v.words, limits: v.own };
+    const body = { name: v.name.trim(), kind: v.kind, geometry, hours_from: v.hours_from, hours_to: v.hours_to, days: v.days || '0123456', always: v.always, brief: v.brief, weekly: v.weekly, works: v.works, people: v.people, words: v.words, limits: v.own };
     try {
       const r = site ? await plannerService.saveSite(site.id, body) : await plannerService.addSite(project.id, body);
       const id = site ? site.id : r.new_id; onDone(r); onClose();
@@ -59,6 +59,7 @@ function SiteDialog({ open, site, data, project, onClose, onDone }) {
       {!v.always && <div className="sw-hours"><label>From<Input type="time" value={v.hours_from} onChange={(e) => set({ hours_from: e.target.value })} /></label><label>To<Input type="time" value={v.hours_to} onChange={(e) => set({ hours_to: e.target.value })} /></label>
         <Checkbox.Group options={DAYS} value={[...v.days]} onChange={(d) => set({ days: [...d].sort().join('') })} /></div>}
       <div style={{ marginTop: 12 }}><Checkbox checked={v.brief} onChange={(e) => set({ brief: e.target.checked })}>Send a morning brief 45 minutes before the shift: the work, the best hours for lifting, what to stop and what is missing{v.always ? ' (at 06:00 for a site that works day and night)' : ''}</Checkbox></div>
+      <div style={{ marginTop: 8 }}><Checkbox checked={v.weekly} onChange={(e) => set({ weekly: e.target.checked })}>Send a look back to the HSE staff on Monday: the alerts of last week, how fast people answered, what came back and what to change</Checkbox></div>
       <Collapse ghost items={[{ key: 'more', label: 'More: who is told, wind and heat limits, usual work', forceRender: true, children: (
         <>
           <label className="hp-label" htmlFor="sw-people">Who is told, in this order</label>
@@ -115,6 +116,7 @@ function SiteCard({ s, set, reload, edit, sel, kinds }) {
         <small className="hp-dim">{s.kind_text}. {s.always ? 'Watched day and night' : `Watched ${s.hours_from} to ${s.hours_to}, ${[...s.days].map((d) => DAYS[d].label).join(', ')}`} ({s.tz.replace('_', ' ')}).{s.state === 'off' && s.shift[0] && s.watch ? ` Next: ${clock(s.shift[0], s.tz, true)}.` : ''}</small></div>
         <Space wrap><span className="sw-switch"><Switch checked={s.watch} loading={busy === 'watch'} aria-label={`Live watch of ${s.name}`} onChange={(watch) => run('watch', () => plannerService.saveSite(s.id, { watch }))} /> Live watch</span>
           <Link to={`/site-brief/${s.id}`}><Button type="primary" ghost icon={<FileTextOutlined />}>Morning brief</Button></Link>
+          <Link to={`/site-week/${s.id}`}><Button icon={<BarChartOutlined />}>Look back at the week</Button></Link>
           <Button icon={<ReloadOutlined />} loading={busy === 'check'} disabled={!s.watch} onClick={() => run('check', () => plannerService.checkSite(s.id), 'Checked')}>Check now</Button><Button icon={<SettingOutlined />} onClick={() => edit(s)}>Settings</Button>
           <Popconfirm title={`Delete ${s.name} with its alerts?`} onConfirm={() => run('del', () => plannerService.removeSite(s.id), 'Deleted')}><Button icon={<DeleteOutlined />} aria-label={`Delete ${s.name}`} /></Popconfirm></Space></div>
       {s.alerts.length > 0 && <ul className="sw-alerts">{s.alerts.map((a) => <AlertRow key={a.id} a={a} tz={s.tz} reload={reload} />)}</ul>}

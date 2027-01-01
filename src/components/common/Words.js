@@ -35,7 +35,7 @@ export function AlertLanguage({ onChange }) {
   if (!(d?.options?.length > 1)) return null;
   const pick = async (v) => { setBusy(true); try { setD(await plannerService.alertLanguage(v)); message.success('Saved'); if (onChange) onChange(); } catch (e) { message.error(errorText(e)); } setBusy(false); };
   return (
-    <section className="pa no-print" data-testid="alert-language"><div><h3>Language of my alerts</h3><p>Danger alerts and morning briefs come in this language, with the English text below. An AI service translates; names and numbers are taken out before and put back unchanged. A translation can be wrong: the English counts.</p></div>
+    <section className="pa no-print" data-testid="alert-language"><div><h3>Language of my alerts</h3><p>Danger alerts, morning briefs and weekly look backs come in this language, with the English text below. An AI service translates; names and numbers are taken out before and put back unchanged. A translation can be wrong: the English counts.</p></div>
       <Select value={d.lang} loading={busy} showSearch optionFilterProp="label" onChange={pick} options={d.options.map((o) => ({ value: o.key, label: o.label }))} aria-label="Language of my alerts" style={{ width: 260, maxWidth: '100%' }} /></section>
   );
 }

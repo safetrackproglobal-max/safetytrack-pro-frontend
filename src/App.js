@@ -260,6 +260,7 @@ const TemplatesPage = lazyPage(() => import('./pages/TemplatesPage'));
 const ReportsPage = lazyPage(() => import('./pages/ReportsPage'));
 const ProjectPlannerPage = lazyPage(() => import('./pages/ProjectPlannerPage'));
 const SiteBriefPage = lazyPage(() => import('./pages/SiteBriefPage'));
+const SiteWeekPage = lazyPage(() => import('./pages/SiteWeekPage'));
 const SiteEmergencyPage = lazyPage(() => import('./pages/SiteEmergencyPage'));
 const SiteAlertPage = lazyPage(() => import('./pages/SiteAlertPage'));
 const TendersPage = lazyPage(() => import('./pages/TendersPage'));
@@ -1641,6 +1642,11 @@ const AppContent = () => {
           <ProtectedRoute path="/site-brief/:id">
             <DashboardLayoutWrapper>
               <SiteBriefPage />
+            </DashboardLayoutWrapper>
+          </ProtectedRoute>
+          <ProtectedRoute path="/site-week/:id">
+            <DashboardLayoutWrapper>
+              <SiteWeekPage />
             </DashboardLayoutWrapper>
           </ProtectedRoute>
           <ProtectedRoute path="/site-emergency/:id">

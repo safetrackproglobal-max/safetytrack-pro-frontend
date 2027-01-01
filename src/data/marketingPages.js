@@ -470,6 +470,7 @@ export const SOLUTIONS = [
       "An emergency plan for each site: assembly point, hospital and who to call, placed on the map or found by name",
       "Wind you measured on site counted next to the forecast, and open photo findings shown on the site",
       "Danger alerts and morning briefs in the language each person chooses, with the English text below",
+      "A look back every Monday for each site: how fast alerts were answered, what came back and what to change, with one button to make it an action",
       "Alerts that must be answered: without an answer in 15 minutes the next person is told, and every step is recorded",
       "Two-week look-ahead: the permits, training and PPE each activity still needs, and work that must not run together, grouped by area with the most dangerous first",
       "Links between activities: the expected end date, what pushes it, and later work moved with one button",

@@ -92,6 +92,8 @@ export const plannerService = {
   alertWords: (aid) => api.get(`/site-alerts/${Number(aid)}?words=1`, { timeout: 90000 }).then((r) => r.data.data),
   siteBrief: (sid) => api.get(`/site-brief/${Number(sid)}`, { timeout: 60000 }).then((r) => r.data.data),
   readSiteBrief: (sid) => api.post(`/site-brief/${Number(sid)}`, {}, { timeout: 60000 }).then((r) => r.data.data),
+  siteWeek: (sid, week, words) => api.get(`/site-week/${Number(sid)}`, { params: { ...(week ? { week } : {}), ...(words ? { words: 1 } : {}) }, timeout: 90000 }).then((r) => r.data.data),
+  addToWeek: (sid, week, v) => api.post(`/site-week/${Number(sid)}`, v, { params: { week }, timeout: 60000 }).then((r) => r.data.data),
   siteHistory: (id, before) => apiGet(`${P}/projects/${Number(id)}/site-alerts${before ? `?before=${Number(before)}` : ''}`).then((r) => r.data),
   alert: (aid) => apiGet(`/site-alerts/${Number(aid)}`).then((r) => r.data),
   answerAlert: (aid, v) => apiPost(`/site-alerts/${Number(aid)}`, v).then((r) => r.data),
