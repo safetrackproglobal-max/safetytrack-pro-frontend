@@ -2,6 +2,7 @@
 import dayjs from 'dayjs';
 
 export const ISO = 'YYYY-MM-DD';
+export const COLOUR = { stop: '#d92d20', warn: '#f79009', blind: '#7a5af8', ok: '#12b76a', rest: '#2e90fa', off: '#98a2b3' };    // state of a site
 export const nice = (d) => (d ? dayjs(d).format('D MMM YYYY') : '');
 export const short = (d) => dayjs(d).format('D MMM');
 export const when = (t) => (t ? dayjs(/Z$/.test(t) ? t : `${t}Z`).format('D MMM YYYY, HH:mm') : '');

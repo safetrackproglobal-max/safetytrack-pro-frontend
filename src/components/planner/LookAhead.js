@@ -4,6 +4,7 @@ import { Tag } from 'antd';
 import dayjs from 'dayjs';
 import { Link } from 'react-router-dom';
 import { ClashAreas } from './Schedule';
+import { atSpot } from './SiteWork';
 import { ISO, count, live, openNeeds, short, stateOf } from './planUtil';
 
 export const LEVEL = { high: ['red', 'High'], medium: ['orange', 'Medium'], moderate: ['orange', 'Medium'], elevated: ['orange', 'Medium'], low: ['green', 'Low'] };
@@ -21,14 +22,15 @@ export function WeatherWeek({ site }) {
   );
 }
 
-export default function LookAhead({ p, s, go, locked, save, setAsk }) {
+export default function LookAhead({ p, s, go, locked, save, setAsk, spot }) {
+  const spots = Object.fromEntries((s.sites || []).map((x) => [x.id, x.name]));
   const last = dayjs(s.today).add(13, 'day').format(ISO);
-  const rows = live(s).filter((a) => a.percent < 100 && a.start <= last).sort((a, b) => a.start.localeCompare(b.start));
+  const rows = live(s).filter((a) => atSpot(a, spot) && a.percent < 100 && a.start <= last).sort((a, b) => a.start.localeCompare(b.start));
   const { no_area: none = 0 } = s.clashes || {};
   const soon = rows.filter((a) => a.start > s.today); const now = rows.filter((a) => a.start <= s.today);
   const part = (title, list) => list.length > 0 && <section className="hp-card"><h3>{title} ({list.length})</h3>
     {list.map((a) => { const need = openNeeds(p, a); const [c, l] = stateOf(a, s.today); return (
-      <div key={a.id} className="hp-ahead" data-testid="planner-ahead-row"><div><b>{a.title}</b> <Tag color={c}>{l}</Tag><small>{short(a.start)} to {short(a.end)}. {a.phase}{a.area ? `. Area: ${a.area}` : ''}{a.owner ? `. ${a.owner}` : ''}{a.people ? `. ${count(a.people, 'person', 'people')}` : ''}</small></div>
+      <div key={a.id} className="hp-ahead" data-testid="planner-ahead-row"><div><b>{a.title}</b> <Tag color={c}>{l}</Tag><small>{short(a.start)} to {short(a.end)}. {a.phase}{spots[a.site_id] ? `. ${spots[a.site_id]}` : ''}{a.area ? `. Area: ${a.area}` : ''}{a.owner ? `. ${a.owner}` : ''}{a.people ? `. ${count(a.people, 'person', 'people')}` : ''}</small></div>
         <div>{need.length ? <ul className="hp-ul">{need.map((x) => <li key={x.key}>{x.to ? <Link to={x.to}>{x.text}</Link> : x.tab ? <button type="button" className="hp-linkish" onClick={() => go(x.tab, x.filter || (x.tab === 'control' ? 'training' : undefined))}>{x.text}</button> : x.text}</li>)}</ul> : <Tag color="green">Nothing open that the planner knows of</Tag>}</div></div>); })}</section>;
   return (
     <div data-testid="planner-ahead">

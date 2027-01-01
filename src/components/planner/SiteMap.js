@@ -5,11 +5,11 @@ import { Alert, Button, Input, Segmented, Space, message } from 'antd';
 import { AimOutlined, ClearOutlined, SearchOutlined, UndoOutlined } from '@ant-design/icons';
 import { plannerService } from '../../services/plannerService';
 import { errorText } from '../../services/siteSafetyService';
+import { COLOUR } from './planUtil';
 
 const IMAGERY = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 const LABELS = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
 const STREETS = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-export const COLOUR = { stop: '#d92d20', warn: '#f79009', blind: '#7a5af8', ok: '#12b76a', rest: '#2e90fa', off: '#98a2b3' };
 const ll = (c) => [c[1], c[0]];
 export const pointsOf = (g) => (!g ? [] : g.type === 'Point' ? [ll(g.coordinates)] : g.type === 'LineString' ? g.coordinates.map(ll) : g.coordinates[0].slice(0, -1).map(ll));
 export const toGeometry = (shape, pts) => {

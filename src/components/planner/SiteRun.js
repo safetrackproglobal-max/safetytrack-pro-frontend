@@ -19,6 +19,7 @@ import DayLog from './DayLog';
 import ImportSchedule from './ImportSchedule';
 import { ForecastCard, ScheduleBars } from './Schedule';
 import SimpleDay from './SimpleDay';
+import { PutOnSites, SitesCard, SitesOfDay, SpotPick, atSpot, useSpot } from './SiteWork';
 import { ISO, count, curveRows, isStopped, live, nice, short, stateOf, stockOf } from './planUtil';
 
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -79,10 +80,10 @@ function PpeToday({ p, due, go }) {
   );
 }
 
-function Day({ p, s, meta, locked, offline, save, setSite, onEdit, setAsk, onLink, go, queue, onQueued }) {
+function Day({ p, s, meta, locked, offline, save, setSite, onEdit, setAsk, onLink, go, queue, onQueued, spot }) {
   const [day, setDay] = useState(s.today);
   const d = s.days.find((x) => x.day === day);
-  const acts = live(s);
+  const acts = live(s).filter((a) => atSpot(a, spot));
   const due = acts.filter((a) => (a.percent < 100 ? a.start <= day : a.done_on === day));
   const names = [...new Set(due.map((a) => a.phase))];
   const holds = p.plan ? p.plan.phases.filter((x) => names.includes(x.name) && x.hold_points?.length) : [];
@@ -97,11 +98,12 @@ function Day({ p, s, meta, locked, offline, save, setSite, onEdit, setAsk, onLin
       <div className="hp-day">
         <div>
           <section className="hp-card" data-testid="planner-today"><h3>{day === s.today ? 'Work for today' : `Work for ${short(day)}`} ({due.length})</h3>
-            {due.length ? due.map((a) => <ActivityRow key={a.id} a={a} today={s.today} locked={locked} save={save} onEdit={onEdit} pid={p.id} setAsk={setAsk} onLink={onLink} firms={s.contractors} />) : <p className="hp-dim">Nothing is planned for this day.</p>}</section>
+            {due.length ? due.map((a) => <ActivityRow key={a.id} a={a} today={s.today} locked={locked} save={save} onEdit={onEdit} pid={p.id} setAsk={setAsk} onLink={onLink} firms={s.contractors} sites={s.sites} />) : <p className="hp-dim">Nothing is planned for this day.</p>}</section>
           {day > s.today ? <section className="hp-card"><h3>Daily log</h3><p className="hp-dim">The log opens on the day itself.</p></section>
-            : <><DayLog day={day} d={d} counts={s.counts} locked={closed} setSite={setSite} pid={p.id} onQueued={onQueued} draft={queue.find((x) => x.kind === 'day' && x.day === day)} />
+            : <><DayLog day={day} d={d} counts={s.counts} locked={closed} setSite={setSite} pid={p.id} onQueued={onQueued} draft={queue.find((x) => x.kind === 'day' && x.day === day)} parts={(s.site_days || []).filter((x) => x.day === day)} />
+              <SitesOfDay s={s} day={day} pid={p.id} locked={closed} setSite={setSite} queue={queue} onQueued={onQueued} spot={spot} />
               <FirmsOfDay s={s} day={day} pid={p.id} locked={closed} setSite={setSite} queue={queue} onQueued={onQueued} />
-              <Photos day={day} s={s} pid={p.id} locked={closed} offline={offline} setSite={setSite} onQueued={onQueued} />{photos > 0 && <p className="hp-dim">{count(photos, 'photo waits', 'photos wait')} on this device.</p>}</>}
+              <Photos day={day} s={s} pid={p.id} locked={closed} offline={offline} setSite={setSite} onQueued={onQueued} spot={spot} />{photos > 0 && <p className="hp-dim">{count(photos, 'photo waits', 'photos wait')} on this device.</p>}</>}
         </div>
         <div>
           <Talk day={day} d={d} s={s} pro={meta.pro} locked={locked} save={save} pid={p.id} />
@@ -117,23 +119,26 @@ function Day({ p, s, meta, locked, offline, save, setSite, onEdit, setAsk, onLin
   );
 }
 
-function All({ p, s, meta, locked, save, onEdit, setAsk, only, setOnly, onImport }) {
+function All({ p, s, meta, locked, save, onEdit, setAsk, only, setOnly, onImport, spot, setSpot }) {
   const [bars, setBars] = useState(false);
   const names = Object.fromEntries(s.activities.map((a) => [a.id, a.title])); const firms = Object.fromEntries((s.contractors || []).map((x) => [x.id, x.name]));
-  const rows = s.activities.filter((a) => (only === 'cancelled' ? a.cancelled : !a.cancelled && (only === 'all' || (only === 'open' ? a.percent < 100 : only === 'late' ? (s.schedule?.late || []).includes(a.id) : only === 'blocked' ? isStopped(a, s.today) : a.percent === 100))));
+  const spots = Object.fromEntries((s.sites || []).map((x) => [x.id, x.name]));
+  const rows = s.activities.filter((a) => atSpot(a, spot) && (only === 'cancelled' ? a.cancelled : !a.cancelled && (only === 'all' || (only === 'open' ? a.percent < 100 : only === 'late' ? (s.schedule?.late || []).includes(a.id) : only === 'blocked' ? isStopped(a, s.today) : a.percent === 100))));
   const c = curveRows(s);
   return (
     <>
       <ForecastCard s={s} locked={locked} save={save} setAsk={setAsk} pid={p.id} />
       {c.rows.length > 1 && <ChartBox title="Planned and actual progress" head="Date" unit="%" start="lines" max={100} rows={c.rows} today={c.today} series={c.series} note={c.series.length > 2 ? 'Original plan is baseline 1, recorded when the project started.' : undefined} />}
+      {!spot && <SitesCard s={s} setSpot={setSpot} />}
+      <PutOnSites s={s} pid={p.id} locked={locked} save={save} rows={rows} />
       <section className="hp-sec" data-testid="planner-activities">
         <div className="hp-sec-head"><Select value={only} onChange={setOnly} style={{ width: 170 }} aria-label="Which activities" options={[['all', 'All activities'], ['open', 'Open'], ['late', 'Late'], ['blocked', 'Blocked'], ['done', 'Done'], ['cancelled', 'Cancelled']].map(([value, label]) => ({ value, label }))} />
           <div className="hp-daybar" style={{ marginBottom: 0 }}><div className="hp-pick" role="group" aria-label="How to show the activities" style={{ marginBottom: 0 }}><button type="button" aria-pressed={!bars} onClick={() => setBars(false)}>Table</button><button type="button" aria-pressed={bars} onClick={() => setBars(true)}>Bars</button></div>
-          <Button icon={<ImportOutlined />} disabled={locked || !meta.pro} onClick={onImport}>Take over a schedule</Button><Button icon={<PlusOutlined />} disabled={locked} onClick={() => onEdit({ start: s.today, end: s.today, phase: s.activities[0]?.phase })}>Add an activity</Button></div></div>
+          <Button icon={<ImportOutlined />} disabled={locked || !meta.pro} onClick={onImport}>Take over a schedule</Button><Button icon={<PlusOutlined />} disabled={locked} onClick={() => onEdit({ start: s.today, end: s.today, phase: s.activities[0]?.phase, site_id: spot > 0 ? spot : undefined })}>Add an activity</Button></div></div>
         {bars ? <ScheduleBars s={s} rows={rows} onEdit={onEdit} locked={locked} /> : <Table rowKey="id" size="small" dataSource={rows} pagination={{ pageSize: 25, hideOnSinglePage: true, showSizeChanger: false }} scroll={{ x: 1360 }} columns={[
           { title: 'Activity', dataIndex: 'title', width: 280, render: (v, a) => <><b>{v}</b>{(a.note || a.cancel_reason) && <small className="hp-dim" style={{ display: 'block' }}>{a.cancelled ? `Cancelled: ${a.cancel_reason}` : a.note}</small>}{!a.cancelled && <Holds a={a} pid={p.id} locked={locked} save={save} setAsk={setAsk} />}</> }, { title: 'Phase', dataIndex: 'phase', width: 150 },
           { title: 'Planned', width: 130, render: (_, a) => <>{short(a.start)} to {short(a.end)}{a.expected?.shift > 0 && a.percent < 100 && <small className="hp-later">Expected end {short(a.expected.end)}</small>}{a.expected?.critical && a.percent < 100 && <small className="hp-dim" style={{ display: 'block' }}>No spare time</small>}</> },
-          { title: 'Starts after', width: 190, render: (_, a) => (a.after || []).map((x) => <small key={x.id} style={{ display: 'block' }}>{names[x.id] || 'Removed activity'}{x.type !== 'FS' ? ` (${x.type === 'SS' ? 'start' : 'end to end'})` : ''}{x.lag ? `, ${x.lag > 0 ? '+' : ''}${x.lag} days` : ''}{x.must ? ', hard stop' : ''}</small>) }, { title: 'Done', dataIndex: 'percent', width: 64, render: (v) => `${v}%` }, { title: 'State', width: 110, render: (_, a) => { const [k, l] = stateOf(a, s.today); return <Tag color={k}>{l}</Tag>; } }, { title: 'Responsible', dataIndex: 'owner', width: 130, render: (v, a) => <>{v}{firms[a.contractor_id] && <small className="hp-dim" style={{ display: 'block' }}>{firms[a.contractor_id]}</small>}</> }, { title: 'Area', dataIndex: 'area', width: 100 },
+          { title: 'Starts after', width: 190, render: (_, a) => (a.after || []).map((x) => <small key={x.id} style={{ display: 'block' }}>{names[x.id] || 'Removed activity'}{x.type !== 'FS' ? ` (${x.type === 'SS' ? 'start' : 'end to end'})` : ''}{x.lag ? `, ${x.lag > 0 ? '+' : ''}${x.lag} days` : ''}{x.must ? ', hard stop' : ''}</small>) }, { title: 'Done', dataIndex: 'percent', width: 64, render: (v) => `${v}%` }, { title: 'State', width: 110, render: (_, a) => { const [k, l] = stateOf(a, s.today); return <Tag color={k}>{l}</Tag>; } }, { title: 'Responsible', dataIndex: 'owner', width: 130, render: (v, a) => <>{v}{firms[a.contractor_id] && <small className="hp-dim" style={{ display: 'block' }}>{firms[a.contractor_id]}</small>}</> }, ...(s.sites?.length ? [{ title: 'Site', dataIndex: 'site_id', width: 120, render: (v, a) => spots[v] || (a.site_guess && !a.cancelled ? <small className="hp-dim">None yet. {spots[a.site_guess]}?</small> : '') }] : []), { title: 'Area', dataIndex: 'area', width: 100 },
           { title: '', width: 90, fixed: window.innerWidth > 640 ? 'right' : undefined, render: (_, a) => <><Button type="text" size="small" icon={<EditOutlined />} disabled={locked} onClick={() => onEdit(a)} aria-label={`Change ${a.title}`} /><Popconfirm title="Remove this activity?" description="Work that will not be done is better cancelled with a reason: it then stays in the record." onConfirm={() => save(() => plannerService.removeActivity(p.id, a.id), 'Removed')}><Button type="text" size="small" icon={<DeleteOutlined />} disabled={locked} aria-label={`Remove ${a.title}`} /></Popconfirm></> }]} />}
       </section>
     </>
@@ -196,7 +201,7 @@ function Records({ p, s, save, first, clear }) {
 const Kpi = ({ big, text, onClick, bad, children, label }) => (onClick ? <button type="button" onClick={onClick} aria-label={label} className={bad ? 'hp-bad' : ''}><b>{big}</b><span>{text}</span>{children}</button> : <div className={bad ? 'hp-bad' : ''}><b>{big}</b><span>{text}</span>{children}</div>);
 
 export default function SiteRun({ p, meta, site, setSite, openDoc, refresh, go, offline, toReview, simple, setSimple }) {
-  const ask0 = new URLSearchParams(useLocation().search).get('show');
+  const query = new URLSearchParams(useLocation().search); const ask0 = query.get('show'); const [spot, setSpot] = useSpot(p.id, site?.sites, query.get('site'));
   const [view, setView] = useState(ask0 === 'late' ? 'all' : VIEWS.includes(ask0) ? ask0 : 'day');
   const [only, setOnly] = useState(ask0 === 'late' ? 'late' : 'all');
   const [blocked, setBlocked] = useState(ask0 === 'blocked');
@@ -239,9 +244,9 @@ export default function SiteRun({ p, meta, site, setSite, openDoc, refresh, go, 
   const moveOk = async () => { if (move.reason.trim().length < 3) { message.error('Give the reason'); return; } if (await save(() => plannerService.changeSite(p.id, { start_on: move.on.format(ISO), reason: move.reason }), 'Dates moved. A new baseline is recorded.')) setMove(null); };
   return (
     <div data-testid="planner-site">
-      {refused.map((x) => <Alert key={x.id} type="error" showIcon style={{ marginBottom: 12 }} message={`The ${x.kind === 'day' ? 'log' : x.kind === 'firm' ? `log of ${(s.contractors || []).find((c) => c.id === x.cid)?.name || 'a subcontractor'}` : 'photo'} of ${short(x.day)} was not accepted: ${x.error}`} action={<div className="hp-daybar" style={{ marginBottom: 0 }}>{x.kind !== 'photo' && <Button size="small" onClick={async () => { await force(x); send(); }}>Save mine anyway</Button>}<Popconfirm title="Throw away the copy on this device?" onConfirm={async () => { await drop(x.id); look(); }}><Button size="small" danger>Discard</Button></Popconfirm></div>} />)}
+      {refused.map((x) => <Alert key={x.id} type="error" showIcon style={{ marginBottom: 12 }} message={`The ${x.kind === 'day' ? 'log' : x.kind === 'firm' ? `log of ${(s.contractors || []).find((c) => c.id === x.cid)?.name || 'a subcontractor'}` : x.kind === 'site' ? `log of ${(s.sites || []).find((c) => c.id === x.cid)?.name || 'a site that is gone'}` : 'photo'} of ${short(x.day)} was not accepted: ${x.error}`} action={<div className="hp-daybar" style={{ marginBottom: 0 }}>{x.kind !== 'photo' && <Button size="small" onClick={async () => { await force(x); send(); }}>Save mine anyway</Button>}<Popconfirm title="Throw away the copy on this device?" onConfirm={async () => { await drop(x.id); look(); }}><Button size="small" danger>Discard</Button></Popconfirm></div>} />)}
       {queue.length > refused.length && <Alert type="info" showIcon style={{ marginBottom: 12 }} message={`${count(queue.length - refused.length, 'item waits', 'items wait')} on this device to be sent`} action={<Button size="small" onClick={send}>Send now</Button>} />}
-      {simple && <SimpleDay p={p} s={s} locked={locked} offline={offline} save={save} setSite={setSite} onEdit={setEdit} setAsk={setAsk} onLink={(a) => { setForAct(a); setView('links'); setSimple(false); }} queue={queue} onQueued={look} onDevice={onDevice} toggle={toggle} first={ask0 === 'blocked' ? 'blocked' : undefined} />}
+      {simple && <SimpleDay p={p} s={s} locked={locked} offline={offline} save={save} setSite={setSite} onEdit={setEdit} setAsk={setAsk} onLink={(a) => { setForAct(a); setView('links'); setSimple(false); }} queue={queue} onQueued={look} onDevice={onDevice} toggle={toggle} first={['blocked', 'alerts'].includes(ask0) ? ask0 : undefined} spot={spot} setSpot={setSpot} />}
       {!simple && <>
       <div className="hp-kpis">
         <Kpi big={`${s.actual}%`} text={`done, ${s.planned}% planned by today`}><i className="hp-meter" role="img" aria-label={`${s.actual} percent done, ${s.planned} percent planned`}><em style={{ width: `${s.actual}%` }} /><u style={{ insetInlineStart: `${s.planned}%` }} /></i></Kpi>
@@ -257,9 +262,10 @@ export default function SiteRun({ p, meta, site, setSite, openDoc, refresh, go, 
         <div>{!s.finished_on && setSimple && <Button icon={<MobileOutlined />} onClick={() => setSimple(true)}>Simple screen</Button>}<Link to="/today"><Button icon={<SafetyOutlined />}>Open Today on site</Button></Link><Button icon={<DownloadOutlined />} disabled={offline} onClick={() => plannerDownload(`/projects/${p.id}/site.xlsx`, `${p.name} site record.xlsx`).catch((e) => message.error(e.message))}>Site record (Excel)</Button>
           {!locked && <><Button onClick={() => setMove({ on: dayjs(s.started_on), reason: '' })}>Move the start</Button><Button icon={<FlagOutlined />} onClick={() => setView('close')}>Finish</Button></>}</div></div>
       {view === 'day' && !s.finished_on && <div className="hp-keep"><Switch size="small" checked={onDevice} onChange={toggle} disabled={offline} aria-label="Keep this project on this device" /><span>Keep this project on this device, so the daily log and photos also work without signal. Do not use it on a shared device.</span></div>}
-      {view === 'day' && <Day p={p} s={s} meta={meta} locked={locked} offline={offline} save={save} setSite={setSite} onEdit={setEdit} setAsk={setAsk} onLink={(a) => { setForAct(a); setView('links'); }} go={go} queue={queue} onQueued={look} />}
-      {view === 'ahead' && <LookAhead p={p} s={s} go={go} locked={locked} save={save} setAsk={setAsk} />}
-      {view === 'all' && <All p={p} s={s} meta={meta} onImport={() => setBring(true)} locked={locked} save={save} onEdit={setEdit} setAsk={setAsk} only={only} setOnly={setOnly} />}
+      {['day', 'ahead', 'all'].includes(view) && <SpotPick sites={s.sites} spot={spot} setSpot={setSpot} none={s.no_site?.activities > 0} />}
+      {view === 'day' && <Day spot={spot} p={p} s={s} meta={meta} locked={locked} offline={offline} save={save} setSite={setSite} onEdit={setEdit} setAsk={setAsk} onLink={(a) => { setForAct(a); setView('links'); }} go={go} queue={queue} onQueued={look} />}
+      {view === 'ahead' && <LookAhead spot={spot} p={p} s={s} go={go} locked={locked} save={save} setAsk={setAsk} />}
+      {view === 'all' && <All spot={spot} setSpot={setSpot} p={p} s={s} meta={meta} onImport={() => setBring(true)} locked={locked} save={save} onEdit={setEdit} setAsk={setAsk} only={only} setOnly={setOnly} />}
       {view === 'firms' && <Contractors s={s} pid={p.id} locked={locked} save={save} setSite={setSite} queue={queue} onQueued={look} />}
       {view === 'cost' && <Costs p={p} s={s} locked={locked} offline={offline} save={save} />}
       {view === 'reports' && <Reports p={p} s={s} meta={meta} openDoc={openDoc} refresh={refresh} toClose={() => setView('close')} />}
@@ -267,7 +273,7 @@ export default function SiteRun({ p, meta, site, setSite, openDoc, refresh, go, 
       {view === 'close' && <Closeout p={p} s={s} meta={meta} locked={locked} save={save} setAsk={setAsk} openDoc={openDoc} refresh={refresh} />}
       </>}
       {importer}
-      <EditActivity a={edit} phases={phases} people={meta.people || []} areas={areas} onClose={() => setEdit(null)} save={save} pid={p.id} acts={acts} firms={s.contractors} />
+      <EditActivity a={edit} phases={phases} people={meta.people || []} areas={areas} onClose={() => setEdit(null)} save={save} pid={p.id} acts={acts} firms={s.contractors} sites={s.sites} />
       <BlockedList open={blocked && !simple} onClose={() => setBlocked(false)} rows={acts} today={s.today} locked={locked} save={save} pid={p.id} setAsk={setAsk} />
       <Reason ask={ask} onClose={() => setAsk(null)} />
       <Modal open={!!move} title="Move the start" okText="Move" confirmLoading={busy} onCancel={() => setMove(null)} onOk={moveOk}>{move && <><p>Activities that have not begun move with it. Work that has begun keeps its dates. The original baseline is kept.</p><DatePicker value={move.on} allowClear={false} format="D MMM YYYY" onChange={(on) => setMove({ ...move, on })} aria-label="New first working day" />

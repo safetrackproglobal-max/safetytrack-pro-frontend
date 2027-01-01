@@ -330,3 +330,10 @@
 .sk-note { border-top: 1px solid #dbe4ee; margin-top: 6px; } .sk-make { display: grid; gap: 10px; } .sw-now.sk-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 640px) { .sw-now.sk-three { grid-template-columns: minmax(0, 1fr); } .sk-bars { gap: 4px; } }
 @media print { .sk-bars i, .sw-key i { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .sk-next li, .sk-bars { break-inside: avoid; } }
+
+/* work of a site, and alerts on the phone screen */
+.hp-simple-nav.sv-five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .hp-simple-nav.sv-five b { font-size: 13px; }
+.sv-strip { font: inherit; display: flex; gap: 12px; align-items: center; width: 100%; text-align: start; border: 1px solid #f7c980; background: #fff8ed; color: #7a2e0e; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; cursor: pointer; min-height: 56px; }
+.sv-strip .anticon { font-size: 22px; } .sv-strip b, .sv-strip small { display: block; } .sv-strip small { font-size: 13px; } .sv-strip.stop { background: #b42318; border-color: #b42318; color: #fff; }
+.sv-blind { background: #f4f3ff; border: 1px solid #c9c2fb; color: #4a33b5; border-radius: 10px; padding: 9px 12px; margin-bottom: 12px; font-size: 13.5px; }
+.sv-site h3 { margin-bottom: 4px; } .sv-site .sw-state { margin-bottom: 6px; } .sw-alerts .sw-at { display: inline; font-weight: 600; margin-inline-end: 6px; } .hp-simple .sw-alerts .ant-btn { min-height: 40px; }

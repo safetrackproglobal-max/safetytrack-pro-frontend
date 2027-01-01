@@ -12,7 +12,8 @@ import { ISO, count, live, nice, short, stateOf } from './planUtil';
 
 const EMPTY = { workers: null, hours: null, near_misses: null, work_done: '', problems: '' };
 
-function FirmLog({ c, day, d, pid, locked, setSite, onQueued, wait }) {
+/** Part of the daily log: of one subcontractor, or with send of something else, such as a site. */
+export function FirmLog({ c, day, d, pid, locked, setSite, onQueued, wait, near = true, send }) {
   const start = wait?.body || d || EMPTY;
   const [v, setV] = useState(start); const [busy, setBusy] = useState(false); const [clash, setClash] = useState('');
   useEffect(() => { setV(wait?.body || d || EMPTY); setClash(''); }, [day, d?.logged_at, wait?.at]); // eslint-disable-line
@@ -20,13 +21,13 @@ function FirmLog({ c, day, d, pid, locked, setSite, onQueued, wait }) {
   const save = async (force) => {
     setBusy(true);
     const body = { ...Object.fromEntries(Object.keys(EMPTY).map((k) => [k, v[k] ?? null])), base: wait?.body?.base ?? d?.logged_at ?? null, ...(force ? { force: true } : {}) };
-    try { const r = await saveFirmDay(pid, c.id, day, body); if (r.queued) { message.info('No signal. Kept on this device and sent when you are back online.', 6); onQueued?.(); } else { setSite(r.site); message.success(`Log of ${c.name} saved`); } setClash(''); } catch (e) { if ((e?.status || e?.response?.status) === 409 && /saved a log/.test(errorText(e))) setClash(errorText(e)); else message.error(errorText(e), 7); }
+    try { const r = await (send ? send(body) : saveFirmDay(pid, c.id, day, body)); if (r.queued) { message.info('No signal. Kept on this device and sent when you are back online.', 6); onQueued?.(); } else { setSite(r.site); message.success(`Log of ${c.name} saved`); } setClash(''); } catch (e) { if ((e?.status || e?.response?.status) === 409 && /saved a log/.test(errorText(e))) setClash(errorText(e)); else message.error(errorText(e), 7); }
     setBusy(false);
   };
   return (
     <div className="hp-firmlog" data-testid="planner-firm-log"><b>{c.name}</b> <span className="hp-dim">{wait ? 'Waiting on this device' : d ? `Saved${d.logged_by ? ` by ${d.logged_by}` : ''}` : 'Nothing recorded yet'}</span>
       {clash && <Alert type="warning" message={clash} action={<Button size="small" danger onClick={() => save(true)}>Save mine over it</Button>} />}
-      <div className="hp-firmnums">{num('workers', 'Workers')}{num('hours', 'Hours', true)}{num('near_misses', 'Near misses')}</div>
+      <div className="hp-firmnums">{num('workers', 'Workers')}{num('hours', 'Hours', true)}{near && num('near_misses', 'Near misses')}</div>
       <Input.TextArea autoSize={{ minRows: 1, maxRows: 5 }} maxLength={4000} value={v.work_done || ''} disabled={locked} onChange={(e) => setV({ ...v, work_done: e.target.value })} placeholder="Work done" aria-label={`Work done, ${c.name}`} />
       <Input.TextArea autoSize={{ minRows: 1, maxRows: 5 }} maxLength={4000} value={v.problems || ''} disabled={locked} onChange={(e) => setV({ ...v, problems: e.target.value })} placeholder="Problems" aria-label={`Problems, ${c.name}`} />
       <Button size="small" loading={busy} disabled={locked} onClick={() => save(false)}>Save</Button></div>

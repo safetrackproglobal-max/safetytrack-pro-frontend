@@ -45,11 +45,20 @@ export async function saveFirmDay(pid, cid, day, body) {
   }
 }
 
-export async function addPhoto(pid, day, file, caption) {
-  const cid = `ph-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
-  try { return { site: await plannerService.addPhoto(pid, day, file, caption, cid) }; } catch (e) {
+/** The part of one site in the daily log. */
+export async function saveSiteDay(pid, sid, day, body) {
+  try { return { site: await plannerService.saveSiteDay(pid, sid, day, body) }; } catch (e) {
     if (!isOffline(e)) throw e;
-    await put({ id: cid, owner: key(pid), pid: Number(pid), kind: 'photo', day, file, caption, at: new Date().toISOString() });
+    await put({ id: `${key(pid)}:${day}:s${sid}`, owner: key(pid), pid: Number(pid), kind: 'site', cid: sid, day, body, at: new Date().toISOString() });
+    return { queued: true };
+  }
+}
+
+export async function addPhoto(pid, day, file, caption, siteId) {
+  const cid = `ph-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+  try { return { site: await plannerService.addPhoto(pid, day, file, caption, cid, siteId) }; } catch (e) {
+    if (!isOffline(e)) throw e;
+    await put({ id: cid, owner: key(pid), pid: Number(pid), kind: 'photo', day, file, caption, siteId, at: new Date().toISOString() });
     return { queued: true };
   }
 }
@@ -63,7 +72,7 @@ export function flush(pid) {
     for (const x of await waiting(pid)) {
       if (x.error) continue;
       try {
-        out.site = x.kind === 'day' ? await plannerService.saveDay(x.pid, x.day, x.body) : x.kind === 'firm' ? await plannerService.saveFirmDay(x.pid, x.cid, x.day, x.body) : await plannerService.addPhoto(x.pid, x.day, x.file, x.caption, x.id);
+        out.site = x.kind === 'day' ? await plannerService.saveDay(x.pid, x.day, x.body) : x.kind === 'firm' ? await plannerService.saveFirmDay(x.pid, x.cid, x.day, x.body) : x.kind === 'site' ? await plannerService.saveSiteDay(x.pid, x.cid, x.day, x.body) : await plannerService.addPhoto(x.pid, x.day, x.file, x.caption, x.id, x.siteId);
         out.sent += 1; await drop(x.id);
       } catch (e) {
         if (isOffline(e) || ![400, 404, 409, 422].includes(e?.status || e?.response?.status)) break;
