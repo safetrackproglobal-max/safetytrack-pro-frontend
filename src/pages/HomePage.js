@@ -148,6 +148,7 @@ const TOUR = [
 const TUTORIALS = [
   { id: 'I5GcL7fvnu8', photo: 'electrician', title: 'Create your free account', text: 'Sign up, verify your email and open your safety dashboard.', time: '1:48' },
   { id: 'MGGJT73M5tk', photo: 'boardroom', title: 'Set up your company', text: 'Register your company, then add a first incident, Ready Check, inspection, risk assessment, document, toolbox talk and contractor.', time: '3:31' },
+  { id: 'w02bbOY6p6k', photo: 'crane-civil', title: 'Run a project from start to finish', text: 'Create the project, mark its sites on the map, follow the daily work, answer a live wind alert and read the analysis.', time: '7:23' },
   { id: 'UPaHF7f334w', photo: 'tower-crane', title: 'Plan a crane lift', text: 'Quick start, automatic checks, drawings and 3D, permits, approval and the lift day screen on a phone.', time: '3:01' },
   { id: 'Os6AXVK-ll0', photo: 'welding', title: 'SafeTrack AI live check', text: 'AI on real site video: boxes only on safety problems, nothing marked when the crew is protected.', time: '0:42' },
 ];

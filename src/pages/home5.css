@@ -68,6 +68,7 @@
 
 .h5-vids { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px 48px; }
 .h5-vids > * { min-width: 0; }
+@media (min-width: 1081px) and (min-height: 640px) { .h5-vids > div { position: sticky; top: 96px; align-self: start; } }
 .h5-vids .yt-lite { border-radius: 8px; }
 .h5-vidbar { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; margin-top: 16px; }
 .h5-vidbar strong { color: #fff; font-size: 19px; }

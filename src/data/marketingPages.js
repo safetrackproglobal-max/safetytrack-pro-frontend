@@ -424,6 +424,11 @@ export const SOLUTIONS = [
     ]
   },
   {
+    "video": {
+      "id": "w02bbOY6p6k",
+      "title": "How to run an HSE project: sites, daily work, live alerts and analysis",
+      "note": "Recorded in the live app with example data. The wind limit is set very low on purpose, to show an alert. Weather comes from a forecast service, so always measure on site."
+    },
     "slug": "ai-hse-project-planner",
     "name": "AI HSE Project Planner",
     "summary": "Upload the scope of work and get an HSE plan from mobilisation to close-out, PPE quantities and every project document.",

@@ -25,6 +25,7 @@ export const HELP_CATEGORIES = [
 
 export const HELP_ARTICLES = [
   {
+    video: { id: 'I5GcL7fvnu8', title: 'Create your free account', time: '1:48', photo: 'electrician' },
     id: 'create-personal-account', cat: 'start', title: 'Create a personal (free) account',
     keywords: 'register sign up signup create account join free personal individual new user email password verify',
     summary: 'A personal account is free and lets you use the personal tools straight away.',
@@ -39,6 +40,7 @@ export const HELP_ARTICLES = [
     links: [['Create an account', '/signup'], ['Log in', '/login']],
   },
   {
+    video: { id: 'MGGJT73M5tk', title: 'Set up your company', time: '3:31', photo: 'boardroom' },
     id: 'create-company-account', cat: 'start', title: 'Register your company',
     keywords: 'company register organisation organization business enterprise admin sign up signup create company account approval',
     summary: 'A company account gives your whole organisation the company tools, with your people, sites and records together.',
@@ -363,6 +365,7 @@ export const HELP_ARTICLES = [
     links: [['Workplace Voice', '/workplace-voice'], ['How it works', '/anonymous-safety-reporting/how-it-works']],
   },
   {
+    video: { id: 'UPaHF7f334w', title: 'Plan a crane lift', time: '3:01', photo: 'tower-crane' },
     id: 'lifting', cat: 'personal', title: 'Plan a crane lift',
     keywords: 'lift plan crane lifting rigging load chart 3d',
     summary: 'Lift plans with drawings, capacity, clash and ground checks, approval and a lift-day phone screen.',
@@ -377,6 +380,7 @@ export const HELP_ARTICLES = [
     links: [['Log in', '/login'], ['Reset password', '/reset-password']],
   },
   {
+    video: { id: 'w02bbOY6p6k', title: 'Run a project from start to finish', time: '7:23', photo: 'crane-civil' },
     id: 'project-sites', cat: 'company-tools', title: 'Watch the sites of a project and warn the team early',
     keywords: 'project site sites map pipeline route area live alert alerts wind lifting crane limit heat rain storm lightning flood fire satellite tailings confined space gas test permit working hours monitoring escalation acknowledge all clear restart morning brief phone push notification alert best lifting hours missing chemicals equipment contractors on site crew emergency plan hospital assembly point measured wind anemometer language translation photo weekly look back review answer time repeat trend next 7 days forecast look-ahead better day score compare sites',
     summary: 'Pro plan and higher. Mark the places of a project on the map. SafeTrack watches wind, storm, heat, rain, flood, fire and ground movement in the working hours and compares them with the permits and lift plans there.',
@@ -408,6 +412,7 @@ export const HELP_ARTICLES = [
     links: [['HSE project planner', '/project-planner'], ['Data use', '/data-use']],
   },
   {
+    video: { id: 'w02bbOY6p6k', title: 'Run a project from start to finish', time: '7:23', photo: 'crane-civil' },
     id: 'project-planner', cat: 'personal', title: 'Plan a whole project with AI (HSE project planner)',
     keywords: 'project planner hse plan scope of work upload ppe quantities method statement rams mobilisation close-out claude ai document bid tender budget start project daily log progress weekly report monthly report analysis charts safety moment preparations blocked unblock baseline look ahead clash reviewer audit trail version client link close-out lessons photos offline targets ltifr trir overview all projects manager portfolio import schedule primavera p6 xer microsoft project xml gantt critical path starts after forecast subcontractor cost budget spent simple screen phone supervisor',
     summary: 'Pro plan and higher. Upload the scope of work and get an HSE plan from mobilisation to close-out, a PPE plan with quantities, and any project document you ask for.',

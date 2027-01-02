@@ -7,6 +7,8 @@ import api from '../services/api';
 import { HELP_ARTICLES, HELP_CATEGORIES, HELP_META, RELEASE_NOTES, searchHelp } from '../data/helpDocs';
 import HelpAssistant from '../components/HelpAssistant';
 import { PageHero } from './marketing/shared';
+import YouTubeLite from '../components/YouTubeLite';
+import { PHOTOS } from '../data/pagePhotos';
 
 const { Title, Paragraph, Text } = Typography;
 
@@ -44,6 +46,12 @@ export function HelpArticle({ a, page = 'public' }) {
   return (
     <div className="hc-article">
       <Paragraph>{a.summary}</Paragraph>
+      {a.video && (
+        <div style={{ maxWidth: 480, marginBottom: 16 }} data-testid="help-video">
+          <YouTubeLite id={a.video.id} title={`Tutorial: ${a.video.title}`} poster={PHOTOS[a.video.photo].src} />
+          <Text style={{ display: 'block', marginTop: 6 }}>Video: {a.video.title} ({a.video.time}, English). <a href={`https://youtu.be/${a.video.id}`} target="_blank" rel="noopener noreferrer">Open on YouTube</a></Text>
+        </div>
+      )}
       <ol style={{ paddingLeft: 20 }}>{a.steps.map((s) => <li key={s} style={{ marginBottom: 4 }}>{s}</li>)}</ol>
       {(a.notes || []).map((n) => <Paragraph key={n} type="secondary" style={{ marginBottom: 6 }}>{n}</Paragraph>)}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
